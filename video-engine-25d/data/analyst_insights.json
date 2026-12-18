@@ -1,0 +1,33 @@
+{
+  "channel": "pt-BR",
+  "updated_at": "2026-12-18T18:20:22",
+  "videos_analyzed": 1,
+  "published_with_views": 1,
+  "winning_patterns": [
+    "Uso de premissas hipotéticas de alto impacto financeiro",
+    "Estrutura de 'E se' que gera curiosidade imediata",
+    "Foco em consequências extremas de ações cotidianas"
+  ],
+  "avoid_patterns": [
+    "Títulos que não estabelecem uma recompensa ou punição clara",
+    "Vídeos sem um conflito central definido nos primeiros 3 segundos"
+  ],
+  "best_themes": [
+    "Desafios de sobrevivência extrema",
+    "Cenários de riqueza ou poder ilimitado",
+    "Alterações nas leis da física ou da realidade"
+  ],
+  "next_week_directives": "Para aumentar o CTR, utilize thumbnails com contraste visual alto e elementos de contagem regressiva. Melhore a retenção inserindo um 'gancho' de urgência nos primeiros 2 segundos e finalize com uma pergunta direta nos comentários para estimular o engajamento.",
+  "raw_metrics": [
+    {
+      "video_id": "4h1qhRYpTh4",
+      "title": "E se cada PASSO valesse 1 MILHÃO de reais?",
+      "published_at": "2026-12-18T20:00:30Z",
+      "privacy": "private",
+      "views": 1,
+      "likes": 0,
+      "comments": 0,
+      "engagement_pct": 0.0
+    }
+  ]
+}

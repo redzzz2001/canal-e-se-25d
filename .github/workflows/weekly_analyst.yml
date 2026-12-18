@@ -1,0 +1,56 @@
+name: Mega Brain - Agente Analista Semanal
+
+on:
+  schedule:
+    # Roda todo domingo as 20:00 (Horario de Brasilia, UTC-3 = 23:00 UTC)
+    - cron: "0 23 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  analyze-channel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout do repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias leves
+        run: |
+          pip install -q google-api-python-client google-auth-oauthlib
+
+      - name: Restaurar credenciais via GitHub Secrets
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YT_CLIENT_SECRET_JSON: ${{ secrets.YT_CLIENT_SECRET_JSON }}
+          YT_TOKEN_PT_BR_JSON: ${{ secrets.YT_TOKEN_PT_BR_JSON }}
+        run: |
+          mkdir -p video-engine-25d/tokens
+          printf 'GEMINI_API_KEY=%s\n' "$GEMINI_API_KEY" > video-engine-25d/.env
+          if [ -n "$YT_CLIENT_SECRET_JSON" ]; then
+            printf '%s' "$YT_CLIENT_SECRET_JSON" > video-engine-25d/client_secret.json
+          fi
+          if [ -n "$YT_TOKEN_PT_BR_JSON" ]; then
+            printf '%s' "$YT_TOKEN_PT_BR_JSON" > video-engine-25d/tokens/token_pt-BR.json
+          fi
+
+      - name: Rodar Agente Analista
+        working-directory: video-engine-25d
+        run: |
+          python pipeline/07_analytics_agent.py --channel pt-BR
+
+      - name: Salvar insights para os proximos episodios
+        run: |
+          git config user.name "MegaBrain Analyst"
+          git config user.email "analyst@megabrain.local"
+          git add video-engine-25d/data/analyst_insights.json
+          git diff --cached --quiet || git commit -m "chore: atualiza insights semanais do Agente Analista"
+          git push

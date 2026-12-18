@@ -364,12 +364,27 @@ def generate_episode(idea: dict[str, Any], aspect: str = "9:16") -> tuple[Path, 
 
     log_line("EPISODE_WRITER", f"Escrevendo roteiro 2.5D ({aspect}, {lang}) para '{idea['concept']}'...")
 
+    insights_block = ""
+    insights_path = DATA_DIR / "analyst_insights.json"
+    if insights_path.exists():
+        try:
+            ins = json.loads(insights_path.read_text(encoding="utf-8"))
+            insights_block = (
+                "\nDIRETRIZES DO AGENTE ANALISTA (aplicar neste roteiro):\n"
+                f"- Padrões vencedores: {json.dumps(ins.get('winning_patterns', []), ensure_ascii=False)}\n"
+                f"- Evitar: {json.dumps(ins.get('avoid_patterns', []), ensure_ascii=False)}\n"
+                f"- Foco: {ins.get('next_week_directives', '')}\n"
+            )
+        except Exception:
+            pass
+
     prompt = f"""
 Você é o Agente Roteirista e Diretor do canal viral "{channel_brand}" de animações cartoon 2.5D no YouTube.
 Escreva um episódio completo em {lang_label} sobre esta ideia:
 - Conceito: {idea['concept']}
 - Hook inicial: {idea.get('hook', '')}
 - Arco de escalada: {json.dumps(idea.get('escalation_arc', []), ensure_ascii=False)}
+{insights_block}
 
 REGRAS DE RETENÇÃO (CRÍTICO):
 1. Crie exatamente {target_scenes} cenas com escalada exponencial (ex: DIA 1 -> DIA 5 -> DIA 15 -> DIA 30 com plot twist ou pergunta final que gera comentários).

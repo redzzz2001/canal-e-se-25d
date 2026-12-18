@@ -78,6 +78,20 @@ def select_idea(lang: str = "pt-BR", custom_topic: str | None = None) -> dict:
     log_line("TREND_SCOUT", f"{len(signals)} sinais reais coletados do YouTube Suggest.")
 
     lang_label = "Português do Brasil (pt-BR)" if lang.startswith("pt") else "English (en-US)"
+    insights_block = ""
+    insights_path = DATA_DIR / "analyst_insights.json"
+    if insights_path.exists():
+        try:
+            ins = json.loads(insights_path.read_text(encoding="utf-8"))
+            insights_block = (
+                "\nDiretrizes recentes do Agente Analista (baseadas em métricas reais do canal):\n"
+                f"- Padrões vencedores: {json.dumps(ins.get('winning_patterns', []), ensure_ascii=False)}\n"
+                f"- Evitar: {json.dumps(ins.get('avoid_patterns', []), ensure_ascii=False)}\n"
+                f"- Foco da semana: {ins.get('next_week_directives', '')}\n"
+            )
+        except Exception:
+            pass
+
     prompt = f"""
 Você é o Agente Caçador de Tendências de um canal viral de animações cartoon 2.5D no YouTube (estilo "O Dia em que o QI do Léo Dobrou" — histórias hipotéticas com escalada exponencial por dias: Dia 1 -> Dia 3 -> Dia 10 -> Dia 30 com plot twist).
 
@@ -87,6 +101,7 @@ Sinais reais de busca no YouTube agora:
 
 Episódios já produzidos (NÃO REPETIR):
 {json.dumps(past_titles, ensure_ascii=False)}
+{insights_block}
 
 Gere 5 ideias originais com altíssimo potencial de retenção (curiosidade imediata nos primeiros 2 segundos, visual fácil de encenar em cidade/parque/laboratório/noite/dinheiro/reator) e escolha a MELHOR ideia (campo "winner").
 
