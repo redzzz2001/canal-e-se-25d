@@ -20,8 +20,8 @@
       "preset": "fast"
     },
     "pt-BR-real": {
-      "enabled": false,
-      "channel_name": "Historias Reais 2.5D",
+      "enabled": true,
+      "channel_name": "ISSO ACONTECEU!",
       "style": "real_stories",
       "lang": "pt-BR",
       "aspect": "9:16",

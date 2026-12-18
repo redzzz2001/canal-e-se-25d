@@ -42,11 +42,14 @@ def compute_next_publish_at(channel_key: str, cfg: dict) -> str | None:
     if candidate <= now_local + datetime.timedelta(minutes=20):
         candidate += datetime.timedelta(days=1)
 
-    # Evita colidir com dias já agendados no histórico (permite enfileirar vários dias)
+    # Evita colidir com dias já agendados no histórico PARA ESTE MESMO CANAL
     history = load_history()
     booked_dates = set()
+    ch_prefix = f"{channel_key.lower().replace('-', '_')}_"
     for ep in history.get("episodes", []):
-        if ep.get("lang") == cfg.get("lang") and ep.get("scheduled_publish_at"):
+        ep_ch = ep.get("channel")
+        same_channel = (ep_ch == channel_key) or (ep_ch is None and str(ep.get("slug", "")).startswith(ch_prefix))
+        if same_channel and ep.get("scheduled_publish_at"):
             try:
                 dt_utc = datetime.datetime.fromisoformat(ep["scheduled_publish_at"].replace("Z", "+00:00"))
                 booked_dates.add(dt_utc.astimezone(tz).date())
@@ -126,6 +129,7 @@ def run_channel(channel_key: str, cfg: dict, skip_render: bool = False, skip_upl
                     history = load_history()
                     for ep in history.get("episodes", []):
                         if ep.get("slug") == slug:
+                            ep["channel"] = channel_key
                             ep["scheduled_publish_at"] = publish_at
                             ep["youtube_url"] = video_url
                             ep["status"] = "scheduled"

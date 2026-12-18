@@ -38,6 +38,15 @@ CHANNEL_BRANDING = {
         ),
         "keywords": '"e se" "animacao 2.5d" "historias animadas" "curiosidades" "shorts" "plot twist"',
     },
+    "pt-BR-real": {
+        "description": (
+            "O homem que vendeu a Torre Eiffel duas vezes. O oficial que impediu a 3ª Guerra Mundial "
+            "com uma única decisão. Golpes impossíveis, fugas inacreditáveis e casos reais que parecem filme.\n\n"
+            "Aqui no ISSO ACONTECEU! você descobre todo dia uma história real surpreendente em animação 2.5D.\n\n"
+            "Inscreva-se e comente qual história real absurda você quer ver no próximo episódio!"
+        ),
+        "keywords": '"isso aconteceu" "historias reais" "fatos reais" "curiosidades historicas" "animacao 2.5d" "shorts"',
+    },
     "en-US": {
         "description": (
             "What if your IQ doubled every single day? What if every step paid you $1? "
@@ -81,7 +90,7 @@ def apply_branding(channel: str) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Atualiza descrição e keywords do canal no YouTube")
-    parser.add_argument("--channel", default="pt-BR", choices=["pt-BR", "en-US"])
+    parser.add_argument("--channel", default="pt-BR", choices=["pt-BR", "pt-BR-real", "en-US"])
     args = parser.parse_args()
     apply_branding(args.channel)
     return 0
