@@ -8,6 +8,8 @@ client_secret*.json
 token*.json
 **/token*.json
 **/tokens/
+cookies.txt
+**/cookies.txt
 
 # Saídas pesadas, fundos locais, áudios gerados e logs locais
 **/backgrounds/*.mp4
