@@ -7,6 +7,22 @@
       "scheduled_publish_at": null,
       "youtube_url": null,
       "status": "rendered"
+    },
+    {
+      "slug": "reddit_minha_chefe_me_demitiu_na_frente_de_to",
+      "title": "Minha chefe me demitiu na frente de todos mas ela esqueceu um detalhe",
+      "created_at": "2026-12-18T19:48:11",
+      "scheduled_publish_at": null,
+      "youtube_url": null,
+      "status": "rendered"
+    },
+    {
+      "slug": "reddit_meu_chefe_tentou_me_humilhar_na_reunia",
+      "title": "Meu chefe tentou me humilhar na reunião geral mas esqueci de avisar algo",
+      "created_at": "2026-12-18T19:55:38",
+      "scheduled_publish_at": "2026-12-18T23:30:00Z",
+      "youtube_url": "https://youtu.be/Bg-wtQdtwD0",
+      "status": "scheduled"
     }
   ]
 }
