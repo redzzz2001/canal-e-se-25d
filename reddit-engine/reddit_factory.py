@@ -90,7 +90,17 @@ def save_reddit_history(hist: dict) -> None:
 
 def generate_reddit_story(custom_topic: str | None = None) -> dict:
     hist = load_reddit_history()
-    past_titles = [e.get("title", "") for e in hist.get("episodes", [])]
+    past_eps = hist.get("episodes", [])
+    past_titles = [e.get("title", "") for e in past_eps]
+
+    # Alterna automaticamente entre protagonista mulher e homem (50/50)
+    last_gender = past_eps[-1].get("gender") if past_eps else None
+    target_gender = "female" if last_gender == "male" else ("male" if last_gender == "female" else random.choice(["female", "male"]))
+    gender_instr = (
+        "A narradora/protagonista DESTA história DEVE ser uma MULHER (escreva todas as concordâncias no feminino: 'eu estava cansada', 'meu noivo/marido/chefe', etc.)."
+        if target_gender == "female"
+        else "O narrador/protagonista DESTA história DEVE ser um HOMEM (escreva todas as concordâncias no masculino: 'eu estava cansado', 'minha noiva/esposa/chefe', etc.)."
+    )
 
     topic_hint = f"Tema obrigatório: {custom_topic}" if custom_topic else (
         "Escolha um tema extremamente viciante estilo relatos virais do Reddit Brasil: "
@@ -99,8 +109,9 @@ def generate_reddit_story(custom_topic: str | None = None) -> dict:
     )
 
     prompt = f"""
-Você é roteirista de um canal viral brasileiro estilo "O Cara do Reddit" (Relatos da Net) no YouTube Shorts.
+Você é roteirista de um canal viral brasileiro estilo "O Cara do Reddit" (Rei do Reddit) no YouTube Shorts.
 {topic_hint}
+{gender_instr}
 
 Histórias já contadas (NÃO REPETIR):
 {json.dumps(past_titles[-30:], ensure_ascii=False)}
@@ -118,18 +129,36 @@ Responda EXCLUSIVAMENTE em JSON válido:
   "youtube_title": "Título curto para o YouTube (<65 chars)",
   "description": "Descrição curta com pergunta para comentários",
   "tags": ["historiasdoreddit", "relatos", "karmainstantaneo", "shorts", "historias"],
-  "gender": "male"
+  "gender": "{target_gender}"
 }}
 """
     data = call_gemini_json(prompt, temperature=0.92)
+    data["gender"] = target_gender
     data["slug"] = "reddit_" + slugify(data.get("card_title", "relato"), max_len=38)
     return data
 
 
-async def _synth_edge(text: str, voice: str, out_mp3: Path) -> tuple[list[dict], float]:
+FEMALE_VOICES = [
+    ("pt-BR-FranciscaNeural", "+0Hz"),
+    ("pt-BR-FranciscaNeural", "+5Hz"),
+    ("pt-BR-FranciscaNeural", "-4Hz"),
+    ("en-US-AvaMultilingualNeural", "+0Hz"),
+    ("en-US-EmmaMultilingualNeural", "+0Hz"),
+]
+
+MALE_VOICES = [
+    ("pt-BR-AntonioNeural", "+0Hz"),
+    ("pt-BR-AntonioNeural", "+5Hz"),
+    ("pt-BR-AntonioNeural", "-5Hz"),
+    ("en-US-AndrewMultilingualNeural", "+0Hz"),
+    ("en-US-BrianMultilingualNeural", "+0Hz"),
+]
+
+
+async def _synth_edge(text: str, voice: str, pitch: str, out_mp3: Path) -> tuple[list[dict], float]:
     import edge_tts
 
-    comm = edge_tts.Communicate(text, voice, rate="+50%", boundary="WordBoundary")
+    comm = edge_tts.Communicate(text, voice, rate="+50%", pitch=pitch, boundary="WordBoundary")
     words: list[dict] = []
     with out_mp3.open("wb") as f:
         async for chunk in comm.stream():
@@ -143,20 +172,20 @@ async def _synth_edge(text: str, voice: str, out_mp3: Path) -> tuple[list[dict],
 
 
 def generate_voice_with_words(title_text: str, body_text: str, gender: str, work_dir: Path, ffmpeg_bin: str) -> tuple[Path, list[dict], float, float]:
-    """Gera áudio do título + áudio da história (Edge-TTS neural rápido) e concatena com precisão."""
+    """Gera áudio do título + áudio da história (Edge-TTS neural variado por gênero) e concatena com precisão."""
     try:
         import edge_tts  # noqa: F401
     except ImportError:
         subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "edge-tts"])
 
-    voice = "pt-BR-FranciscaNeural" if gender == "female" else "pt-BR-AntonioNeural"
+    voice, pitch = random.choice(FEMALE_VOICES if gender == "female" else MALE_VOICES)
     title_mp3 = work_dir / "title.mp3"
     body_mp3 = work_dir / "body.mp3"
     full_mp3 = work_dir / "voice_full.mp3"
 
-    log_line("REDDIT_FACTORY", f"Sintetizando narração ({voice})...")
-    t_words, t_dur_est = asyncio.run(_synth_edge(title_text, voice, title_mp3))
-    b_words, _ = asyncio.run(_synth_edge(body_text, voice, body_mp3))
+    log_line("REDDIT_FACTORY", f"Sintetizando narração ({gender} -> {voice}, pitch={pitch}, 1.5x)...")
+    t_words, t_dur_est = asyncio.run(_synth_edge(title_text, voice, pitch, title_mp3))
+    b_words, _ = asyncio.run(_synth_edge(body_text, voice, pitch, body_mp3))
 
     title_dur = probe_duration(title_mp3, ffmpeg_bin) or t_dur_est or 3.5
     body_dur = probe_duration(body_mp3, ffmpeg_bin) or 50.0
@@ -503,6 +532,7 @@ def main() -> int:
         {
             "slug": slug,
             "title": story["card_title"],
+            "gender": story.get("gender", "male"),
             "created_at": datetime.datetime.now().isoformat(timespec="seconds"),
             "scheduled_publish_at": publish_at if yt_url else None,
             "youtube_url": yt_url,
