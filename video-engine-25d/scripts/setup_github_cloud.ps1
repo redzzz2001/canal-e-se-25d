@@ -1,5 +1,5 @@
-$ErrorActionPreference = "Stop"
-$RepoRoot = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
+$ErrorActionPreference = "Continue"
+$RepoRoot = Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path))
 $EngineDir = Join-Path $RepoRoot "video-engine-25d"
 Set-Location $RepoRoot
 
