@@ -244,14 +244,18 @@ def main() -> int:
 
     try:
         with sync_playwright() as p:
+            launch_args = [
+                "--use-gl=angle",
+                "--enable-webgl",
+                "--ignore-gpu-blocklist",
+                "--no-sandbox",
+            ]
+            if os.name != "nt":
+                # Necessário em servidores Linux headless sem GPU física (ex: GitHub Actions)
+                launch_args.extend(["--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
             browser = p.chromium.launch(
                 headless=True,
-                args=[
-                    "--use-gl=angle",
-                    "--enable-webgl",
-                    "--ignore-gpu-blocklist",
-                    "--no-sandbox",
-                ],
+                args=launch_args,
             )
             page = browser.new_page(viewport={"width": width, "height": height}, device_scale_factor=1)
             page.goto(url, wait_until="networkidle")

@@ -54,5 +54,4 @@ jobs:
           git config user.name "MegaBrain Reddit Bot"
           git config user.email "redditbot@megabrain.local"
           git add reddit-engine/data/reddit_history.json
-          git diff --cached --quiet || git commit -m "chore: registra relato diario agendado"
-          git push
+          git diff --cached --quiet || (git commit -m "chore: registra relato diario agendado" && git pull --rebase origin main && git push)

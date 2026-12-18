@@ -84,5 +84,4 @@ jobs:
           git config user.name "MegaBrain Bot"
           git config user.email "bot@megabrain.local"
           git add video-engine-25d/data/episodes_history.json video-engine-25d/data/last_idea.json
-          git diff --cached --quiet || git commit -m "chore: registra episodio diario agendado"
-          git push
+          git diff --cached --quiet || (git commit -m "chore: registra episodio diario agendado" && git pull --rebase origin main && git push)
