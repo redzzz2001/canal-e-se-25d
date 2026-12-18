@@ -108,7 +108,7 @@ Histórias já contadas (NÃO REPETIR):
 REGRAS DE OURO DE RETENÇÃO:
 1. `card_title`: título curto e chocante (8 a 14 palavras) que aparece no card branco estilo Reddit nos primeiros 3-4 segundos.
 2. `story_body`: história em PRIMEIRA PESSOA em português brasileiro super natural, com ritmo rápido, conflito claro, reviravolta satisfatória (karma instantâneo) e uma frase final curta que faz o público comentar.
-3. Tamanho EXATO do `story_body`: entre 155 e 190 palavras (para dar ~50 a 62 segundos no total na velocidade 1.5x).
+3. Tamanho EXATO do `story_body`: entre 420 e 500 palavras (para dar entre 2 minutos e 2 minutos e meio na velocidade 1.5x, com bastante detalhe, diálogos reais e tensão até a reviravolta final).
 4. Sem asteriscos, sem emojis, sem marcações de cena — apenas texto falado limpo.
 
 Responda EXCLUSIVAMENTE em JSON válido:
@@ -129,7 +129,7 @@ Responda EXCLUSIVAMENTE em JSON válido:
 async def _synth_edge(text: str, voice: str, out_mp3: Path) -> tuple[list[dict], float]:
     import edge_tts
 
-    comm = edge_tts.Communicate(text, voice, rate="+50%")
+    comm = edge_tts.Communicate(text, voice, rate="+50%", boundary="WordBoundary")
     words: list[dict] = []
     with out_mp3.open("wb") as f:
         async for chunk in comm.stream():
@@ -274,7 +274,7 @@ WrapStyle: 2
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Viral,Arial Black,82,&H00FFFFFF,&H0000FFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,9,3,5,60,60,60,1
+Style: Viral,Lilita One,96,&H00FFFFFF,&H0000FFFF,&H00000000,&H00000000,-1,0,0,0,100,100,1,0,1,10,6,5,60,60,60,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -399,11 +399,12 @@ def render_reddit_short(
     out_mp4: Path,
     ffmpeg_bin: str,
 ) -> None:
-    # Escapa caminho do .ass para filtro subtitles do FFmpeg no Windows/Linux
+    # Escapa caminhos para filtro ass do FFmpeg no Windows/Linux e aponta fontsdir para Lilita One
     ass_escaped = str(ass_path).replace("\\", "/").replace(":", "\\:")
+    fonts_dir = str(ROOT_DIR / "assets" / "fonts").replace("\\", "/").replace(":", "\\:")
     filter_complex = (
         f"[0:v][1:v]overlay=(W-w)/2:(H-h)/2:enable='between(t,0,{card_duration:.2f})'[v1];"
-        f"[v1]ass='{ass_escaped}'[vout]"
+        f"[v1]ass='{ass_escaped}':fontsdir='{fonts_dir}'[vout]"
     )
     cmd = [
         ffmpeg_bin, "-y",

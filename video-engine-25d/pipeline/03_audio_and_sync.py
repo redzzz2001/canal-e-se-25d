@@ -56,7 +56,7 @@ def probe_duration_seconds(audio_path: Path) -> float:
 async def _synth_edge_line(text: str, voice: str, out_mp3: Path) -> tuple[list[dict], float]:
     import edge_tts
 
-    communicate = edge_tts.Communicate(text, voice)
+    communicate = edge_tts.Communicate(text, voice, boundary="WordBoundary")
     words: list[dict] = []
     with out_mp3.open("wb") as f:
         async for chunk in communicate.stream():
