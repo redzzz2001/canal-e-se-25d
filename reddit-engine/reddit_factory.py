@@ -108,7 +108,7 @@ Histórias já contadas (NÃO REPETIR):
 REGRAS DE OURO DE RETENÇÃO:
 1. `card_title`: título curto e chocante (8 a 14 palavras) que aparece no card branco estilo Reddit nos primeiros 3-4 segundos.
 2. `story_body`: história em PRIMEIRA PESSOA em português brasileiro super natural, com ritmo rápido, conflito claro, reviravolta satisfatória (karma instantâneo) e uma frase final curta que faz o público comentar.
-3. Tamanho EXATO do `story_body`: entre 125 e 155 palavras (para dar ~55 a 68 segundos no total junto com o título).
+3. Tamanho EXATO do `story_body`: entre 155 e 190 palavras (para dar ~50 a 62 segundos no total na velocidade 1.5x).
 4. Sem asteriscos, sem emojis, sem marcações de cena — apenas texto falado limpo.
 
 Responda EXCLUSIVAMENTE em JSON válido:
@@ -129,7 +129,7 @@ Responda EXCLUSIVAMENTE em JSON válido:
 async def _synth_edge(text: str, voice: str, out_mp3: Path) -> tuple[list[dict], float]:
     import edge_tts
 
-    comm = edge_tts.Communicate(text, voice, rate="+20%")
+    comm = edge_tts.Communicate(text, voice, rate="+50%")
     words: list[dict] = []
     with out_mp3.open("wb") as f:
         async for chunk in comm.stream():
