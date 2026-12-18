@@ -3,6 +3,25 @@
     "pt-BR": {
       "enabled": true,
       "channel_name": "E se...",
+      "style": "what_if",
+      "lang": "pt-BR",
+      "aspect": "9:16",
+      "tts_primary": "elevenlabs",
+      "tts_fallback": "edge",
+      "upload_enabled": true,
+      "upload_privacy": "private",
+      "schedule_enabled": true,
+      "schedule_hour_local": 10,
+      "schedule_minute_local": 0,
+      "timezone_offset_hours": -3,
+      "instagram_enabled": false,
+      "course_cta": "",
+      "crf": 18,
+      "preset": "fast"
+    },
+    "pt-BR-real": {
+      "enabled": false,
+      "channel_name": "Historias Reais 2.5D",
       "style": "real_stories",
       "lang": "pt-BR",
       "aspect": "9:16",
@@ -22,6 +41,7 @@
     "en-US": {
       "enabled": false,
       "channel_name": "What if...",
+      "style": "what_if",
       "lang": "en-US",
       "aspect": "9:16",
       "tts_primary": "elevenlabs",
@@ -32,6 +52,8 @@
       "schedule_hour_local": 10,
       "schedule_minute_local": 0,
       "timezone_offset_hours": -5,
+      "instagram_enabled": false,
+      "course_cta": "",
       "crf": 18,
       "preset": "fast"
     }
