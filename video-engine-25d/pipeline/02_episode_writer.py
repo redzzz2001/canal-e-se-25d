@@ -378,24 +378,38 @@ def generate_episode(idea: dict[str, Any], aspect: str = "9:16") -> tuple[Path, 
         except Exception:
             pass
 
+    style = idea.get("style", "what_if")
+    if style == "real_stories":
+        style_rules = (
+            f'1. Crie exatamente {target_scenes} cenas contando essa HISTÓRIA REAL ABSURDA em 4 atos cinematográficos '
+            '(ex: "O GOLPE" -> "O PLANO" -> "A MALA DE DINHEIRO" -> "6 MESES DEPOIS").\n'
+            '2. A PRIMEIRA fala da cena 1 (narrator) DEVE abrir imediatamente com o gancho chocante sem introdução '
+            '(ex: "Esse homem vendeu a Torre Eiffel que nem era dele por uma mala de dinheiro... e voltou 6 meses depois para vender de novo!").\n'
+            '3. Use os personagens (leo, max, sofia, agente) encenando os papéis da história real (ex: agente como golpista/autoridade, leo como comprador/protagonista) com falas curtas e dramáticas.'
+        )
+    else:
+        style_rules = (
+            f'1. Crie exatamente {target_scenes} cenas com escalada exponencial (ex: DIA 1 -> DIA 5 -> DIA 15 -> DIA 30 com plot twist ou pergunta final que gera comentários).\n'
+            '2. A PRIMEIRA fala da cena 1 (narrator) deve prender a atenção nos primeiros 2 segundos sem "olá pessoal".'
+        )
+
     prompt = f"""
-Você é o Agente Roteirista e Diretor do canal viral "{channel_brand}" de animações cartoon 2.5D no YouTube.
+Você é o Agente Roteirista e Diretor do canal viral "{channel_brand}" de animações cartoon 2.5D no YouTube e Instagram Reels.
 Escreva um episódio completo em {lang_label} sobre esta ideia:
 - Conceito: {idea['concept']}
 - Hook inicial: {idea.get('hook', '')}
-- Arco de escalada: {json.dumps(idea.get('escalation_arc', []), ensure_ascii=False)}
+- Arco narrativo: {json.dumps(idea.get('escalation_arc', []), ensure_ascii=False)}
 {insights_block}
 
 REGRAS DE RETENÇÃO (CRÍTICO):
-1. Crie exatamente {target_scenes} cenas com escalada exponencial (ex: DIA 1 -> DIA 5 -> DIA 15 -> DIA 30 com plot twist ou pergunta final que gera comentários).
-2. Cada cena deve ter 2 a 3 falas CURTAS e dinâmicas (máximo 18-24 palavras por fala) para o vídeo total ficar em torno de {"55 a 80 segundos (Short perfeito)" if is_short else "2 a 3 minutos"}.
-3. A PRIMEIRA fala da cena 1 (narrator) deve prender a atenção nos primeiros 2 segundos sem "olá pessoal".
-4. Use APENAS estes personagens em `characterId` e `castVisible`:
+{style_rules}
+- Cada cena deve ter 2 a 3 falas CURTAS e dinâmicas (máximo 16-22 palavras por fala) para o vídeo total ficar em torno de {"48 a 65 segundos (Short/Reels perfeito)" if is_short else "2 a 3 minutos"}.
+- Use APENAS estes personagens em `characterId` e `castVisible`:
    - `narrator` (narrador em off, não entra em castVisible)
-   - `leo` (protagonista jovem curioso)
-   - `max` (melhor amigo cético/engraçado)
-   - `sofia` (amiga esperta/surpresa)
-   - `agente` (agente misterioso/governo/vilão)
+   - `leo` (protagonista)
+   - `max` (amigo / vítima / testemunha)
+   - `sofia` (amiga / especialista / cúmplice)
+   - `agente` (agente / golpista de terno / autoridade)
 5. Use APENAS estes `theme`: {json.dumps(schema['supportedThemes'])}
 6. Use APENAS estes `props`: ["banco_praca", "dinheiro_maleta", "mesa_lab", "reator_azul"]
 7. Use APENAS estas `expression`: {json.dumps(schema['characterOptions']['expression'])}

@@ -39,12 +39,16 @@ jobs:
           YT_CLIENT_SECRET_JSON: ${{ secrets.YT_CLIENT_SECRET_JSON }}
           YT_TOKEN_PT_BR_JSON: ${{ secrets.YT_TOKEN_PT_BR_JSON }}
           YT_TOKEN_EN_US_JSON: ${{ secrets.YT_TOKEN_EN_US_JSON }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
         run: |
           mkdir -p video-engine-25d/tokens
           cat <<EOF > video-engine-25d/.env
           GEMINI_API_KEY=${GEMINI_API_KEY}
           ELEVENLABS_API_KEY=${ELEVENLABS_API_KEY}
           ELEVENLABS_MODEL_ID=eleven_multilingual_v2
+          IG_USER_ID=${IG_USER_ID}
+          IG_ACCESS_TOKEN=${IG_ACCESS_TOKEN}
           EOF
           if [ -n "$YT_CLIENT_SECRET_JSON" ]; then
             printf '%s' "$YT_CLIENT_SECRET_JSON" > video-engine-25d/client_secret.json
@@ -60,6 +64,16 @@ jobs:
         working-directory: video-engine-25d
         run: |
           python pipeline/run_dual_channel.py
+
+      - name: Disponibilizar MP4 e legenda do Instagram como Artifact (7 dias)
+        uses: actions/upload-artifact@v4
+        with:
+          name: episodio-diario-reels
+          path: |
+            video-engine-25d/output/*.mp4
+            video-engine-25d/output/*_instagram_caption.txt
+            video-engine-25d/output/*_thumb.png
+          retention-days: 7
 
       - name: Salvar historico de episodios para nunca repetir tema
         run: |

@@ -74,23 +74,27 @@ def _load_mod(name: str, filename: str):
 
 def run_channel(channel_key: str, cfg: dict, skip_render: bool = False, skip_upload: bool = False) -> bool:
     lang = cfg.get("lang", channel_key)
+    style = cfg.get("style", "what_if")
     aspect = cfg.get("aspect", "9:16")
     tts_primary = cfg.get("tts_primary", "elevenlabs")
     tts_fallback = cfg.get("tts_fallback", "edge")
     crf = int(cfg.get("crf", 18))
     preset = cfg.get("preset", "fast")
     upload_enabled = bool(cfg.get("upload_enabled", True)) and not skip_upload
+    ig_enabled = bool(cfg.get("instagram_enabled", False)) and not skip_upload
+    course_cta = cfg.get("course_cta", "")
     privacy = cfg.get("upload_privacy", "public")
 
-    log_line("DUAL_FACTORY", f"--- INICIANDO CANAL [{channel_key}] ({lang} | {aspect}) ---")
+    log_line("DUAL_FACTORY", f"--- INICIANDO CANAL [{channel_key}] ({lang} | style={style} | {aspect}) ---")
     try:
         mod1 = _load_mod("trend_scout", "01_trend_scout.py")
         mod2 = _load_mod("episode_writer", "02_episode_writer.py")
         mod3 = _load_mod("audio_sync", "03_audio_and_sync.py")
         mod4 = _load_mod("render_pack", "04_render_and_pack.py")
         mod5 = _load_mod("yt_upload", "05_youtube_upload.py")
+        mod8 = _load_mod("ig_upload", "08_instagram_upload.py")
 
-        idea = mod1.select_idea(lang=lang)
+        idea = mod1.select_idea(lang=lang, style=style)
         slug = f"{channel_key.lower().replace('-', '_')}_{idea['slug']}"
         idea["slug"] = slug
 
@@ -98,6 +102,13 @@ def run_channel(channel_key: str, cfg: dict, skip_render: bool = False, skip_upl
         tts_used = mod3.generate_audio_with_fallback(slug, primary=tts_primary, fallback=tts_fallback)
         total_dur = mod3.sync_timings(slug)
         pack_path = mod4.render_and_pack(slug, crf=crf, preset=preset, skip_render=skip_render)
+
+        # Injeta CTA do curso na descrição do pacote antes do upload
+        if course_cta and pack_path.exists():
+            pack_data = json.loads(pack_path.read_text(encoding="utf-8"))
+            if course_cta not in pack_data.get("description", ""):
+                pack_data["description"] = f"{pack_data.get('description', '').strip()}\n\n{course_cta}".strip()
+                pack_path.write_text(json.dumps(pack_data, indent=2, ensure_ascii=False), encoding="utf-8")
 
         video_url = None
         publish_at = compute_next_publish_at(channel_key, cfg) if upload_enabled else None
@@ -119,6 +130,12 @@ def run_channel(channel_key: str, cfg: dict, skip_render: bool = False, skip_upl
                             ep["youtube_url"] = video_url
                             ep["status"] = "scheduled"
                     save_history(history)
+
+        if ig_enabled and not skip_render:
+            try:
+                mod8.publish_reel_from_pack(pack_path, course_cta=course_cta)
+            except Exception as ig_err:
+                log_line("DUAL_FACTORY", f"[{channel_key}] Aviso Instagram (não afetou YouTube): {ig_err}", "WARN")
 
         log_line(
             "DUAL_FACTORY",

@@ -18,21 +18,39 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import DATA_DIR, call_gemini_json, load_history, log_line, slugify
 
-SEEDS_BY_LANG = {
-    "pt-BR": [
-        "e se voce ganhasse",
-        "e se seu qi",
-        "dia 1 vs dia 100",
-        "o que aconteceria se voce nunca",
-        "voce apertaria o botao",
-    ],
-    "en-US": [
-        "what if your iq",
-        "what if you got 1 dollar every",
-        "day 1 vs day 100",
-        "what happens if you never",
-        "would you press the button",
-    ],
+SEEDS_BY_STYLE = {
+    "what_if": {
+        "pt-BR": [
+            "e se voce ganhasse",
+            "e se seu qi",
+            "dia 1 vs dia 100",
+            "o que aconteceria se voce nunca",
+            "voce apertaria o botao",
+        ],
+        "en-US": [
+            "what if your iq",
+            "what if you got 1 dollar every",
+            "day 1 vs day 100",
+            "what happens if you never",
+            "would you press the button",
+        ],
+    },
+    "real_stories": {
+        "pt-BR": [
+            "o homem que vendeu",
+            "maior golpe da historia",
+            "historia real mais bizarra",
+            "como ele enganou",
+            "sobreviveu impossivel historia real",
+        ],
+        "en-US": [
+            "the man who sold",
+            "craziest con artist in history",
+            "unbelievable true story",
+            "how he tricked",
+            "insane survival true story",
+        ],
+    },
 }
 
 
@@ -52,27 +70,29 @@ def fetch_youtube_suggestions(query: str, lang: str) -> list[str]:
         return []
 
 
-def select_idea(lang: str = "pt-BR", custom_topic: str | None = None) -> dict:
+def select_idea(lang: str = "pt-BR", custom_topic: str | None = None, style: str = "what_if") -> dict:
     history = load_history()
     past_titles = [ep.get("title", "") for ep in history.get("episodes", [])]
     past_slugs = {ep.get("slug", "") for ep in history.get("episodes", [])}
 
     if custom_topic:
-        log_line("TREND_SCOUT", f"Usando tema customizado: {custom_topic}")
+        log_line("TREND_SCOUT", f"Usando tema customizado ({style}): {custom_topic}")
         slug = slugify(custom_topic)
         return {
             "slug": slug,
             "lang": lang,
+            "style": style,
             "concept": custom_topic,
             "hook": custom_topic,
             "why_viral": "Tema selecionado manualmente pelo operador.",
-            "escalation_arc": ["Dia 1", "Dia 7", "Dia 30", "Final / Plot Twist"],
+            "escalation_arc": ["Ato 1: Gancho", "Ato 2: O Plano", "Ato 3: A Virada", "Ato 4: O Final Absurdo"],
             "viral_score": 95,
         }
 
-    log_line("TREND_SCOUT", f"Coletando sugestões reais do YouTube ({lang})...")
+    log_line("TREND_SCOUT", f"Coletando sugestões reais do YouTube ({lang} | style={style})...")
     signals: list[str] = []
-    for seed in SEEDS_BY_LANG.get(lang, SEEDS_BY_LANG["pt-BR"]):
+    style_seeds = SEEDS_BY_STYLE.get(style, SEEDS_BY_STYLE["what_if"])
+    for seed in style_seeds.get(lang, style_seeds["pt-BR"]):
         signals.extend(fetch_youtube_suggestions(seed, lang))
     signals = list(dict.fromkeys(signals))[:25]
     log_line("TREND_SCOUT", f"{len(signals)} sinais reais coletados do YouTube Suggest.")
@@ -92,8 +112,23 @@ def select_idea(lang: str = "pt-BR", custom_topic: str | None = None) -> dict:
         except Exception:
             pass
 
+    if style == "real_stories":
+        style_desc = (
+            'um canal viral de HISTÓRIAS REAIS ABSURDAS em animação cartoon 2.5D '
+            '(estilo: "Esse homem vendeu a Torre Eiffel que nem era dele por uma mala de dinheiro, e voltou 6 meses depois para vender de novo..."). '
+            'Foco em golpes históricos reais, fugas impossíveis, erros bilionários, gênios malucos e casos reais de sobrevivência extrema. '
+            'O gancho dos primeiros 2 segundos precisa revelar o absurdo da história real imediatamente!'
+        )
+        arc_example = '["Ato 1: O Gancho Absurdo", "Ato 2: O Plano Genial", "Ato 3: O Clímax Tenso", "Ato 4: O Desfecho Real"]'
+    else:
+        style_desc = (
+            'um canal viral de animações cartoon 2.5D no YouTube '
+            '(estilo "O Dia em que o QI do Léo Dobrou" — histórias hipotéticas com escalada exponencial por dias: Dia 1 -> Dia 3 -> Dia 10 -> Dia 30 com plot twist).'
+        )
+        arc_example = '["Dia 1: ...", "Dia 5: ...", "Dia 15: ...", "Dia 30: ..."]'
+
     prompt = f"""
-Você é o Agente Caçador de Tendências de um canal viral de animações cartoon 2.5D no YouTube (estilo "O Dia em que o QI do Léo Dobrou" — histórias hipotéticas com escalada exponencial por dias: Dia 1 -> Dia 3 -> Dia 10 -> Dia 30 com plot twist).
+Você é o Agente Caçador de Tendências de {style_desc}
 
 Idioma do canal: {lang_label}
 Sinais reais de busca no YouTube agora:
@@ -103,15 +138,15 @@ Episódios já produzidos (NÃO REPETIR):
 {json.dumps(past_titles, ensure_ascii=False)}
 {insights_block}
 
-Gere 5 ideias originais com altíssimo potencial de retenção (curiosidade imediata nos primeiros 2 segundos, visual fácil de encenar em cidade/parque/laboratório/noite/dinheiro/reator) e escolha a MELHOR ideia (campo "winner").
+Gere 5 ideias originais com altíssimo potencial de retenção (curiosidade imediata nos primeiros 2 segundos, visual fácil de encenar em cidade/parque/laboratório/noite/dinheiro) e escolha a MELHOR ideia (campo "winner").
 
 Responda EXCLUSIVAMENTE em JSON com este formato:
 {{
   "candidates": [
     {{
       "concept": "Título-conceito curto e magnético",
-      "hook": "Frase de gancho dos primeiros 3 segundos",
-      "escalation_arc": ["Dia 1: ...", "Dia 5: ...", "Dia 15: ...", "Dia 30: ..."],
+      "hook": "Frase de gancho dos primeiros 3 segundos (estilo: 'Esse homem vendeu a Torre Eiffel que nem era dele...')",
+      "escalation_arc": {arc_example},
       "viral_score": 92,
       "why_viral": "Por que gera curiosidade e comentários"
     }}
@@ -119,7 +154,7 @@ Responda EXCLUSIVAMENTE em JSON com este formato:
   "winner": {{
     "concept": "Título-conceito da vencedora",
     "hook": "Frase de gancho da vencedora",
-    "escalation_arc": ["Dia 1: ...", "Dia 5: ...", "Dia 15: ...", "Dia 30: ..."],
+    "escalation_arc": {arc_example},
     "viral_score": 96,
     "why_viral": "Motivo da escolha"
   }}
@@ -136,21 +171,23 @@ Responda EXCLUSIVAMENTE em JSON com este formato:
 
     winner["slug"] = slug
     winner["lang"] = lang
+    winner["style"] = style
     winner["signals_sample"] = signals[:10]
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     out_path = DATA_DIR / "last_idea.json"
     out_path.write_text(json.dumps(winner, indent=2, ensure_ascii=False), encoding="utf-8")
-    log_line("TREND_SCOUT", f"Ideia vencedora: '{winner['concept']}' (slug={slug}, score={winner.get('viral_score')})")
+    log_line("TREND_SCOUT", f"Ideia vencedora ({style}): '{winner['concept']}' (slug={slug}, score={winner.get('viral_score')})")
     return winner
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Agente Caçador de Tendências")
     parser.add_argument("--lang", default="pt-BR", choices=["pt-BR", "en-US"])
+    parser.add_argument("--style", default="what_if", choices=["what_if", "real_stories"])
     parser.add_argument("--topic", default=None, help="Tema manual opcional")
     args = parser.parse_args()
-    idea = select_idea(lang=args.lang, custom_topic=args.topic)
+    idea = select_idea(lang=args.lang, custom_topic=args.topic, style=args.style)
     print(json.dumps(idea, indent=2, ensure_ascii=False))
     return 0
 
