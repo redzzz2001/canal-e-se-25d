@@ -9,7 +9,11 @@ token*.json
 **/token*.json
 **/tokens/
 
-# Saídas pesadas, áudios gerados e logs locais
+# Saídas pesadas, fundos locais, áudios gerados e logs locais
+**/backgrounds/*.mp4
+**/backgrounds/*.webm
+**/backgrounds/*.mkv
+**/backgrounds/*.mov
 **/output/*.mp4
 **/output/*.webm
 **/output/*.png

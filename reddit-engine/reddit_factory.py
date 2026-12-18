@@ -298,11 +298,14 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 def get_background_clip(duration: float, work_dir: Path, ffmpeg_bin: str) -> Path:
     """Usa MP4 local em backgrounds/ ou baixa trecho aleatório do Minecraft Parkour No-Copyright."""
     BACKGROUNDS_DIR.mkdir(parents=True, exist_ok=True)
-    local_mp4s = sorted(BACKGROUNDS_DIR.glob("*.mp4"))
+    local_videos = sorted(
+        p for p in BACKGROUNDS_DIR.iterdir()
+        if p.is_file() and p.suffix.lower() in {".mp4", ".webm", ".mkv", ".mov"}
+    )
     clip_out = work_dir / "bg_clip.mp4"
 
-    if local_mp4s:
-        src = random.choice(local_mp4s)
+    if local_videos:
+        src = random.choice(local_videos)
         src_dur = probe_duration(src, ffmpeg_bin)
         max_start = max(0.0, src_dur - duration - 2.0)
         start_sec = random.uniform(0, max_start) if max_start > 5 else 0.0
