@@ -1,0 +1,26 @@
+{
+  "concept": "E se cada passo que você desse te desse 1 milhão?",
+  "hook": "Você seria a pessoa mais rica do mundo, mas existe uma regra: você nunca mais pode parar de andar.",
+  "escalation_arc": [
+    "Dia 1: Você compra tudo o que quer e causa um caos no trânsito andando na Ferrari.",
+    "Dia 5: Seus pés começam a sangrar, você contrata uma equipe médica para te seguir 24h.",
+    "Dia 15: Você está em uma esteira industrial de alta velocidade, vivendo em isolamento total.",
+    "Dia 30: A inflação mundial quebrou por sua causa, você está sendo caçado por governos."
+  ],
+  "viral_score": 96,
+  "why_viral": "A ideia combina a ganância financeira (que atrai cliques) com um dilema físico claustrofóbico que escala para um final apocalíptico, garantindo retenção máxima e comentários sobre 'o que você faria'.",
+  "slug": "e_se_cada_passo_que_voce_desse_te_desse",
+  "lang": "pt-BR",
+  "signals_sample": [
+    "e se voce ganhasse na mega sena",
+    "e se voce ganhasse 1 real por segundo",
+    "e se seu qi dobrasse todos os dias",
+    "e se seu qi dobrasse todo dia",
+    "dia 1 vs dia 100",
+    "dia 1 vs dia 100 minecraft",
+    "dia 1 até o dia 100",
+    "dia 1. dia 100",
+    "dia 1 a 100 minecraft",
+    "o que aconteceria se você nunca cortasse as unhas"
+  ]
+}

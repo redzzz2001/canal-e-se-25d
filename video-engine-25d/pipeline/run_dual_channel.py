@@ -1,0 +1,163 @@
+#!/usr/bin/env python3
+"""
+Orquestrador Dual-Channel 100% Automático (pipeline/run_dual_channel.py)
+Roda todos os dias para TODOS os canais habilitados em config/channels.json
+(pt-BR e en-US):
+  1. Minera tendência nativa do idioma
+  2. Gera roteiro + video.json + metadata CTR
+  3. Gera áudio (ElevenLabs com fallback automático para Edge-TTS) + Auto-Sync
+  4. Renderiza MP4 + Thumbnail
+  5. Faz upload automático no canal correspondente do YouTube (se conectado)
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime
+import importlib.util
+import json
+import sys
+import traceback
+from pathlib import Path
+
+PIPE_DIR = Path(__file__).resolve().parent
+ROOT_DIR = PIPE_DIR.parent
+sys.path.insert(0, str(PIPE_DIR))
+from common import load_history, log_line, save_history
+
+
+def compute_next_publish_at(channel_key: str, cfg: dict) -> str | None:
+    """Calcula o próximo slot livre às 10:00 local (convertido para ISO-8601 UTC)."""
+    if not cfg.get("schedule_enabled", False):
+        return None
+
+    tz_offset = int(cfg.get("timezone_offset_hours", -3))
+    tz = datetime.timezone(datetime.timedelta(hours=tz_offset))
+    hour = int(cfg.get("schedule_hour_local", 10))
+    minute = int(cfg.get("schedule_minute_local", 0))
+
+    now_local = datetime.datetime.now(tz)
+    candidate = now_local.replace(hour=hour, minute=minute, second=0, microsecond=0)
+    # Se já passou ou faltam menos de 20 minutos para o horário de hoje, vai para amanhã
+    if candidate <= now_local + datetime.timedelta(minutes=20):
+        candidate += datetime.timedelta(days=1)
+
+    # Evita colidir com dias já agendados no histórico (permite enfileirar vários dias)
+    history = load_history()
+    booked_dates = set()
+    for ep in history.get("episodes", []):
+        if ep.get("lang") == cfg.get("lang") and ep.get("scheduled_publish_at"):
+            try:
+                dt_utc = datetime.datetime.fromisoformat(ep["scheduled_publish_at"].replace("Z", "+00:00"))
+                booked_dates.add(dt_utc.astimezone(tz).date())
+            except Exception:
+                pass
+
+    while candidate.date() in booked_dates:
+        candidate += datetime.timedelta(days=1)
+
+    utc_str = candidate.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    log_line(
+        "DUAL_FACTORY",
+        f"[{channel_key}] Agendamento calculado: {candidate.strftime('%d/%m/%Y %H:%M')} (UTC: {utc_str})",
+    )
+    return utc_str
+
+
+def _load_mod(name: str, filename: str):
+    spec = importlib.util.spec_from_file_location(name, PIPE_DIR / filename)
+    mod = importlib.util.module_from_spec(spec)
+    assert spec and spec.loader
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def run_channel(channel_key: str, cfg: dict, skip_render: bool = False, skip_upload: bool = False) -> bool:
+    lang = cfg.get("lang", channel_key)
+    aspect = cfg.get("aspect", "9:16")
+    tts_primary = cfg.get("tts_primary", "elevenlabs")
+    tts_fallback = cfg.get("tts_fallback", "edge")
+    crf = int(cfg.get("crf", 18))
+    preset = cfg.get("preset", "fast")
+    upload_enabled = bool(cfg.get("upload_enabled", True)) and not skip_upload
+    privacy = cfg.get("upload_privacy", "public")
+
+    log_line("DUAL_FACTORY", f"--- INICIANDO CANAL [{channel_key}] ({lang} | {aspect}) ---")
+    try:
+        mod1 = _load_mod("trend_scout", "01_trend_scout.py")
+        mod2 = _load_mod("episode_writer", "02_episode_writer.py")
+        mod3 = _load_mod("audio_sync", "03_audio_and_sync.py")
+        mod4 = _load_mod("render_pack", "04_render_and_pack.py")
+        mod5 = _load_mod("yt_upload", "05_youtube_upload.py")
+
+        idea = mod1.select_idea(lang=lang)
+        slug = f"{channel_key.lower().replace('-', '_')}_{idea['slug']}"
+        idea["slug"] = slug
+
+        mod2.generate_episode(idea, aspect=aspect)
+        tts_used = mod3.generate_audio_with_fallback(slug, primary=tts_primary, fallback=tts_fallback)
+        total_dur = mod3.sync_timings(slug)
+        pack_path = mod4.render_and_pack(slug, crf=crf, preset=preset, skip_render=skip_render)
+
+        video_url = None
+        publish_at = compute_next_publish_at(channel_key, cfg) if upload_enabled else None
+        if upload_enabled and not skip_render:
+            vid = mod5.upload_from_pack(
+                pack_path,
+                channel=channel_key,
+                privacy=privacy,
+                publish_at=publish_at,
+                interactive=False,
+            )
+            if vid:
+                video_url = f"https://youtu.be/{vid}"
+                if publish_at:
+                    history = load_history()
+                    for ep in history.get("episodes", []):
+                        if ep.get("slug") == slug:
+                            ep["scheduled_publish_at"] = publish_at
+                            ep["youtube_url"] = video_url
+                            ep["status"] = "scheduled"
+                    save_history(history)
+
+        log_line(
+            "DUAL_FACTORY",
+            f"--- CANAL [{channel_key}] CONCLUÍDO | slug={slug} | tts={tts_used} | dur={total_dur:.1f}s | yt={video_url or 'salvo_local'} | publishAt={publish_at or 'imediato'} ---",
+        )
+        return True
+    except Exception as e:
+        log_line("DUAL_FACTORY", f"ERRO no canal [{channel_key}]: {e}", "ERROR")
+        log_line("DUAL_FACTORY", traceback.format_exc(), "ERROR")
+        return False
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Fábrica Diária Dual-Channel (PT-BR + EN-US)")
+    parser.add_argument("--only", default=None, choices=["pt-BR", "en-US"], help="Rodar apenas 1 canal")
+    parser.add_argument("--skip-render", action="store_true")
+    parser.add_argument("--skip-upload", action="store_true")
+    args = parser.parse_args()
+
+    cfg_path = ROOT_DIR / "config" / "channels.json"
+    config = json.loads(cfg_path.read_text(encoding="utf-8"))
+    channels = config.get("channels", {})
+
+    log_line("DUAL_FACTORY", "============================================================")
+    log_line("DUAL_FACTORY", "INICIANDO FÁBRICA DIÁRIA DUAL-CHANNEL (PT-BR + EN-US)")
+    log_line("DUAL_FACTORY", "============================================================")
+
+    results = {}
+    for ch_key, ch_cfg in channels.items():
+        if args.only and ch_key != args.only:
+            continue
+        if not ch_cfg.get("enabled", True):
+            continue
+        results[ch_key] = run_channel(ch_key, ch_cfg, skip_render=args.skip_render, skip_upload=args.skip_upload)
+
+    ok_count = sum(1 for v in results.values() if v)
+    log_line("DUAL_FACTORY", f"RESUMO FINAL: {ok_count}/{len(results)} canais concluídos com sucesso ({results}).")
+    return 0 if ok_count == len(results) and len(results) > 0 else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

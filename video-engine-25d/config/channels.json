@@ -1,0 +1,36 @@
+{
+  "channels": {
+    "pt-BR": {
+      "enabled": true,
+      "channel_name": "E se...",
+      "lang": "pt-BR",
+      "aspect": "9:16",
+      "tts_primary": "elevenlabs",
+      "tts_fallback": "edge",
+      "upload_enabled": true,
+      "upload_privacy": "private",
+      "schedule_enabled": true,
+      "schedule_hour_local": 10,
+      "schedule_minute_local": 0,
+      "timezone_offset_hours": -3,
+      "crf": 18,
+      "preset": "fast"
+    },
+    "en-US": {
+      "enabled": false,
+      "channel_name": "What if...",
+      "lang": "en-US",
+      "aspect": "9:16",
+      "tts_primary": "elevenlabs",
+      "tts_fallback": "edge",
+      "upload_enabled": true,
+      "upload_privacy": "private",
+      "schedule_enabled": true,
+      "schedule_hour_local": 10,
+      "schedule_minute_local": 0,
+      "timezone_offset_hours": -5,
+      "crf": 18,
+      "preset": "fast"
+    }
+  }
+}

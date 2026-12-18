@@ -1,0 +1,94 @@
+{
+  "engine": "video-engine-25d",
+  "supportedThemes": [
+    "park",
+    "day_street",
+    "night_street",
+    "downtown",
+    "bedroom_lab",
+    "night",
+    "reactor",
+    "fountain"
+  ],
+  "themeBackgrounds": {
+    "park": "#8ed6ff",
+    "day_street": "#9cc8e6",
+    "night_street": "#12182b",
+    "downtown": "#7ec0ee",
+    "bedroom_lab": "#2b2d42",
+    "night": "#0d1321",
+    "reactor": "#0b192c",
+    "fountain": "#87ceeb"
+  },
+  "supportedProps": [
+    "procedural_bench",
+    "procedural_cash_stack",
+    "procedural_reactor",
+    "procedural_box",
+    "procedural_cylinder",
+    "procedural_sphere"
+  ],
+  "characterOptions": {
+    "gender": ["male", "female"],
+    "hairStyle": [
+      "short",
+      "spiky",
+      "long_wavy",
+      "side_part",
+      "bald",
+      "bob",
+      "bun",
+      "curly",
+      "mohawk",
+      "pigtails",
+      "ponytail"
+    ],
+    "outfit": [
+      "tshirt",
+      "dress",
+      "suit",
+      "hoodie",
+      "jacket",
+      "overalls",
+      "skirt_top",
+      "striped",
+      "tank_pocket"
+    ],
+    "accessory": [
+      "none",
+      "cap",
+      "bow",
+      "sunglasses",
+      "glasses",
+      "bandana",
+      "beanie",
+      "crown",
+      "earrings",
+      "headband",
+      "headphones"
+    ],
+    "freckles": ["none", "dots", "blush"],
+    "expression": ["neutral", "happy", "smile", "surprised", "angry", "sad"],
+    "actions": ["walk", "talk", "point"]
+  },
+  "defaultVoices": {
+    "pt-BR": {
+      "narrator": { "voiceId": "JBFqnCBsd6RMkjVDRZzb", "edgeVoice": "pt-BR-AntonioNeural", "pitch": 1.0 },
+      "protagonist": { "voiceId": "TX3LPaxmHKxFdv7VOQHJ", "edgeVoice": "pt-BR-AntonioNeural", "pitch": 1.28 },
+      "friend": { "voiceId": "IKne3meq5aSn9XLyUdCD", "edgeVoice": "pt-BR-AntonioNeural", "pitch": 1.18 },
+      "female": { "voiceId": "EXAVITQu4vr4xnSDxMaL", "edgeVoice": "pt-BR-FranciscaNeural", "pitch": 1.05 },
+      "antagonist": { "voiceId": "N2lVS1w4EtoT3dr4eOWO", "edgeVoice": "pt-BR-AntonioNeural", "pitch": 0.9 }
+    },
+    "en-US": {
+      "narrator": { "voiceId": "JBFqnCBsd6RMkjVDRZzb", "edgeVoice": "en-US-AndrewNeural", "pitch": 1.0 },
+      "protagonist": { "voiceId": "TX3LPaxmHKxFdv7VOQHJ", "edgeVoice": "en-US-BrianNeural", "pitch": 1.24 },
+      "friend": { "voiceId": "IKne3meq5aSn9XLyUdCD", "edgeVoice": "en-US-ChristopherNeural", "pitch": 1.16 },
+      "female": { "voiceId": "EXAVITQu4vr4xnSDxMaL", "edgeVoice": "en-US-AriaNeural", "pitch": 1.05 },
+      "antagonist": { "voiceId": "N2lVS1w4EtoT3dr4eOWO", "edgeVoice": "en-US-GuyNeural", "pitch": 0.9 }
+    }
+  },
+  "defaultBgm": {
+    "path": "/assets/audio/bgm_cartoon.mp3",
+    "volume": 0.22
+  }
+}

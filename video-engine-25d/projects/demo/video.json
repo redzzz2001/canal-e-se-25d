@@ -1,0 +1,128 @@
+{
+  "meta": {
+    "title": "Demo Shorts 2.5D",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "backgroundColor": "#9cc8e6",
+    "fog": {
+      "color": "#9cc8e6",
+      "density": 0.007
+    },
+    "cameraMode": "perspective",
+    "shading": "toon"
+  },
+  "narrator": {
+    "name": "Narrador",
+    "voiceId": "TX3LPaxmHKxFdv7VOQHJ"
+  },
+  "assets": {
+    "characters": {
+      "leo": {
+        "type": "cartoon2d",
+        "gender": "male",
+        "skin": "#c68642",
+        "hairStyle": "short",
+        "hairColor": "#311b47",
+        "outfit": "tank_pocket",
+        "color": "#f4b324",
+        "accentColor": "#2f6f76",
+        "accessory": "cap",
+        "accessoryColor": "#4ea89b",
+        "shoeColor": "#5e2b5e",
+        "freckles": "dots",
+        "scale": 1.05
+      },
+      "bia": {
+        "type": "cartoon2d",
+        "gender": "female",
+        "skin": "#f5cba7",
+        "hairStyle": "long_wavy",
+        "hairColor": "#4a2c1d",
+        "outfit": "dress",
+        "color": "#ff6b9d",
+        "accentColor": "#b5179e",
+        "accessory": "bow",
+        "accessoryColor": "#ffd166",
+        "shoeColor": "#d6336c",
+        "freckles": "blush",
+        "scale": 1.05
+      }
+    },
+    "textures": {
+      "chao_grid": {
+        "path": "/assets/textures/grid.png",
+        "repeat": [8, 8]
+      },
+      "parede_concreto": {
+        "path": "/assets/textures/wall_concrete.png",
+        "repeat": [2, 2]
+      }
+    },
+    "props": {},
+    "audio": {}
+  },
+  "cast": [
+    {
+      "id": "char1",
+      "assetId": "leo",
+      "name": "Leo",
+      "expression": "surprised",
+      "position": [-0.95, 0, 1.4],
+      "rotationY": 0
+    },
+    {
+      "id": "char2",
+      "assetId": "bia",
+      "name": "Bia",
+      "expression": "happy",
+      "flipX": true,
+      "position": [0.95, 0, 1.3],
+      "rotationY": 0
+    }
+  ],
+  "scenes": [
+    {
+      "id": "cena_01",
+      "duration": 9.8,
+      "environment": {
+        "theme": "day_street",
+        "floorColor": "#dfd0b4",
+        "floorTexture": null,
+        "lights": {
+          "keyIntensity": 1.8,
+          "fillIntensity": 0.6,
+          "rimIntensity": 0.65
+        }
+      },
+      "props": [],
+      "camera": [
+        { "time": 0.0, "pos": [0.0, 2.2, 8.2], "lookAt": [0.0, 1.5, -0.4], "fov": 36, "easing": "easeInOutCubic" },
+        { "time": 4.4, "pos": [-0.85, 1.8, 5.9], "lookAt": [-0.85, 1.25, 1.3], "fov": 34, "easing": "easeInOutCubic" },
+        { "time": 9.8, "pos": [0.9, 1.8, 5.9], "lookAt": [0.9, 1.25, 1.3], "fov": 34, "easing": "easeOutExpo" }
+      ],
+      "tracks": [
+        { "time": 0.0, "target": "char1", "action": "walk", "fromPos": [-1.8, 0, 1.4], "toPos": [-0.95, 0, 1.4], "duration": 1.1 },
+        { "time": 1.2, "target": "char1", "expression": "surprised", "duration": 2.2 },
+        { "time": 3.4, "target": "char1", "action": "point", "expression": "happy", "duration": 1.5 },
+        { "time": 4.8, "target": "char2", "expression": "happy", "duration": 2.4 },
+        { "time": 7.2, "target": "char2", "expression": "surprised", "duration": 2.3 },
+        { "time": 0.3, "type": "title", "text": "SHORTS 2.5D", "subtitle": "NARRAÇÃO + PERSONAGENS 2D EM CENÁRIO 3D", "duration": 2.4 }
+      ],
+      "narration": [
+        {
+          "id": "narracao_01",
+          "startTime": 0.2,
+          "text": "Leo caminhava pela praça quando percebeu algo incrível bem na frente da padaria.",
+          "voiceSettings": { "stability": 0.5, "similarity_boost": 0.75 }
+        },
+        {
+          "id": "narracao_02",
+          "startTime": 5.1,
+          "text": "Logo ao lado, Bia também ficou surpresa com o que apareceu naquela manhã.",
+          "voiceSettings": { "stability": 0.5, "similarity_boost": 0.75 }
+        }
+      ]
+    }
+  ]
+}

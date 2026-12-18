@@ -1,0 +1,1084 @@
+{
+  "meta": {
+    "title": "O Dia em que o QI do Léo Dobrou",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "backgroundColor": "#9cc8e6",
+    "fog": {
+      "color": "#9cc8e6",
+      "density": 0.007
+    },
+    "cameraMode": "perspective",
+    "shading": "toon"
+  },
+  "narrator": {
+    "name": "Narrador",
+    "voiceId": "JBFqnCBsd6RMkjVDRZzb"
+  },
+  "assets": {
+    "characters": {
+      "leo_asset": {
+        "type": "cartoon2d",
+        "gender": "male",
+        "skin": "#d99b66",
+        "hairStyle": "short",
+        "hairColor": "#311b47",
+        "outfit": "tshirt",
+        "color": "#f59e0b",
+        "accentColor": "#2f6f76",
+        "accessory": "cap",
+        "accessoryColor": "#2dd4bf",
+        "shoeColor": "#5e2b5e",
+        "freckles": "dots",
+        "scale": 1.05
+      },
+      "max_asset": {
+        "type": "cartoon2d",
+        "gender": "male",
+        "skin": "#f1c27d",
+        "hairStyle": "spiky",
+        "hairColor": "#2b2118",
+        "outfit": "tshirt",
+        "color": "#007bff",
+        "accentColor": "#2b3a67",
+        "accessory": "cap",
+        "accessoryColor": "#ef4444",
+        "shoeColor": "#343a40",
+        "freckles": "none",
+        "scale": 1.05
+      },
+      "sofia_asset": {
+        "type": "cartoon2d",
+        "gender": "female",
+        "skin": "#f5cba7",
+        "hairStyle": "long_wavy",
+        "hairColor": "#4a2c1d",
+        "outfit": "dress",
+        "color": "#ff6b9d",
+        "accentColor": "#b5179e",
+        "accessory": "bow",
+        "accessoryColor": "#ffd166",
+        "shoeColor": "#d6336c",
+        "freckles": "blush",
+        "scale": 1.0
+      },
+      "agente_asset": {
+        "type": "cartoon2d",
+        "gender": "male",
+        "skin": "#e0ac69",
+        "hairStyle": "side_part",
+        "hairColor": "#1e1b24",
+        "outfit": "suit",
+        "color": "#2b2d42",
+        "accentColor": "#1e202b",
+        "accessory": "sunglasses",
+        "accessoryColor": "#111113",
+        "shoeColor": "#16141a",
+        "freckles": "none",
+        "scale": 1.08
+      }
+    },
+    "textures": {},
+    "props": {
+      "banco_praca": {
+        "type": "procedural_bench"
+      },
+      "dinheiro_maleta": {
+        "type": "procedural_cash_stack"
+      },
+      "mesa_lab": {
+        "type": "procedural_box",
+        "size": [
+          2.4,
+          0.9,
+          1.1
+        ],
+        "color": "#495057"
+      },
+      "reator_azul": {
+        "type": "procedural_reactor"
+      }
+    },
+    "audio": {
+      "bgm": {
+        "path": "/assets/audio/bgm_cartoon.mp3",
+        "volume": 0.22
+      }
+    }
+  },
+  "cast": [
+    {
+      "id": "leo",
+      "assetId": "leo_asset",
+      "name": "Léo",
+      "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+      "pitch": 1.32,
+      "expression": "neutral",
+      "position": [
+        -0.95,
+        0,
+        1.3
+      ],
+      "rotationY": 0
+    },
+    {
+      "id": "max",
+      "assetId": "max_asset",
+      "name": "Max",
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "pitch": 1.24,
+      "expression": "neutral",
+      "flipX": true,
+      "position": [
+        0.95,
+        0,
+        1.3
+      ],
+      "rotationY": 0
+    },
+    {
+      "id": "sofia",
+      "assetId": "sofia_asset",
+      "name": "Sofia",
+      "expression": "surprised",
+      "flipX": true,
+      "position": [
+        2.05,
+        0,
+        0.2
+      ],
+      "rotationY": 0
+    },
+    {
+      "id": "agente",
+      "assetId": "agente_asset",
+      "name": "Agente",
+      "expression": "angry",
+      "flipX": true,
+      "position": [
+        2.0,
+        0,
+        -0.1
+      ],
+      "rotationY": 0
+    }
+  ],
+  "scenes": [
+    {
+      "id": "dia_1",
+      "duration": 24.34,
+      "transitionIn": {
+        "duration": 1.2,
+        "label": "DIA 1",
+        "sublabel": "O BOTÃO DO QI",
+        "color": "#111113"
+      },
+      "transitionOut": {
+        "duration": 0.4,
+        "color": "#111113"
+      },
+      "environment": {
+        "theme": "park",
+        "backgroundColor": "#8ed6ff",
+        "fog": {
+          "color": "#8ed6ff",
+          "density": 0.007
+        },
+        "lights": {
+          "keyIntensity": 1.9,
+          "fillIntensity": 0.6,
+          "rimIntensity": 0.75
+        }
+      },
+      "props": [
+        {
+          "id": "banco_1",
+          "assetId": "banco_praca",
+          "position": [
+            0,
+            0,
+            -0.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "camera": [
+        {
+          "time": 0.0,
+          "pos": [
+            0.0,
+            2.2,
+            8.6
+          ],
+          "lookAt": [
+            0.0,
+            1.4,
+            0.4
+          ],
+          "fov": 36,
+          "easing": "easeInOutCubic"
+        },
+        {
+          "time": 8.85,
+          "pos": [
+            -0.9,
+            1.7,
+            5.5
+          ],
+          "lookAt": [
+            -0.9,
+            1.25,
+            1.3
+          ],
+          "fov": 33,
+          "easing": "easeInOutCubic"
+        },
+        {
+          "time": 16.6,
+          "pos": [
+            0.9,
+            1.7,
+            5.5
+          ],
+          "lookAt": [
+            0.9,
+            1.25,
+            1.3
+          ],
+          "fov": 33,
+          "easing": "easeInOutCubic"
+        },
+        {
+          "time": 24.34,
+          "pos": [
+            0.0,
+            2.0,
+            7.6
+          ],
+          "lookAt": [
+            0.0,
+            1.3,
+            1.0
+          ],
+          "fov": 35,
+          "easing": "easeOutCubic"
+        }
+      ],
+      "tracks": [
+        {
+          "time": 1.0,
+          "target": "leo",
+          "action": "walk",
+          "fromPos": [
+            -1.75,
+            0,
+            1.3
+          ],
+          "toPos": [
+            -0.95,
+            0,
+            1.3
+          ],
+          "duration": 1.4
+        },
+        {
+          "time": 3.0,
+          "target": "leo",
+          "expression": "surprised",
+          "duration": 11.142
+        },
+        {
+          "time": 14.392,
+          "target": "leo",
+          "action": "point",
+          "expression": "surprised",
+          "duration": 6.641
+        },
+        {
+          "time": 21.283,
+          "target": "max",
+          "action": "talk",
+          "expression": "surprised",
+          "duration": 2.508
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "n01_dia1",
+          "characterId": "narrator",
+          "startTime": 1.0,
+          "text": "Tudo começou numa manhã comum, quando apareceu no celular do Léo um botão misterioso prometendo dobrar o QI dele todo dia. Sem pensar duas vezes, ele apertou. Na hora, Max achou que era só um vírus.",
+          "voiceSettings": {
+            "stability": 0.55,
+            "similarity_boost": 0.75
+          },
+          "duration": 13.142
+        },
+        {
+          "id": "k01_leo",
+          "characterId": "leo",
+          "startTime": 14.392,
+          "expression": "surprised",
+          "text": "Pera... a raiz quadrada de mil duzentos e noventa e seis é trinta e seis! Como eu sei disso?!",
+          "voiceSettings": {
+            "stability": 0.45,
+            "similarity_boost": 0.75
+          },
+          "duration": 6.641
+        },
+        {
+          "id": "k02_max",
+          "characterId": "max",
+          "startTime": 21.283,
+          "expression": "surprised",
+          "text": "Caramba, você mal sabe a tabuada do sete!",
+          "voiceSettings": {
+            "stability": 0.45,
+            "similarity_boost": 0.75
+          },
+          "duration": 2.508
+        }
+      ],
+      "castVisible": [
+        "leo",
+        "max",
+        "sofia"
+      ]
+    },
+    {
+      "id": "dia_3",
+      "duration": 22.06,
+      "transitionIn": {
+        "duration": 1.2,
+        "label": "DIA 3",
+        "sublabel": "QI: 400",
+        "color": "#111113"
+      },
+      "transitionOut": {
+        "duration": 0.4,
+        "color": "#111113"
+      },
+      "environment": {
+        "theme": "downtown",
+        "backgroundColor": "#9ad0f5",
+        "fog": {
+          "color": "#9ad0f5",
+          "density": 0.007
+        },
+        "lights": {
+          "keyIntensity": 1.9,
+          "fillIntensity": 0.6,
+          "rimIntensity": 0.75
+        }
+      },
+      "props": [
+        {
+          "id": "dinheiro_1",
+          "assetId": "dinheiro_maleta",
+          "position": [
+            0.0,
+            0.0,
+            0.3
+          ],
+          "rotation": [
+            0,
+            0.2,
+            0
+          ]
+        }
+      ],
+      "camera": [
+        {
+          "time": 0.0,
+          "pos": [
+            0.0,
+            2.1,
+            7.6
+          ],
+          "lookAt": [
+            0.0,
+            1.25,
+            0.9
+          ],
+          "fov": 35,
+          "easing": "easeInOutCubic"
+        },
+        {
+          "time": 9.02,
+          "pos": [
+            0.9,
+            1.7,
+            5.5
+          ],
+          "lookAt": [
+            0.9,
+            1.25,
+            1.3
+          ],
+          "fov": 33,
+          "easing": "easeInOutCubic"
+        },
+        {
+          "time": 14.54,
+          "pos": [
+            -0.95,
+            1.65,
+            4.9
+          ],
+          "lookAt": [
+            -0.95,
+            1.25,
+            1.3
+          ],
+          "fov": 31,
+          "easing": "easeInOutCubic"
+        },
+        {
+          "time": 22.06,
+          "pos": [
+            0.6,
+            1.75,
+            6.2
+          ],
+          "lookAt": [
+            0.5,
+            1.25,
+            1.3
+          ],
+          "fov": 34,
+          "easing": "easeOutExpo"
+        }
+      ],
+      "tracks": [
+        {
+          "time": 1.0,
+          "target": "leo",
+          "expression": "happy",
+          "duration": 10.022
+        },
+        {
+          "time": 11.022,
+          "target": "leo",
+          "expression": "neutral",
+          "duration": 5.396
+        },
+        {
+          "time": 16.668,
+          "target": "max",
+          "action": "talk",
+          "expression": "surprised",
+          "duration": 2.461
+        },
+        {
+          "time": 19.379,
+          "target": "leo",
+          "action": "talk",
+          "expression": "neutral",
+          "duration": 2.136
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "n02_dia3",
+          "characterId": "narrator",
+          "startTime": 1.0,
+          "text": "No terceiro dia, o QI do Léo já passava de quatrocentos. Ele aprendeu mandarim no chuveiro, consertou o Wi-Fi do bairro inteiro e ganhou dez milhões na bolsa antes do almoço. Só que tudo ao redor começou a parecer lento demais.",
+          "voiceSettings": {
+            "stability": 0.55,
+            "similarity_boost": 0.75
+          },
+          "duration": 15.418
+        },
+        {
+          "id": "k03_max",
+          "characterId": "max",
+          "startTime": 16.668,
+          "expression": "surprised",
+          "text": "Dez milhões?! Então paga um salgado pra gente!",
+          "voiceSettings": {
+            "stability": 0.45,
+            "similarity_boost": 0.75
+          },
+          "duration": 2.461
+        },
+        {
+          "id": "k04_leo",
+          "characterId": "leo",
+          "startTime": 19.379,
+          "expression": "neutral",
+          "text": "Por que você tá falando em câmera lenta?",
+          "voiceSettings": {
+            "stability": 0.5,
+            "similarity_boost": 0.75
+          },
+          "duration": 2.136
+        }
+      ],
+      "castVisible": [
+        "leo",
+        "max",
+        "sofia"
+      ]
+    },
+    {
+      "id": "dia_5",
+      "duration": 22.95,
+      "transitionIn": {
+        "duration": 1.2,
+        "label": "DIA 5",
+        "sublabel": "QI: 1.600",
+        "color": "#111113"
+      },
+      "transitionOut": {
+        "duration": 0.4,
+        "color": "#111113"
+      },
+      "environment": {
+        "theme": "bedroom_lab",
+        "backgroundColor": "#dce6f5",
+        "fog": {
+          "color": "#dce6f5",
+          "density": 0.008
+        },
+        "lights": {
+          "keyIntensity": 1.65,
+          "fillIntensity": 0.7,
+          "rimIntensity": 1.1
+        }
+      },
+      "props": [
+        {
+          "id": "mesa_1",
+          "assetId": "mesa_lab",
+          "position": [
+            0.0,
+            0.45,
+            -0.35
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "reator_1",
+          "assetId": "reator_azul",
+          "position": [
+            0.0,
+            0.9,
+            -0.35
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "camera": [
+        {
+          "time": 0.0,
+          "pos": [
+            0.0,
+            2.2,
+            7.8
+          ],
+          "lookAt": [
+            0.0,
+            1.45,
+            0.0
+          ],
+          "fov": 35,
+          "easing": "easeInOutCubic"
+        },
+        {
+          "time": 9.98,
+          "pos": [
+            0.9,
+            1.75,
+            5.4
+          ],
+          "lookAt": [
+            0.9,
+            1.25,
+            1.3
+          ],
+          "fov": 33,
+          "easing": "easeInOutCubic"
+        },
+        {
+          "time": 16.46,
+          "pos": [
+            -0.95,
+            1.65,
+            4.7
+          ],
+          "lookAt": [
+            -0.95,
+            1.25,
+            1.3
+          ],
+          "fov": 30,
+          "easing": "easeOutCubic"
+        },
+        {
+          "time": 22.95,
+          "pos": [
+            -0.95,
+            1.65,
+            4.5
+          ],
+          "lookAt": [
+            -0.95,
+            1.25,
+            1.3
+          ],
+          "fov": 30,
+          "easing": "easeOutCubic"
+        }
+      ],
+      "tracks": [
+        {
+          "time": 1.0,
+          "target": "max",
+          "expression": "surprised",
+          "duration": 14.118
+        },
+        {
+          "time": 1.0,
+          "target": "leo",
+          "expression": "neutral",
+          "duration": 14.118
+        },
+        {
+          "time": 15.368,
+          "target": "max",
+          "action": "talk",
+          "expression": "angry",
+          "duration": 2.786
+        },
+        {
+          "time": 18.404,
+          "target": "leo",
+          "action": "talk",
+          "expression": "sad",
+          "duration": 3.994
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "n03_dia5",
+          "characterId": "narrator",
+          "startTime": 1.0,
+          "text": "No quinto dia, as coisas saíram do controle. Léo montou um reator de fusão usando peças de micro-ondas e invadiu um satélite só pra baixar jogos mais rápido. Em minutos, helicópteros do governo cercaram o bairro.",
+          "voiceSettings": {
+            "stability": 0.55,
+            "similarity_boost": 0.75
+          },
+          "duration": 14.118
+        },
+        {
+          "id": "k05_max",
+          "characterId": "max",
+          "startTime": 15.368,
+          "expression": "angry",
+          "text": "Você perdeu a noção?! Desliga isso agora!",
+          "voiceSettings": {
+            "stability": 0.42,
+            "similarity_boost": 0.75
+          },
+          "duration": 2.786
+        },
+        {
+          "id": "k06_leo",
+          "characterId": "leo",
+          "startTime": 18.404,
+          "expression": "sad",
+          "text": "Eu não consigo parar de pensar, Max... minha cabeça tá fervendo.",
+          "voiceSettings": {
+            "stability": 0.55,
+            "similarity_boost": 0.75
+          },
+          "duration": 3.994
+        }
+      ],
+      "castVisible": [
+        "leo",
+        "max",
+        "agente"
+      ]
+    },
+    {
+      "id": "dia_7",
+      "duration": 21.32,
+      "transitionIn": {
+        "duration": 1.2,
+        "label": "DIA 7",
+        "sublabel": "QI: 6.400",
+        "color": "#111113"
+      },
+      "transitionOut": {
+        "duration": 0.4,
+        "color": "#111113"
+      },
+      "environment": {
+        "theme": "night",
+        "backgroundColor": "#151a33",
+        "fog": {
+          "color": "#151a33",
+          "density": 0.022
+        },
+        "floorColor": "#68667a",
+        "lights": {
+          "keyIntensity": 1.4,
+          "fillIntensity": 0.5,
+          "rimIntensity": 1.9,
+          "rimColor": "#ffd43b"
+        }
+      },
+      "props": [
+        {
+          "id": "banco_noite_1",
+          "assetId": "banco_praca",
+          "position": [
+            0,
+            0,
+            -0.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "camera": [
+        {
+          "time": 0.0,
+          "pos": [
+            0.0,
+            2.1,
+            7.8
+          ],
+          "lookAt": [
+            0.0,
+            1.3,
+            0.8
+          ],
+          "fov": 35,
+          "easing": "easeInOutCubic"
+        },
+        {
+          "time": 10.66,
+          "pos": [
+            -0.95,
+            1.65,
+            5.2
+          ],
+          "lookAt": [
+            -0.95,
+            1.25,
+            1.3
+          ],
+          "fov": 31,
+          "easing": "easeInOutCubic"
+        },
+        {
+          "time": 15.99,
+          "pos": [
+            0.85,
+            1.7,
+            5.5
+          ],
+          "lookAt": [
+            0.85,
+            1.25,
+            1.3
+          ],
+          "fov": 32,
+          "easing": "easeInOutCubic"
+        },
+        {
+          "time": 21.32,
+          "pos": [
+            -0.95,
+            1.62,
+            4.4
+          ],
+          "lookAt": [
+            -0.95,
+            1.28,
+            1.3
+          ],
+          "fov": 29,
+          "easing": "easeInOutCubic"
+        }
+      ],
+      "tracks": [
+        {
+          "time": 1.0,
+          "target": "leo",
+          "expression": "sad",
+          "duration": 13.235
+        },
+        {
+          "time": 1.0,
+          "target": "max",
+          "expression": "sad",
+          "duration": 13.235
+        },
+        {
+          "time": 14.485,
+          "target": "max",
+          "action": "talk",
+          "expression": "sad",
+          "duration": 2.322
+        },
+        {
+          "time": 17.057,
+          "target": "leo",
+          "action": "talk",
+          "expression": "surprised",
+          "duration": 3.715
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "n04_dia7",
+          "characterId": "narrator",
+          "startTime": 1.0,
+          "text": "Na sétima noite, com seis mil e quatrocentos de QI, Léo já tinha calculado a cura de tudo e o sentido da vida. Mas perdeu a única coisa que importava: não conseguia mais rir de uma piada do melhor amigo.",
+          "voiceSettings": {
+            "stability": 0.58,
+            "similarity_boost": 0.75
+          },
+          "duration": 13.235
+        },
+        {
+          "id": "k07_max",
+          "characterId": "max",
+          "startTime": 14.485,
+          "expression": "sad",
+          "text": "Calma, cara! Inventa um botão de voltar!",
+          "voiceSettings": {
+            "stability": 0.5,
+            "similarity_boost": 0.75
+          },
+          "duration": 2.322
+        },
+        {
+          "id": "k08_leo",
+          "characterId": "leo",
+          "startTime": 17.057,
+          "expression": "surprised",
+          "text": "Espera... hoje eu consigo enxergar além do nosso universo!",
+          "voiceSettings": {
+            "stability": 0.5,
+            "similarity_boost": 0.75
+          },
+          "duration": 3.715
+        }
+      ],
+      "castVisible": [
+        "leo",
+        "max",
+        "agente"
+      ]
+    },
+    {
+      "id": "plot_twist",
+      "duration": 23.24,
+      "transitionIn": {
+        "duration": 1.2,
+        "label": "PLOT TWIST",
+        "sublabel": "ALÉM DO UNIVERSO",
+        "color": "#111113"
+      },
+      "transitionOut": {
+        "duration": 0.5,
+        "color": "#111113"
+      },
+      "environment": {
+        "theme": "day_street",
+        "backgroundColor": "#9cc8e6",
+        "fog": {
+          "color": "#9cc8e6",
+          "density": 0.007
+        },
+        "floorColor": "#dfd0b4",
+        "lights": {
+          "keyIntensity": 1.85,
+          "fillIntensity": 0.6,
+          "rimIntensity": 0.7
+        }
+      },
+      "props": [
+        {
+          "id": "banco_noite_2",
+          "assetId": "banco_praca",
+          "position": [
+            0,
+            0,
+            -0.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "camera": [
+        {
+          "time": 0.0,
+          "pos": [
+            -0.95,
+            1.62,
+            4.4
+          ],
+          "lookAt": [
+            -0.95,
+            1.28,
+            1.3
+          ],
+          "fov": 29,
+          "easing": "easeInOutCubic"
+        },
+        {
+          "time": 11.62,
+          "pos": [
+            0.95,
+            1.7,
+            5.2
+          ],
+          "lookAt": [
+            0.95,
+            1.25,
+            1.3
+          ],
+          "fov": 32,
+          "easing": "easeOutExpo"
+        },
+        {
+          "time": 16.6,
+          "pos": [
+            -0.95,
+            1.6,
+            4.1
+          ],
+          "lookAt": [
+            -0.95,
+            1.3,
+            1.3
+          ],
+          "fov": 28,
+          "easing": "easeOutExpo"
+        },
+        {
+          "time": 23.24,
+          "pos": [
+            -0.95,
+            1.58,
+            3.5
+          ],
+          "lookAt": [
+            -0.95,
+            1.32,
+            1.3
+          ],
+          "fov": 27,
+          "easing": "easeInOutCubic"
+        }
+      ],
+      "tracks": [
+        {
+          "time": 1.0,
+          "target": "leo",
+          "expression": "surprised",
+          "duration": 5.898
+        },
+        {
+          "time": 7.148,
+          "target": "leo",
+          "action": "point",
+          "expression": "surprised",
+          "duration": 6.269
+        },
+        {
+          "time": 13.667,
+          "target": "max",
+          "action": "talk",
+          "expression": "neutral",
+          "duration": 3.529
+        },
+        {
+          "time": 17.446,
+          "target": "leo",
+          "action": "point",
+          "expression": "happy",
+          "duration": 5.248
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "n05_twist",
+          "characterId": "narrator",
+          "startTime": 1.0,
+          "text": "Foi nesse instante que Léo congelou, olhou direto pra frente e descobriu o maior segredo de todos.",
+          "voiceSettings": {
+            "stability": 0.55,
+            "similarity_boost": 0.75
+          },
+          "duration": 5.898
+        },
+        {
+          "id": "k09_leo",
+          "characterId": "leo",
+          "startTime": 7.148,
+          "expression": "surprised",
+          "text": "Max! A gente é um desenho dois D num cenário três D controlado por um arquivo JSON!",
+          "voiceSettings": {
+            "stability": 0.45,
+            "similarity_boost": 0.75
+          },
+          "duration": 6.269
+        },
+        {
+          "id": "k10_max",
+          "characterId": "max",
+          "startTime": 13.667,
+          "expression": "neutral",
+          "text": "Ih, fritou o cérebro. Vem, vou te comprar uma água.",
+          "voiceSettings": {
+            "stability": 0.5,
+            "similarity_boost": 0.75
+          },
+          "duration": 3.529
+        },
+        {
+          "id": "k11_leo",
+          "characterId": "leo",
+          "startTime": 17.446,
+          "expression": "happy",
+          "text": "Ei, você aí assistindo: comenta até qual dia você aguentaria antes de surtar!",
+          "voiceSettings": {
+            "stability": 0.45,
+            "similarity_boost": 0.75
+          },
+          "duration": 5.248
+        }
+      ],
+      "castVisible": [
+        "leo",
+        "max",
+        "sofia"
+      ]
+    }
+  ]
+}

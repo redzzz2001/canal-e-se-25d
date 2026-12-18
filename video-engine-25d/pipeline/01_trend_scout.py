@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+"""
+Agente 1 — Caçador de Tendências (01_trend_scout.py)
+Coleta sinais reais de busca (YouTube Autocomplete) e usa Gemini Flash para
+selecionar a melhor ideia viral no estilo 2.5D ("E se...", escalada por dias),
+evitando repetir episódios já produzidos em data/episodes_history.json.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import DATA_DIR, call_gemini_json, load_history, log_line, slugify
+
+SEEDS_BY_LANG = {
+    "pt-BR": [
+        "e se voce ganhasse",
+        "e se seu qi",
+        "dia 1 vs dia 100",
+        "o que aconteceria se voce nunca",
+        "voce apertaria o botao",
+    ],
+    "en-US": [
+        "what if your iq",
+        "what if you got 1 dollar every",
+        "day 1 vs day 100",
+        "what happens if you never",
+        "would you press the button",
+    ],
+}
+
+
+def fetch_youtube_suggestions(query: str, lang: str) -> list[str]:
+    hl = "pt" if lang.startswith("pt") else "en"
+    gl = "BR" if lang.startswith("pt") else "US"
+    url = (
+        "https://suggestqueries.google.com/complete/search?"
+        f"client=firefox&ds=yt&hl={hl}&gl={gl}&q={urllib.parse.quote(query)}"
+    )
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            data = json.loads(resp.read().decode("utf-8", errors="replace"))
+        return [str(x) for x in (data[1] if len(data) > 1 else [])][:6]
+    except Exception:
+        return []
+
+
+def select_idea(lang: str = "pt-BR", custom_topic: str | None = None) -> dict:
+    history = load_history()
+    past_titles = [ep.get("title", "") for ep in history.get("episodes", [])]
+    past_slugs = {ep.get("slug", "") for ep in history.get("episodes", [])}
+
+    if custom_topic:
+        log_line("TREND_SCOUT", f"Usando tema customizado: {custom_topic}")
+        slug = slugify(custom_topic)
+        return {
+            "slug": slug,
+            "lang": lang,
+            "concept": custom_topic,
+            "hook": custom_topic,
+            "why_viral": "Tema selecionado manualmente pelo operador.",
+            "escalation_arc": ["Dia 1", "Dia 7", "Dia 30", "Final / Plot Twist"],
+            "viral_score": 95,
+        }
+
+    log_line("TREND_SCOUT", f"Coletando sugestões reais do YouTube ({lang})...")
+    signals: list[str] = []
+    for seed in SEEDS_BY_LANG.get(lang, SEEDS_BY_LANG["pt-BR"]):
+        signals.extend(fetch_youtube_suggestions(seed, lang))
+    signals = list(dict.fromkeys(signals))[:25]
+    log_line("TREND_SCOUT", f"{len(signals)} sinais reais coletados do YouTube Suggest.")
+
+    lang_label = "Português do Brasil (pt-BR)" if lang.startswith("pt") else "English (en-US)"
+    prompt = f"""
+Você é o Agente Caçador de Tendências de um canal viral de animações cartoon 2.5D no YouTube (estilo "O Dia em que o QI do Léo Dobrou" — histórias hipotéticas com escalada exponencial por dias: Dia 1 -> Dia 3 -> Dia 10 -> Dia 30 com plot twist).
+
+Idioma do canal: {lang_label}
+Sinais reais de busca no YouTube agora:
+{json.dumps(signals, ensure_ascii=False)}
+
+Episódios já produzidos (NÃO REPETIR):
+{json.dumps(past_titles, ensure_ascii=False)}
+
+Gere 5 ideias originais com altíssimo potencial de retenção (curiosidade imediata nos primeiros 2 segundos, visual fácil de encenar em cidade/parque/laboratório/noite/dinheiro/reator) e escolha a MELHOR ideia (campo "winner").
+
+Responda EXCLUSIVAMENTE em JSON com este formato:
+{{
+  "candidates": [
+    {{
+      "concept": "Título-conceito curto e magnético",
+      "hook": "Frase de gancho dos primeiros 3 segundos",
+      "escalation_arc": ["Dia 1: ...", "Dia 5: ...", "Dia 15: ...", "Dia 30: ..."],
+      "viral_score": 92,
+      "why_viral": "Por que gera curiosidade e comentários"
+    }}
+  ],
+  "winner": {{
+    "concept": "Título-conceito da vencedora",
+    "hook": "Frase de gancho da vencedora",
+    "escalation_arc": ["Dia 1: ...", "Dia 5: ...", "Dia 15: ...", "Dia 30: ..."],
+    "viral_score": 96,
+    "why_viral": "Motivo da escolha"
+  }}
+}}
+"""
+    result = call_gemini_json(prompt, temperature=0.9)
+    winner = result.get("winner") or (result.get("candidates") or [{}])[0]
+    base_slug = slugify(winner.get("concept", "episodio_viral"))
+    slug = base_slug
+    suffix = 2
+    while slug in past_slugs:
+        slug = f"{base_slug}_{suffix}"
+        suffix += 1
+
+    winner["slug"] = slug
+    winner["lang"] = lang
+    winner["signals_sample"] = signals[:10]
+
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    out_path = DATA_DIR / "last_idea.json"
+    out_path.write_text(json.dumps(winner, indent=2, ensure_ascii=False), encoding="utf-8")
+    log_line("TREND_SCOUT", f"Ideia vencedora: '{winner['concept']}' (slug={slug}, score={winner.get('viral_score')})")
+    return winner
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Agente Caçador de Tendências")
+    parser.add_argument("--lang", default="pt-BR", choices=["pt-BR", "en-US"])
+    parser.add_argument("--topic", default=None, help="Tema manual opcional")
+    args = parser.parse_args()
+    idea = select_idea(lang=args.lang, custom_topic=args.topic)
+    print(json.dumps(idea, indent=2, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

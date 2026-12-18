@@ -1,0 +1,20 @@
+# Segredos
+.env
+gemini_key.txt
+client_secret*.json
+token*.json
+tokens/
+
+# Dependências e caches
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Saída de renderização e temporários
+output/
+*.mp4
+*.webm
+.DS_Store
+Thumbs.db

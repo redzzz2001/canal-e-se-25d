@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Video Engine 2.5D</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="app-shell">
+    <!-- Top Bar (outside canvas) -->
+    <header id="topbar" class="chrome-ui">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-title">VIDEO ENGINE 2.5D</span>
+      </div>
+
+      <div class="topbar-group">
+        <label for="project-input" class="field-label">PROJETO</label>
+        <input id="project-input" type="text" value="demo" spellcheck="false" />
+        <button id="btn-reload" class="btn btn-primary" type="button">Recarregar JSON</button>
+        <button id="btn-import-json" class="btn" type="button">Importar JSON</button>
+        <input id="json-file-input" type="file" accept=".json,application/json" hidden />
+      </div>
+
+      <div class="topbar-group">
+        <label for="aspect-select" class="field-label">ASPECTO</label>
+        <select id="aspect-select">
+          <option value="9:16">9:16 Shorts (1080x1920)</option>
+          <option value="16:9">16:9 Widescreen (1920x1080)</option>
+        </select>
+        <button id="btn-export-webm" class="btn" type="button">Exportar WebM</button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <div id="workspace">
+      <!-- Center Viewport (Canvas + aligned 2D HUD) -->
+      <main id="viewport-area">
+        <div id="stage-container">
+          <canvas id="render-canvas"></canvas>
+          <div id="hud-overlay">
+            <div id="hud-titles"></div>
+            <div id="hud-cards"></div>
+            <div id="hud-subtitle-wrap">
+              <div id="hud-subtitle" class="hidden"></div>
+            </div>
+            <div id="hud-transition" class="hidden"></div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Right Sidebar Inspector (outside canvas) -->
+      <aside id="sidebar" class="chrome-ui">
+        <section class="panel">
+          <h2 class="panel-title">GERADOR DE PERSONAGEM 2D</h2>
+          <div class="panel-row">
+            <label for="gen-target" class="field-label">PERSONAGEM</label>
+            <select id="gen-target"></select>
+          </div>
+          <div class="gen-grid">
+            <label class="gen-field">
+              <span class="field-label">GÊNERO</span>
+              <select id="gen-gender"></select>
+            </label>
+            <label class="gen-field">
+              <span class="field-label">PELE</span>
+              <select id="gen-skin"></select>
+            </label>
+            <label class="gen-field">
+              <span class="field-label">SARDAS / ROSTO</span>
+              <select id="gen-freckles"></select>
+            </label>
+            <label class="gen-field">
+              <span class="field-label">CABELO</span>
+              <select id="gen-hair-style"></select>
+            </label>
+            <label class="gen-field">
+              <span class="field-label">COR CABELO</span>
+              <select id="gen-hair-color"></select>
+            </label>
+            <label class="gen-field">
+              <span class="field-label">ROUPA</span>
+              <select id="gen-outfit"></select>
+            </label>
+            <label class="gen-field">
+              <span class="field-label">COR ROUPA</span>
+              <select id="gen-outfit-color"></select>
+            </label>
+            <label class="gen-field">
+              <span class="field-label">CALÇA</span>
+              <select id="gen-pants-color"></select>
+            </label>
+            <label class="gen-field">
+              <span class="field-label">ACESSÓRIO</span>
+              <select id="gen-accessory"></select>
+            </label>
+            <label class="gen-field full-span">
+              <span class="field-label">COR DO ACESSÓRIO</span>
+              <select id="gen-accessory-color"></select>
+            </label>
+          </div>
+          <div class="panel-row">
+            <button id="btn-gen-random" class="btn btn-primary" style="flex:1" type="button">Aleatório</button>
+            <button id="btn-gen-copy" class="btn" style="flex:1" type="button">Copiar JSON</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel-title">CÂMERA</h2>
+          <div class="panel-row">
+            <label class="toggle-row">
+              <input id="toggle-freecam" type="checkbox" />
+              <span>Modo Câmera Livre (OrbitControls)</span>
+            </label>
+          </div>
+          <div id="camera-readout" class="code-box">pos: [0, 2.2, 7.5]</div>
+          <button id="btn-copy-camera" class="btn btn-primary full-width" type="button">
+            Copiar Keyframe de Câmera
+          </button>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel-title">IMPORTAÇÃO RÁPIDA (DRAG &amp; DROP)</h2>
+          <div id="dropzone" class="dropzone">
+            <div class="dropzone-title">Arraste .json, .glb ou .png/.jpg/.webp</div>
+            <div class="dropzone-sub">Importa video.json, personagem ou textura</div>
+            <input id="file-input" type="file" accept=".json,.glb,.gltf,.png,.jpg,.jpeg,.webp" hidden />
+          </div>
+          <div class="panel-row">
+            <label for="drop-texture-mode" class="field-label">PNG / IMG COMO</label>
+            <select id="drop-texture-mode">
+              <option value="sprite2d">Personagem 2D (sprite2d)</option>
+              <option value="floor">Textura de Chão</option>
+              <option value="cutout">Plano 2.5D</option>
+            </select>
+          </div>
+          <pre id="drop-json-output" class="code-box">// Trecho JSON gerado aparecerá aqui</pre>
+          <button id="btn-copy-asset-json" class="btn full-width" type="button">Copiar JSON do Asset</button>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel-title">STATUS DA CENA</h2>
+          <div id="scene-status" class="status-list">Carregando...</div>
+        </section>
+      </aside>
+    </div>
+
+    <!-- Bottom Timeline Controls (outside canvas) -->
+    <footer id="timeline-bar" class="chrome-ui">
+      <button id="btn-play" class="btn btn-primary" type="button">Play</button>
+      <button id="btn-reset" class="btn" type="button">Inicio</button>
+      <button id="btn-mute" class="btn" type="button">Som: ON</button>
+      <input id="timeline-scrubber" type="range" min="0" max="8.5" step="0.01" value="0" />
+      <div id="time-display" class="mono">00:00.00 / 00:08.50</div>
+      <div id="fps-badge" class="badge">30 FPS</div>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

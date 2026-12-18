@@ -1,0 +1,70 @@
+name: Mega Brain - Fabrica Diaria YouTube 2.5D
+
+on:
+  schedule:
+    # Roda todo dia as 08:30 (Horario de Brasilia, UTC-3 = 11:30 UTC)
+    # e programa o video automaticamente para as 10:00 no YouTube
+    - cron: "30 11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  produce-and-schedule:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout do repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar FFmpeg e dependencias Python
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install -q playwright pillow edge-tts google-api-python-client google-auth-oauthlib
+          playwright install chromium
+          playwright install-deps chromium
+
+      - name: Restaurar credenciais via GitHub Secrets
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          YT_CLIENT_SECRET_JSON: ${{ secrets.YT_CLIENT_SECRET_JSON }}
+          YT_TOKEN_PT_BR_JSON: ${{ secrets.YT_TOKEN_PT_BR_JSON }}
+          YT_TOKEN_EN_US_JSON: ${{ secrets.YT_TOKEN_EN_US_JSON }}
+        run: |
+          mkdir -p video-engine-25d/tokens
+          cat <<EOF > video-engine-25d/.env
+          GEMINI_API_KEY=${GEMINI_API_KEY}
+          ELEVENLABS_API_KEY=${ELEVENLABS_API_KEY}
+          ELEVENLABS_MODEL_ID=eleven_multilingual_v2
+          EOF
+          if [ -n "$YT_CLIENT_SECRET_JSON" ]; then
+            printf '%s' "$YT_CLIENT_SECRET_JSON" > video-engine-25d/client_secret.json
+          fi
+          if [ -n "$YT_TOKEN_PT_BR_JSON" ]; then
+            printf '%s' "$YT_TOKEN_PT_BR_JSON" > video-engine-25d/tokens/token_pt-BR.json
+          fi
+          if [ -n "$YT_TOKEN_EN_US_JSON" ]; then
+            printf '%s' "$YT_TOKEN_EN_US_JSON" > video-engine-25d/tokens/token_en-US.json
+          fi
+
+      - name: Gerar, renderizar e programar episodio diario (10:00)
+        working-directory: video-engine-25d
+        run: |
+          python pipeline/run_dual_channel.py
+
+      - name: Salvar historico de episodios para nunca repetir tema
+        run: |
+          git config user.name "MegaBrain Bot"
+          git config user.email "bot@megabrain.local"
+          git add video-engine-25d/data/episodes_history.json video-engine-25d/data/last_idea.json
+          git diff --cached --quiet || git commit -m "chore: registra episodio diario agendado"
+          git push

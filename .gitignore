@@ -1,0 +1,22 @@
+# Segredos (NUNCA sobem para o GitHub)
+.env
+**/.env
+gemini_key.txt
+**/gemini_key.txt
+client_secret*.json
+**/client_secret*.json
+token*.json
+**/token*.json
+**/tokens/
+
+# Saídas pesadas, áudios gerados e logs locais
+**/output/*.mp4
+**/output/*.webm
+**/output/*.png
+**/projects/*/audio/*.mp3
+**/logs/
+**/__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/

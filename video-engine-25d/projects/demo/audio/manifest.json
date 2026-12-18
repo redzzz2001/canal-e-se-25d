@@ -1,0 +1,159 @@
+{
+  "project": "demo",
+  "dialogues": {
+    "narracao_01": {
+      "id": "narracao_01",
+      "sceneId": "cena_01",
+      "characterId": "narrator",
+      "file": "/projects/demo/audio/narracao_01.mp3",
+      "localStart": 0.2,
+      "absoluteStart": 0.2,
+      "duration": 4.737,
+      "text": "Leo caminhava pela praça quando percebeu algo incrível bem na frente da padaria.",
+      "words": [
+        {
+          "word": "Leo",
+          "start": 0.0,
+          "end": 0.244
+        },
+        {
+          "word": "caminhava",
+          "start": 0.29,
+          "end": 0.72
+        },
+        {
+          "word": "pela",
+          "start": 0.766,
+          "end": 0.975
+        },
+        {
+          "word": "praça",
+          "start": 1.045,
+          "end": 1.428
+        },
+        {
+          "word": "quando",
+          "start": 1.486,
+          "end": 1.695
+        },
+        {
+          "word": "percebeu",
+          "start": 1.741,
+          "end": 2.252
+        },
+        {
+          "word": "algo",
+          "start": 2.322,
+          "end": 2.496
+        },
+        {
+          "word": "incrível",
+          "start": 2.531,
+          "end": 3.053
+        },
+        {
+          "word": "bem",
+          "start": 3.135,
+          "end": 3.332
+        },
+        {
+          "word": "na",
+          "start": 3.367,
+          "end": 3.46
+        },
+        {
+          "word": "frente",
+          "start": 3.541,
+          "end": 3.82
+        },
+        {
+          "word": "da",
+          "start": 3.855,
+          "end": 3.924
+        },
+        {
+          "word": "padaria.",
+          "start": 3.971,
+          "end": 4.737
+        }
+      ]
+    },
+    "narracao_02": {
+      "id": "narracao_02",
+      "sceneId": "cena_01",
+      "characterId": "narrator",
+      "file": "/projects/demo/audio/narracao_02.mp3",
+      "localStart": 5.1,
+      "absoluteStart": 5.1,
+      "duration": 4.365,
+      "text": "Logo ao lado, Bia também ficou surpresa com o que apareceu naquela manhã.",
+      "words": [
+        {
+          "word": "Logo",
+          "start": 0.0,
+          "end": 0.337
+        },
+        {
+          "word": "ao",
+          "start": 0.36,
+          "end": 0.441
+        },
+        {
+          "word": "lado,",
+          "start": 0.499,
+          "end": 0.929
+        },
+        {
+          "word": "Bia",
+          "start": 1.103,
+          "end": 1.324
+        },
+        {
+          "word": "também",
+          "start": 1.393,
+          "end": 1.707
+        },
+        {
+          "word": "ficou",
+          "start": 1.753,
+          "end": 1.997
+        },
+        {
+          "word": "surpresa",
+          "start": 2.043,
+          "end": 2.543
+        },
+        {
+          "word": "com",
+          "start": 2.589,
+          "end": 2.705
+        },
+        {
+          "word": "o",
+          "start": 2.728,
+          "end": 2.752
+        },
+        {
+          "word": "que",
+          "start": 2.798,
+          "end": 2.868
+        },
+        {
+          "word": "apareceu",
+          "start": 2.902,
+          "end": 3.32
+        },
+        {
+          "word": "naquela",
+          "start": 3.355,
+          "end": 3.646
+        },
+        {
+          "word": "manhã.",
+          "start": 3.692,
+          "end": 4.365
+        }
+      ]
+    }
+  }
+}

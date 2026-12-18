@@ -1,0 +1,1172 @@
+import * as THREE from 'three';
+import { drawCartoon2DCharacter, normalizeCharacterConfig } from './characterGenerator.js';
+
+/**
+ * SceneBuilder: builds 5+ distinct stylized 3D Toon / Cel-Shaded 2.5D environments
+ * ("day_street", "park", "downtown", "bedroom_lab", "night", "studio")
+ * with thick black cartoon outlines, deterministic 3D toon cars passing by,
+ * and deterministic 2D cartoon pedestrians strolling in the background.
+ */
+export class SceneBuilder {
+  constructor(threeScene, assetLoader) {
+    this.scene = threeScene;
+    this.assetLoader = assetLoader;
+
+    this.root = new THREE.Group();
+    this.root.name = 'environment_root';
+    this.scene.add(this.root);
+
+    this.backgroundLayer = new THREE.Group();
+    this.backgroundLayer.name = 'layer_background';
+    this.midgroundLayer = new THREE.Group();
+    this.midgroundLayer.name = 'layer_midground';
+    this.foregroundLayer = new THREE.Group();
+    this.foregroundLayer.name = 'layer_foreground';
+    this.lightsGroup = new THREE.Group();
+    this.lightsGroup.name = 'lights_group';
+
+    this.root.add(this.backgroundLayer, this.midgroundLayer, this.foregroundLayer, this.lightsGroup);
+
+    this.toonGradient = this._createToonGradient();
+    this.outlineLineMat = new THREE.LineBasicMaterial({ color: 0x111113 });
+    this.outlineHullMat = new THREE.MeshBasicMaterial({ color: 0x111113, side: THREE.BackSide });
+
+    this.particleSystem = null;
+    this.particleSeeds = [];
+    this.clouds = [];
+    this.animatedProps = [];
+    this.trafficCars = [];
+    this.pedestrians = [];
+    this.propsMap = new Map();
+    this.floorMesh = null;
+  }
+
+  _createToonGradient() {
+    const colors = new Uint8Array([115, 115, 115, 255, 195, 195, 195, 255, 255, 255, 255, 255]);
+    const tex = new THREE.DataTexture(colors, 3, 1, THREE.RGBAFormat);
+    tex.minFilter = THREE.NearestFilter;
+    tex.magFilter = THREE.NearestFilter;
+    tex.generateMipmaps = false;
+    tex.needsUpdate = true;
+    return tex;
+  }
+
+  _makeToonMat(color, { map = null, emissive = null, emissiveIntensity = 0 } = {}) {
+    return new THREE.MeshToonMaterial({
+      color: new THREE.Color(color),
+      map,
+      gradientMap: this.toonGradient,
+      emissive: emissive ? new THREE.Color(emissive) : new THREE.Color(0x000000),
+      emissiveIntensity
+    });
+  }
+
+  _createOutlinedMesh(
+    geometry,
+    color,
+    { outline = 'edges', hullScale = 1.05, map = null, emissive = null, emissiveIntensity = 0 } = {}
+  ) {
+    const mat = this._makeToonMat(color, { map, emissive, emissiveIntensity });
+    const mesh = new THREE.Mesh(geometry, mat);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+
+    if (outline === 'edges') {
+      const edges = new THREE.EdgesGeometry(geometry, 25);
+      const line = new THREE.LineSegments(edges, this.outlineLineMat);
+      mesh.add(line);
+    } else if (outline === 'hull') {
+      const hull = new THREE.Mesh(geometry, this.outlineHullMat);
+      hull.scale.setScalar(hullScale);
+      mesh.add(hull);
+    }
+    return mesh;
+  }
+
+  async build(sceneDef, projectConfig) {
+    this.clear();
+
+    const meta = projectConfig.meta || {};
+    const assets = projectConfig.assets || {};
+    const env = sceneDef.environment || {};
+    const theme = env.theme || 'day_street';
+    const shading = meta.shading || 'toon';
+
+    const themeDefaults = this._getThemeDefaults(theme);
+
+    const bgColor = env.backgroundColor || meta.backgroundColor || themeDefaults.sky;
+    this.scene.background = new THREE.Color(bgColor);
+
+    const fogCfg = env.fog || meta.fog;
+    if (fogCfg && fogCfg.density > 0) {
+      this.scene.fog = new THREE.FogExp2(fogCfg.color || bgColor, fogCfg.density);
+    } else {
+      this.scene.fog = new THREE.FogExp2(bgColor, themeDefaults.fogDensity);
+    }
+
+    this._setupLights(env.lights || {}, themeDefaults);
+
+    if (theme === 'park') {
+      await this._buildParkScene(env, assets);
+    } else if (theme === 'downtown') {
+      await this._buildDowntownScene(env, assets);
+    } else if (theme === 'bedroom_lab') {
+      await this._buildBedroomLabScene(env, assets);
+    } else if (theme === 'day_street' || theme === 'night' || theme === 'night_street') {
+      await this._buildCartoonStreet(env, assets, theme === 'night' || theme === 'night_street');
+    } else {
+      await this._buildStudioStage(env, assets);
+    }
+
+    // Extra custom layers from video.json
+    const layers = env.layers || {};
+    for (const [layerName, targetGroup] of [
+      ['background', this.backgroundLayer],
+      ['midground', this.midgroundLayer],
+      ['foreground', this.foregroundLayer]
+    ]) {
+      if (Array.isArray(layers[layerName])) {
+        for (const item of layers[layerName]) {
+          const mesh = await this._buildLayerElement(item, assets, shading);
+          if (mesh) targetGroup.add(mesh);
+        }
+      }
+    }
+
+    // Scene Props from video.json
+    for (const propInst of sceneDef.props || []) {
+      const propObj = await this._buildPropInstance(propInst, assets, shading);
+      if (propObj) {
+        const targetLayer =
+          propInst.layer === 'background'
+            ? this.backgroundLayer
+            : propInst.layer === 'foreground'
+              ? this.foregroundLayer
+              : this.midgroundLayer;
+        targetLayer.add(propObj);
+        this.propsMap.set(propInst.id, propObj);
+      }
+    }
+
+    if (env.particles && env.particles.count > 0) {
+      this._buildParticles(env.particles);
+    }
+  }
+
+  _getThemeDefaults(theme) {
+    if (theme === 'night' || theme === 'night_street') {
+      return {
+        sky: '#151a33',
+        fogDensity: 0.024,
+        hemiSky: '#6b82c9',
+        hemiGround: '#1a1d2e',
+        hemiInt: 0.75,
+        keyColor: '#c9dcff',
+        keyInt: 1.45,
+        fillColor: '#5c7cfa',
+        fillInt: 0.55,
+        rimColor: '#ffd43b',
+        rimInt: 1.6
+      };
+    }
+    if (theme === 'bedroom_lab') {
+      return {
+        sky: '#dce6f5',
+        fogDensity: 0.008,
+        hemiSky: '#ffffff',
+        hemiGround: '#c4b5fd',
+        hemiInt: 1.0,
+        keyColor: '#fff9ef',
+        keyInt: 1.65,
+        fillColor: '#bae6fd',
+        fillInt: 0.65,
+        rimColor: '#38bdf8',
+        rimInt: 1.0
+      };
+    }
+    if (theme === 'downtown') {
+      return {
+        sky: '#9ad0f5',
+        fogDensity: 0.008,
+        hemiSky: '#e8f7ff',
+        hemiGround: '#9aa5b8',
+        hemiInt: 1.05,
+        keyColor: '#fffbe6',
+        keyInt: 1.9,
+        fillColor: '#bfdbfe',
+        fillInt: 0.6,
+        rimColor: '#fef08a',
+        rimInt: 0.75
+      };
+    }
+    if (theme === 'park') {
+      return {
+        sky: '#8ed6ff',
+        fogDensity: 0.007,
+        hemiSky: '#f0faff',
+        hemiGround: '#7ac774',
+        hemiInt: 1.1,
+        keyColor: '#fff9db',
+        keyInt: 1.9,
+        fillColor: '#b3e5fc',
+        fillInt: 0.6,
+        rimColor: '#ffe066',
+        rimInt: 0.75
+      };
+    }
+    return {
+      sky: '#9cc8e6',
+      fogDensity: 0.008,
+      hemiSky: '#e8f7ff',
+      hemiGround: '#98c379',
+      hemiInt: 1.05,
+      keyColor: '#fff9e6',
+      keyInt: 1.85,
+      fillColor: '#b3e5fc',
+      fillInt: 0.55,
+      rimColor: '#fff3bf',
+      rimInt: 0.7
+    };
+  }
+
+  _setupLights(lightsCfg, defaults) {
+    const hemi = new THREE.HemisphereLight(defaults.hemiSky, defaults.hemiGround, defaults.hemiInt);
+    this.lightsGroup.add(hemi);
+
+    const keyLight = new THREE.DirectionalLight(
+      lightsCfg.keyColor || defaults.keyColor,
+      lightsCfg.keyIntensity ?? defaults.keyInt
+    );
+    keyLight.position.set(7.0, 12.0, 8.0);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(2048, 2048);
+    keyLight.shadow.camera.near = 1;
+    keyLight.shadow.camera.far = 40;
+    const d = 14;
+    keyLight.shadow.camera.left = -d;
+    keyLight.shadow.camera.right = d;
+    keyLight.shadow.camera.top = d;
+    keyLight.shadow.camera.bottom = -d;
+    keyLight.shadow.bias = -0.0005;
+    keyLight.shadow.radius = 2;
+    this.lightsGroup.add(keyLight);
+
+    const fillLight = new THREE.DirectionalLight(
+      lightsCfg.fillColor || defaults.fillColor,
+      lightsCfg.fillIntensity ?? defaults.fillInt
+    );
+    fillLight.position.set(-7.0, 6.0, 5.0);
+    this.lightsGroup.add(fillLight);
+
+    const rimLight = new THREE.DirectionalLight(
+      lightsCfg.rimColor || defaults.rimColor,
+      lightsCfg.rimIntensity ?? defaults.rimInt
+    );
+    rimLight.position.set(-2.0, 7.0, -9.0);
+    this.lightsGroup.add(rimLight);
+  }
+
+  _createSidewalkTexture(baseHex = '#dfd0b4', groutHex = '#7c6d56', repeatX = 9, repeatY = 4) {
+    const c = document.createElement('canvas');
+    c.width = 512;
+    c.height = 512;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = baseHex;
+    ctx.fillRect(0, 0, 512, 512);
+    ctx.strokeStyle = groutHex;
+    ctx.lineWidth = 6;
+    ctx.strokeRect(3, 3, 506, 506);
+    ctx.beginPath();
+    ctx.moveTo(256, 0);
+    ctx.lineTo(256, 512);
+    ctx.moveTo(0, 256);
+    ctx.lineTo(512, 256);
+    ctx.stroke();
+
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(repeatX, repeatY);
+    tex.needsUpdate = true;
+    return tex;
+  }
+
+  _createSignTexture(text, bgHex = '#2c3e75', textHex = '#ffffff') {
+    const c = document.createElement('canvas');
+    c.width = 512;
+    c.height = 128;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = bgHex;
+    ctx.fillRect(0, 0, 512, 128);
+    ctx.strokeStyle = '#16141a';
+    ctx.lineWidth = 10;
+    ctx.strokeRect(5, 5, 502, 118);
+    ctx.fillStyle = textHex;
+    ctx.font = 'bold 60px Inter, Segoe UI, Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, 256, 68);
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.needsUpdate = true;
+    return tex;
+  }
+
+  // =========================================================================
+  // SCENARIO 1 & 5: CARTOON STREET (DAY & NIGHT) + CARS + PEDESTRIANS
+  // =========================================================================
+  async _buildCartoonStreet(env, assets, isNight) {
+    // Foreground sidewalk (characters stand at z = 0..2)
+    const floorMap = this._createSidewalkTexture(
+      env.floorColor || (isNight ? '#6a687c' : '#dfd0b4'),
+      isNight ? '#3d3948' : '#7b6c58'
+    );
+    const sidewalk = this._createOutlinedMesh(new THREE.BoxGeometry(36, 0.3, 6.5), '#ffffff', {
+      outline: 'edges',
+      map: floorMap
+    });
+    sidewalk.position.set(0, -0.15, 1.0);
+    this.floorMesh = sidewalk;
+    this.midgroundLayer.add(sidewalk);
+
+    // Asphalt road RIGHT behind sidewalk (z = -2.3 to -6.5) so cars are clearly visible!
+    const road = this._createOutlinedMesh(new THREE.BoxGeometry(44, 0.14, 4.4), isNight ? '#282d3c' : '#4a5060');
+    road.position.set(0, -0.22, -4.4);
+    this.backgroundLayer.add(road);
+
+    for (let x = -14; x <= 14; x += 3.0) {
+      const stripe = this._createOutlinedMesh(new THREE.BoxGeometry(1.5, 0.02, 0.18), '#ffd43b', { outline: 'none' });
+      stripe.position.set(x, -0.14, -4.4);
+      this.backgroundLayer.add(stripe);
+    }
+
+    // Opposite sidewalk behind road
+    const farWalk = this._createOutlinedMesh(new THREE.BoxGeometry(40, 0.25, 4.5), isNight ? '#5c5a6e' : '#d5c6ab');
+    farWalk.position.set(0, -0.15, -8.4);
+    this.backgroundLayer.add(farWalk);
+
+    // Buildings across the street
+    const buildings = [
+      { x: -5.6, z: -9.8, w: 4.2, h: 6.4, d: 3.4, color: '#e09168', roof: '#8f4754', awning: ['#d64550', '#f6f1e3'], sign: null },
+      { x: 0.8, z: -9.8, w: 5.4, h: 5.8, d: 3.6, color: '#e6a953', roof: '#8f4754', awning: ['#2b9e8f', '#f6f1e3'], sign: 'PADARIA' },
+      { x: -2.0, z: -13.6, w: 5.2, h: 10.6, d: 3.8, color: '#a9a9cf', roof: '#7c7ca6', awning: null, sign: null },
+      { x: 3.8, z: -13.4, w: 4.8, h: 8.8, d: 3.6, color: '#88b3a8', roof: '#5e877d', awning: null, sign: null },
+      { x: 6.4, z: -9.8, w: 4.2, h: 6.2, d: 3.4, color: '#d89a84', roof: '#8c4c46', awning: ['#457b9d', '#f6f1e3'], sign: null }
+    ];
+    for (const b of buildings) {
+      this.backgroundLayer.add(this._createCartoonBuilding(b, isNight));
+    }
+
+    this.backgroundLayer.add(this._createCartoonTree(-3.4, 0, -1.6, 0.95, isNight, true));
+    this.backgroundLayer.add(this._createStreetLamp(3.1, 0, -1.7, isNight));
+
+    if (isNight) {
+      this._buildMoonAndStars();
+    } else {
+      this._spawnClouds();
+    }
+
+    // Passing 3D toon cars + walking 2D pedestrians!
+    this._spawnAmbientTraffic([-3.6, -5.2], isNight);
+    this._spawnAmbientPedestrians([-1.3, -7.2], isNight ? 3 : 5);
+  }
+
+  // =========================================================================
+  // SCENARIO 2: LUSH CARTOON PARK (TREES, POND, FOUNTAIN, PATH, PEDESTRIANS)
+  // =========================================================================
+  async _buildParkScene(env, assets) {
+    // Vibrant green grass lawn
+    const grass = this._createOutlinedMesh(new THREE.BoxGeometry(44, 0.3, 30), '#69db7c', { outline: 'none' });
+    grass.position.set(0, -0.18, -4.0);
+    this.backgroundLayer.add(grass);
+
+    // Beige stone park pathway where characters stand
+    const pathMap = this._createSidewalkTexture('#e8dcc4', '#9c8c72', 8, 2);
+    const path = this._createOutlinedMesh(new THREE.BoxGeometry(36, 0.12, 4.2), '#ffffff', {
+      outline: 'edges',
+      map: pathMap
+    });
+    path.position.set(0, -0.05, 1.0);
+    this.floorMesh = path;
+    this.midgroundLayer.add(path);
+
+    // Secondary park path in background for strolling pedestrians
+    const backPath = this._createOutlinedMesh(new THREE.BoxGeometry(36, 0.1, 2.4), '#e8dcc4');
+    backPath.position.set(0, -0.05, -2.6);
+    this.backgroundLayer.add(backPath);
+
+    // Sparkling cartoon blue pond + stone rim + fountain
+    const pondRim = this._createOutlinedMesh(new THREE.CylinderGeometry(2.8, 3.0, 0.22, 20), '#cbd5e1', {
+      outline: 'hull',
+      hullScale: 1.04
+    });
+    pondRim.position.set(0.2, 0.08, -6.4);
+    this.backgroundLayer.add(pondRim);
+
+    const water = this._createOutlinedMesh(new THREE.CylinderGeometry(2.55, 2.55, 0.24, 20), '#38bdf8', {
+      outline: 'none'
+    });
+    water.position.set(0.2, 0.1, -6.4);
+    this.backgroundLayer.add(water);
+
+    const fountainBase = this._createOutlinedMesh(new THREE.CylinderGeometry(0.45, 0.65, 1.1, 12), '#e2e8f0', {
+      outline: 'hull',
+      hullScale: 1.07
+    });
+    fountainBase.position.set(0.2, 0.65, -6.4);
+    this.backgroundLayer.add(fountainBase);
+
+    const fountainJet = this._createOutlinedMesh(new THREE.IcosahedronGeometry(0.42, 2), '#bae6fd', {
+      outline: 'hull',
+      hullScale: 1.08
+    });
+    fountainJet.position.set(0.2, 1.45, -6.4);
+    this.backgroundLayer.add(fountainJet);
+    this.animatedProps.push({ kind: 'fountain', mesh: fountainJet, baseY: 1.45 });
+
+    // Lush park trees & colorful bushes
+    this.backgroundLayer.add(this._createCartoonTree(-3.2, 0, -4.5, 1.15, false, false));
+    this.backgroundLayer.add(this._createCartoonTree(3.5, 0, -4.2, 1.05, false, false));
+    this.backgroundLayer.add(this._createCartoonTree(-6.2, 0, -8.5, 1.35, false, false));
+    this.backgroundLayer.add(this._createCartoonTree(5.8, 0, -8.8, 1.25, false, false));
+
+    // Distant pastel city skyline behind the park
+    const skyline = [
+      { x: -6.5, z: -15.0, w: 4.5, h: 9.0, d: 3.5, color: '#a5b4fc', roof: '#818cf8' },
+      { x: 0.0, z: -16.0, w: 5.0, h: 11.0, d: 3.5, color: '#93c5fd', roof: '#60a5fa' },
+      { x: 6.2, z: -15.0, w: 4.6, h: 8.5, d: 3.5, color: '#c4b5fd', roof: '#a78bfa' }
+    ];
+    for (const s of skyline) {
+      this.backgroundLayer.add(this._createCartoonBuilding({ ...s, awning: null, sign: null }, false));
+    }
+
+    this._spawnClouds();
+    this._spawnAmbientPedestrians([-2.5, -3.1], 5);
+  }
+
+  // =========================================================================
+  // SCENARIO 3: DOWNTOWN FINANCIAL DISTRICT (SKYSCRAPERS + TRAFFIC + CROWD)
+  // =========================================================================
+  async _buildDowntownScene(env, assets) {
+    const floorMap = this._createSidewalkTexture('#d6dce5', '#7b8794', 10, 3);
+    const sidewalk = this._createOutlinedMesh(new THREE.BoxGeometry(36, 0.3, 6.2), '#ffffff', {
+      outline: 'edges',
+      map: floorMap
+    });
+    sidewalk.position.set(0, -0.15, 1.1);
+    this.floorMesh = sidewalk;
+    this.midgroundLayer.add(sidewalk);
+
+    // Wide two-lane avenue right behind characters
+    const avenue = this._createOutlinedMesh(new THREE.BoxGeometry(48, 0.14, 5.4), '#3b4252');
+    avenue.position.set(0, -0.22, -4.6);
+    this.backgroundLayer.add(avenue);
+
+    // White crosswalk stripes
+    for (let z = -6.6; z <= -2.6; z += 0.75) {
+      const cw = this._createOutlinedMesh(new THREE.BoxGeometry(1.6, 0.02, 0.35), '#f8fafc', { outline: 'none' });
+      cw.position.set(0, -0.14, z);
+      this.backgroundLayer.add(cw);
+    }
+
+    // Tall stylized glass skyscrapers + stock market sign!
+    const towers = [
+      { x: -6.2, z: -10.8, w: 4.4, h: 14.0, d: 3.8, color: '#60a5fa', roof: '#1d4ed8', sign: null },
+      { x: -0.8, z: -11.2, w: 5.2, h: 16.5, d: 4.0, color: '#38bdf8', roof: '#0369a1', sign: 'BOLSA +999%' },
+      { x: 4.8, z: -10.6, w: 4.6, h: 13.5, d: 3.8, color: '#818cf8', roof: '#4338ca', sign: null },
+      { x: -3.4, z: -15.5, w: 5.0, h: 19.0, d: 4.0, color: '#94a3b8', roof: '#475569', sign: null },
+      { x: 2.8, z: -15.2, w: 5.0, h: 18.0, d: 4.0, color: '#2dd4bf', roof: '#0f766e', sign: null }
+    ];
+    for (const tw of towers) {
+      this.backgroundLayer.add(this._createCartoonBuilding({ ...tw, awning: null }, false));
+    }
+
+    this._spawnClouds();
+    this._spawnAmbientTraffic([-3.4, -5.6], false, 6);
+    this._spawnAmbientPedestrians([-1.3, -8.0], 6);
+  }
+
+  // =========================================================================
+  // SCENARIO 4: COZY CARTOON BEDROOM / SECRET LAB (INTERIOR!)
+  // =========================================================================
+  async _buildBedroomLabScene(env, assets) {
+    // Warm wooden floor
+    const floorMap = this._createSidewalkTexture('#d9a97c', '#9c6b43', 8, 6);
+    const floor = this._createOutlinedMesh(new THREE.BoxGeometry(16, 0.2, 12), '#ffffff', {
+      outline: 'edges',
+      map: floorMap
+    });
+    floor.position.set(0, -0.1, 0);
+    this.floorMesh = floor;
+    this.midgroundLayer.add(floor);
+
+    // Colorful round rug
+    const rug = this._createOutlinedMesh(new THREE.CylinderGeometry(2.3, 2.3, 0.04, 24), '#3b82f6', {
+      outline: 'hull',
+      hullScale: 1.03
+    });
+    rug.position.set(0, 0.01, 0.9);
+    this.midgroundLayer.add(rug);
+
+    // Back & Side Walls
+    const backWall = this._createOutlinedMesh(new THREE.BoxGeometry(14, 9, 0.4), '#dbeafe');
+    backWall.position.set(0, 4.4, -3.2);
+    this.backgroundLayer.add(backWall);
+
+    const leftWall = this._createOutlinedMesh(new THREE.BoxGeometry(0.4, 9, 12), '#bfdbfe');
+    leftWall.position.set(-4.6, 4.4, 1.5);
+    this.backgroundLayer.add(leftWall);
+
+    const rightWall = this._createOutlinedMesh(new THREE.BoxGeometry(0.4, 9, 12), '#bfdbfe');
+    rightWall.position.set(4.6, 4.4, 1.5);
+    this.backgroundLayer.add(rightWall);
+
+    // Baseboard trim
+    const trim = this._createOutlinedMesh(new THREE.BoxGeometry(13.8, 0.3, 0.15), '#f8fafc');
+    trim.position.set(0, 0.15, -2.95);
+    this.backgroundLayer.add(trim);
+
+    // Window showing sky + clouds outside
+    const winFrame = this._createOutlinedMesh(new THREE.BoxGeometry(2.6, 2.2, 0.18), '#ffffff');
+    winFrame.position.set(-1.6, 3.3, -2.95);
+    this.backgroundLayer.add(winFrame);
+
+    const winGlass = this._createOutlinedMesh(new THREE.BoxGeometry(2.2, 1.8, 0.22), '#7dd3fc', { outline: 'none' });
+    winGlass.position.set(-1.6, 3.3, -2.92);
+    this.backgroundLayer.add(winGlass);
+
+    // Science Poster ("E = mc²") on wall
+    const posterTex = this._createSignTexture('E = mc²', '#1e293b', '#38bdf8');
+    const poster = new THREE.Mesh(
+      new THREE.PlaneGeometry(2.0, 1.15),
+      new THREE.MeshBasicMaterial({ map: posterTex })
+    );
+    poster.position.set(1.5, 3.4, -2.96);
+    this.backgroundLayer.add(poster);
+
+    // Bookshelf with colorful books on right
+    const shelf = this._createOutlinedMesh(new THREE.BoxGeometry(1.5, 2.4, 0.55), '#b45309');
+    shelf.position.set(2.8, 1.2, -2.5);
+    this.backgroundLayer.add(shelf);
+    const bookColors = ['#ef4444', '#f59e0b', '#10b981', '#3b82f6', '#8b5cf6'];
+    for (let i = 0; i < 5; i++) {
+      const book = this._createOutlinedMesh(new THREE.BoxGeometry(0.2, 0.42, 0.4), bookColors[i]);
+      book.position.set(2.32 + i * 0.24, 1.9, -2.42);
+      this.backgroundLayer.add(book);
+    }
+
+    // Bed corner on left
+    const bed = this._createOutlinedMesh(new THREE.BoxGeometry(2.2, 0.65, 1.5), '#ef4444');
+    bed.position.set(-2.9, 0.33, -2.1);
+    this.backgroundLayer.add(bed);
+    const pillow = this._createOutlinedMesh(new THREE.BoxGeometry(0.75, 0.25, 0.9), '#ffffff');
+    pillow.position.set(-3.4, 0.78, -2.1);
+    this.backgroundLayer.add(pillow);
+  }
+
+  // =========================================================================
+  // AMBIENT 3D TOON CARS & 2D CARTOON PEDESTRIANS (100% DETERMINISTIC)
+  // =========================================================================
+  _spawnAmbientTraffic(laneZs = [-3.6, -5.2], isNight = false, count = 4) {
+    const carColors = ['#ef4444', '#facc15', '#3b82f6', '#2ec4b6', '#f97316', '#f8fafc'];
+    const span = 28;
+    for (let i = 0; i < count; i++) {
+      const laneIdx = i % laneZs.length;
+      const z = laneZs[laneIdx];
+      const dir = laneIdx % 2 === 0 ? 1 : -1;
+      const color = carColors[i % carColors.length];
+      const car = this._createCartoonCar(color, isNight);
+      car.rotation.y = dir === 1 ? 0 : Math.PI;
+      car.position.set(0, 0, z);
+      this.backgroundLayer.add(car);
+
+      this.trafficCars.push({
+        group: car,
+        baseX: -12 + i * (span / count),
+        z,
+        dir,
+        speed: 3.4 + (i % 3) * 0.9,
+        span
+      });
+    }
+  }
+
+  _createCartoonCar(color, isNight) {
+    const group = new THREE.Group();
+
+    // Car chassis
+    const chassis = this._createOutlinedMesh(new THREE.BoxGeometry(2.2, 0.58, 1.05), color);
+    chassis.position.y = 0.45;
+    group.add(chassis);
+
+    // Cabin roof
+    const cabin = this._createOutlinedMesh(new THREE.BoxGeometry(1.18, 0.48, 0.94), color);
+    cabin.position.set(-0.1, 0.96, 0);
+    group.add(cabin);
+
+    // Windows
+    const win = this._createOutlinedMesh(new THREE.BoxGeometry(1.22, 0.32, 0.84), '#bae6fd', { outline: 'none' });
+    win.position.set(-0.1, 0.96, 0);
+    group.add(win);
+
+    // 4 wheels
+    const wheelGeo = new THREE.CylinderGeometry(0.24, 0.24, 0.16, 12);
+    wheelGeo.rotateX(Math.PI / 2);
+    for (const [wx, wz] of [
+      [-0.65, 0.52], [0.65, 0.52], [-0.65, -0.52], [0.65, -0.52]
+    ]) {
+      const wheel = this._createOutlinedMesh(wheelGeo, '#212529', { outline: 'hull', hullScale: 1.1 });
+      wheel.position.set(wx, 0.24, wz);
+      group.add(wheel);
+    }
+
+    // Headlights (glow at night!)
+    for (const lz of [-0.32, 0.32]) {
+      const hl = this._createOutlinedMesh(new THREE.BoxGeometry(0.08, 0.16, 0.2), '#fef08a', {
+        outline: 'none',
+        emissive: isNight ? '#fde047' : null,
+        emissiveIntensity: isNight ? 1.2 : 0
+      });
+      hl.position.set(1.11, 0.48, lz);
+      group.add(hl);
+    }
+
+    return group;
+  }
+
+  _spawnAmbientPedestrians(laneZs = [-1.4, -7.0], count = 5) {
+    const presets = [
+      { gender: 'female', skin: '#f5cba7', hairStyle: 'long_wavy', hairColor: '#4a2c1d', outfit: 'dress', color: '#ff6b9d', accentColor: '#b5179e', accessory: 'bow', accessoryColor: '#ffd166' },
+      { gender: 'male', skin: '#8d5524', hairStyle: 'curly', hairColor: '#1e1b24', outfit: 'hoodie', color: '#3a86ff', accentColor: '#2d3142', accessory: 'headphones', accessoryColor: '#ff595e' },
+      { gender: 'female', skin: '#c68642', hairStyle: 'pigtails', hairColor: '#1e1b24', outfit: 'skirt_top', color: '#a78bfa', accentColor: '#2b3a67', accessory: 'headband', accessoryColor: '#ff6b9d' },
+      { gender: 'male', skin: '#ffe0c4', hairStyle: 'side_part', hairColor: '#c8553d', outfit: 'jacket', color: '#43aa8b', accentColor: '#457b9d', accessory: 'glasses', accessoryColor: '#222228' },
+      { gender: 'female', skin: '#e0ac69', hairStyle: 'bun', hairColor: '#311b47', outfit: 'overalls', color: '#ffd166', accentColor: '#457b9d', accessory: 'earrings', accessoryColor: '#ffd166' },
+      { gender: 'male', skin: '#f1c27d', hairStyle: 'spiky', hairColor: '#4a2c1d', outfit: 'striped', color: '#f77f00', accentColor: '#2f6f76', accessory: 'beanie', accessoryColor: '#e63946' }
+    ];
+
+    const span = 22;
+    for (let i = 0; i < count; i++) {
+      const cfg = normalizeCharacterConfig(presets[i % presets.length], i);
+      const canvas = document.createElement('canvas');
+      canvas.width = 256;
+      canvas.height = 384;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(0.5, 0.5);
+      drawCartoon2DCharacter(ctx, 512, 768, cfg, { expression: 'happy', action: 'walk', poseStep: i % 2 });
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.needsUpdate = true;
+
+      const scale = 0.84;
+      const h = 1.85 * scale;
+      const w = h * (512 / 768);
+      const mesh = new THREE.Mesh(
+        new THREE.PlaneGeometry(w, h),
+        new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.5, side: THREE.DoubleSide })
+      );
+      mesh.position.y = h / 2;
+      mesh.castShadow = true;
+
+      const group = new THREE.Group();
+      group.add(mesh);
+
+      const dir = i % 2 === 0 ? 1 : -1;
+      const z = laneZs[i % laneZs.length] - (i % 2) * 0.25;
+      group.position.set(0, 0, z);
+      mesh.scale.x = dir;
+      this.backgroundLayer.add(group);
+
+      this.pedestrians.push({
+        group,
+        mesh,
+        baseX: -9 + i * (span / count),
+        z,
+        dir,
+        speed: 1.05 + (i % 3) * 0.32,
+        span,
+        phase: i * 1.1
+      });
+    }
+  }
+
+  _buildMoonAndStars() {
+    const moon = this._createOutlinedMesh(new THREE.SphereGeometry(1.1, 16, 12), '#fef08a', {
+      outline: 'hull',
+      hullScale: 1.06,
+      emissive: '#fde047',
+      emissiveIntensity: 0.85
+    });
+    moon.position.set(3.2, 8.8, -16);
+    moon.castShadow = false;
+    this.backgroundLayer.add(moon);
+  }
+
+  _spawnClouds() {
+    this.clouds = [];
+    const cloudDefs = [
+      { x: -5.5, y: 9.2, z: -15, s: 1.05 },
+      { x: 1.2, y: 10.2, z: -17, s: 1.3 },
+      { x: 6.8, y: 8.8, z: -14.5, s: 0.95 }
+    ];
+    for (const c of cloudDefs) {
+      const cloud = this._createCartoonCloud(c.s);
+      cloud.position.set(c.x, c.y, c.z);
+      cloud.userData.baseX = c.x;
+      cloud.userData.speed = 0.1 + c.s * 0.04;
+      this.backgroundLayer.add(cloud);
+      this.clouds.push(cloud);
+    }
+  }
+
+  // =========================================================================
+  // SHARED ARCHITECTURAL & PROP HELPERS
+  // =========================================================================
+  _createCartoonBuilding(b, isNight) {
+    const group = new THREE.Group();
+    group.position.set(b.x, 0, b.z);
+
+    const body = this._createOutlinedMesh(new THREE.BoxGeometry(b.w, b.h, b.d), b.color);
+    body.position.y = b.h / 2;
+    group.add(body);
+
+    const roof = this._createOutlinedMesh(new THREE.BoxGeometry(b.w + 0.35, 0.42, b.d + 0.35), b.roof);
+    roof.position.y = b.h + 0.21;
+    group.add(roof);
+
+    if (b.sign) {
+      const signTex = this._createSignTexture(b.sign);
+      const signMesh = new THREE.Mesh(
+        new THREE.PlaneGeometry(b.w * 0.78, 0.88),
+        new THREE.MeshBasicMaterial({ map: signTex })
+      );
+      signMesh.position.set(0, Math.min(b.h - 1.2, 4.45), b.d / 2 + 0.08);
+      group.add(signMesh);
+    }
+
+    if (b.awning) {
+      const stripes = 6;
+      const sw = (b.w - 0.5) / stripes;
+      for (let i = 0; i < stripes; i++) {
+        const seg = this._createOutlinedMesh(new THREE.BoxGeometry(sw, 0.16, 1.15), b.awning[i % 2]);
+        seg.position.set(-((b.w - 0.5) / 2) + sw / 2 + i * sw, 3.6, b.d / 2 + 0.52);
+        seg.rotation.x = 0.28;
+        group.add(seg);
+      }
+      const winColor = isNight ? '#ffe066' : '#96c9dc';
+      const shopWin = this._createOutlinedMesh(new THREE.BoxGeometry(b.w * 0.65, 2.0, 0.12), winColor, {
+        emissive: isNight ? '#ffd43b' : null,
+        emissiveIntensity: isNight ? 0.55 : 0
+      });
+      shopWin.position.set(0, 1.9, b.d / 2 + 0.05);
+      group.add(shopWin);
+    } else {
+      const winColor = isNight ? '#ffe066' : '#d7e8f0';
+      const rows = Math.max(2, Math.floor((b.h - 1.8) / 1.75));
+      for (let r = 0; r < rows; r++) {
+        for (const wx of [-b.w * 0.26, b.w * 0.26]) {
+          const win = this._createOutlinedMesh(new THREE.BoxGeometry(0.95, 1.05, 0.1), winColor, {
+            emissive: isNight ? '#ffd43b' : null,
+            emissiveIntensity: isNight ? 0.6 : 0
+          });
+          win.position.set(wx, 1.6 + r * 1.75, b.d / 2 + 0.05);
+          group.add(win);
+        }
+      }
+    }
+
+    return group;
+  }
+
+  _createCartoonTree(x, y, z, scale = 1.0, isNight = false, withTreePit = false) {
+    const group = new THREE.Group();
+    group.position.set(x, y, z);
+    group.scale.setScalar(scale);
+
+    if (withTreePit) {
+      const pit = this._createOutlinedMesh(new THREE.CylinderGeometry(1.1, 1.15, 0.1, 20), '#b89c7d', {
+        outline: 'hull',
+        hullScale: 1.04
+      });
+      pit.position.y = 0.05;
+      group.add(pit);
+    }
+
+    const trunk = this._createOutlinedMesh(new THREE.CylinderGeometry(0.24, 0.38, 2.1, 10), '#8b5a2b', {
+      outline: 'hull',
+      hullScale: 1.08
+    });
+    trunk.position.y = 1.05;
+    group.add(trunk);
+
+    const leafMain = isNight ? '#2b7a4b' : '#58b368';
+    const leafLight = isNight ? '#37965d' : '#7ac774';
+    for (const pf of [
+      { pos: [0, 2.65, 0], r: 1.08, col: leafMain },
+      { pos: [-0.7, 2.35, 0.22], r: 0.74, col: leafLight },
+      { pos: [0.72, 2.4, 0.15], r: 0.76, col: leafLight },
+      { pos: [0.06, 3.3, -0.08], r: 0.7, col: leafLight }
+    ]) {
+      const sphere = this._createOutlinedMesh(new THREE.IcosahedronGeometry(pf.r, 2), pf.col, {
+        outline: 'hull',
+        hullScale: 1.07
+      });
+      sphere.position.set(...pf.pos);
+      group.add(sphere);
+    }
+    return group;
+  }
+
+  _createStreetLamp(x, y, z, isNight) {
+    const group = new THREE.Group();
+    group.position.set(x, y, z);
+    const pole = this._createOutlinedMesh(new THREE.CylinderGeometry(0.07, 0.11, 3.8, 8), '#343a40', {
+      outline: 'hull',
+      hullScale: 1.15
+    });
+    pole.position.y = 1.9;
+    group.add(pole);
+
+    const bulb = this._createOutlinedMesh(
+      new THREE.SphereGeometry(0.26, 12, 10),
+      isNight ? '#fff3bf' : '#f8f9fa',
+      {
+        outline: 'hull',
+        hullScale: 1.12,
+        emissive: isNight ? '#ffd43b' : null,
+        emissiveIntensity: isNight ? 1.0 : 0
+      }
+    );
+    bulb.position.y = 3.9;
+    group.add(bulb);
+    return group;
+  }
+
+  _createCartoonBench(x, y, z) {
+    const group = new THREE.Group();
+    group.position.set(x, y, z);
+    const seat = this._createOutlinedMesh(new THREE.BoxGeometry(1.9, 0.12, 0.55), '#c97a40');
+    seat.position.y = 0.52;
+    group.add(seat);
+    const back = this._createOutlinedMesh(new THREE.BoxGeometry(1.9, 0.42, 0.1), '#c97a40');
+    back.position.set(0, 0.85, -0.24);
+    group.add(back);
+    for (const lx of [-0.75, 0.75]) {
+      const leg = this._createOutlinedMesh(new THREE.BoxGeometry(0.12, 0.52, 0.48), '#343a40');
+      leg.position.set(lx, 0.26, 0);
+      group.add(leg);
+    }
+    return group;
+  }
+
+  _createCartoonCloud(scale = 1.0) {
+    const group = new THREE.Group();
+    group.scale.setScalar(scale);
+    for (const pt of [
+      { pos: [0, 0, 0], r: 0.85 },
+      { pos: [-0.75, -0.1, 0], r: 0.62 },
+      { pos: [0.78, -0.08, 0], r: 0.66 }
+    ]) {
+      const mesh = this._createOutlinedMesh(new THREE.IcosahedronGeometry(pt.r, 2), '#ffffff', {
+        outline: 'hull',
+        hullScale: 1.06
+      });
+      mesh.castShadow = false;
+      mesh.position.set(...pt.pos);
+      group.add(mesh);
+    }
+    return group;
+  }
+
+  async _buildStudioStage(env, assets) {
+    const floor = this._createOutlinedMesh(new THREE.PlaneGeometry(50, 50), env.floorColor || '#f1f5f9', {
+      outline: 'none'
+    });
+    floor.rotation.x = -Math.PI / 2;
+    this.floorMesh = floor;
+    this.midgroundLayer.add(floor);
+    const wall = this._createOutlinedMesh(new THREE.BoxGeometry(18, 8, 0.4), '#dbeafe');
+    wall.position.set(0, 4, -6.5);
+    this.backgroundLayer.add(wall);
+  }
+
+  async _buildLayerElement(item, assets, shading) {
+    if (item.type === 'cutout_plane' && item.texture) {
+      const texDef = assets.textures?.[item.texture];
+      const map = await this.assetLoader.loadTexture(texDef ? texDef.path : item.texture);
+      const [w, h] = item.size || [3, 3];
+      const mesh = new THREE.Mesh(
+        new THREE.PlaneGeometry(w, h),
+        new THREE.MeshBasicMaterial({ map, transparent: true, alphaTest: 0.5, side: THREE.DoubleSide })
+      );
+      mesh.position.set(...(item.position || [0, h / 2, -4]));
+      if (item.rotation) mesh.rotation.set(...item.rotation);
+      mesh.castShadow = true;
+      return mesh;
+    }
+    const [w, h, d] = item.size || [2, 3, 0.3];
+    const mesh = this._createOutlinedMesh(new THREE.BoxGeometry(w, h, d), item.color || '#74c0fc');
+    mesh.position.set(...(item.position || [0, h / 2, -5]));
+    if (item.rotation) mesh.rotation.set(...item.rotation);
+    return mesh;
+  }
+
+  async _buildPropInstance(propInst, assets, shading) {
+    const def = assets.props?.[propInst.assetId];
+    if (!def) return null;
+
+    let obj = null;
+    if (def.type === 'glb' && def.path) {
+      const loaded = await this.assetLoader.loadGLTF(def.path, {
+        name: propInst.id,
+        scale: propInst.scale ?? def.scale ?? 1.0,
+        shading
+      });
+      if (loaded) obj = loaded.group;
+    }
+
+    if (!obj) {
+      if (def.type === 'procedural_bench') {
+        obj = this._createCartoonBench(0, 0, 0);
+      } else if (def.type === 'procedural_cash_stack') {
+        obj = this._createCashProp();
+      } else if (def.type === 'procedural_reactor') {
+        obj = this._createFusionReactor();
+      } else {
+        let geo;
+        let outlineMode = 'edges';
+        if (def.type === 'procedural_cylinder') {
+          const [rt, rb, h] = def.size || [0.4, 0.4, 1.0];
+          geo = new THREE.CylinderGeometry(rt, rb, h, 16);
+          outlineMode = 'hull';
+        } else if (def.type === 'procedural_sphere') {
+          geo = new THREE.IcosahedronGeometry(def.radius || 0.5, 2);
+          outlineMode = 'hull';
+        } else {
+          const [w, h, d] = def.size || [1, 1, 1];
+          geo = new THREE.BoxGeometry(w, h, d);
+        }
+        const mesh = this._createOutlinedMesh(geo, def.color || '#ff922b', {
+          outline: outlineMode,
+          emissive: def.emissive || null,
+          emissiveIntensity: def.emissiveIntensity || 0
+        });
+        obj = new THREE.Group();
+        obj.add(mesh);
+      }
+    }
+
+    obj.name = propInst.id;
+    if (propInst.position) obj.position.set(...propInst.position);
+    if (propInst.rotation) obj.rotation.set(...propInst.rotation);
+    if (propInst.scale && def.type !== 'glb') obj.scale.setScalar(propInst.scale);
+    return obj;
+  }
+
+  _createCashProp() {
+    const group = new THREE.Group();
+    const brief = this._createOutlinedMesh(new THREE.BoxGeometry(0.95, 0.52, 0.36), '#5c4033');
+    brief.position.set(0, 0.26, 0);
+    group.add(brief);
+    const handle = this._createOutlinedMesh(new THREE.BoxGeometry(0.32, 0.12, 0.08), '#2b2d42');
+    handle.position.set(0, 0.56, 0);
+    group.add(handle);
+
+    for (const [sx, sy, sz, ry] of [
+      [-0.25, 0.6, 0.02, 0.12],
+      [0.18, 0.6, -0.02, -0.18],
+      [0.68, 0.11, 0.12, 0.25],
+      [0.66, 0.29, 0.1, -0.1],
+      [-0.68, 0.11, 0.1, -0.2]
+    ]) {
+      const bill = this._createOutlinedMesh(new THREE.BoxGeometry(0.42, 0.18, 0.22), '#40c057');
+      bill.position.set(sx, sy, sz);
+      bill.rotation.y = ry;
+      bill.add(this._createOutlinedMesh(new THREE.BoxGeometry(0.11, 0.19, 0.23), '#fff3bf'));
+      group.add(bill);
+    }
+    return group;
+  }
+
+  _createFusionReactor() {
+    const group = new THREE.Group();
+    const base = this._createOutlinedMesh(new THREE.CylinderGeometry(0.48, 0.62, 0.32, 12), '#343a40', {
+      outline: 'hull',
+      hullScale: 1.07
+    });
+    base.position.y = 0.16;
+    group.add(base);
+
+    const core = this._createOutlinedMesh(new THREE.IcosahedronGeometry(0.36, 2), '#339af0', {
+      outline: 'hull',
+      hullScale: 1.08,
+      emissive: '#00b4d8',
+      emissiveIntensity: 0.95
+    });
+    core.position.y = 0.85;
+    group.add(core);
+
+    const ring1 = this._createOutlinedMesh(new THREE.TorusGeometry(0.56, 0.06, 10, 24), '#74c0fc', {
+      outline: 'hull',
+      hullScale: 1.15,
+      emissive: '#007bff',
+      emissiveIntensity: 0.7
+    });
+    ring1.position.y = 0.85;
+    group.add(ring1);
+
+    const ring2 = this._createOutlinedMesh(new THREE.TorusGeometry(0.68, 0.05, 10, 24), '#a5d8ff', {
+      outline: 'hull',
+      hullScale: 1.15,
+      emissive: '#00b4d8',
+      emissiveIntensity: 0.5
+    });
+    ring2.position.y = 0.85;
+    group.add(ring2);
+
+    const glow = new THREE.PointLight('#38bdf8', 2.4, 8);
+    glow.position.set(0, 0.9, 0.4);
+    group.add(glow);
+
+    this.animatedProps.push({ kind: 'reactor', core, ring1, ring2 });
+    return group;
+  }
+
+  async applyDroppedTexture(blobUrl, mode = 'floor') {
+    const tex = await this.assetLoader.loadTexture(blobUrl, { repeat: mode === 'floor' ? [6, 6] : [1, 1] });
+    if (!tex) return null;
+    if (mode === 'floor' && this.floorMesh) {
+      this.floorMesh.material.map = tex;
+      this.floorMesh.material.color.set('#ffffff');
+      this.floorMesh.material.needsUpdate = true;
+      return this.floorMesh;
+    }
+    const plane = new THREE.Mesh(
+      new THREE.PlaneGeometry(2.6, 2.6),
+      new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.5, side: THREE.DoubleSide })
+    );
+    plane.position.set(0, 1.3, -2.0);
+    plane.castShadow = true;
+    this.midgroundLayer.add(plane);
+    return plane;
+  }
+
+  _buildParticles(cfg) {
+    const count = cfg.count || 35;
+    const [bx, by, bz] = cfg.bounds || [12, 5, 10];
+    const positions = new Float32Array(count * 3);
+    this.particleSeeds = [];
+    let seed = 133742;
+    const rand = () => {
+      seed |= 0;
+      seed = (seed + 0x6d2b79f5) | 0;
+      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    for (let i = 0; i < count; i++) {
+      const baseX = (rand() - 0.5) * bx;
+      const baseY = rand() * by + 0.5;
+      const baseZ = (rand() - 0.5) * bz;
+      const speed = 0.25 + rand() * 0.6;
+      const phase = rand() * Math.PI * 2;
+      const amp = 0.12 + rand() * 0.25;
+      this.particleSeeds.push({ baseX, baseY, baseZ, speed, phase, amp });
+      positions[i * 3] = baseX;
+      positions[i * 3 + 1] = baseY;
+      positions[i * 3 + 2] = baseZ;
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    const mat = new THREE.PointsMaterial({
+      color: new THREE.Color(cfg.color || '#ffffff'),
+      size: cfg.size || 0.05,
+      transparent: true,
+      opacity: 0.55,
+      depthWrite: false
+    });
+    this.particleSystem = new THREE.Points(geo, mat);
+    this.backgroundLayer.add(this.particleSystem);
+  }
+
+  /**
+   * 100% deterministic animation of clouds, cars, background pedestrians, reactor, and fountain.
+   */
+  updateAtTime(t) {
+    for (const cloud of this.clouds) {
+      cloud.position.x = cloud.userData.baseX + Math.sin(t * cloud.userData.speed) * 1.4;
+    }
+
+    for (const car of this.trafficCars) {
+      const raw = car.baseX + car.dir * car.speed * t + car.span / 2;
+      const wrapped = (((raw % car.span) + car.span) % car.span) - car.span / 2;
+      car.group.position.x = wrapped;
+      car.group.position.y = Math.abs(Math.sin(t * 14 + car.baseX)) * 0.025;
+    }
+
+    for (const ped of this.pedestrians) {
+      const raw = ped.baseX + ped.dir * ped.speed * t + ped.span / 2;
+      const wrapped = (((raw % ped.span) + ped.span) % ped.span) - ped.span / 2;
+      ped.group.position.x = wrapped;
+      ped.group.position.y = Math.abs(Math.sin(t * 7.5 + ped.phase)) * 0.1;
+      ped.mesh.rotation.z = Math.sin(t * 7.5 + ped.phase) * 0.065;
+    }
+
+    for (const anim of this.animatedProps) {
+      if (anim.kind === 'reactor') {
+        const pulse = 1.0 + Math.sin(t * 5.0) * 0.12;
+        anim.core.scale.setScalar(pulse);
+        anim.core.rotation.y = t * 1.4;
+        anim.ring1.rotation.x = t * 2.1;
+        anim.ring1.rotation.y = t * 1.3;
+        anim.ring2.rotation.x = -t * 1.6;
+        anim.ring2.rotation.z = t * 1.9;
+      } else if (anim.kind === 'fountain') {
+        anim.mesh.position.y = anim.baseY + Math.sin(t * 6.0) * 0.14;
+        anim.mesh.scale.setScalar(0.92 + Math.sin(t * 8.0) * 0.12);
+      }
+    }
+
+    if (!this.particleSystem) return;
+    const attr = this.particleSystem.geometry.attributes.position;
+    for (let i = 0; i < this.particleSeeds.length; i++) {
+      const s = this.particleSeeds[i];
+      attr.setXYZ(
+        i,
+        s.baseX + Math.sin(t * s.speed + s.phase) * s.amp,
+        s.baseY + Math.cos(t * s.speed * 0.8 + s.phase) * s.amp,
+        s.baseZ + Math.sin(t * s.speed * 0.5 + s.phase * 1.3) * (s.amp * 0.6)
+      );
+    }
+    attr.needsUpdate = true;
+  }
+
+  clear() {
+    for (const group of [this.backgroundLayer, this.midgroundLayer, this.foregroundLayer, this.lightsGroup]) {
+      while (group.children.length > 0) {
+        const child = group.children[0];
+        group.remove(child);
+        this._disposeObject(child);
+      }
+    }
+    this.particleSystem = null;
+    this.particleSeeds = [];
+    this.clouds = [];
+    this.animatedProps = [];
+    this.trafficCars = [];
+    this.pedestrians = [];
+    this.propsMap.clear();
+    this.floorMesh = null;
+  }
+
+  _disposeObject(obj) {
+    obj.traverse?.((node) => {
+      if (node.geometry) node.geometry.dispose();
+      if (node.material && node.material !== this.outlineLineMat && node.material !== this.outlineHullMat) {
+        const mats = Array.isArray(node.material) ? node.material : [node.material];
+        mats.forEach((m) => m.dispose?.());
+      }
+    });
+  }
+}
