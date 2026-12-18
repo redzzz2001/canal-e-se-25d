@@ -13,6 +13,7 @@ import argparse
 import functools
 import http.server
 import json
+import os
 import shutil
 import socketserver
 import subprocess
@@ -21,6 +22,33 @@ import threading
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
+
+
+def find_modern_ffmpeg() -> str | None:
+    """Encontra um executável ffmpeg moderno (com suporte ao filtro adelay), evitando binários antigos de 2013."""
+    candidates: list[str] = []
+    # 1. Procura todos os ffmpeg no PATH
+    path_env = os.environ.get("PATH", "")
+    exe_name = "ffmpeg.exe" if os.name == "nt" else "ffmpeg"
+    for entry in path_env.split(os.pathsep):
+        p = Path(entry.strip().strip('"')) / exe_name
+        if p.is_file():
+            candidates.append(str(p))
+
+    # Prioriza builds modernos (WinGet / Gyan / yt-dlp) antes de Python\Scripts
+    candidates.sort(key=lambda c: (1 if "Python" in c and "Scripts" in c else 0, c))
+    seen: set[str] = set()
+    for cand in candidates:
+        if cand in seen:
+            continue
+        seen.add(cand)
+        try:
+            res = subprocess.run([cand, "-hide_banner", "-filters"], capture_output=True, text=True, timeout=5)
+            if "adelay" in res.stdout:
+                return cand
+        except Exception:
+            continue
+    return shutil.which("ffmpeg")
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -38,6 +66,7 @@ def start_local_server(directory: Path) -> tuple[socketserver.TCPServer, int]:
 
 
 def build_ffmpeg_command(
+    ffmpeg_bin: str,
     width: int,
     height: int,
     fps: int,
@@ -52,7 +81,7 @@ def build_ffmpeg_command(
     audio_tracks: lista de (caminho_arquivo, delay_segundos, volume)
     """
     cmd = [
-        "ffmpeg",
+        ffmpeg_bin,
         "-y",
         "-f",
         "image2pipe",
@@ -142,7 +171,8 @@ def main() -> int:
     parser.add_argument("--output", default=None, help="Caminho customizado do MP4 de saída")
     args = parser.parse_args()
 
-    if shutil.which("ffmpeg") is None:
+    ffmpeg_bin = find_modern_ffmpeg()
+    if ffmpeg_bin is None:
         print("[ERRO] FFmpeg não encontrado no PATH.", file=sys.stderr)
         return 1
 
@@ -176,6 +206,7 @@ def main() -> int:
 
     audio_tracks = collect_audio_tracks(args.project, config)
     ffmpeg_cmd = build_ffmpeg_command(
+        ffmpeg_bin=ffmpeg_bin,
         width=width,
         height=height,
         fps=fps,
