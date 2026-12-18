@@ -185,80 +185,75 @@ def generate_voice_with_words(title_text: str, body_text: str, gender: str, work
     return full_mp3, shifted_body_words, title_dur + 0.15, total_dur
 
 
-def draw_reddit_card(title_text: str, out_png: Path, channel_name: str = "Relatos da Net") -> None:
-    """Desenha o card branco arredondado estilo post do Reddit (idêntico à referência)."""
+def draw_reddit_card(title_text: str, out_png: Path, channel_name: str = "Rei do Reddit") -> None:
+    """Usa o template oficial do Rei do Reddit (card_template_rei_do_reddit.png) e escreve o título centralizado."""
     from PIL import Image, ImageDraw, ImageFont
 
-    card_w = 940
-    pad = 44
-
-    font_name = font_title = font_small = None
-    for cand in [
+    tpl_path = ROOT_DIR / "assets" / "card_template_rei_do_reddit.png"
+    font_candidates = [
         "C:/Windows/Fonts/segoeuib.ttf",
         "C:/Windows/Fonts/arialbd.ttf",
         "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-    ]:
-        if Path(cand).exists():
-            font_name = ImageFont.truetype(cand, 38)
-            font_title = ImageFont.truetype(cand, 46)
-            font_small = ImageFont.truetype(cand, 26)
-            break
-    if font_title is None:
-        font_name = font_title = font_small = ImageFont.load_default()
+    ]
+    font_file = next((c for c in font_candidates if Path(c).exists()), None)
 
-    wrapped = textwrap.wrap(title_text.strip(), width=29)
-    line_h = 58
-    header_h = 118
-    footer_h = 68
-    body_h = len(wrapped) * line_h + 24
-    card_h = pad + header_h + body_h + footer_h + pad
+    if tpl_path.exists():
+        img = Image.open(tpl_path).convert("RGBA")
+        # Redimensiona mantendo proporção para largura ideal no vídeo 1080x1920
+        target_w = 960
+        target_h = int(round(img.height * (target_w / img.width)))
+        img = img.resize((target_w, target_h), Image.Resampling.LANCZOS)
+        draw = ImageDraw.Draw(img)
 
-    img = Image.new("RGBA", (card_w, card_h), (0, 0, 0, 0))
+        # Área branca segura entre o cabeçalho (avatar/nome) e o rodapé (99+ / Share)
+        x_pad = int(target_w * 0.065)
+        max_text_w = target_w - 2 * x_pad
+        y_top = int(target_h * 0.36)
+        y_bottom = int(target_h * 0.79)
+        box_h = y_bottom - y_top
+
+        chosen_font = ImageFont.load_default()
+        chosen_lines = [title_text.strip()]
+        chosen_line_h = 44
+
+        for fsize in (48, 44, 40, 36, 32):
+            font = ImageFont.truetype(font_file, fsize) if font_file else ImageFont.load_default()
+            # Quebra de linha respeitando a largura real em pixels
+            words = title_text.strip().split()
+            lines = []
+            cur = ""
+            for w in words:
+                test = f"{cur} {w}".strip()
+                if draw.textbbox((0, 0), test, font=font)[2] <= max_text_w:
+                    cur = test
+                else:
+                    if cur:
+                        lines.append(cur)
+                    cur = w
+            if cur:
+                lines.append(cur)
+            line_h = int(fsize * 1.24)
+            if len(lines) * line_h <= box_h or fsize == 32:
+                chosen_font = font
+                chosen_lines = lines
+                chosen_line_h = line_h
+                break
+
+        total_h = len(chosen_lines) * chosen_line_h
+        ty = y_top + max(0, (box_h - total_h) // 2)
+        for line in chosen_lines:
+            draw.text((x_pad, ty), line, font=chosen_font, fill=(12, 12, 16, 255))
+            ty += chosen_line_h
+
+        img.save(out_png, "PNG")
+        return
+
+    # Fallback procedural caso o template não exista
+    card_w, card_h = 940, 460
+    img = Image.new("RGBA", (card_w, card_h), (255, 255, 255, 255))
     draw = ImageDraw.Draw(img)
-
-    # Sombra suave + card branco arredondado
-    draw.rounded_rectangle([(8, 12), (card_w - 4, card_h - 4)], radius=34, fill=(0, 0, 0, 95))
-    draw.rounded_rectangle([(0, 0), (card_w - 10, card_h - 12)], radius=34, fill=(255, 255, 255, 255))
-
-    # Avatar circular do canal
-    av_size = 96
-    av_path = ROOT_DIR / "assets" / "avatar_relatos_da_net.png"
-    if av_path.exists():
-        av = Image.open(av_path).convert("RGBA").resize((av_size, av_size), Image.Resampling.LANCZOS)
-        mask = Image.new("L", (av_size, av_size), 0)
-        ImageDraw.Draw(mask).ellipse([(0, 0), (av_size, av_size)], fill=255)
-        img.paste(av, (pad, pad), mask)
-    else:
-        draw.ellipse([(pad, pad), (pad + av_size, pad + av_size)], fill=(124, 58, 237, 255))
-
-    # Nome + selo verificado azul + badges coloridas
-    nx = pad + av_size + 22
-    ny = pad + 6
-    draw.text((nx, ny), channel_name, font=font_name, fill=(15, 23, 42, 255))
-    nb = draw.textbbox((nx, ny), channel_name, font=font_name)
-    bx = nb[2] + 12
-    by = ny + 8
-    draw.ellipse([(bx, by), (bx + 30, by + 30)], fill=(29, 155, 240, 255))
-    draw.text((bx + 7, by - 1), "v", font=font_small, fill=(255, 255, 255, 255))
-
-    # Badges estilo prêmios Reddit
-    badge_colors = [(239, 68, 68), (245, 158, 11), (16, 185, 129), (59, 130, 246), (168, 85, 247)]
-    for i, col in enumerate(badge_colors):
-        cx = nx + i * 38
-        cy = ny + 54
-        draw.ellipse([(cx, cy), (cx + 28, cy + 28)], fill=col + (255,))
-        draw.ellipse([(cx + 7, cy + 7), (cx + 21, cy + 21)], fill=(255, 255, 255, 210))
-
-    # Título em negrito
-    ty = pad + header_h + 10
-    for line in wrapped:
-        draw.text((pad, ty), line, font=font_title, fill=(10, 10, 15, 255))
-        ty += line_h
-
-    # Rodapé estilo Reddit (99+ curtidas, 99+ comentários, Compartilhar)
-    fy = card_h - pad - 44
-    draw.text((pad, fy), "99+   |   99+ comentarios   |   Compartilhar", font=font_small, fill=(100, 116, 139, 255))
-
+    font = ImageFont.truetype(font_file, 44) if font_file else ImageFont.load_default()
+    draw.text((48, 160), "\n".join(textwrap.wrap(title_text, 28)), font=font, fill=(10, 10, 15, 255))
     img.save(out_png, "PNG")
 
 

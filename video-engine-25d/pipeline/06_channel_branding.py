@@ -49,11 +49,11 @@ CHANNEL_BRANDING = {
     },
     "pt-BR-reddit": {
         "description": (
-            "As histórias mais viciantes, dramas familiares, vinganças geniais e casos de karma instantâneo "
+            "As histórias mais viciantes, dramas familiares, vinganças geniais, memes e casos de karma instantâneo "
             "da internet — narrados todo dia às 10h!\n\n"
-            "Inscreva-se no RELATOS DA NET e comente o que você faria no lugar de cada pessoa!"
+            "Inscreva-se no Rei do Reddit e comente o que você faria no lugar de cada pessoa!"
         ),
-        "keywords": '"relatos da net" "historias do reddit" "karma instantaneo" "desabafos" "shorts" "historias"',
+        "keywords": '"rei do reddit" "historias do reddit" "karma instantaneo" "relatos" "shorts" "historias"',
     },
     "en-US": {
         "description": (
