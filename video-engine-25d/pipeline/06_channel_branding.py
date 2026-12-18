@@ -47,6 +47,14 @@ CHANNEL_BRANDING = {
         ),
         "keywords": '"isso aconteceu" "historias reais" "fatos reais" "curiosidades historicas" "animacao 2.5d" "shorts"',
     },
+    "pt-BR-reddit": {
+        "description": (
+            "As histórias mais viciantes, dramas familiares, vinganças geniais e casos de karma instantâneo "
+            "da internet — narrados todo dia às 10h!\n\n"
+            "Inscreva-se no RELATOS DA NET e comente o que você faria no lugar de cada pessoa!"
+        ),
+        "keywords": '"relatos da net" "historias do reddit" "karma instantaneo" "desabafos" "shorts" "historias"',
+    },
     "en-US": {
         "description": (
             "What if your IQ doubled every single day? What if every step paid you $1? "
@@ -90,7 +98,7 @@ def apply_branding(channel: str) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Atualiza descrição e keywords do canal no YouTube")
-    parser.add_argument("--channel", default="pt-BR", choices=["pt-BR", "pt-BR-real", "en-US"])
+    parser.add_argument("--channel", default="pt-BR", choices=["pt-BR", "pt-BR-real", "pt-BR-reddit", "en-US"])
     args = parser.parse_args()
     apply_branding(args.channel)
     return 0

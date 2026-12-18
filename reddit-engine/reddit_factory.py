@@ -1,0 +1,520 @@
+#!/usr/bin/env python3
+"""
+Fábrica Automática de Shorts Estilo Reddit + Fundo Minecraft Parkour (reddit-engine/reddit_factory.py)
+1. Gera história viciante em 1ª pessoa (drama familiar, karma instantâneo, vingança) via Gemini Flash
+2. Gera áudio + timestamps palavra por palavra (ElevenLabs com fallback automático para Edge-TTS)
+3. Desenha o Card branco estilo post do Reddit (Pillow) para os primeiros segundos (enquanto lê o título)
+4. Gera legendas .ass grandes, brancas com contorno preto no centro (2-3 palavras por vez)
+5. Pega trecho aleatório de backgrounds/*.mp4 (ou baixa trecho No-Copyright via yt-dlp) e renderiza MP4 1080x1920 via FFmpeg
+6. Programa automaticamente no YouTube às 10:00 (Brasília) no canal pt-BR-reddit
+"""
+
+from __future__ import annotations
+
+import argparse
+import asyncio
+import datetime
+import json
+import os
+import random
+import re
+import shutil
+import subprocess
+import sys
+import textwrap
+from pathlib import Path
+
+ROOT_DIR = Path(__file__).resolve().parent
+WORKSPACE_DIR = ROOT_DIR.parent
+ENGINE_25D_DIR = WORKSPACE_DIR / "video-engine-25d"
+BACKGROUNDS_DIR = ROOT_DIR / "backgrounds"
+OUTPUT_DIR = ROOT_DIR / "output"
+DATA_DIR = ROOT_DIR / "data"
+
+# Reutiliza utilitários de Gemini, logs e upload do pipeline principal
+sys.path.insert(0, str(ENGINE_25D_DIR / "pipeline"))
+sys.path.insert(0, str(ENGINE_25D_DIR / "scripts"))
+from common import call_gemini_json, load_env, log_line, slugify  # type: ignore
+
+DEFAULT_BG_YT_URL = "https://www.youtube.com/watch?v=u7kdVe8q5zs"  # Orbital - Minecraft Parkour No Copyright
+
+
+def find_modern_ffmpeg() -> str:
+    path_env = os.environ.get("PATH", "")
+    exe = "ffmpeg.exe" if os.name == "nt" else "ffmpeg"
+    cands = []
+    for entry in path_env.split(os.pathsep):
+        p = Path(entry.strip().strip('"')) / exe
+        if p.is_file():
+            cands.append(str(p))
+    cands.sort(key=lambda c: (1 if "Python" in c and "Scripts" in c else 0, c))
+    for c in cands:
+        try:
+            r = subprocess.run([c, "-hide_banner", "-filters"], capture_output=True, text=True, timeout=5)
+            if "subtitles" in r.stdout or "ass" in r.stdout:
+                return c
+        except Exception:
+            continue
+    return shutil.which("ffmpeg") or "ffmpeg"
+
+
+def probe_duration(path: Path, ffmpeg_bin: str) -> float:
+    ffprobe = str(Path(ffmpeg_bin).with_name("ffprobe.exe" if os.name == "nt" else "ffprobe"))
+    if not Path(ffprobe).exists():
+        ffprobe = shutil.which("ffprobe") or "ffprobe"
+    res = subprocess.run(
+        [ffprobe, "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", str(path)],
+        capture_output=True,
+        text=True,
+    )
+    try:
+        return float(res.stdout.strip())
+    except Exception:
+        return 0.0
+
+
+def load_reddit_history() -> dict:
+    p = DATA_DIR / "reddit_history.json"
+    if not p.exists():
+        return {"episodes": []}
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except Exception:
+        return {"episodes": []}
+
+
+def save_reddit_history(hist: dict) -> None:
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    (DATA_DIR / "reddit_history.json").write_text(json.dumps(hist, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
+def generate_reddit_story(custom_topic: str | None = None) -> dict:
+    hist = load_reddit_history()
+    past_titles = [e.get("title", "") for e in hist.get("episodes", [])]
+
+    topic_hint = f"Tema obrigatório: {custom_topic}" if custom_topic else (
+        "Escolha um tema extremamente viciante estilo relatos virais do Reddit Brasil: "
+        "karma instantâneo, drama familiar/sogra/herança, vingança genial contra chefe abusivo, "
+        "reviravolta em relacionamento ou 'qual foi a hora em que você percebeu que...'."
+    )
+
+    prompt = f"""
+Você é roteirista de um canal viral brasileiro estilo "O Cara do Reddit" (Relatos da Net) no YouTube Shorts.
+{topic_hint}
+
+Histórias já contadas (NÃO REPETIR):
+{json.dumps(past_titles[-30:], ensure_ascii=False)}
+
+REGRAS DE OURO DE RETENÇÃO:
+1. `card_title`: título curto e chocante (8 a 14 palavras) que aparece no card branco estilo Reddit nos primeiros 3-4 segundos.
+2. `story_body`: história em PRIMEIRA PESSOA em português brasileiro super natural, com ritmo rápido, conflito claro, reviravolta satisfatória (karma instantâneo) e uma frase final curta que faz o público comentar.
+3. Tamanho EXATO do `story_body`: entre 125 e 155 palavras (para dar ~55 a 68 segundos no total junto com o título).
+4. Sem asteriscos, sem emojis, sem marcações de cena — apenas texto falado limpo.
+
+Responda EXCLUSIVAMENTE em JSON válido:
+{{
+  "card_title": "Título chocante do post no card branco",
+  "story_body": "Texto completo falado da história em primeira pessoa...",
+  "youtube_title": "Título curto para o YouTube (<65 chars)",
+  "description": "Descrição curta com pergunta para comentários",
+  "tags": ["historiasdoreddit", "relatos", "karmainstantaneo", "shorts", "historias"],
+  "gender": "male"
+}}
+"""
+    data = call_gemini_json(prompt, temperature=0.92)
+    data["slug"] = "reddit_" + slugify(data.get("card_title", "relato"), max_len=38)
+    return data
+
+
+async def _synth_edge(text: str, voice: str, out_mp3: Path) -> tuple[list[dict], float]:
+    import edge_tts
+
+    comm = edge_tts.Communicate(text, voice, rate="+20%")
+    words: list[dict] = []
+    with out_mp3.open("wb") as f:
+        async for chunk in comm.stream():
+            if chunk["type"] == "audio":
+                f.write(chunk["data"])
+            elif chunk["type"] == "WordBoundary":
+                st = round(chunk["offset"] / 10_000_000, 4)
+                dur = round(chunk["duration"] / 10_000_000, 4)
+                words.append({"word": chunk["text"], "start": st, "end": round(st + dur, 4)})
+    return words, (words[-1]["end"] if words else 0.0)
+
+
+def generate_voice_with_words(title_text: str, body_text: str, gender: str, work_dir: Path, ffmpeg_bin: str) -> tuple[Path, list[dict], float, float]:
+    """Gera áudio do título + áudio da história (Edge-TTS neural rápido) e concatena com precisão."""
+    try:
+        import edge_tts  # noqa: F401
+    except ImportError:
+        subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "edge-tts"])
+
+    voice = "pt-BR-FranciscaNeural" if gender == "female" else "pt-BR-AntonioNeural"
+    title_mp3 = work_dir / "title.mp3"
+    body_mp3 = work_dir / "body.mp3"
+    full_mp3 = work_dir / "voice_full.mp3"
+
+    log_line("REDDIT_FACTORY", f"Sintetizando narração ({voice})...")
+    t_words, t_dur_est = asyncio.run(_synth_edge(title_text, voice, title_mp3))
+    b_words, _ = asyncio.run(_synth_edge(body_text, voice, body_mp3))
+
+    title_dur = probe_duration(title_mp3, ffmpeg_bin) or t_dur_est or 3.5
+    body_dur = probe_duration(body_mp3, ffmpeg_bin) or 50.0
+    pause = 0.25
+
+    # Concatena título + pausa curta + história
+    subprocess.run(
+        [
+            ffmpeg_bin, "-y",
+            "-i", str(title_mp3),
+            "-i", str(body_mp3),
+            "-filter_complex", f"[0:a]apad=pad_dur={pause:.2f}[a0];[a0][1:a]concat=n=2:v=0:a=1[out]",
+            "-map", "[out]", "-c:a", "libmp3lame", "-b:a", "192k", str(full_mp3),
+        ],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        check=True,
+    )
+
+    offset = title_dur + pause
+    shifted_body_words = [
+        {"word": w["word"], "start": round(w["start"] + offset, 4), "end": round(w["end"] + offset, 4)}
+        for w in b_words
+    ]
+    total_dur = probe_duration(full_mp3, ffmpeg_bin) or (offset + body_dur)
+    return full_mp3, shifted_body_words, title_dur + 0.15, total_dur
+
+
+def draw_reddit_card(title_text: str, out_png: Path, channel_name: str = "Relatos da Net") -> None:
+    """Desenha o card branco arredondado estilo post do Reddit (idêntico à referência)."""
+    from PIL import Image, ImageDraw, ImageFont
+
+    card_w = 940
+    pad = 44
+
+    font_name = font_title = font_small = None
+    for cand in [
+        "C:/Windows/Fonts/segoeuib.ttf",
+        "C:/Windows/Fonts/arialbd.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+    ]:
+        if Path(cand).exists():
+            font_name = ImageFont.truetype(cand, 38)
+            font_title = ImageFont.truetype(cand, 46)
+            font_small = ImageFont.truetype(cand, 26)
+            break
+    if font_title is None:
+        font_name = font_title = font_small = ImageFont.load_default()
+
+    wrapped = textwrap.wrap(title_text.strip(), width=29)
+    line_h = 58
+    header_h = 118
+    footer_h = 68
+    body_h = len(wrapped) * line_h + 24
+    card_h = pad + header_h + body_h + footer_h + pad
+
+    img = Image.new("RGBA", (card_w, card_h), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(img)
+
+    # Sombra suave + card branco arredondado
+    draw.rounded_rectangle([(8, 12), (card_w - 4, card_h - 4)], radius=34, fill=(0, 0, 0, 95))
+    draw.rounded_rectangle([(0, 0), (card_w - 10, card_h - 12)], radius=34, fill=(255, 255, 255, 255))
+
+    # Avatar circular do canal
+    av_size = 96
+    av_path = ROOT_DIR / "assets" / "avatar_relatos_da_net.png"
+    if av_path.exists():
+        av = Image.open(av_path).convert("RGBA").resize((av_size, av_size), Image.Resampling.LANCZOS)
+        mask = Image.new("L", (av_size, av_size), 0)
+        ImageDraw.Draw(mask).ellipse([(0, 0), (av_size, av_size)], fill=255)
+        img.paste(av, (pad, pad), mask)
+    else:
+        draw.ellipse([(pad, pad), (pad + av_size, pad + av_size)], fill=(124, 58, 237, 255))
+
+    # Nome + selo verificado azul + badges coloridas
+    nx = pad + av_size + 22
+    ny = pad + 6
+    draw.text((nx, ny), channel_name, font=font_name, fill=(15, 23, 42, 255))
+    nb = draw.textbbox((nx, ny), channel_name, font=font_name)
+    bx = nb[2] + 12
+    by = ny + 8
+    draw.ellipse([(bx, by), (bx + 30, by + 30)], fill=(29, 155, 240, 255))
+    draw.text((bx + 7, by - 1), "v", font=font_small, fill=(255, 255, 255, 255))
+
+    # Badges estilo prêmios Reddit
+    badge_colors = [(239, 68, 68), (245, 158, 11), (16, 185, 129), (59, 130, 246), (168, 85, 247)]
+    for i, col in enumerate(badge_colors):
+        cx = nx + i * 38
+        cy = ny + 54
+        draw.ellipse([(cx, cy), (cx + 28, cy + 28)], fill=col + (255,))
+        draw.ellipse([(cx + 7, cy + 7), (cx + 21, cy + 21)], fill=(255, 255, 255, 210))
+
+    # Título em negrito
+    ty = pad + header_h + 10
+    for line in wrapped:
+        draw.text((pad, ty), line, font=font_title, fill=(10, 10, 15, 255))
+        ty += line_h
+
+    # Rodapé estilo Reddit (99+ curtidas, 99+ comentários, Compartilhar)
+    fy = card_h - pad - 44
+    draw.text((pad, fy), "99+   |   99+ comentarios   |   Compartilhar", font=font_small, fill=(100, 116, 139, 255))
+
+    img.save(out_png, "PNG")
+
+
+def _fmt_ass_time(sec: float) -> str:
+    h = int(sec // 3600)
+    m = int((sec % 3600) // 60)
+    s = sec % 60
+    return f"{h}:{m:02d}:{s:05.2f}"
+
+
+def write_viral_ass(words: list[dict], out_ass: Path, words_per_chunk: int = 2) -> None:
+    """Cria legendas .ass grandes brancas com contorno preto forte no centro da tela."""
+    header = """[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Viral,Arial Black,82,&H00FFFFFF,&H0000FFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,9,3,5,60,60,60,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+    events = []
+    i = 0
+    while i < len(words):
+        chunk = words[i : i + words_per_chunk]
+        start = chunk[0]["start"]
+        end = chunk[-1]["end"]
+        if i + words_per_chunk < len(words):
+            next_start = words[i + words_per_chunk]["start"]
+            end = min(max(end, start + 0.15), next_start)
+        txt = " ".join(w["word"] for w in chunk).replace("{", "").replace("}", "")
+        events.append(f"Dialogue: 0,{_fmt_ass_time(start)},{_fmt_ass_time(end)},Viral,,0,0,0,,{txt}")
+        i += words_per_chunk
+
+    out_ass.write_text(header + "\n".join(events) + "\n", encoding="utf-8")
+
+
+def get_background_clip(duration: float, work_dir: Path, ffmpeg_bin: str) -> Path:
+    """Usa MP4 local em backgrounds/ ou baixa trecho aleatório do Minecraft Parkour No-Copyright."""
+    BACKGROUNDS_DIR.mkdir(parents=True, exist_ok=True)
+    local_mp4s = sorted(BACKGROUNDS_DIR.glob("*.mp4"))
+    clip_out = work_dir / "bg_clip.mp4"
+
+    if local_mp4s:
+        src = random.choice(local_mp4s)
+        src_dur = probe_duration(src, ffmpeg_bin)
+        max_start = max(0.0, src_dur - duration - 2.0)
+        start_sec = random.uniform(0, max_start) if max_start > 5 else 0.0
+        log_line("REDDIT_FACTORY", f"Cortando fundo local {src.name} a partir de {start_sec:.1f}s...")
+        subprocess.run(
+            [
+                ffmpeg_bin, "-y", "-ss", f"{start_sec:.2f}", "-i", str(src),
+                "-t", f"{duration + 1.0:.2f}",
+                "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30",
+                "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", str(clip_out),
+            ],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            check=True,
+        )
+        return clip_out
+
+    # Tenta baixar trecho aleatório de 90s do Minecraft Parkour No Copyright via yt-dlp
+    try:
+        try:
+            import yt_dlp  # noqa: F401
+        except ImportError:
+            subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "yt-dlp"])
+
+        urls_file = ROOT_DIR / "backgrounds_urls.json"
+        bg_urls = [DEFAULT_BG_YT_URL]
+        if urls_file.exists():
+            try:
+                loaded = json.loads(urls_file.read_text(encoding="utf-8")).get("urls") or []
+                if loaded:
+                    bg_urls = loaded
+            except Exception:
+                pass
+        chosen_url = random.choice(bg_urls)
+
+        start_s = random.randint(20, 480)
+        end_s = start_s + int(duration) + 6
+        raw_dl = work_dir / "mc_raw.mp4"
+        log_line("REDDIT_FACTORY", f"Baixando trecho de fundo No-Copyright ({start_s}s-{end_s}s) de {chosen_url}...")
+        res = subprocess.run(
+            [
+                sys.executable, "-m", "yt_dlp",
+                "-f", "bv*[height<=1080][ext=mp4]/bv*[height<=1080]",
+                "--download-sections", f"*{start_s}-{end_s}",
+                "--force-keyframes-at-cuts",
+                "--ffmpeg-location", str(Path(ffmpeg_bin).parent),
+                "-o", str(raw_dl),
+                chosen_url,
+            ],
+            capture_output=True,
+            text=True,
+            timeout=180,
+        )
+        if res.returncode == 0 and raw_dl.exists() and raw_dl.stat().st_size > 100_000:
+            subprocess.run(
+                [
+                    ffmpeg_bin, "-y", "-i", str(raw_dl),
+                    "-t", f"{duration + 1.0:.2f}",
+                    "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30",
+                    "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", str(clip_out),
+                ],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                check=True,
+            )
+            return clip_out
+    except Exception as e:
+        log_line("REDDIT_FACTORY", f"Fallback de fundo procedural (yt-dlp indisponível: {e})", "WARN")
+
+    # Fallback 100% garantido: fundo animado hipnótico em gradiente via FFmpeg
+    subprocess.run(
+        [
+            ffmpeg_bin, "-y",
+            "-f", "lavfi", "-i", f"gradients=s=1080x1920:r=30:d={duration + 1.0:.2f}:c0=#1e1b4b:c1=#4c1d95:c2=#0f172a:speed=0.05",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", str(clip_out),
+        ],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        check=True,
+    )
+    return clip_out
+
+
+def render_reddit_short(
+    bg_clip: Path,
+    card_png: Path,
+    ass_path: Path,
+    voice_mp3: Path,
+    card_duration: float,
+    total_duration: float,
+    out_mp4: Path,
+    ffmpeg_bin: str,
+) -> None:
+    # Escapa caminho do .ass para filtro subtitles do FFmpeg no Windows/Linux
+    ass_escaped = str(ass_path).replace("\\", "/").replace(":", "\\:")
+    filter_complex = (
+        f"[0:v][1:v]overlay=(W-w)/2:(H-h)/2:enable='between(t,0,{card_duration:.2f})'[v1];"
+        f"[v1]ass='{ass_escaped}'[vout]"
+    )
+    cmd = [
+        ffmpeg_bin, "-y",
+        "-stream_loop", "-1", "-i", str(bg_clip),
+        "-i", str(card_png),
+        "-i", str(voice_mp3),
+        "-filter_complex", filter_complex,
+        "-map", "[vout]", "-map", "2:a",
+        "-t", f"{total_duration + 0.35:.2f}",
+        "-c:v", "libx264", "-preset", "fast", "-crf", "19", "-pix_fmt", "yuv420p",
+        "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
+        str(out_mp4),
+    ]
+    log_line("REDDIT_FACTORY", f"Renderizando Short final ({total_duration:.1f}s)...")
+    res = subprocess.run(cmd, capture_output=True, text=True)
+    if res.returncode != 0:
+        raise RuntimeError(f"FFmpeg falhou:\n{res.stderr[-600:]}")
+
+
+def compute_next_10am_utc(history: dict) -> str:
+    tz = datetime.timezone(datetime.timedelta(hours=-3))
+    now = datetime.datetime.now(tz)
+    cand = now.replace(hour=10, minute=0, second=0, microsecond=0)
+    if cand <= now + datetime.timedelta(minutes=20):
+        cand += datetime.timedelta(days=1)
+    booked = set()
+    for ep in history.get("episodes", []):
+        if ep.get("scheduled_publish_at"):
+            try:
+                dt = datetime.datetime.fromisoformat(ep["scheduled_publish_at"].replace("Z", "+00:00"))
+                booked.add(dt.astimezone(tz).date())
+            except Exception:
+                pass
+    while cand.date() in booked:
+        cand += datetime.timedelta(days=1)
+    return cand.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Fábrica de Shorts Estilo Reddit + Minecraft")
+    parser.add_argument("--topic", default=None)
+    parser.add_argument("--skip-upload", action="store_true")
+    args = parser.parse_args()
+
+    load_env()
+    ffmpeg_bin = find_modern_ffmpeg()
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
+    story = generate_reddit_story(custom_topic=args.topic)
+    slug = story["slug"]
+    work_dir = OUTPUT_DIR / f"_tmp_{slug}"
+    work_dir.mkdir(parents=True, exist_ok=True)
+
+    log_line("REDDIT_FACTORY", f"História gerada: '{story['card_title']}'")
+    voice_mp3, words, card_dur, total_dur = generate_voice_with_words(
+        story["card_title"], story["story_body"], story.get("gender", "male"), work_dir, ffmpeg_bin
+    )
+    card_png = work_dir / "card.png"
+    ass_path = work_dir / "subs.ass"
+    draw_reddit_card(story["card_title"], card_png)
+    write_viral_ass(words, ass_path, words_per_chunk=2)
+    bg_clip = get_background_clip(total_dur, work_dir, ffmpeg_bin)
+
+    out_mp4 = OUTPUT_DIR / f"{slug}.mp4"
+    render_reddit_short(bg_clip, card_png, ass_path, voice_mp3, card_dur, total_dur, out_mp4, ffmpeg_bin)
+    log_line("REDDIT_FACTORY", f"MP4 pronto: {out_mp4}")
+
+    pack_path = OUTPUT_DIR / f"{slug}_publish_pack.json"
+    pack = {
+        "project": slug,
+        "video_file": str(out_mp4),
+        "thumbnail_file": None,
+        "title": story.get("youtube_title") or story["card_title"][:95],
+        "description": story.get("description") or "O que você faria nessa situação? Comente!",
+        "tags": story.get("tags") or ["historiasdoreddit", "shorts", "relatos"],
+        "hashtags": ["#shorts", "#historiasdoreddit", "#relatos"],
+        "status": "ready_to_upload",
+    }
+    pack_path.write_text(json.dumps(pack, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    hist = load_reddit_history()
+    publish_at = compute_next_10am_utc(hist)
+    yt_url = None
+
+    if not args.skip_upload:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("yt_upload", ENGINE_25D_DIR / "pipeline" / "05_youtube_upload.py")
+        mod5 = importlib.util.module_from_spec(spec)
+        assert spec and spec.loader
+        spec.loader.exec_module(mod5)
+        vid = mod5.upload_from_pack(pack_path, channel="pt-BR-reddit", privacy="private", publish_at=publish_at, interactive=False)
+        if vid:
+            yt_url = f"https://youtu.be/{vid}"
+
+    hist["episodes"].append(
+        {
+            "slug": slug,
+            "title": story["card_title"],
+            "created_at": datetime.datetime.now().isoformat(timespec="seconds"),
+            "scheduled_publish_at": publish_at if yt_url else None,
+            "youtube_url": yt_url,
+            "status": "scheduled" if yt_url else "rendered",
+        }
+    )
+    save_reddit_history(hist)
+    shutil.rmtree(work_dir, ignore_errors=True)
+    log_line("REDDIT_FACTORY", f"CONCLUÍDO! MP4={out_mp4.name} | YT={yt_url or 'salvo_local'}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

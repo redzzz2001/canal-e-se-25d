@@ -178,7 +178,7 @@ def upload_from_pack(
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Agente de Upload Multi-Canal YouTube")
-    parser.add_argument("--channel", required=True, choices=["pt-BR", "pt-BR-real", "en-US"])
+    parser.add_argument("--channel", required=True, choices=["pt-BR", "pt-BR-real", "pt-BR-reddit", "en-US"])
     parser.add_argument("--project", default=None, help="Slug do projeto")
     parser.add_argument("--privacy", default="public", choices=["private", "unlisted", "public"])
     parser.add_argument("--publish-at", default=None)

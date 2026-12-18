@@ -1,0 +1,58 @@
+name: Mega Brain - Fabrica Diaria RELATOS DA NET (Reddit + Minecraft)
+
+on:
+  schedule:
+    # Roda todo dia as 08:45 (Horario de Brasilia, UTC-3 = 11:45 UTC)
+    # e programa o Short automaticamente para as 10:00 no YouTube
+    - cron: "45 11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  produce-reddit-short:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout do repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar FFmpeg, fontes e dependencias
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install -q pillow edge-tts yt-dlp google-api-python-client google-auth-oauthlib
+
+      - name: Restaurar credenciais via GitHub Secrets
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YT_CLIENT_SECRET_JSON: ${{ secrets.YT_CLIENT_SECRET_JSON }}
+          YT_TOKEN_PT_BR_REDDIT_JSON: ${{ secrets.YT_TOKEN_PT_BR_REDDIT_JSON }}
+        run: |
+          mkdir -p video-engine-25d/tokens
+          printf 'GEMINI_API_KEY=%s\n' "$GEMINI_API_KEY" > video-engine-25d/.env
+          if [ -n "$YT_CLIENT_SECRET_JSON" ]; then
+            printf '%s' "$YT_CLIENT_SECRET_JSON" > video-engine-25d/client_secret.json
+          fi
+          if [ -n "$YT_TOKEN_PT_BR_REDDIT_JSON" ]; then
+            printf '%s' "$YT_TOKEN_PT_BR_REDDIT_JSON" > video-engine-25d/tokens/token_pt-BR-reddit.json
+          fi
+
+      - name: Gerar, renderizar (Minecraft Parkour + Card + Legendas) e programar as 10:00
+        run: |
+          python reddit-engine/reddit_factory.py
+
+      - name: Salvar historico de relatos para nunca repetir historia
+        run: |
+          git config user.name "MegaBrain Reddit Bot"
+          git config user.email "redditbot@megabrain.local"
+          git add reddit-engine/data/reddit_history.json
+          git diff --cached --quiet || git commit -m "chore: registra relato diario agendado"
+          git push
