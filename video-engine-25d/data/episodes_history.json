@@ -8,6 +8,17 @@
       "created_at": "2026-12-18T16:33:12",
       "video_file": "C:\\Users\\nicolas\\Documents\\Ficar rico\\video-engine-25d\\output\\e_se_o_seu_reflexo_no_espelho_comecasse.mp4",
       "status": "script_only"
+    },
+    {
+      "slug": "pt_br_e_se_cada_passo_que_voce_desse_te_desse",
+      "title": "E se cada PASSO valesse 1 MILHÃO de reais?",
+      "lang": "pt-BR",
+      "aspect": "9:16",
+      "created_at": "2026-12-18T17:00:27",
+      "video_file": "C:\\Users\\nicolas\\Documents\\Ficar rico\\video-engine-25d\\output\\pt_br_e_se_cada_passo_que_voce_desse_te_desse.mp4",
+      "status": "scheduled",
+      "scheduled_publish_at": "2026-12-19T13:00:00Z",
+      "youtube_url": "https://youtu.be/4h1qhRYpTh4"
     }
   ]
 }
