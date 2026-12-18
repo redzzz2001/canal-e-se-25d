@@ -453,10 +453,10 @@ def render_reddit_short(
         raise RuntimeError(f"FFmpeg falhou:\n{res.stderr[-600:]}")
 
 
-def compute_next_10am_utc(history: dict) -> str:
+def compute_next_publish_utc(history: dict, hour: int = 20, minute: int = 30) -> str:
     tz = datetime.timezone(datetime.timedelta(hours=-3))
     now = datetime.datetime.now(tz)
-    cand = now.replace(hour=10, minute=0, second=0, microsecond=0)
+    cand = now.replace(hour=hour, minute=minute, second=0, microsecond=0)
     if cand <= now + datetime.timedelta(minutes=20):
         cand += datetime.timedelta(days=1)
     booked = set()
@@ -515,7 +515,7 @@ def main() -> int:
     pack_path.write_text(json.dumps(pack, indent=2, ensure_ascii=False), encoding="utf-8")
 
     hist = load_reddit_history()
-    publish_at = compute_next_10am_utc(hist)
+    publish_at = compute_next_publish_utc(hist, hour=20, minute=30)
     yt_url = None
 
     if not args.skip_upload:
