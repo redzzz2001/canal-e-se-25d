@@ -22,7 +22,7 @@ permissions:
 jobs:
   produce-single:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 75
     concurrency:
       group: yt-25d-single-${{ github.event.inputs.channel }}
       cancel-in-progress: false

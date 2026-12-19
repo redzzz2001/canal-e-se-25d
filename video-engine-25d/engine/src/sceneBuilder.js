@@ -113,26 +113,32 @@ export class SceneBuilder {
 
     if (env.cutaway3d) {
       await this._buildCutaway3DScene(env.cutaway3d);
-    } else if (env.customScene && Array.isArray(env.customScene.objects) && env.customScene.objects.length > 0) {
-      await this._buildCustomScene(env.customScene);
+    } else if (theme === 'underground') {
+      await this._buildUndergroundScene();
+      if (env.customScene?.objects?.length) await this._buildCustomScene(env.customScene, true);
+    } else if (theme === 'elevator') {
+      await this._buildElevatorScene();
+      if (env.customScene?.objects?.length) await this._buildCustomScene(env.customScene, true);
+    } else if (theme === 'ocean') {
+      await this._buildOceanScene();
+      if (env.customScene?.objects?.length) await this._buildCustomScene(env.customScene, true);
+    } else if (theme === 'forest') {
+      await this._buildForestScene();
+      if (env.customScene?.objects?.length) await this._buildCustomScene(env.customScene, true);
+    } else if (theme === 'office') {
+      await this._buildOfficeScene();
+      if (env.customScene?.objects?.length) await this._buildCustomScene(env.customScene, true);
+    } else if (theme === 'hospital') {
+      await this._buildHospitalScene();
+      if (env.customScene?.objects?.length) await this._buildCustomScene(env.customScene, true);
+    } else if (env.customScene && Array.isArray(env.customScene.objects) && env.customScene.objects.length >= 4) {
+      await this._buildCustomScene(env.customScene, false);
     } else if (theme === 'park') {
       await this._buildParkScene(env, assets);
     } else if (theme === 'downtown') {
       await this._buildDowntownScene(env, assets);
     } else if (theme === 'bedroom_lab') {
       await this._buildBedroomLabScene(env, assets);
-    } else if (theme === 'underground') {
-      await this._buildUndergroundScene();
-    } else if (theme === 'elevator') {
-      await this._buildElevatorScene();
-    } else if (theme === 'ocean') {
-      await this._buildOceanScene();
-    } else if (theme === 'forest') {
-      await this._buildForestScene();
-    } else if (theme === 'office') {
-      await this._buildOfficeScene();
-    } else if (theme === 'hospital') {
-      await this._buildHospitalScene();
     } else if (theme === 'day_street' || theme === 'night' || theme === 'night_street') {
       await this._buildCartoonStreet(env, assets, theme === 'night' || theme === 'night_street');
     } else {
@@ -1150,19 +1156,21 @@ export class SceneBuilder {
     return tex;
   }
 
-  async _buildCustomScene(cs) {
-    // Floor
-    const floorColor = cs.floorColor || '#475569';
-    const floor = this._createOutlinedMesh(new THREE.BoxGeometry(36, 0.5, 36), floorColor);
-    floor.position.set(0, -0.25, 0);
-    this.backgroundLayer.add(floor);
+  async _buildCustomScene(cs, overlayOnly = false) {
+    if (!overlayOnly) {
+      // Floor
+      const floorColor = cs.floorColor || '#475569';
+      const floor = this._createOutlinedMesh(new THREE.BoxGeometry(36, 0.5, 36), floorColor);
+      floor.position.set(0, -0.25, 0);
+      this.backgroundLayer.add(floor);
 
-    // Optional back wall (for indoor / underground / bunker / cabin scenes)
-    if (cs.hasBackWall) {
-      const wallColor = cs.wallColor || '#334155';
-      const backWall = this._createOutlinedMesh(new THREE.BoxGeometry(20, 11, 0.6), wallColor);
-      backWall.position.set(0, 5.2, -5.2);
-      this.backgroundLayer.add(backWall);
+      // Optional back wall (for indoor / underground / bunker / cabin scenes)
+      if (cs.hasBackWall) {
+        const wallColor = cs.wallColor || '#334155';
+        const backWall = this._createOutlinedMesh(new THREE.BoxGeometry(20, 11, 0.6), wallColor);
+        backWall.position.set(0, 5.2, -5.2);
+        this.backgroundLayer.add(backWall);
+      }
     }
 
     // Procedural cartoon 2.5D objects constructed directly by the AI Director Agent
