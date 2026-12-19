@@ -116,34 +116,40 @@ def generate_reddit_story(custom_topic: str | None = None, mode: str = "reddit")
         default_tags = '["terrordamadrugada", "relatosdeterror", "historiasdeterror", "creepypasta", "shorts"]'
     else:
         topic_hint = f"Tema obrigatório: {custom_topic}" if custom_topic else (
-            "Escolha um tema extremamente viciante estilo relatos virais do Reddit Brasil: "
-            "karma instantâneo, drama familiar/sogra/herança, vingança genial contra chefe abusivo, "
-            "reviravolta em relacionamento ou 'qual foi a hora em que você percebeu que...'."
+            "Crie uma história estilo r/AITA (Eu sou o babaca?) ou r/ProRevenge / r/MaliciousCompliance "
+            "que pareça um desabafo REAL de brasileiro no Reddit — sobre herança/casa de família, "
+            "cunhada/sogra folgada em casamento ou almoço de domingo, colega que roubou crédito no trabalho, "
+            "vizinho folgado, traição descoberta com prova na frente de todos, ou chefe que tentou dar calote."
         )
-        channel_desc = 'um canal viral brasileiro estilo "O Cara do Reddit" (Rei do Reddit) no YouTube Shorts'
-        word_target = "entre 330 e 390 palavras (para dar entre 1m30s e 1m55s na velocidade 1.5x — ESTRITAMENTE abaixo de 2 minutos!)"
-        default_tags = '["historiasdoreddit", "relatos", "karmainstantaneo", "shorts", "historias"]'
+        channel_desc = 'o maior canal brasileiro de relatos do Reddit ("Rei do Reddit", estilo @CaraDoReddit)'
+        word_target = "entre 320 e 380 palavras (para dar ~1m30s a 1m50s em 1.5x — ESTRITAMENTE abaixo de 2 minutos!)"
+        default_tags = '["historiasdoreddit", "relatos", "eusouobabaca", "karmainstantaneo", "shorts"]'
 
     prompt = f"""
-Você é roteirista de {channel_desc}.
+Você é o melhor roteirista de {channel_desc}.
 {topic_hint}
 {gender_instr}
 
 Histórias já contadas (NÃO REPETIR):
 {json.dumps(past_titles[-30:], ensure_ascii=False)}
 
-REGRAS DE OURO DE RETENÇÃO:
-1. `card_title`: título curto e chocante (8 a 14 palavras) que aparece no card de abertura nos primeiros 3-4 segundos.
-2. `story_body`: história em PRIMEIRA PESSOA em português brasileiro super natural, com ritmo envolvente, tensão crescente, reviravolta marcante e frase final curta que faz o público comentar.
-3. Tamanho EXATO do `story_body`: {word_target}.
-4. Sem asteriscos, sem emojis, sem marcações de cena — apenas texto falado limpo.
+REGRAS RIGOROSAS DE QUALIDADE (SEGUIR À RISCA):
+1. PROIBIDO CLICHÊS DE IA: NUNCA use frases robóticas como "mal sabia ela", "ela esqueceu de um detalhe", "um detalhe crucial", "foi então que", "para a surpresa de todos" ou "lição aprendida". Escreva como uma pessoa REAL contando uma fofoca/desabafo no WhatsApp ou Reddit Brasil!
+2. GANCHO BRUTAL NO `card_title` (8 a 14 palavras): já entregue o conflito mais sujo/absurdo (ex: "Eu estraguei o casamento da minha irmã de propósito e todo mundo me odeia, mas eu faria de novo" ou "Meu pai riu da minha cara no almoço de família até eu mostrar o extrato do banco").
+3. ESTRUTURA EM 4 ATOS SEM GORDURA:
+   - Ato 1 (2 frases): contexto seco com detalhes concretos (idade, valor em reais, parentesco, lugar específico).
+   - Ato 2 (escalada): mostre a injustiça/humilhação acontecendo com **DIÁLOGOS DIRETOS CURTOS** (ex: "Ela virou na frente dos meus tios e soltou: 'Quem não tem dinheiro nem devia sentar nessa mesa.'").
+   - Ato 3 (virada/clímax): o momento exato em que o jogo vira na frente de todo mundo (print no grupo da família, contrato, gravação, recibo, advogado, ou resposta seca que cala a sala inteira).
+   - Ato 4 (desfecho + pergunta divisiva): o resultado real depois (grupo pegando fogo, pessoa chorando/bloqueada) terminando com uma pergunta que divide opiniões (ex: "Agora minha família diz que eu passei dos limites. Eu fui babaca ou fiz o certo?").
+4. Tamanho EXATO do `story_body`: {word_target}.
+5. Texto 100% falado limpo: sem asteriscos, sem emojis, sem marcações de ato/cena.
 
 Responda EXCLUSIVAMENTE em JSON válido:
 {{
-  "card_title": "Título chocante do relato",
+  "card_title": "Título chocante estilo post real do Reddit",
   "story_body": "Texto completo falado da história em primeira pessoa...",
   "youtube_title": "Título curto para o YouTube (<65 chars)",
-  "description": "Descrição curta com pergunta para comentários",
+  "description": "Descrição curta com pergunta divisiva para comentários",
   "tags": {default_tags},
   "gender": "{target_gender}"
 }}
@@ -425,18 +431,10 @@ def get_background_clip(duration: float, work_dir: Path, ffmpeg_bin: str) -> Pat
     except Exception as e:
         log_line("REDDIT_FACTORY", f"Fallback de fundo procedural (yt-dlp indisponível: {e})", "WARN")
 
-    # Fallback 100% garantido: fundo animado hipnótico em gradiente via FFmpeg
-    subprocess.run(
-        [
-            ffmpeg_bin, "-y",
-            "-f", "lavfi", "-i", f"gradients=s=1080x1920:r=30:d={duration + 1.0:.2f}:c0=#1e1b4b:c1=#4c1d95:c2=#0f172a:speed=0.05",
-            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", str(clip_out),
-        ],
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-        check=True,
+    raise RuntimeError(
+        "Nenhum vídeo de fundo real encontrado em reddit-engine/backgrounds/ e yt-dlp falhou. "
+        "Abortando para NUNCA subir vídeo com fundo roxo/vazio!"
     )
-    return clip_out
 
 
 def draw_terror_card(title_text: str, out_png: Path) -> None:
