@@ -1,7 +1,7 @@
 {
   "channels": {
     "pt-BR-corpo": {
-      "enabled": false,
+      "enabled": true,
       "channel_name": "CORPO EXPLICADO",
       "style": "body_science",
       "lang": "pt-BR",
