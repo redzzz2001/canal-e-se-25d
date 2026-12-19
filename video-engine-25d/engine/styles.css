@@ -268,52 +268,52 @@ select:focus {
   color: #cfd5e3;
 }
 
+@font-face {
+  font-family: 'Lilita One';
+  src: url('./fonts/LilitaOne-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
 #hud-subtitle-wrap {
   display: flex;
   justify-content: center;
   width: 100%;
+  padding-bottom: 14%;
 }
 
 #hud-subtitle {
-  max-width: 82%;
-  background: rgba(14, 15, 20, 0.84);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 6px;
-  padding: 10px 20px;
+  max-width: 90%;
+  background: transparent;
+  border: none;
+  padding: 6px 12px;
   text-align: center;
-  line-height: 1.4;
-  font-size: clamp(13px, 1.6vw, 28px);
-  font-weight: 600;
-  color: #d6dbe6;
-  backdrop-filter: blur(6px);
+  line-height: 1.12;
+  font-family: 'Lilita One', 'Arial Black', Impact, sans-serif;
+  font-size: clamp(42px, 7.2vw, 86px);
+  font-weight: 400;
+  color: #ffffff;
+  letter-spacing: 0.01em;
+  -webkit-text-stroke: 12px #000000;
+  paint-order: stroke fill;
+  text-shadow: 0 7px 0 #000000, 0 10px 18px rgba(0, 0, 0, 0.55);
 }
 
 #hud-subtitle .speaker-tag {
-  display: inline-block;
-  margin-right: 10px;
-  padding: 2px 8px;
-  border-radius: 3px;
-  background: var(--accent);
-  color: #ffffff;
-  font-size: 0.62em;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  vertical-align: middle;
-  text-transform: uppercase;
+  display: none;
 }
 
 #hud-subtitle .word {
   display: inline-block;
-  margin: 0 3px;
-  transition: color 0.06s;
+  margin: 0 6px;
 }
 
 #hud-subtitle .word.active {
-  color: #ffffff;
-  background: rgba(0, 123, 255, 0.35);
-  border-bottom: 2px solid var(--accent);
-  padding: 0 3px;
-  border-radius: 3px;
+  color: #ffd426;
+  background: transparent;
+  border-bottom: none;
+  padding: 0;
+  transform: scale(1.06);
 }
 
 #hud-subtitle .word.spoken {

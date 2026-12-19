@@ -419,8 +419,13 @@ class VideoEngine25D {
       this.hudSubtitle.innerHTML = '';
     } else {
       const sub = state.subtitle;
-      const wordsHtml = sub.words
-        .map((w, idx) => {
+      const chunkSize = 3;
+      const activeIdx = Math.max(0, sub.activeWordIndex);
+      const chunkStart = Math.floor(activeIdx / chunkSize) * chunkSize;
+      const visibleWords = sub.words.slice(chunkStart, chunkStart + chunkSize);
+      const wordsHtml = visibleWords
+        .map((w, localIdx) => {
+          const idx = chunkStart + localIdx;
           const cls =
             idx === sub.activeWordIndex
               ? 'word active'
@@ -430,10 +435,7 @@ class VideoEngine25D {
           return `<span class="${cls}">${this._escapeHtml(w.word)}</span>`;
         })
         .join(' ');
-      const speakerBadge = sub.speakerName
-        ? `<span class="speaker-tag">${this._escapeHtml(sub.speakerName)}</span>`
-        : '';
-      this.hudSubtitle.innerHTML = `${speakerBadge}${wordsHtml}`;
+      this.hudSubtitle.innerHTML = wordsHtml;
       this.hudSubtitle.classList.remove('hidden');
     }
 
