@@ -1,26 +1,27 @@
 {
-  "concept": "E se cada passo que você desse te desse 1 milhão?",
-  "hook": "Você seria a pessoa mais rica do mundo, mas existe uma regra: você nunca mais pode parar de andar.",
+  "concept": "Como escapar de ser enterrado vivo",
+  "hook": "Você acorda e tudo está escuro. O ar está acabando. Você está a dois metros debaixo da terra.",
   "escalation_arc": [
-    "Dia 1: Você compra tudo o que quer e causa um caos no trânsito andando na Ferrari.",
-    "Dia 5: Seus pés começam a sangrar, você contrata uma equipe médica para te seguir 24h.",
-    "Dia 15: Você está em uma esteira industrial de alta velocidade, vivendo em isolamento total.",
-    "Dia 30: A inflação mundial quebrou por sua causa, você está sendo caçado por governos."
+    "PERIGO: Caixão fechado sob 2 metros de terra",
+    "ERRO FATAL: Tentar empurrar a tampa com as mãos (a pressão da terra vai quebrar seus ossos)",
+    "PASSO CERTO: Use a camisa para cobrir o rosto, chute a tampa com força e tente empurrar a terra para os lados",
+    "SOBREVIVEU: Use o espaço criado pela terra que caiu para subir como uma escada"
   ],
   "viral_score": 96,
-  "why_viral": "A ideia combina a ganância financeira (que atrai cliques) com um dilema físico claustrofóbico que escala para um final apocalíptico, garantindo retenção máxima e comentários sobre 'o que você faria'.",
-  "slug": "e_se_cada_passo_que_voce_desse_te_desse",
+  "why_viral": "O tema explora o medo extremo e o erro fatal é algo que a maioria das pessoas faria instintivamente, o que gera um 'momento de revelação' muito forte para o algoritmo.",
+  "slug": "como_escapar_de_ser_enterrado_vivo",
   "lang": "pt-BR",
+  "style": "survival",
   "signals_sample": [
-    "e se voce ganhasse na mega sena",
-    "e se voce ganhasse 1 real por segundo",
-    "e se seu qi dobrasse todos os dias",
-    "e se seu qi dobrasse todo dia",
-    "dia 1 vs dia 100",
-    "dia 1 vs dia 100 minecraft",
-    "dia 1 até o dia 100",
-    "dia 1. dia 100",
-    "dia 1 a 100 minecraft",
-    "o que aconteceria se você nunca cortasse as unhas"
+    "como sobreviver sem energia eletrica",
+    "como sobreviver sem energia",
+    "como sobreviver sem geladeira",
+    "como sobreviver sem internet",
+    "como sobreviver sem dinheiro",
+    "como sobreviver se for enterrado vivo",
+    "o que fazer se um elevador cair",
+    "o que fazer se o elevador parar",
+    "o que fazer se ficar preso no elevador",
+    "como escapar de um mata leão"
   ]
 }
