@@ -1,0 +1,60 @@
+name: Mega Brain - Juiz e Dashboard Analytics (A cada 3h)
+
+on:
+  schedule:
+    # Roda a cada 3 horas para manter o Juiz e o Dashboard atualizados
+    - cron: "0 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  collect-and-judge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout do repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias leves
+        run: |
+          pip install -q google-api-python-client google-auth-oauthlib
+
+      - name: Restaurar tokens dos 6 canais via Secrets
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YT_CLIENT_SECRET_JSON: ${{ secrets.YT_CLIENT_SECRET_JSON }}
+          YT_TOKEN_PT_BR_JSON: ${{ secrets.YT_TOKEN_PT_BR_JSON }}
+          YT_TOKEN_PT_BR_REAL_JSON: ${{ secrets.YT_TOKEN_PT_BR_REAL_JSON }}
+          YT_TOKEN_PT_BR_SOBREVIVER_JSON: ${{ secrets.YT_TOKEN_PT_BR_SOBREVIVER_JSON }}
+          YT_TOKEN_PT_BR_CORPO_JSON: ${{ secrets.YT_TOKEN_PT_BR_CORPO_JSON }}
+          YT_TOKEN_PT_BR_NEGOCIOS_JSON: ${{ secrets.YT_TOKEN_PT_BR_NEGOCIOS_JSON }}
+          YT_TOKEN_PT_BR_REDDIT_JSON: ${{ secrets.YT_TOKEN_PT_BR_REDDIT_JSON }}
+        run: |
+          mkdir -p video-engine-25d/tokens
+          printf 'GEMINI_API_KEY=%s\n' "$GEMINI_API_KEY" > video-engine-25d/.env
+          [ -n "$YT_CLIENT_SECRET_JSON" ] && printf '%s' "$YT_CLIENT_SECRET_JSON" > video-engine-25d/client_secret.json
+          [ -n "$YT_TOKEN_PT_BR_JSON" ] && printf '%s' "$YT_TOKEN_PT_BR_JSON" > video-engine-25d/tokens/token_pt-BR.json
+          [ -n "$YT_TOKEN_PT_BR_REAL_JSON" ] && printf '%s' "$YT_TOKEN_PT_BR_REAL_JSON" > video-engine-25d/tokens/token_pt-BR-real.json
+          [ -n "$YT_TOKEN_PT_BR_SOBREVIVER_JSON" ] && printf '%s' "$YT_TOKEN_PT_BR_SOBREVIVER_JSON" > video-engine-25d/tokens/token_pt-BR-sobreviver.json
+          [ -n "$YT_TOKEN_PT_BR_CORPO_JSON" ] && printf '%s' "$YT_TOKEN_PT_BR_CORPO_JSON" > video-engine-25d/tokens/token_pt-BR-corpo.json
+          [ -n "$YT_TOKEN_PT_BR_NEGOCIOS_JSON" ] && printf '%s' "$YT_TOKEN_PT_BR_NEGOCIOS_JSON" > video-engine-25d/tokens/token_pt-BR-negocios.json
+          [ -n "$YT_TOKEN_PT_BR_REDDIT_JSON" ] && printf '%s' "$YT_TOKEN_PT_BR_REDDIT_JSON" > video-engine-25d/tokens/token_pt-BR-reddit.json
+
+      - name: Coletar metricas dos 6 canais e rodar o Juiz
+        run: |
+          python video-engine-25d/pipeline/09_dashboard_collector.py
+
+      - name: Salvar dados e diretrizes do Juiz no repositorio
+        run: |
+          git config user.name "MegaBrain Judge"
+          git config user.email "judge@megabrain.local"
+          git add dashboard/dashboard_data.json video-engine-25d/data/analyst_insights.json
+          git diff --cached --quiet || (git commit -m "chore: atualiza dashboard e veredito do Juiz" && git pull --rebase origin main && git push)

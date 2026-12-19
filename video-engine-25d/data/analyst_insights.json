@@ -1,33 +1,22 @@
 {
-  "channel": "pt-BR",
-  "updated_at": "2026-12-18T18:20:22",
-  "videos_analyzed": 1,
-  "published_with_views": 1,
+  "verdict_headline": "Rede em fase de incubação com necessidade urgente de volume e consistência.",
+  "champion_channel": "Rei Do Reddit",
+  "score_network": 15,
   "winning_patterns": [
-    "Uso de premissas hipotéticas de alto impacto financeiro",
-    "Estrutura de 'E se' que gera curiosidade imediata",
-    "Foco em consequências extremas de ações cotidianas"
+    "Narrativas de conflito interpessoal (Reddit)",
+    "Engajamento acima de 8% em nichos de histórias",
+    "Uso de títulos com ganchos de vingança ou superação"
   ],
   "avoid_patterns": [
-    "Títulos que não estabelecem uma recompensa ou punição clara",
-    "Vídeos sem um conflito central definido nos primeiros 3 segundos"
+    "Canais sem nenhum conteúdo publicado",
+    "Vídeos privados que não geram tração",
+    "Falta de consistência na frequência de postagem"
   ],
-  "best_themes": [
-    "Desafios de sobrevivência extrema",
-    "Cenários de riqueza ou poder ilimitado",
-    "Alterações nas leis da física ou da realidade"
+  "next_week_directives": "Priorizem a publicação imediata de pelo menos 3 vídeos por canal para sair da estagnação. Foquem em roteiros de retenção rápida para o nicho de histórias, replicando o sucesso do 'Rei do Reddit' em outros canais da rede.",
+  "action_items": [
+    "Publicar 3 vídeos em cada canal inativo até sexta-feira",
+    "Analisar retenção dos vídeos de 60-114 segundos",
+    "Padronizar thumbnails e títulos baseados em curiosidade extrema"
   ],
-  "next_week_directives": "Para aumentar o CTR, utilize thumbnails com contraste visual alto e elementos de contagem regressiva. Melhore a retenção inserindo um 'gancho' de urgência nos primeiros 2 segundos e finalize com uma pergunta direta nos comentários para estimular o engajamento.",
-  "raw_metrics": [
-    {
-      "video_id": "4h1qhRYpTh4",
-      "title": "E se cada PASSO valesse 1 MILHÃO de reais?",
-      "published_at": "2026-12-18T20:00:30Z",
-      "privacy": "private",
-      "views": 1,
-      "likes": 0,
-      "comments": 0,
-      "engagement_pct": 0.0
-    }
-  ]
+  "updated_at": "19/12/2026 09:56"
 }
