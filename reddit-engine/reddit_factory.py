@@ -584,7 +584,7 @@ def main() -> int:
     pack_path.write_text(json.dumps(pack, indent=2, ensure_ascii=False), encoding="utf-8")
 
     hist = load_reddit_history(args.mode)
-    pub_hour, pub_min = (22, 30) if args.mode == "terror" else (20, 30)
+    pub_hour, pub_min = (22, 30) if args.mode == "terror" else (16, 30)
     channel_key = "pt-BR-terror" if args.mode == "terror" else "pt-BR-reddit"
     publish_at = compute_next_publish_utc(hist, hour=pub_hour, minute=pub_min)
     yt_url = None
