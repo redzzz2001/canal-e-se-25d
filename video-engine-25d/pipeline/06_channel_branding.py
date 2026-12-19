@@ -58,11 +58,11 @@ CHANNEL_BRANDING = {
     "pt-BR-sobreviver": {
         "description": (
             "O que fazer se o elevador despencar? Como escapar de um carro afundando ou de um ataque de tubarão?\n\n"
-            "Aqui no COMO SOBREVIVER você aprende todo dia às 15h o erro fatal que 99% cometem "
+            "Aqui no MANUAL DO PERIGO você aprende todo dia às 15h o erro fatal que 99% cometem "
             "e a técnica real que pode salvar a sua vida — tudo em animação 2.5D!\n\n"
             "Inscreva-se e comente qual situação extrema você quer ver no próximo episódio!"
         ),
-        "keywords": '"como sobreviver" "sobrevivencia" "dicas de sobrevivencia" "animacao 2.5d" "shorts" "perigo"',
+        "keywords": '"manual do perigo" "como sobreviver" "sobrevivencia" "dicas de sobrevivencia" "animacao 2.5d" "shorts"',
     },
     "pt-BR-batalha": {
         "description": (
