@@ -39,7 +39,7 @@
       "preset": "fast"
     },
     "pt-BR-batalha": {
-      "enabled": true,
+      "enabled": false,
       "channel_name": "QUEM VENCE?",
       "style": "versus",
       "lang": "pt-BR",
