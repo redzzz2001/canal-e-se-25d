@@ -28,6 +28,15 @@
       "created_at": "2026-12-19T11:30:03",
       "video_file": "C:\\Users\\nicolas\\Documents\\Ficar rico\\video-engine-25d\\output\\pt_br_corpo_o_que_acontece_se_voce_nao_tomar_agua_po.mp4",
       "status": "rendered"
+    },
+    {
+      "slug": "pt_br_sobreviver_o_que_fazer_se_o_elevador_despencar",
+      "title": "O que fazer se o elevador despencar? (Não pule!)",
+      "lang": "pt-BR",
+      "aspect": "9:16",
+      "created_at": "2026-12-19T19:23:20",
+      "video_file": "/home/runner/work/canal-e-se-25d/canal-e-se-25d/video-engine-25d/output/pt_br_sobreviver_o_que_fazer_se_o_elevador_despencar.mp4",
+      "status": "rendered"
     }
   ]
 }
