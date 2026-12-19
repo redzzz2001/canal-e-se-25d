@@ -55,6 +55,31 @@ CHANNEL_BRANDING = {
         ),
         "keywords": '"rei do reddit" "historias do reddit" "karma instantaneo" "relatos" "shorts" "historias"',
     },
+    "pt-BR-sobreviver": {
+        "description": (
+            "O que fazer se o elevador despencar? Como escapar de um carro afundando ou de um ataque de tubarão?\n\n"
+            "Aqui no COMO SOBREVIVER você aprende todo dia às 15h o erro fatal que 99% cometem "
+            "e a técnica real que pode salvar a sua vida — tudo em animação 2.5D!\n\n"
+            "Inscreva-se e comente qual situação extrema você quer ver no próximo episódio!"
+        ),
+        "keywords": '"como sobreviver" "sobrevivencia" "dicas de sobrevivencia" "animacao 2.5d" "shorts" "perigo"',
+    },
+    "pt-BR-batalha": {
+        "description": (
+            "100 humanos vs 1 gorila. 1 bilhão de formigas vs 1 T-Rex. 1 tanque de guerra vs 10.000 drones.\n\n"
+            "Aqui no QUEM VENCE? simulamos as batalhas mais absurdas em 4 rounds todo dia às 16h30!\n\n"
+            "Inscreva-se e comente quem você acha que venceria o próximo confronto!"
+        ),
+        "keywords": '"quem vence" "batalha" "100 humanos vs gorila" "animacao 2.5d" "shorts" "comparacao"',
+    },
+    "pt-BR-terror": {
+        "description": (
+            "Relatos assustadores em 1ª pessoa, regras bizarras da madrugada e histórias de arrepiar "
+            "para ouvir no escuro — todo dia às 22h30.\n\n"
+            "Inscreva-se no TERROR DA MADRUGADA... se tiver coragem."
+        ),
+        "keywords": '"terror da madrugada" "relatos de terror" "historias de terror" "creepypasta" "shorts" "medo"',
+    },
     "en-US": {
         "description": (
             "What if your IQ doubled every single day? What if every step paid you $1? "
@@ -98,7 +123,11 @@ def apply_branding(channel: str) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Atualiza descrição e keywords do canal no YouTube")
-    parser.add_argument("--channel", default="pt-BR", choices=["pt-BR", "pt-BR-real", "pt-BR-reddit", "en-US"])
+    parser.add_argument(
+        "--channel",
+        default="pt-BR",
+        choices=["pt-BR", "pt-BR-real", "pt-BR-sobreviver", "pt-BR-batalha", "pt-BR-reddit", "pt-BR-terror", "en-US"],
+    )
     args = parser.parse_args()
     apply_branding(args.channel)
     return 0

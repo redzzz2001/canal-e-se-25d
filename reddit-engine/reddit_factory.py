@@ -73,8 +73,9 @@ def probe_duration(path: Path, ffmpeg_bin: str) -> float:
         return 0.0
 
 
-def load_reddit_history() -> dict:
-    p = DATA_DIR / "reddit_history.json"
+def load_reddit_history(mode: str = "reddit") -> dict:
+    fname = "terror_history.json" if mode == "terror" else "reddit_history.json"
+    p = DATA_DIR / fname
     if not p.exists():
         return {"episodes": []}
     try:
@@ -83,13 +84,14 @@ def load_reddit_history() -> dict:
         return {"episodes": []}
 
 
-def save_reddit_history(hist: dict) -> None:
+def save_reddit_history(hist: dict, mode: str = "reddit") -> None:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
-    (DATA_DIR / "reddit_history.json").write_text(json.dumps(hist, indent=2, ensure_ascii=False), encoding="utf-8")
+    fname = "terror_history.json" if mode == "terror" else "reddit_history.json"
+    (DATA_DIR / fname).write_text(json.dumps(hist, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
-def generate_reddit_story(custom_topic: str | None = None) -> dict:
-    hist = load_reddit_history()
+def generate_reddit_story(custom_topic: str | None = None, mode: str = "reddit") -> dict:
+    hist = load_reddit_history(mode)
     past_eps = hist.get("episodes", [])
     past_titles = [e.get("title", "") for e in past_eps]
 
@@ -102,14 +104,27 @@ def generate_reddit_story(custom_topic: str | None = None) -> dict:
         else "O narrador/protagonista DESTA história DEVE ser um HOMEM (escreva todas as concordâncias no masculino: 'eu estava cansado', 'minha noiva/esposa/chefe', etc.)."
     )
 
-    topic_hint = f"Tema obrigatório: {custom_topic}" if custom_topic else (
-        "Escolha um tema extremamente viciante estilo relatos virais do Reddit Brasil: "
-        "karma instantâneo, drama familiar/sogra/herança, vingança genial contra chefe abusivo, "
-        "reviravolta em relacionamento ou 'qual foi a hora em que você percebeu que...'."
-    )
+    if mode == "terror":
+        topic_hint = f"Tema obrigatório: {custom_topic}" if custom_topic else (
+            "Escolha um relato assustador de TERROR DA MADRUGADA em 1ª pessoa (estilo creepypasta / r/nosleep Brasil): "
+            "turno da noite em hospital ou hotel vazio, lista de regras bizarras para sobreviver à noite, "
+            "vizinho sinistro às 3 da manhã, câmeras de segurança gravando algo impossível ou estrada deserta."
+        )
+        channel_desc = 'um canal viral brasileiro de terror chamado "TERROR DA MADRUGADA" no YouTube Shorts'
+        word_target = "entre 320 e 390 palavras (para dar ~2 minutos tensos na velocidade 1.25x, com suspense crescente e plot twist arrepiante no final)"
+        default_tags = '["terrordamadrugada", "relatosdeterror", "historiasdeterror", "creepypasta", "shorts"]'
+    else:
+        topic_hint = f"Tema obrigatório: {custom_topic}" if custom_topic else (
+            "Escolha um tema extremamente viciante estilo relatos virais do Reddit Brasil: "
+            "karma instantâneo, drama familiar/sogra/herança, vingança genial contra chefe abusivo, "
+            "reviravolta em relacionamento ou 'qual foi a hora em que você percebeu que...'."
+        )
+        channel_desc = 'um canal viral brasileiro estilo "O Cara do Reddit" (Rei do Reddit) no YouTube Shorts'
+        word_target = "entre 420 e 500 palavras (para dar entre 2 minutos e 2 minutos e meio na velocidade 1.5x, com bastante detalhe, diálogos reais e tensão até a reviravolta final)"
+        default_tags = '["historiasdoreddit", "relatos", "karmainstantaneo", "shorts", "historias"]'
 
     prompt = f"""
-Você é roteirista de um canal viral brasileiro estilo "O Cara do Reddit" (Rei do Reddit) no YouTube Shorts.
+Você é roteirista de {channel_desc}.
 {topic_hint}
 {gender_instr}
 
@@ -117,24 +132,25 @@ Histórias já contadas (NÃO REPETIR):
 {json.dumps(past_titles[-30:], ensure_ascii=False)}
 
 REGRAS DE OURO DE RETENÇÃO:
-1. `card_title`: título curto e chocante (8 a 14 palavras) que aparece no card branco estilo Reddit nos primeiros 3-4 segundos.
-2. `story_body`: história em PRIMEIRA PESSOA em português brasileiro super natural, com ritmo rápido, conflito claro, reviravolta satisfatória (karma instantâneo) e uma frase final curta que faz o público comentar.
-3. Tamanho EXATO do `story_body`: entre 420 e 500 palavras (para dar entre 2 minutos e 2 minutos e meio na velocidade 1.5x, com bastante detalhe, diálogos reais e tensão até a reviravolta final).
+1. `card_title`: título curto e chocante (8 a 14 palavras) que aparece no card de abertura nos primeiros 3-4 segundos.
+2. `story_body`: história em PRIMEIRA PESSOA em português brasileiro super natural, com ritmo envolvente, tensão crescente, reviravolta marcante e frase final curta que faz o público comentar.
+3. Tamanho EXATO do `story_body`: {word_target}.
 4. Sem asteriscos, sem emojis, sem marcações de cena — apenas texto falado limpo.
 
 Responda EXCLUSIVAMENTE em JSON válido:
 {{
-  "card_title": "Título chocante do post no card branco",
+  "card_title": "Título chocante do relato",
   "story_body": "Texto completo falado da história em primeira pessoa...",
   "youtube_title": "Título curto para o YouTube (<65 chars)",
   "description": "Descrição curta com pergunta para comentários",
-  "tags": ["historiasdoreddit", "relatos", "karmainstantaneo", "shorts", "historias"],
+  "tags": {default_tags},
   "gender": "{target_gender}"
 }}
 """
     data = call_gemini_json(prompt, temperature=0.92)
     data["gender"] = target_gender
-    data["slug"] = "reddit_" + slugify(data.get("card_title", "relato"), max_len=38)
+    prefix = "terror_" if mode == "terror" else "reddit_"
+    data["slug"] = prefix + slugify(data.get("card_title", "relato"), max_len=38)
     return data
 
 
@@ -155,10 +171,10 @@ MALE_VOICES = [
 ]
 
 
-async def _synth_edge(text: str, voice: str, pitch: str, out_mp3: Path) -> tuple[list[dict], float]:
+async def _synth_edge(text: str, voice: str, pitch: str, out_mp3: Path, rate: str = "+50%") -> tuple[list[dict], float]:
     import edge_tts
 
-    comm = edge_tts.Communicate(text, voice, rate="+50%", pitch=pitch, boundary="WordBoundary")
+    comm = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, boundary="WordBoundary")
     words: list[dict] = []
     with out_mp3.open("wb") as f:
         async for chunk in comm.stream():
@@ -171,7 +187,7 @@ async def _synth_edge(text: str, voice: str, pitch: str, out_mp3: Path) -> tuple
     return words, (words[-1]["end"] if words else 0.0)
 
 
-def generate_voice_with_words(title_text: str, body_text: str, gender: str, work_dir: Path, ffmpeg_bin: str) -> tuple[Path, list[dict], float, float]:
+def generate_voice_with_words(title_text: str, body_text: str, gender: str, work_dir: Path, ffmpeg_bin: str, mode: str = "reddit") -> tuple[Path, list[dict], float, float]:
     """Gera áudio do título + áudio da história (Edge-TTS neural variado por gênero) e concatena com precisão."""
     try:
         import edge_tts  # noqa: F401
@@ -179,13 +195,17 @@ def generate_voice_with_words(title_text: str, body_text: str, gender: str, work
         subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "edge-tts"])
 
     voice, pitch = random.choice(FEMALE_VOICES if gender == "female" else MALE_VOICES)
+    rate = "+25%" if mode == "terror" else "+50%"
+    if mode == "terror":
+        pitch = "-6Hz" if gender == "male" else "-4Hz"
+
     title_mp3 = work_dir / "title.mp3"
     body_mp3 = work_dir / "body.mp3"
     full_mp3 = work_dir / "voice_full.mp3"
 
-    log_line("REDDIT_FACTORY", f"Sintetizando narração ({gender} -> {voice}, pitch={pitch}, 1.5x)...")
-    t_words, t_dur_est = asyncio.run(_synth_edge(title_text, voice, pitch, title_mp3))
-    b_words, _ = asyncio.run(_synth_edge(body_text, voice, pitch, body_mp3))
+    log_line("REDDIT_FACTORY", f"Sintetizando narração ({mode} | {gender} -> {voice}, pitch={pitch}, rate={rate})...")
+    t_words, t_dur_est = asyncio.run(_synth_edge(title_text, voice, pitch, title_mp3, rate=rate))
+    b_words, _ = asyncio.run(_synth_edge(body_text, voice, pitch, body_mp3, rate=rate))
 
     title_dur = probe_duration(title_mp3, ffmpeg_bin) or t_dur_est or 3.5
     body_dur = probe_duration(body_mp3, ffmpeg_bin) or 50.0
@@ -418,6 +438,47 @@ def get_background_clip(duration: float, work_dir: Path, ffmpeg_bin: str) -> Pat
     return clip_out
 
 
+def draw_terror_card(title_text: str, out_png: Path) -> None:
+    """Desenha um card dark sombrio (preto + borda vermelho sangue) para TERROR DA MADRUGADA."""
+    from PIL import Image, ImageDraw, ImageFont
+
+    font_candidates = [
+        "C:/Windows/Fonts/segoeuib.ttf",
+        "C:/Windows/Fonts/arialbd.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+    ]
+    font_file = next((c for c in font_candidates if Path(c).exists()), None)
+    card_w, card_h = 960, 500
+    img = Image.new("RGBA", (card_w, card_h), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(img)
+
+    draw.rounded_rectangle([(6, 6), (card_w - 6, card_h - 6)], radius=32, fill=(14, 14, 20, 240), outline=(220, 38, 38, 255), width=5)
+
+    av_size = 92
+    av_path = ENGINE_25D_DIR / "assets" / "branding" / "avatar_terror_da_madrugada.png"
+    if av_path.exists():
+        av = Image.open(av_path).convert("RGBA").resize((av_size, av_size), Image.Resampling.LANCZOS)
+        mask = Image.new("L", (av_size, av_size), 0)
+        ImageDraw.Draw(mask).ellipse([(0, 0), (av_size, av_size)], fill=255)
+        img.paste(av, (42, 36), mask)
+
+    font_hdr = ImageFont.truetype(font_file, 36) if font_file else ImageFont.load_default()
+    font_sub = ImageFont.truetype(font_file, 24) if font_file else ImageFont.load_default()
+    font_title = ImageFont.truetype(font_file, 44) if font_file else ImageFont.load_default()
+
+    draw.text((156, 46), "TERROR DA MADRUGADA", font=font_hdr, fill=(248, 113, 113, 255))
+    draw.text((156, 92), "03:00 AM  •  RELATO REAL", font=font_sub, fill=(148, 163, 184, 255))
+
+    wrapped = textwrap.wrap(title_text.strip(), width=28)[:4]
+    ty = 175
+    for line in wrapped:
+        draw.text((46, ty), line, font=font_title, fill=(248, 250, 252, 255))
+        ty += 56
+
+    draw.text((46, card_h - 66), "666+   |   99+ comentarios   |   Compartilhar", font=font_sub, fill=(148, 163, 184, 255))
+    img.save(out_png, "PNG")
+
+
 def render_reddit_short(
     bg_clip: Path,
     card_png: Path,
@@ -427,12 +488,15 @@ def render_reddit_short(
     total_duration: float,
     out_mp4: Path,
     ffmpeg_bin: str,
+    mode: str = "reddit",
 ) -> None:
     # Escapa caminhos para filtro ass do FFmpeg no Windows/Linux e aponta fontsdir para Lilita One
     ass_escaped = str(ass_path).replace("\\", "/").replace(":", "\\:")
     fonts_dir = str(ROOT_DIR / "assets" / "fonts").replace("\\", "/").replace(":", "\\:")
+    bg_grade = "eq=brightness=-0.16:contrast=1.18:saturation=0.55,vignette=PI/3" if mode == "terror" else "null"
     filter_complex = (
-        f"[0:v][1:v]overlay=(W-w)/2:(H-h)/2:enable='between(t,0,{card_duration:.2f})'[v1];"
+        f"[0:v]{bg_grade}[bg];"
+        f"[bg][1:v]overlay=(W-w)/2:(H-h)/2:enable='between(t,0,{card_duration:.2f})'[v1];"
         f"[v1]ass='{ass_escaped}':fontsdir='{fonts_dir}'[vout]"
     )
     cmd = [
@@ -473,7 +537,8 @@ def compute_next_publish_utc(history: dict, hour: int = 20, minute: int = 30) ->
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Fábrica de Shorts Estilo Reddit + Minecraft")
+    parser = argparse.ArgumentParser(description="Fábrica de Shorts Estilo Reddit / Terror + Gameplay")
+    parser.add_argument("--mode", default="reddit", choices=["reddit", "terror"])
     parser.add_argument("--topic", default=None)
     parser.add_argument("--skip-upload", action="store_true")
     args = parser.parse_args()
@@ -482,26 +547,30 @@ def main() -> int:
     ffmpeg_bin = find_modern_ffmpeg()
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    story = generate_reddit_story(custom_topic=args.topic)
+    story = generate_reddit_story(custom_topic=args.topic, mode=args.mode)
     slug = story["slug"]
     work_dir = OUTPUT_DIR / f"_tmp_{slug}"
     work_dir.mkdir(parents=True, exist_ok=True)
 
-    log_line("REDDIT_FACTORY", f"História gerada: '{story['card_title']}'")
+    log_line("REDDIT_FACTORY", f"[{args.mode}] História gerada: '{story['card_title']}'")
     voice_mp3, words, card_dur, total_dur = generate_voice_with_words(
-        story["card_title"], story["story_body"], story.get("gender", "male"), work_dir, ffmpeg_bin
+        story["card_title"], story["story_body"], story.get("gender", "male"), work_dir, ffmpeg_bin, mode=args.mode
     )
     card_png = work_dir / "card.png"
     ass_path = work_dir / "subs.ass"
-    draw_reddit_card(story["card_title"], card_png)
+    if args.mode == "terror":
+        draw_terror_card(story["card_title"], card_png)
+    else:
+        draw_reddit_card(story["card_title"], card_png)
     write_viral_ass(words, ass_path, words_per_chunk=2)
     bg_clip = get_background_clip(total_dur, work_dir, ffmpeg_bin)
 
     out_mp4 = OUTPUT_DIR / f"{slug}.mp4"
-    render_reddit_short(bg_clip, card_png, ass_path, voice_mp3, card_dur, total_dur, out_mp4, ffmpeg_bin)
+    render_reddit_short(bg_clip, card_png, ass_path, voice_mp3, card_dur, total_dur, out_mp4, ffmpeg_bin, mode=args.mode)
     log_line("REDDIT_FACTORY", f"MP4 pronto: {out_mp4}")
 
     pack_path = OUTPUT_DIR / f"{slug}_publish_pack.json"
+    hashtags = ["#shorts", "#terrordamadrugada", "#terror"] if args.mode == "terror" else ["#shorts", "#historiasdoreddit", "#relatos"]
     pack = {
         "project": slug,
         "video_file": str(out_mp4),
@@ -509,13 +578,15 @@ def main() -> int:
         "title": story.get("youtube_title") or story["card_title"][:95],
         "description": story.get("description") or "O que você faria nessa situação? Comente!",
         "tags": story.get("tags") or ["historiasdoreddit", "shorts", "relatos"],
-        "hashtags": ["#shorts", "#historiasdoreddit", "#relatos"],
+        "hashtags": hashtags,
         "status": "ready_to_upload",
     }
     pack_path.write_text(json.dumps(pack, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    hist = load_reddit_history()
-    publish_at = compute_next_publish_utc(hist, hour=20, minute=30)
+    hist = load_reddit_history(args.mode)
+    pub_hour, pub_min = (22, 30) if args.mode == "terror" else (20, 30)
+    channel_key = "pt-BR-terror" if args.mode == "terror" else "pt-BR-reddit"
+    publish_at = compute_next_publish_utc(hist, hour=pub_hour, minute=pub_min)
     yt_url = None
 
     if not args.skip_upload:
@@ -524,7 +595,7 @@ def main() -> int:
         mod5 = importlib.util.module_from_spec(spec)
         assert spec and spec.loader
         spec.loader.exec_module(mod5)
-        vid = mod5.upload_from_pack(pack_path, channel="pt-BR-reddit", privacy="private", publish_at=publish_at, interactive=False)
+        vid = mod5.upload_from_pack(pack_path, channel=channel_key, privacy="private", publish_at=publish_at, interactive=False)
         if vid:
             yt_url = f"https://youtu.be/{vid}"
 
@@ -533,15 +604,16 @@ def main() -> int:
             "slug": slug,
             "title": story["card_title"],
             "gender": story.get("gender", "male"),
+            "mode": args.mode,
             "created_at": datetime.datetime.now().isoformat(timespec="seconds"),
             "scheduled_publish_at": publish_at if yt_url else None,
             "youtube_url": yt_url,
             "status": "scheduled" if yt_url else "rendered",
         }
     )
-    save_reddit_history(hist)
+    save_reddit_history(hist, args.mode)
     shutil.rmtree(work_dir, ignore_errors=True)
-    log_line("REDDIT_FACTORY", f"CONCLUÍDO! MP4={out_mp4.name} | YT={yt_url or 'salvo_local'}")
+    log_line("REDDIT_FACTORY", f"CONCLUÍDO [{args.mode}]! MP4={out_mp4.name} | YT={yt_url or 'salvo_local'}")
     return 0
 
 

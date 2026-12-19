@@ -35,6 +35,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           YT_CLIENT_SECRET_JSON: ${{ secrets.YT_CLIENT_SECRET_JSON }}
           YT_TOKEN_PT_BR_REDDIT_JSON: ${{ secrets.YT_TOKEN_PT_BR_REDDIT_JSON }}
+          YT_TOKEN_PT_BR_TERROR_JSON: ${{ secrets.YT_TOKEN_PT_BR_TERROR_JSON }}
         run: |
           mkdir -p video-engine-25d/tokens
           printf 'GEMINI_API_KEY=%s\n' "$GEMINI_API_KEY" > video-engine-25d/.env
@@ -44,14 +45,18 @@ jobs:
           if [ -n "$YT_TOKEN_PT_BR_REDDIT_JSON" ]; then
             printf '%s' "$YT_TOKEN_PT_BR_REDDIT_JSON" > video-engine-25d/tokens/token_pt-BR-reddit.json
           fi
+          if [ -n "$YT_TOKEN_PT_BR_TERROR_JSON" ]; then
+            printf '%s' "$YT_TOKEN_PT_BR_TERROR_JSON" > video-engine-25d/tokens/token_pt-BR-terror.json
+          fi
 
-      - name: Gerar, renderizar (Minecraft Parkour + Card + Legendas) e programar as 10:00
+      - name: Gerar e programar Rei do Reddit (20h30) + Terror da Madrugada (22h30)
         run: |
-          python reddit-engine/reddit_factory.py
+          python reddit-engine/reddit_factory.py --mode reddit
+          python reddit-engine/reddit_factory.py --mode terror
 
       - name: Salvar historico de relatos para nunca repetir historia
         run: |
           git config user.name "MegaBrain Reddit Bot"
           git config user.email "redditbot@megabrain.local"
-          git add reddit-engine/data/reddit_history.json
-          git diff --cached --quiet || (git commit -m "chore: registra relato diario agendado" && git pull --rebase origin main && git push)
+          git add reddit-engine/data/reddit_history.json reddit-engine/data/terror_history.json
+          git diff --cached --quiet || (git commit -m "chore: registra relatos diarios (Reddit + Terror)" && git pull --rebase origin main && git push)

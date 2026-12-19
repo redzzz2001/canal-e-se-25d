@@ -387,6 +387,20 @@ def generate_episode(idea: dict[str, Any], aspect: str = "9:16") -> tuple[Path, 
             '(ex: "Esse homem vendeu a Torre Eiffel que nem era dele por uma mala de dinheiro... e voltou 6 meses depois para vender de novo!").\n'
             '3. Use os personagens (leo, max, sofia, agente) encenando os papéis da história real (ex: agente como golpista/autoridade, leo como comprador/protagonista) com falas curtas e dramáticas.'
         )
+    elif style == "survival":
+        style_rules = (
+            f'1. Crie exatamente {target_scenes} cenas no estilo "COMO SOBREVIVER": '
+            'Cena 1 (PERIGO IMINENTE), Cena 2 (O ERRO QUE TE MATA), Cena 3 (O JEITO CERTO), Cena 4 (O SEGREDO PARA SAIR VIVO).\n'
+            '2. A PRIMEIRA fala da cena 1 (narrator) deve jogar o espectador direto na emergência (ex: "O cabo do elevador acabou de arrebentar. Você tem 3 segundos para não morrer!").\n'
+            '3. Use Léo como a pessoa na situação de perigo e Max/Sofia reagindo ou testando a técnica.'
+        )
+    elif style == "versus":
+        style_rules = (
+            f'1. Crie exatamente {target_scenes} cenas simulando a batalha em 4 rounds: '
+            'Cena 1 (ROUND 1: O CONFRONTO), Cena 2 (ROUND 2: O CAOS), Cena 3 (ROUND 3: A VIRADA), Cena 4 (VENCEDOR FINAL).\n'
+            '2. A PRIMEIRA fala da cena 1 (narrator) deve anunciar a batalha imediatamente com energia de narrador de luta e terminar com uma pergunta provocativa para gerar guerra nos comentários!\n'
+            '3. Use Léo e Max debatendo quem vai vencer enquanto a simulação acontece.'
+        )
     else:
         style_rules = (
             f'1. Crie exatamente {target_scenes} cenas com escalada exponencial (ex: DIA 1 -> DIA 5 -> DIA 15 -> DIA 30 com plot twist ou pergunta final que gera comentários).\n'

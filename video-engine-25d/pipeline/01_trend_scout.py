@@ -51,6 +51,34 @@ SEEDS_BY_STYLE = {
             "insane survival true story",
         ],
     },
+    "survival": {
+        "pt-BR": [
+            "como sobreviver se",
+            "o que fazer se um elevador",
+            "como escapar de um",
+            "como sobreviver a um ataque",
+            "dicas de sobrevivencia extrema",
+        ],
+        "en-US": [
+            "how to survive a falling elevator",
+            "how to survive a shark attack",
+            "what to do if trapped in",
+        ],
+    },
+    "versus": {
+        "pt-BR": [
+            "100 humanos vs",
+            "quem vence batalha",
+            "1 bilhao de formigas vs",
+            "gorila vs urso",
+            "tanque vs drones",
+        ],
+        "en-US": [
+            "100 humans vs 1 gorilla",
+            "who would win battle",
+            "1 billion ants vs",
+        ],
+    },
 }
 
 
@@ -120,6 +148,20 @@ def select_idea(lang: str = "pt-BR", custom_topic: str | None = None, style: str
             'O gancho dos primeiros 2 segundos precisa revelar o absurdo da história real imediatamente!'
         )
         arc_example = '["Ato 1: O Gancho Absurdo", "Ato 2: O Plano Genial", "Ato 3: O Clímax Tenso", "Ato 4: O Desfecho Real"]'
+    elif style == "survival":
+        style_desc = (
+            'um canal viral chamado "COMO SOBREVIVER" em animação 2.5D focado em situações extremas de perigo '
+            '(ex: "Como sobreviver se o elevador despencar", "O que fazer se seu carro cair num rio", "Como escapar de um ataque de urso"). '
+            'Mostre primeiro o erro fatal que 99% das pessoas cometem e depois o passo a passo real que salva a vida!'
+        )
+        arc_example = '["PERIGO: O Cenário", "ERRO FATAL: O que NÃO fazer", "PASSO CERTO: A técnica real", "SOBREVIVEU: O detalhe final"]'
+    elif style == "versus":
+        style_desc = (
+            'um canal viral chamado "QUEM VENCE?" em animação 2.5D simulando batalhas absurdas e comparações épicas '
+            '(ex: "100 humanos vs 1 gorila", "1 milhão de formigas vs 1 escorpião gigante", "1 tanque de guerra vs 10.000 drones"). '
+            'O objetivo é criar debate acalorado nos comentários e manter suspense até o vencedor final no Round 4!'
+        )
+        arc_example = '["ROUND 1: O Encontro", "ROUND 2: A Vantagem", "ROUND 3: A Virada", "FINAL: O Vencedor"]'
     else:
         style_desc = (
             'um canal viral de animações cartoon 2.5D no YouTube '
@@ -184,7 +226,7 @@ Responda EXCLUSIVAMENTE em JSON com este formato:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Agente Caçador de Tendências")
     parser.add_argument("--lang", default="pt-BR", choices=["pt-BR", "en-US"])
-    parser.add_argument("--style", default="what_if", choices=["what_if", "real_stories"])
+    parser.add_argument("--style", default="what_if", choices=["what_if", "real_stories", "survival", "versus"])
     parser.add_argument("--topic", default=None, help="Tema manual opcional")
     args = parser.parse_args()
     idea = select_idea(lang=args.lang, custom_topic=args.topic, style=args.style)
