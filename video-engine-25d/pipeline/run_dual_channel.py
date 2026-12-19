@@ -100,7 +100,7 @@ def run_channel(
     upload_enabled = bool(cfg.get("upload_enabled", True)) and not skip_upload
     ig_enabled = bool(cfg.get("instagram_enabled", False)) and not skip_upload
     course_cta = cfg.get("course_cta", "")
-    privacy = cfg.get("upload_privacy", "public")
+    privacy = "public" if publish_now else cfg.get("upload_privacy", "public")
 
     log_line("DUAL_FACTORY", f"--- INICIANDO CANAL [{channel_key}] ({lang} | style={style} | {aspect}) ---")
     try:
