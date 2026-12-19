@@ -21,16 +21,13 @@
       "youtube_url": "https://youtu.be/4h1qhRYpTh4"
     },
     {
-      "slug": "pt_br_sobreviver_como_escapar_de_ser_enterrado_vivo",
-      "title": "Como escapar de ser enterrado vivo! (Guia de Sobrevivência)",
+      "slug": "pt_br_corpo_o_que_acontece_se_voce_nao_tomar_agua_po",
+      "title": "O que acontece se você NÃO beber água por 24h?",
       "lang": "pt-BR",
       "aspect": "9:16",
-      "created_at": "2026-12-19T14:29:03",
-      "video_file": "/home/runner/work/canal-e-se-25d/canal-e-se-25d/video-engine-25d/output/pt_br_sobreviver_como_escapar_de_ser_enterrado_vivo.mp4",
-      "status": "scheduled",
-      "channel": "pt-BR-sobreviver",
-      "scheduled_publish_at": "2026-12-19T17:56:00Z",
-      "youtube_url": "https://youtu.be/IcrTDQ9d0XM"
+      "created_at": "2026-12-19T11:30:03",
+      "video_file": "C:\\Users\\nicolas\\Documents\\Ficar rico\\video-engine-25d\\output\\pt_br_corpo_o_que_acontece_se_voce_nao_tomar_agua_po.mp4",
+      "status": "rendered"
     }
   ]
 }

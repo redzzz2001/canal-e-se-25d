@@ -1,27 +1,27 @@
 {
-  "concept": "Como escapar de ser enterrado vivo",
-  "hook": "Você acorda e tudo está escuro. O ar está acabando. Você está a dois metros debaixo da terra.",
+  "concept": "O que acontece se você não tomar água por 24h",
+  "hook": "Seu corpo não desliga quando você tem sede, ele começa a se auto-devorar.",
   "escalation_arc": [
-    "PERIGO: Caixão fechado sob 2 metros de terra",
-    "ERRO FATAL: Tentar empurrar a tampa com as mãos (a pressão da terra vai quebrar seus ossos)",
-    "PASSO CERTO: Use a camisa para cobrir o rosto, chute a tampa com força e tente empurrar a terra para os lados",
-    "SOBREVIVEU: Use o espaço criado pela terra que caiu para subir como uma escada"
+    "2 HORAS: Sede intensa e boca seca",
+    "6 HORAS: Queda de pressão e tonturas",
+    "12 HORAS: O cérebro começa a encolher",
+    "24 HORAS: Falência de órgãos e colapso total"
   ],
   "viral_score": 96,
-  "why_viral": "O tema explora o medo extremo e o erro fatal é algo que a maioria das pessoas faria instintivamente, o que gera um 'momento de revelação' muito forte para o algoritmo.",
-  "slug": "como_escapar_de_ser_enterrado_vivo",
+  "why_viral": "A combinação de curiosidade mórbida, sobrevivência e a escala de tempo de 24 horas garante retenção máxima, pois o espectador se sente ameaçado e quer entender o limite do próprio corpo.",
+  "slug": "o_que_acontece_se_voce_nao_tomar_agua_po",
   "lang": "pt-BR",
-  "style": "survival",
+  "style": "body_science",
   "signals_sample": [
-    "como sobreviver sem energia eletrica",
-    "como sobreviver sem energia",
-    "como sobreviver sem geladeira",
-    "como sobreviver sem internet",
-    "como sobreviver sem dinheiro",
-    "como sobreviver se for enterrado vivo",
-    "o que fazer se um elevador cair",
-    "o que fazer se o elevador parar",
-    "o que fazer se ficar preso no elevador",
-    "como escapar de um mata leão"
+    "o que acontece com seu corpo se você correr todos os dias",
+    "o que acontece com seu corpo se você não tomar água",
+    "o que acontece com seu corpo se você caminhar todos os dias",
+    "o que acontece com seu corpo se você comer aveia todos os dias",
+    "o que acontece com seu corpo se tomar bicarbonato de sódio todos os dias",
+    "o que acontece com seu corpo se tomar whey protein",
+    "30 dias sem açúcar",
+    "o que o energético faz no coração",
+    "o que o energetico faz com o nosso corpo",
+    "curiosidades do corpo humano"
   ]
 }

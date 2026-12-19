@@ -26,17 +26,8 @@ from common import PROJECTS_DIR, ROOT_DIR, log_line
 
 
 def apply_pitch_shift_ffmpeg(mp3_path: Path, pitch: float) -> None:
-    if abs(pitch - 1.0) < 0.01 or shutil.which("ffmpeg") is None:
-        return
-    tmp = mp3_path.with_suffix(".pitched.mp3")
-    cmd = [
-        "ffmpeg", "-y", "-i", str(mp3_path),
-        "-af", f"asetrate=44100*{pitch:.3f},aresample=44100,atempo={1.0 / pitch:.4f}",
-        "-c:a", "libmp3lame", "-b:a", "128k", str(tmp),
-    ]
-    res = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    if res.returncode == 0 and tmp.exists():
-        tmp.replace(mp3_path)
+    """Desativado por padrão para preservar 100% a sincronia exata dos timestamps WordBoundary e evitar voz fina artificial."""
+    return
 
 
 def probe_duration_seconds(audio_path: Path) -> float:

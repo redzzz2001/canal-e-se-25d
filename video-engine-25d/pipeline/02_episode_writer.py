@@ -403,11 +403,11 @@ def generate_episode(idea: dict[str, Any], aspect: str = "9:16") -> tuple[Path, 
         )
     elif style == "body_science":
         style_rules = (
-            f'1. Crie exatamente {target_scenes} cenas mostrando a evolução no corpo humano em linha do tempo '
-            '(ex: "10 MINUTOS" -> "1 HORA" -> "12 HORAS" -> "DIA 30").\n'
-            '2. A PRIMEIRA fala da cena 1 (narrator) deve fisgar com curiosidade imediata sobre o corpo '
-            '(ex: "Nos primeiros 10 minutos depois de tomar um energético, algo bizarro já está acontecendo no seu coração...").\n'
-            '3. Use Léo sentindo os efeitos no dia a dia e Sofia explicando os fatos científicos de forma simples e chocante.'
+            f'1. Crie exatamente {target_scenes} cenas mostrando a evolução no corpo humano em linha do tempo EXATA '
+            '(ex: label="HORA 1", label="HORA 6", label="HORA 12", label="HORA 24" — ou "10 MIN", "1 HORA", "6 HORAS", "24 HORAS").\n'
+            '2. TODAS as falas em `dialogue` DEVEM usar `characterId: "narrator"` (100% narração em off limpa e envolvente, SEM diálogos infantis entre personagens!).\n'
+            '3. A Cena 1 deve abrir EXATAMENTE com a pergunta + o 1º marco de tempo (ex: "O que aconteceria se você parasse de beber água? Hora 1: nada acontece, você se sente bem e nem percebe...").\n'
+            '4. Nas cenas seguintes, o narrador continua anunciando o tempo e explicando os efeitos físicos reais passo a passo enquanto Léo aparece na cena encenando as reações (neutral -> surprised -> sad).'
         )
     elif style == "business":
         style_rules = (
