@@ -80,6 +80,24 @@ CHANNEL_BRANDING = {
         ),
         "keywords": '"terror da madrugada" "relatos de terror" "historias de terror" "creepypasta" "shorts" "medo"',
     },
+    "pt-BR-corpo": {
+        "description": (
+            "O que acontece com o seu cérebro após 48h sem dormir? O que 1 energético faz no seu coração minuto a minuto?\n\n"
+            "Aqui no CORPO EXPLICADO você descobre todo dia às 10h30 como o corpo humano funciona de verdade, "
+            "em animações 2.5D rápidas e viciantes!\n\n"
+            "Inscreva-se e comente qual curiosidade sobre o corpo você quer ver no próximo episódio!"
+        ),
+        "keywords": '"corpo explicado" "corpo humano" "ciencia" "saude" "curiosidades" "animacao 2.5d" "shorts"',
+    },
+    "pt-BR-negocios": {
+        "description": (
+            "Como a Blockbuster recusou comprar a Netflix. O erro de 1 clique que custou 440 milhões. "
+            "As jogadas de gênio e fracassos bilionários das maiores empresas do mundo!\n\n"
+            "Aqui no JOGADA BILIONÁRIA você acompanha todo dia às 19h30 histórias reais de dinheiro e negócios em animação 2.5D.\n\n"
+            "Inscreva-se e comente qual empresa ou bilionário você quer ver no próximo episódio!"
+        ),
+        "keywords": '"jogada bilionaria" "negocios" "empresas" "bilionarios" "dinheiro" "animacao 2.5d" "shorts"',
+    },
     "en-US": {
         "description": (
             "What if your IQ doubled every single day? What if every step paid you $1? "
@@ -126,7 +144,10 @@ def main() -> int:
     parser.add_argument(
         "--channel",
         default="pt-BR",
-        choices=["pt-BR", "pt-BR-real", "pt-BR-sobreviver", "pt-BR-batalha", "pt-BR-reddit", "pt-BR-terror", "en-US"],
+        choices=[
+            "pt-BR", "pt-BR-real", "pt-BR-sobreviver", "pt-BR-batalha",
+            "pt-BR-corpo", "pt-BR-negocios", "pt-BR-reddit", "pt-BR-terror", "en-US",
+        ],
     )
     args = parser.parse_args()
     apply_branding(args.channel)

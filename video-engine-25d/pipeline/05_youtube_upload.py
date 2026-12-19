@@ -181,7 +181,10 @@ def main() -> int:
     parser.add_argument(
         "--channel",
         required=True,
-        choices=["pt-BR", "pt-BR-real", "pt-BR-sobreviver", "pt-BR-batalha", "pt-BR-reddit", "pt-BR-terror", "en-US"],
+        choices=[
+            "pt-BR", "pt-BR-real", "pt-BR-sobreviver", "pt-BR-batalha",
+            "pt-BR-corpo", "pt-BR-negocios", "pt-BR-reddit", "pt-BR-terror", "en-US",
+        ],
     )
     parser.add_argument("--project", default=None, help="Slug do projeto")
     parser.add_argument("--privacy", default="public", choices=["private", "unlisted", "public"])

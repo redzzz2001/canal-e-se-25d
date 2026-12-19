@@ -1,5 +1,24 @@
 {
   "channels": {
+    "pt-BR-corpo": {
+      "enabled": false,
+      "channel_name": "CORPO EXPLICADO",
+      "style": "body_science",
+      "lang": "pt-BR",
+      "aspect": "9:16",
+      "tts_primary": "edge",
+      "tts_fallback": "edge",
+      "upload_enabled": true,
+      "upload_privacy": "private",
+      "schedule_enabled": true,
+      "schedule_hour_local": 10,
+      "schedule_minute_local": 30,
+      "timezone_offset_hours": -3,
+      "instagram_enabled": false,
+      "course_cta": "",
+      "crf": 18,
+      "preset": "fast"
+    },
     "pt-BR": {
       "enabled": true,
       "channel_name": "E se...",
@@ -38,25 +57,6 @@
       "crf": 18,
       "preset": "fast"
     },
-    "pt-BR-batalha": {
-      "enabled": false,
-      "channel_name": "QUEM VENCE?",
-      "style": "versus",
-      "lang": "pt-BR",
-      "aspect": "9:16",
-      "tts_primary": "edge",
-      "tts_fallback": "edge",
-      "upload_enabled": true,
-      "upload_privacy": "private",
-      "schedule_enabled": true,
-      "schedule_hour_local": 16,
-      "schedule_minute_local": 30,
-      "timezone_offset_hours": -3,
-      "instagram_enabled": false,
-      "course_cta": "",
-      "crf": 18,
-      "preset": "fast"
-    },
     "pt-BR-real": {
       "enabled": true,
       "channel_name": "ISSO ACONTECEU!",
@@ -73,6 +73,25 @@
       "timezone_offset_hours": -3,
       "instagram_enabled": true,
       "course_cta": "Quer aprender a criar animações 2.5D automáticas como essa? Link na bio!",
+      "crf": 18,
+      "preset": "fast"
+    },
+    "pt-BR-negocios": {
+      "enabled": true,
+      "channel_name": "JOGADA BILIONÁRIA",
+      "style": "business",
+      "lang": "pt-BR",
+      "aspect": "9:16",
+      "tts_primary": "edge",
+      "tts_fallback": "edge",
+      "upload_enabled": true,
+      "upload_privacy": "private",
+      "schedule_enabled": true,
+      "schedule_hour_local": 19,
+      "schedule_minute_local": 30,
+      "timezone_offset_hours": -3,
+      "instagram_enabled": false,
+      "course_cta": "",
       "crf": 18,
       "preset": "fast"
     },

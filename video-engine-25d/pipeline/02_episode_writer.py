@@ -401,6 +401,22 @@ def generate_episode(idea: dict[str, Any], aspect: str = "9:16") -> tuple[Path, 
             '2. A PRIMEIRA fala da cena 1 (narrator) deve anunciar a batalha imediatamente com energia de narrador de luta e terminar com uma pergunta provocativa para gerar guerra nos comentários!\n'
             '3. Use Léo e Max debatendo quem vai vencer enquanto a simulação acontece.'
         )
+    elif style == "body_science":
+        style_rules = (
+            f'1. Crie exatamente {target_scenes} cenas mostrando a evolução no corpo humano em linha do tempo '
+            '(ex: "10 MINUTOS" -> "1 HORA" -> "12 HORAS" -> "DIA 30").\n'
+            '2. A PRIMEIRA fala da cena 1 (narrator) deve fisgar com curiosidade imediata sobre o corpo '
+            '(ex: "Nos primeiros 10 minutos depois de tomar um energético, algo bizarro já está acontecendo no seu coração...").\n'
+            '3. Use Léo sentindo os efeitos no dia a dia e Sofia explicando os fatos científicos de forma simples e chocante.'
+        )
+    elif style == "business":
+        style_rules = (
+            f'1. Crie exatamente {target_scenes} cenas contando uma JOGADA BILIONÁRIA ou FRACASSO CORPORATIVO REAL '
+            '(ex: "A REUNIÃO" -> "A RECUSA" -> "A VIRADA" -> "BILHÕES PERDIDOS").\n'
+            '2. A PRIMEIRA fala da cena 1 (narrator) deve abrir com o número bilionário absurdo sem enrolação '
+            '(ex: "Em 2000, o dono da Blockbuster riu na cara da Netflix... e recusou comprar a empresa por 50 milhões!").\n'
+            '3. Use Agente (executivo de terno) e Léo/Max encenando a negociação com falas curtas e impactantes.'
+        )
     else:
         style_rules = (
             f'1. Crie exatamente {target_scenes} cenas com escalada exponencial (ex: DIA 1 -> DIA 5 -> DIA 15 -> DIA 30 com plot twist ou pergunta final que gera comentários).\n'

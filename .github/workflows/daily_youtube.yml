@@ -13,7 +13,7 @@ permissions:
 jobs:
   produce-and-schedule:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 75
 
     steps:
       - name: Checkout do repositorio
@@ -40,7 +40,8 @@ jobs:
           YT_TOKEN_PT_BR_JSON: ${{ secrets.YT_TOKEN_PT_BR_JSON }}
           YT_TOKEN_PT_BR_REAL_JSON: ${{ secrets.YT_TOKEN_PT_BR_REAL_JSON }}
           YT_TOKEN_PT_BR_SOBREVIVER_JSON: ${{ secrets.YT_TOKEN_PT_BR_SOBREVIVER_JSON }}
-          YT_TOKEN_PT_BR_BATALHA_JSON: ${{ secrets.YT_TOKEN_PT_BR_BATALHA_JSON }}
+          YT_TOKEN_PT_BR_CORPO_JSON: ${{ secrets.YT_TOKEN_PT_BR_CORPO_JSON }}
+          YT_TOKEN_PT_BR_NEGOCIOS_JSON: ${{ secrets.YT_TOKEN_PT_BR_NEGOCIOS_JSON }}
           YT_TOKEN_EN_US_JSON: ${{ secrets.YT_TOKEN_EN_US_JSON }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
@@ -65,8 +66,11 @@ jobs:
           if [ -n "$YT_TOKEN_PT_BR_SOBREVIVER_JSON" ]; then
             printf '%s' "$YT_TOKEN_PT_BR_SOBREVIVER_JSON" > video-engine-25d/tokens/token_pt-BR-sobreviver.json
           fi
-          if [ -n "$YT_TOKEN_PT_BR_BATALHA_JSON" ]; then
-            printf '%s' "$YT_TOKEN_PT_BR_BATALHA_JSON" > video-engine-25d/tokens/token_pt-BR-batalha.json
+          if [ -n "$YT_TOKEN_PT_BR_CORPO_JSON" ]; then
+            printf '%s' "$YT_TOKEN_PT_BR_CORPO_JSON" > video-engine-25d/tokens/token_pt-BR-corpo.json
+          fi
+          if [ -n "$YT_TOKEN_PT_BR_NEGOCIOS_JSON" ]; then
+            printf '%s' "$YT_TOKEN_PT_BR_NEGOCIOS_JSON" > video-engine-25d/tokens/token_pt-BR-negocios.json
           fi
           if [ -n "$YT_TOKEN_EN_US_JSON" ]; then
             printf '%s' "$YT_TOKEN_EN_US_JSON" > video-engine-25d/tokens/token_en-US.json

@@ -79,6 +79,32 @@ SEEDS_BY_STYLE = {
             "1 billion ants vs",
         ],
     },
+    "body_science": {
+        "pt-BR": [
+            "o que acontece com seu corpo se",
+            "48 horas sem dormir o que acontece",
+            "30 dias sem acucar corpo",
+            "o que o energetico faz no coracao",
+            "curiosidades do corpo humano",
+        ],
+        "en-US": [
+            "what happens to your body if",
+            "48 hours without sleep brain",
+        ],
+    },
+    "business": {
+        "pt-BR": [
+            "como ficou bilionario historia",
+            "empresa que faliu por erro",
+            "blockbuster recusou netflix",
+            "jogada de genio negocios",
+            "maior erro empresarial da historia",
+        ],
+        "en-US": [
+            "biggest business mistakes in history",
+            "how they became billionaires",
+        ],
+    },
 }
 
 
@@ -162,6 +188,20 @@ def select_idea(lang: str = "pt-BR", custom_topic: str | None = None, style: str
             'O objetivo é criar debate acalorado nos comentários e manter suspense até o vencedor final no Round 4!'
         )
         arc_example = '["ROUND 1: O Encontro", "ROUND 2: A Vantagem", "ROUND 3: A Virada", "FINAL: O Vencedor"]'
+    elif style == "body_science":
+        style_desc = (
+            'um canal viral chamado "CORPO EXPLICADO" em animação 2.5D sobre ciência do corpo humano minuto a minuto ou dia a dia '
+            '(ex: "O que acontece com seu cérebro após 48h sem dormir", "O que 1 energético faz no seu coração minuto a minuto", '
+            '"30 dias sem açúcar: o que muda no seu corpo"). Curiosidade imediata, linguagem acessível e linha do tempo viciante!'
+        )
+        arc_example = '["10 MINUTOS: O Início", "1 HORA: O Pico", "6 HORAS: A Queda", "24 HORAS: O Efeito Real"]'
+    elif style == "business":
+        style_desc = (
+            'um canal viral chamado "JOGADA BILIONÁRIA" em animação 2.5D sobre negócios, jogadas de gênio e fracassos corporativos bilionários '
+            '(ex: "O dia em que a Blockbuster riu da Netflix", "Como o McDonald\'s ganha dinheiro com imóveis", "O erro de 1 clique que custou 440 milhões"). '
+            'Foco em drama empresarial rápido, números chocantes e lição surpreendente no final!'
+        )
+        arc_example = '["A SITUAÇÃO", "A JOGADA", "A VIRADA BILIONÁRIA", "O RESULTADO HOJE"]'
     else:
         style_desc = (
             'um canal viral de animações cartoon 2.5D no YouTube '
@@ -226,7 +266,7 @@ Responda EXCLUSIVAMENTE em JSON com este formato:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Agente Caçador de Tendências")
     parser.add_argument("--lang", default="pt-BR", choices=["pt-BR", "en-US"])
-    parser.add_argument("--style", default="what_if", choices=["what_if", "real_stories", "survival", "versus"])
+    parser.add_argument("--style", default="what_if", choices=["what_if", "real_stories", "survival", "versus", "body_science", "business"])
     parser.add_argument("--topic", default=None, help="Tema manual opcional")
     args = parser.parse_args()
     idea = select_idea(lang=args.lang, custom_topic=args.topic, style=args.style)
