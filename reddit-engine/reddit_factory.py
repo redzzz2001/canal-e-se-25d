@@ -609,6 +609,17 @@ def main() -> int:
 
     hist = load_reddit_history(args.mode)
     pub_hour, pub_min = (22, 30) if args.mode == "terror" else (16, 30)
+    # Se o Juiz semanal otimizou o horário do Rei do Reddit em analyst_insights.json, respeita automaticamente
+    if args.mode == "reddit":
+        ins_path = ENGINE_25D_DIR / "data" / "analyst_insights.json"
+        if ins_path.exists():
+            try:
+                rec = (json.loads(ins_path.read_text(encoding="utf-8")).get("recommended_schedules") or {}).get("pt-BR-reddit")
+                if isinstance(rec, dict) and 9 <= int(rec.get("hour", 16)) <= 21:
+                    pub_hour = int(rec["hour"])
+                    pub_min = int(rec.get("minute", 30))
+            except Exception:
+                pass
     channel_key = "pt-BR-terror" if args.mode == "terror" else "pt-BR-reddit"
     publish_at = compute_next_publish_utc(hist, hour=pub_hour, minute=pub_min)
     yt_url = None

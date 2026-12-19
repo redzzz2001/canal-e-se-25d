@@ -60,5 +60,5 @@ jobs:
         run: |
           git config user.name "MegaBrain Judge"
           git config user.email "judge@megabrain.local"
-          git add dashboard/dashboard_data.json video-engine-25d/data/analyst_insights.json
+          git add dashboard/dashboard_data.json video-engine-25d/data/analyst_insights.json video-engine-25d/data/views_timeseries.json video-engine-25d/data/insights_history/ video-engine-25d/config/channels.json
           git diff --cached --quiet || (git commit -m "chore: atualiza dashboard e veredito do Juiz" && git pull --rebase origin main && git push)
