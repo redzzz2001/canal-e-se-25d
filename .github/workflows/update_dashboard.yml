@@ -1,9 +1,9 @@
-name: Mega Brain - Juiz e Dashboard Analytics (A cada 3h)
+name: Mega Brain - Juiz Semanal e Analytics (Domingo 20h)
 
 on:
   schedule:
-    # Roda a cada 3 horas para manter o Juiz e o Dashboard atualizados
-    - cron: "0 */3 * * *"
+    # Roda todo domingo as 20:00 (Horario de Brasilia, UTC-3 = 23:00 UTC)
+    - cron: "0 23 * * 0"
   workflow_dispatch:
 
 permissions:
