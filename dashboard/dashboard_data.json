@@ -418,5 +418,6 @@
     "updated_at": "19/12/2026 11:00",
     "mode": "observation",
     "min_data_rule": "2/5 vídeos com views | 453/500 views"
-  }
+  },
+  "upcoming_videos": []
 }
