@@ -16,6 +16,8 @@ import argparse
 import datetime
 import importlib.util
 import json
+import random
+import shutil
 import sys
 import traceback
 from pathlib import Path
@@ -24,10 +26,11 @@ PIPE_DIR = Path(__file__).resolve().parent
 ROOT_DIR = PIPE_DIR.parent
 sys.path.insert(0, str(PIPE_DIR))
 from common import load_history, log_line, save_history
+from video_validator import validate_short_mp4
 
 
 def compute_next_publish_at(channel_key: str, cfg: dict) -> str | None:
-    """Calcula o próximo slot livre às 10:00 local (convertido para ISO-8601 UTC)."""
+    """Calcula o próximo slot livre com jitter aleatório anti-spam (±12 min) convertido para ISO-8601 UTC."""
     if not cfg.get("schedule_enabled", False):
         return None
 
@@ -38,7 +41,10 @@ def compute_next_publish_at(channel_key: str, cfg: dict) -> str | None:
 
     now_local = datetime.datetime.now(tz)
     candidate = now_local.replace(hour=hour, minute=minute, second=0, microsecond=0)
-    # Se já passou ou faltam menos de 20 minutos para o horário de hoje, vai para amanhã
+    # Jitter aleatório entre -8 e +14 minutos para evitar padrão robótico em hora exata :00
+    jitter_min = random.randint(-8, 14)
+    candidate += datetime.timedelta(minutes=jitter_min)
+
     if candidate <= now_local + datetime.timedelta(minutes=20):
         candidate += datetime.timedelta(days=1)
 
@@ -97,6 +103,13 @@ def run_channel(channel_key: str, cfg: dict, skip_render: bool = False, skip_upl
         mod5 = _load_mod("yt_upload", "05_youtube_upload.py")
         mod8 = _load_mod("ig_upload", "08_instagram_upload.py")
 
+        # 1. Pre-flight check de autenticação ANTES de gastar tempo renderizando
+        if upload_enabled and not skip_render:
+            auth_ok, auth_msg = mod5.preflight_check_auth(channel_key)
+            if not auth_ok:
+                log_line("DUAL_FACTORY", f"[{channel_key}] Abortando antes do render: {auth_msg}", "ERROR")
+                return False
+
         idea = mod1.select_idea(lang=lang, style=style)
         slug = f"{channel_key.lower().replace('-', '_')}_{idea['slug']}"
         idea["slug"] = slug
@@ -106,10 +119,18 @@ def run_channel(channel_key: str, cfg: dict, skip_render: bool = False, skip_upl
         total_dur = mod3.sync_timings(slug)
         pack_path = mod4.render_and_pack(slug, crf=crf, preset=preset, skip_render=skip_render)
 
-        # Injeta CTA do curso na descrição do pacote antes do upload
-        if course_cta and pack_path.exists():
+        # 2. Gatekeeper ffprobe: bloqueia upload se MP4 estiver corrompido, mudo, fora de 9:16 ou > 120s
+        if not skip_render and pack_path.exists():
             pack_data = json.loads(pack_path.read_text(encoding="utf-8"))
-            if course_cta not in pack_data.get("description", ""):
+            mp4_file = Path(pack_data["video_file"])
+            ok_vid, vid_msg = validate_short_mp4(mp4_file, max_duration_sec=120.0, require_vertical=(aspect == "9:16"))
+            if not ok_vid:
+                log_line("DUAL_FACTORY", f"[{channel_key}] GATEKEEPER BLOQUEOU UPLOAD: {vid_msg}", "ERROR")
+                return False
+            log_line("DUAL_FACTORY", f"[{channel_key}] Validação ffprobe: {vid_msg}")
+
+            # Injeta CTA do curso na descrição do pacote antes do upload
+            if course_cta and course_cta not in pack_data.get("description", ""):
                 pack_data["description"] = f"{pack_data.get('description', '').strip()}\n\n{course_cta}".strip()
                 pack_path.write_text(json.dumps(pack_data, indent=2, ensure_ascii=False), encoding="utf-8")
 
@@ -153,8 +174,8 @@ def run_channel(channel_key: str, cfg: dict, skip_render: bool = False, skip_upl
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Fábrica Diária Dual-Channel (PT-BR + EN-US)")
-    parser.add_argument("--only", default=None, choices=["pt-BR", "en-US"], help="Rodar apenas 1 canal")
+    parser = argparse.ArgumentParser(description="Fábrica Diária Multi-Canal 2.5D")
+    parser.add_argument("--only", default=None, help="Rodar apenas 1 canal específico (ex: pt-BR, pt-BR-corpo)")
     parser.add_argument("--skip-render", action="store_true")
     parser.add_argument("--skip-upload", action="store_true")
     args = parser.parse_args()

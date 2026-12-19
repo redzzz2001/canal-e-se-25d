@@ -9,6 +9,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: megabrain-judge-weekly
+  cancel-in-progress: false
+
 jobs:
   collect-and-judge:
     runs-on: ubuntu-latest

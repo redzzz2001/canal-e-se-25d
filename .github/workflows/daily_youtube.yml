@@ -3,7 +3,6 @@ name: Mega Brain - Fabrica Diaria YouTube 2.5D
 on:
   schedule:
     # Roda todo dia as 08:30 (Horario de Brasilia, UTC-3 = 11:30 UTC)
-    # e programa o video automaticamente para as 10:00 no YouTube
     - cron: "30 11 * * *"
   workflow_dispatch:
 
@@ -13,7 +12,19 @@ permissions:
 jobs:
   produce-and-schedule:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        channel:
+          - pt-BR-corpo
+          - pt-BR
+          - pt-BR-sobreviver
+          - pt-BR-real
+          - pt-BR-negocios
+    concurrency:
+      group: yt-25d-${{ matrix.channel }}
+      cancel-in-progress: false
 
     steps:
       - name: Checkout do repositorio
@@ -42,7 +53,6 @@ jobs:
           YT_TOKEN_PT_BR_SOBREVIVER_JSON: ${{ secrets.YT_TOKEN_PT_BR_SOBREVIVER_JSON }}
           YT_TOKEN_PT_BR_CORPO_JSON: ${{ secrets.YT_TOKEN_PT_BR_CORPO_JSON }}
           YT_TOKEN_PT_BR_NEGOCIOS_JSON: ${{ secrets.YT_TOKEN_PT_BR_NEGOCIOS_JSON }}
-          YT_TOKEN_EN_US_JSON: ${{ secrets.YT_TOKEN_EN_US_JSON }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
         run: |
@@ -54,46 +64,28 @@ jobs:
           IG_USER_ID=${IG_USER_ID}
           IG_ACCESS_TOKEN=${IG_ACCESS_TOKEN}
           EOF
-          if [ -n "$YT_CLIENT_SECRET_JSON" ]; then
-            printf '%s' "$YT_CLIENT_SECRET_JSON" > video-engine-25d/client_secret.json
-          fi
-          if [ -n "$YT_TOKEN_PT_BR_JSON" ]; then
-            printf '%s' "$YT_TOKEN_PT_BR_JSON" > video-engine-25d/tokens/token_pt-BR.json
-          fi
-          if [ -n "$YT_TOKEN_PT_BR_REAL_JSON" ]; then
-            printf '%s' "$YT_TOKEN_PT_BR_REAL_JSON" > video-engine-25d/tokens/token_pt-BR-real.json
-          fi
-          if [ -n "$YT_TOKEN_PT_BR_SOBREVIVER_JSON" ]; then
-            printf '%s' "$YT_TOKEN_PT_BR_SOBREVIVER_JSON" > video-engine-25d/tokens/token_pt-BR-sobreviver.json
-          fi
-          if [ -n "$YT_TOKEN_PT_BR_CORPO_JSON" ]; then
-            printf '%s' "$YT_TOKEN_PT_BR_CORPO_JSON" > video-engine-25d/tokens/token_pt-BR-corpo.json
-          fi
-          if [ -n "$YT_TOKEN_PT_BR_NEGOCIOS_JSON" ]; then
-            printf '%s' "$YT_TOKEN_PT_BR_NEGOCIOS_JSON" > video-engine-25d/tokens/token_pt-BR-negocios.json
-          fi
-          if [ -n "$YT_TOKEN_EN_US_JSON" ]; then
-            printf '%s' "$YT_TOKEN_EN_US_JSON" > video-engine-25d/tokens/token_en-US.json
-          fi
+          [ -n "$YT_CLIENT_SECRET_JSON" ] && printf '%s' "$YT_CLIENT_SECRET_JSON" > video-engine-25d/client_secret.json
+          [ -n "$YT_TOKEN_PT_BR_JSON" ] && printf '%s' "$YT_TOKEN_PT_BR_JSON" > video-engine-25d/tokens/token_pt-BR.json
+          [ -n "$YT_TOKEN_PT_BR_REAL_JSON" ] && printf '%s' "$YT_TOKEN_PT_BR_REAL_JSON" > video-engine-25d/tokens/token_pt-BR-real.json
+          [ -n "$YT_TOKEN_PT_BR_SOBREVIVER_JSON" ] && printf '%s' "$YT_TOKEN_PT_BR_SOBREVIVER_JSON" > video-engine-25d/tokens/token_pt-BR-sobreviver.json
+          [ -n "$YT_TOKEN_PT_BR_CORPO_JSON" ] && printf '%s' "$YT_TOKEN_PT_BR_CORPO_JSON" > video-engine-25d/tokens/token_pt-BR-corpo.json
+          [ -n "$YT_TOKEN_PT_BR_NEGOCIOS_JSON" ] && printf '%s' "$YT_TOKEN_PT_BR_NEGOCIOS_JSON" > video-engine-25d/tokens/token_pt-BR-negocios.json
 
-      - name: Gerar, renderizar e programar episodio diario (10:00)
+      - name: Gerar, validar (ffprobe) e programar canal ${{ matrix.channel }}
         working-directory: video-engine-25d
         run: |
-          python pipeline/run_dual_channel.py
+          python pipeline/run_dual_channel.py --only ${{ matrix.channel }}
 
-      - name: Disponibilizar MP4 e legenda do Instagram como Artifact (7 dias)
-        uses: actions/upload-artifact@v4
-        with:
-          name: episodio-diario-reels
-          path: |
-            video-engine-25d/output/*.mp4
-            video-engine-25d/output/*_instagram_caption.txt
-            video-engine-25d/output/*_thumb.png
-          retention-days: 7
-
-      - name: Salvar historico de episodios para nunca repetir tema
+      - name: Limpar temporarios e salvar historico com retry seguro
         run: |
+          rm -rf video-engine-25d/output/*.mp4 video-engine-25d/projects/*/audio/*.mp3
           git config user.name "MegaBrain Bot"
           git config user.email "bot@megabrain.local"
           git add video-engine-25d/data/episodes_history.json video-engine-25d/data/last_idea.json
-          git diff --cached --quiet || (git commit -m "chore: registra episodio diario agendado" && git pull --rebase origin main && git push)
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(${{ matrix.channel }}): registra episodio diario agendado"
+            for i in 1 2 3 4; do
+              git pull --rebase origin main && git push && break
+              sleep $((i * 3))
+            done
+          fi

@@ -35,6 +35,7 @@ DATA_DIR = ROOT_DIR / "data"
 sys.path.insert(0, str(ENGINE_25D_DIR / "pipeline"))
 sys.path.insert(0, str(ENGINE_25D_DIR / "scripts"))
 from common import call_gemini_json, load_env, log_line, slugify  # type: ignore
+from video_validator import validate_short_mp4  # type: ignore
 
 DEFAULT_BG_YT_URL = "https://www.youtube.com/watch?v=u7kdVe8q5zs"  # Orbital - Minecraft Parkour No Copyright
 
@@ -120,7 +121,7 @@ def generate_reddit_story(custom_topic: str | None = None, mode: str = "reddit")
             "reviravolta em relacionamento ou 'qual foi a hora em que você percebeu que...'."
         )
         channel_desc = 'um canal viral brasileiro estilo "O Cara do Reddit" (Rei do Reddit) no YouTube Shorts'
-        word_target = "entre 420 e 500 palavras (para dar entre 2 minutos e 2 minutos e meio na velocidade 1.5x, com bastante detalhe, diálogos reais e tensão até a reviravolta final)"
+        word_target = "entre 330 e 390 palavras (para dar entre 1m30s e 1m55s na velocidade 1.5x — ESTRITAMENTE abaixo de 2 minutos!)"
         default_tags = '["historiasdoreddit", "relatos", "karmainstantaneo", "shorts", "historias"]'
 
     prompt = f"""
@@ -517,10 +518,11 @@ def render_reddit_short(
         raise RuntimeError(f"FFmpeg falhou:\n{res.stderr[-600:]}")
 
 
-def compute_next_publish_utc(history: dict, hour: int = 20, minute: int = 30) -> str:
+def compute_next_publish_utc(history: dict, hour: int = 16, minute: int = 30) -> str:
     tz = datetime.timezone(datetime.timedelta(hours=-3))
     now = datetime.datetime.now(tz)
     cand = now.replace(hour=hour, minute=minute, second=0, microsecond=0)
+    cand += datetime.timedelta(minutes=random.randint(-8, 14))
     if cand <= now + datetime.timedelta(minutes=20):
         cand += datetime.timedelta(days=1)
     booked = set()
@@ -546,6 +548,20 @@ def main() -> int:
     load_env()
     ffmpeg_bin = find_modern_ffmpeg()
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    channel_key = "pt-BR-terror" if args.mode == "terror" else "pt-BR-reddit"
+
+    # Pre-flight auth ANTES de renderizar
+    mod5 = None
+    if not args.skip_upload:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("yt_upload", ENGINE_25D_DIR / "pipeline" / "05_youtube_upload.py")
+        mod5 = importlib.util.module_from_spec(spec)
+        assert spec and spec.loader
+        spec.loader.exec_module(mod5)
+        auth_ok, auth_msg = mod5.preflight_check_auth(channel_key)
+        if not auth_ok:
+            log_line("REDDIT_FACTORY", f"Abortando antes do render: {auth_msg}", "ERROR")
+            return 1
 
     story = generate_reddit_story(custom_topic=args.topic, mode=args.mode)
     slug = story["slug"]
@@ -568,6 +584,14 @@ def main() -> int:
     out_mp4 = OUTPUT_DIR / f"{slug}.mp4"
     render_reddit_short(bg_clip, card_png, ass_path, voice_mp3, card_dur, total_dur, out_mp4, ffmpeg_bin, mode=args.mode)
     log_line("REDDIT_FACTORY", f"MP4 pronto: {out_mp4}")
+
+    # Gatekeeper ffprobe: garante 9:16, áudio válido e duração <= 120s antes do upload
+    ok_vid, vid_msg = validate_short_mp4(out_mp4, max_duration_sec=120.0, require_vertical=True)
+    if not ok_vid:
+        log_line("REDDIT_FACTORY", f"GATEKEEPER BLOQUEOU UPLOAD: {vid_msg}", "ERROR")
+        shutil.rmtree(work_dir, ignore_errors=True)
+        return 1
+    log_line("REDDIT_FACTORY", f"Validação ffprobe: {vid_msg}")
 
     pack_path = OUTPUT_DIR / f"{slug}_publish_pack.json"
     hashtags = ["#shorts", "#terrordamadrugada", "#terror"] if args.mode == "terror" else ["#shorts", "#historiasdoreddit", "#relatos"]
