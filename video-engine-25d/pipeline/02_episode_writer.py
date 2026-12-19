@@ -479,7 +479,15 @@ REGRAS DE RETENÇÃO (CRÍTICO):
    - `max` (amigo / vítima / testemunha)
    - `sofia` (amiga / especialista / cúmplice)
    - `agente` (agente / golpista de terno / autoridade)
-5. Use APENAS estes `theme`: {json.dumps(schema['supportedThemes'])}
+5. Use APENAS estes `theme` (OBRIGATÓRIO escolher o cenário que COMBINA EXATAMENTE com o local da história — NUNCA use rua/padaria para lugares fechados ou natureza!):
+   - `underground` (debaixo da terra, caixão, caverna, túnel, bunker)
+   - `elevator` (dentro de um elevador)
+   - `ocean` (mar aberto, naufrágio, tubarão, ilha)
+   - `forest` (floresta, selva, mata, acampamento)
+   - `office` (escritório, reunião de negócios, banco, empresa)
+   - `hospital` (hospital, clínica, corpo humano, laboratório médico)
+   - `bedroom_lab` (quarto, casa, laboratório)
+   - `park`, `day_street`, `night_street`, `downtown`, `night`, `reactor`, `fountain`
 6. Use APENAS estes `props`: ["banco_praca", "dinheiro_maleta", "mesa_lab", "reator_azul"]
 7. Use APENAS estas `expression`: {json.dumps(schema['characterOptions']['expression'])}
 8. Use APENAS estas `action`: ["talk", "point", "walk", "collapse"]

@@ -112,6 +112,18 @@ export class SceneBuilder {
       await this._buildDowntownScene(env, assets);
     } else if (theme === 'bedroom_lab') {
       await this._buildBedroomLabScene(env, assets);
+    } else if (theme === 'underground') {
+      await this._buildUndergroundScene();
+    } else if (theme === 'elevator') {
+      await this._buildElevatorScene();
+    } else if (theme === 'ocean') {
+      await this._buildOceanScene();
+    } else if (theme === 'forest') {
+      await this._buildForestScene();
+    } else if (theme === 'office') {
+      await this._buildOfficeScene();
+    } else if (theme === 'hospital') {
+      await this._buildHospitalScene();
     } else if (theme === 'day_street' || theme === 'night' || theme === 'night_street') {
       await this._buildCartoonStreet(env, assets, theme === 'night' || theme === 'night_street');
     } else {
@@ -154,6 +166,81 @@ export class SceneBuilder {
   }
 
   _getThemeDefaults(theme) {
+    if (theme === 'underground') {
+      return {
+        sky: '#1c120c',
+        fogDensity: 0.045,
+        hemiSky: '#6b4c35',
+        hemiGround: '#1a0f08',
+        hemiInt: 0.65,
+        keyColor: '#f59e0b',
+        keyInt: 1.3,
+        fillColor: '#78350f',
+        fillInt: 0.45,
+        rimColor: '#fbbf24',
+        rimInt: 1.1
+      };
+    }
+    if (theme === 'elevator') {
+      return {
+        sky: '#1e293b',
+        fogDensity: 0.018,
+        hemiSky: '#cbd5e1',
+        hemiGround: '#334155',
+        hemiInt: 0.85,
+        keyColor: '#f8fafc',
+        keyInt: 1.35,
+        fillColor: '#ef4444',
+        fillInt: 0.55,
+        rimColor: '#ef4444',
+        rimInt: 1.4
+      };
+    }
+    if (theme === 'ocean') {
+      return {
+        sky: '#38bdf8',
+        fogDensity: 0.012,
+        hemiSky: '#e0f2fe',
+        hemiGround: '#0369a1',
+        hemiInt: 1.1,
+        keyColor: '#fffbeb',
+        keyInt: 1.8,
+        fillColor: '#0ea5e9',
+        fillInt: 0.65,
+        rimColor: '#7dd3fc',
+        rimInt: 0.9
+      };
+    }
+    if (theme === 'forest') {
+      return {
+        sky: '#4b7f52',
+        fogDensity: 0.02,
+        hemiSky: '#a7f3d0',
+        hemiGround: '#14532d',
+        hemiInt: 0.9,
+        keyColor: '#fef9c3',
+        keyInt: 1.55,
+        fillColor: '#16a34a',
+        fillInt: 0.55,
+        rimColor: '#bbf7d0',
+        rimInt: 0.8
+      };
+    }
+    if (theme === 'office' || theme === 'hospital') {
+      return {
+        sky: theme === 'hospital' ? '#e0f2fe' : '#e2e8f0',
+        fogDensity: 0.006,
+        hemiSky: '#ffffff',
+        hemiGround: '#cbd5e1',
+        hemiInt: 1.1,
+        keyColor: '#ffffff',
+        keyInt: 1.75,
+        fillColor: '#bae6fd',
+        fillInt: 0.6,
+        rimColor: '#38bdf8',
+        rimInt: 0.8
+      };
+    }
     if (theme === 'night' || theme === 'night_street') {
       return {
         sky: '#151a33',
@@ -877,6 +964,161 @@ export class SceneBuilder {
       group.add(mesh);
     }
     return group;
+  }
+
+  async _buildUndergroundScene() {
+    // Subterranean dirt/coffin/cave chamber
+    const floor = this._createOutlinedMesh(new THREE.BoxGeometry(16, 0.5, 16), '#3b2517');
+    floor.position.set(0, -0.25, 0);
+    this.backgroundLayer.add(floor);
+
+    // Back dirt/wood wall & side walls
+    const backWall = this._createOutlinedMesh(new THREE.BoxGeometry(14, 9, 0.8), '#4a2e1d');
+    backWall.position.set(0, 4.2, -3.2);
+    this.backgroundLayer.add(backWall);
+
+    // Wooden coffin / bunker beams
+    for (const bx of [-2.4, 0, 2.4]) {
+      const beam = this._createOutlinedMesh(new THREE.BoxGeometry(0.45, 8.5, 0.45), '#6b4226');
+      beam.position.set(bx, 4.1, -2.75);
+      this.backgroundLayer.add(beam);
+    }
+    const topBeam = this._createOutlinedMesh(new THREE.BoxGeometry(14, 0.6, 4.5), '#5c371f');
+    topBeam.position.set(0, 6.2, -1.2);
+    this.backgroundLayer.add(topBeam);
+
+    // Dirt rocks / soil mounds around floor
+    for (const [rx, rz, s] of [[-2.3, -1.6, 0.7], [2.2, -1.8, 0.85], [-1.7, -2.2, 0.55], [1.4, -2.1, 0.6]]) {
+      const rock = this._createOutlinedMesh(new THREE.DodecahedronGeometry(s, 0), '#574132', { outline: 'hull' });
+      rock.position.set(rx, s * 0.45, rz);
+      this.midgroundLayer.add(rock);
+    }
+  }
+
+  async _buildElevatorScene() {
+    // Metallic elevator cabin with closed doors & red emergency light
+    const floor = this._createOutlinedMesh(new THREE.BoxGeometry(10, 0.4, 10), '#334155');
+    floor.position.set(0, -0.2, 0);
+    this.backgroundLayer.add(floor);
+
+    const backWall = this._createOutlinedMesh(new THREE.BoxGeometry(8.5, 8.5, 0.5), '#64748b');
+    backWall.position.set(0, 4.1, -3.0);
+    this.backgroundLayer.add(backWall);
+
+    // Elevator double doors
+    const leftDoor = this._createOutlinedMesh(new THREE.BoxGeometry(2.1, 5.2, 0.25), '#94a3b8');
+    leftDoor.position.set(-1.08, 2.6, -2.65);
+    const rightDoor = this._createOutlinedMesh(new THREE.BoxGeometry(2.1, 5.2, 0.25), '#94a3b8');
+    rightDoor.position.set(1.08, 2.6, -2.65);
+    this.backgroundLayer.add(leftDoor, rightDoor);
+
+    // Side metallic walls
+    for (const sx of [-3.6, 3.6]) {
+      const side = this._createOutlinedMesh(new THREE.BoxGeometry(0.4, 8.5, 8), '#475569');
+      side.position.set(sx, 4.1, 0.5);
+      this.backgroundLayer.add(side);
+    }
+
+    // Emergency red light bar above doors
+    const emLight = this._createOutlinedMesh(
+      new THREE.BoxGeometry(1.8, 0.35, 0.3),
+      '#ef4444',
+      { emissive: '#ef4444', emissiveIntensity: 1.5 }
+    );
+    emLight.position.set(0, 5.55, -2.6);
+    this.backgroundLayer.add(emLight);
+
+    // Button panel on right wall
+    const panel = this._createOutlinedMesh(new THREE.BoxGeometry(0.65, 1.5, 0.15), '#1e293b');
+    panel.position.set(2.55, 2.5, -2.68);
+    this.backgroundLayer.add(panel);
+  }
+
+  async _buildOceanScene() {
+    // Deep blue stylized ocean with layered waves
+    const sea = this._createOutlinedMesh(new THREE.BoxGeometry(50, 0.6, 50), '#0284c7');
+    sea.position.set(0, -0.3, 0);
+    this.backgroundLayer.add(sea);
+
+    for (let i = 0; i < 6; i++) {
+      const wave = this._createOutlinedMesh(new THREE.BoxGeometry(26, 0.55, 1.2), i % 2 === 0 ? '#0369a1' : '#0ea5e9');
+      wave.position.set(0, 0.12 + (i % 2) * 0.15, -2.5 - i * 2.4);
+      this.backgroundLayer.add(wave);
+    }
+    const raft = this._createOutlinedMesh(new THREE.BoxGeometry(3.4, 0.28, 2.2), '#b45309');
+    raft.position.set(0, 0.08, 0.2);
+    this.midgroundLayer.add(raft);
+  }
+
+  async _buildForestScene() {
+    // Dense stylized cartoon forest
+    const ground = this._createOutlinedMesh(new THREE.BoxGeometry(40, 0.5, 40), '#2d5a27');
+    ground.position.set(0, -0.25, 0);
+    this.backgroundLayer.add(ground);
+
+    const treeSpots = [
+      [-3.2, -2.6, 1.2], [-1.6, -3.8, 1.45], [0.2, -4.4, 1.6],
+      [2.0, -3.5, 1.35], [3.5, -2.4, 1.25], [-4.5, -4.8, 1.7], [4.2, -4.6, 1.6]
+    ];
+    for (const [tx, tz, sc] of treeSpots) {
+      const trunk = this._createOutlinedMesh(new THREE.CylinderGeometry(0.24 * sc, 0.34 * sc, 2.2 * sc, 8), '#5c3a21');
+      trunk.position.set(tx, 1.1 * sc, tz);
+      const crown1 = this._createOutlinedMesh(new THREE.ConeGeometry(1.15 * sc, 2.4 * sc, 8), '#15803d');
+      crown1.position.set(tx, 2.7 * sc, tz);
+      const crown2 = this._createOutlinedMesh(new THREE.ConeGeometry(0.85 * sc, 1.9 * sc, 8), '#16a34a');
+      crown2.position.set(tx, 3.8 * sc, tz);
+      this.backgroundLayer.add(trunk, crown1, crown2);
+    }
+  }
+
+  async _buildOfficeScene() {
+    // Corporate boardroom / skyscraper office
+    const floor = this._createOutlinedMesh(new THREE.BoxGeometry(18, 0.4, 16), '#d6c7b2');
+    floor.position.set(0, -0.2, 0);
+    this.backgroundLayer.add(floor);
+
+    const backWall = this._createOutlinedMesh(new THREE.BoxGeometry(16, 9, 0.5), '#f1f5f9');
+    backWall.position.set(0, 4.3, -3.5);
+    this.backgroundLayer.add(backWall);
+
+    // Skyscraper panoramic window
+    const winFrame = this._createOutlinedMesh(new THREE.BoxGeometry(5.2, 3.4, 0.2), '#334155');
+    winFrame.position.set(0, 4.0, -3.2);
+    const winGlass = this._createOutlinedMesh(new THREE.BoxGeometry(4.7, 2.9, 0.24), '#7dd3fc');
+    winGlass.position.set(0, 4.0, -3.15);
+    this.backgroundLayer.add(winFrame, winGlass);
+
+    // Executive desk
+    const desk = this._createOutlinedMesh(new THREE.BoxGeometry(3.8, 1.0, 1.2), '#475569');
+    desk.position.set(0, 0.5, -1.6);
+    this.midgroundLayer.add(desk);
+  }
+
+  async _buildHospitalScene() {
+    // Clean clinical hospital / medical lab room
+    const floor = this._createOutlinedMesh(new THREE.BoxGeometry(18, 0.4, 16), '#e2e8f0');
+    floor.position.set(0, -0.2, 0);
+    this.backgroundLayer.add(floor);
+
+    const backWall = this._createOutlinedMesh(new THREE.BoxGeometry(16, 9, 0.5), '#f8fafc');
+    backWall.position.set(0, 4.3, -3.5);
+    this.backgroundLayer.add(backWall);
+
+    // Medical cyan wall stripe
+    const stripe = this._createOutlinedMesh(new THREE.BoxGeometry(16, 0.5, 0.55), '#0ea5e9');
+    stripe.position.set(0, 2.2, -3.48);
+    this.backgroundLayer.add(stripe);
+
+    // Glowing ECG monitor screen on wall
+    const monitor = this._createOutlinedMesh(new THREE.BoxGeometry(2.2, 1.4, 0.2), '#0f172a');
+    monitor.position.set(-1.6, 3.9, -3.15);
+    const screen = this._createOutlinedMesh(
+      new THREE.BoxGeometry(1.9, 1.1, 0.24),
+      '#22c55e',
+      { emissive: '#22c55e', emissiveIntensity: 0.7 }
+    );
+    screen.position.set(-1.6, 3.9, -3.1);
+    this.backgroundLayer.add(monitor, screen);
   }
 
   async _buildStudioStage(env, assets) {

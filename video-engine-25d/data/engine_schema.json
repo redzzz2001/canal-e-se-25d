@@ -8,7 +8,13 @@
     "bedroom_lab",
     "night",
     "reactor",
-    "fountain"
+    "fountain",
+    "underground",
+    "elevator",
+    "ocean",
+    "forest",
+    "office",
+    "hospital"
   ],
   "themeBackgrounds": {
     "park": "#8ed6ff",
@@ -18,7 +24,13 @@
     "bedroom_lab": "#2b2d42",
     "night": "#0d1321",
     "reactor": "#0b192c",
-    "fountain": "#87ceeb"
+    "fountain": "#87ceeb",
+    "underground": "#1c120c",
+    "elevator": "#1e293b",
+    "ocean": "#38bdf8",
+    "forest": "#4b7f52",
+    "office": "#e2e8f0",
+    "hospital": "#e0f2fe"
   },
   "supportedProps": [
     "procedural_bench",
