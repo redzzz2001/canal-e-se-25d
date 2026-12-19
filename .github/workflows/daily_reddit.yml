@@ -49,14 +49,13 @@ jobs:
             printf '%s' "$YT_TOKEN_PT_BR_TERROR_JSON" > video-engine-25d/tokens/token_pt-BR-terror.json
           fi
 
-      - name: Gerar e programar Rei do Reddit (20h30) + Terror da Madrugada (22h30)
+      - name: Gerar e programar Rei do Reddit (20h30)
         run: |
           python reddit-engine/reddit_factory.py --mode reddit
-          python reddit-engine/reddit_factory.py --mode terror
 
       - name: Salvar historico de relatos para nunca repetir historia
         run: |
           git config user.name "MegaBrain Reddit Bot"
           git config user.email "redditbot@megabrain.local"
-          git add reddit-engine/data/reddit_history.json reddit-engine/data/terror_history.json
-          git diff --cached --quiet || (git commit -m "chore: registra relatos diarios (Reddit + Terror)" && git pull --rebase origin main && git push)
+          git add reddit-engine/data/reddit_history.json
+          git diff --cached --quiet || (git commit -m "chore: registra relato diario do Rei do Reddit" && git pull --rebase origin main && git push)
