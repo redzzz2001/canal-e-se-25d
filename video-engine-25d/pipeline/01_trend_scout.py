@@ -105,6 +105,19 @@ SEEDS_BY_STYLE = {
             "how they became billionaires",
         ],
     },
+    "how_its_made": {
+        "pt-BR": [
+            "como e construida uma piscina",
+            "como funciona uma privada por dentro",
+            "como constroem pontes dentro da agua",
+            "como funciona um bunker subterraneo",
+            "como funciona um elevador por dentro",
+        ],
+        "en-US": [
+            "how a swimming pool is built",
+            "how a bridge is built underwater",
+        ],
+    },
 }
 
 

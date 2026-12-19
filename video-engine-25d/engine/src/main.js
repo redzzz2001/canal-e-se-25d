@@ -363,8 +363,8 @@ class VideoEngine25D {
       // 1. Update camera FIRST so 2D billboard characters orient accurately toward current camera pos
       this.cameraSystem.updateAtTime(sceneDef.camera, state.localT, this.currentTime);
 
-      // 2. Update deterministic clouds / particles
-      this.sceneBuilder.updateAtTime(this.currentTime);
+      // 2. Update deterministic clouds / particles / 3D cutaway construction
+      this.sceneBuilder.updateAtTime(this.currentTime, state.localT, state.sceneWindow.duration);
 
       // 3. Update 2D/3D characters (expressions, blinking, 2D lip-sync, billboard, squash & stretch)
       this.characterSystem.updateAtTime(
@@ -421,7 +421,7 @@ class VideoEngine25D {
       this.hudSubtitle.innerHTML = '';
     } else {
       const sub = state.subtitle;
-      const chunkSize = 3;
+      const chunkSize = Number(this.projectConfig?.meta?.subtitleChunkSize) || 3;
       const displayIdx = Math.max(0, sub.displayWordIndex ?? sub.activeWordIndex ?? 0);
       const chunkStart = Math.floor(displayIdx / chunkSize) * chunkSize;
       const visibleWords = sub.words.slice(chunkStart, chunkStart + chunkSize);

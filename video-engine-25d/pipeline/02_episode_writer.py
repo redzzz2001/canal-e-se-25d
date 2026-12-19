@@ -253,9 +253,13 @@ def sanitize_episode(
                 )
 
         # Cast visible
-        cast_vis = [c for c in (sc.get("castVisible") or ["leo", "max"]) if c in valid_cast_ids]
-        if not cast_vis:
-            cast_vis = ["leo", "max"]
+        is_cutaway = idea.get("style") == "how_its_made" or isinstance(sc.get("cutaway3d"), dict)
+        if is_cutaway:
+            cast_vis = []
+        else:
+            cast_vis = [c for c in (sc.get("castVisible") or ["leo", "max"]) if c in valid_cast_ids]
+            if not cast_vis:
+                cast_vis = ["leo", "max"]
 
         # Dialogues
         dialogues_out = []
@@ -343,36 +347,44 @@ def sanitize_episode(
 
         # Dynamic 3-point camera movement
         cam_z = 8.6 if aspect == "9:16" else 6.8
-        camera = [
-            {
-                "time": 0.0,
-                "pos": [0.0, 2.1, cam_z],
-                "lookAt": [0.0, 1.35, 0.4],
-                "fov": 36,
-                "easing": "easeInOutCubic",
-            },
-            {
-                "time": round(scene_dur * 0.38, 2),
-                "pos": [-0.85, 1.7, cam_z - 2.6],
-                "lookAt": [-0.85, 1.25, 1.2],
-                "fov": 33,
-                "easing": "easeInOutCubic",
-            },
-            {
-                "time": round(scene_dur * 0.72, 2),
-                "pos": [0.85, 1.7, cam_z - 2.6],
-                "lookAt": [0.85, 1.25, 1.2],
-                "fov": 33,
-                "easing": "easeInOutCubic",
-            },
-            {
-                "time": scene_dur,
-                "pos": [0.0, 2.0, cam_z - 0.8],
-                "lookAt": [0.0, 1.3, 0.9],
-                "fov": 35,
-                "easing": "easeOutCubic",
-            },
-        ]
+        if is_cutaway:
+            camera = [
+                {"time": 0.0, "pos": [0.4, 5.0, 7.2], "lookAt": [0.0, -0.5, -0.3], "fov": 42, "easing": "easeInOutCubic"},
+                {"time": round(scene_dur * 0.45, 2), "pos": [-1.4, 4.4, 6.4], "lookAt": [0.0, -0.6, -0.2], "fov": 39, "easing": "easeInOutCubic"},
+                {"time": round(scene_dur * 0.80, 2), "pos": [1.3, 4.3, 6.3], "lookAt": [0.0, -0.6, -0.2], "fov": 39, "easing": "easeInOutCubic"},
+                {"time": scene_dur, "pos": [0.2, 4.8, 6.9], "lookAt": [0.0, -0.5, -0.3], "fov": 41, "easing": "easeOutCubic"},
+            ]
+        else:
+            camera = [
+                {
+                    "time": 0.0,
+                    "pos": [0.0, 2.1, cam_z],
+                    "lookAt": [0.0, 1.35, 0.4],
+                    "fov": 36,
+                    "easing": "easeInOutCubic",
+                },
+                {
+                    "time": round(scene_dur * 0.38, 2),
+                    "pos": [-0.85, 1.7, cam_z - 2.6],
+                    "lookAt": [-0.85, 1.25, 1.2],
+                    "fov": 33,
+                    "easing": "easeInOutCubic",
+                },
+                {
+                    "time": round(scene_dur * 0.72, 2),
+                    "pos": [0.85, 1.7, cam_z - 2.6],
+                    "lookAt": [0.85, 1.25, 1.2],
+                    "fov": 33,
+                    "easing": "easeInOutCubic",
+                },
+                {
+                    "time": scene_dur,
+                    "pos": [0.0, 2.0, cam_z - 0.8],
+                    "lookAt": [0.0, 1.3, 0.9],
+                    "fov": 35,
+                    "easing": "easeOutCubic",
+                },
+            ]
 
         is_dark = theme in {"night", "night_street", "bedroom_lab", "reactor", "underground", "elevator"}
         custom_scene = _sanitize_custom_scene(sc.get("customScene"))
@@ -389,6 +401,8 @@ def sanitize_episode(
         }
         if custom_scene:
             env_obj["customScene"] = custom_scene
+        if isinstance(sc.get("cutaway3d"), dict):
+            env_obj["cutaway3d"] = sc["cutaway3d"]
 
         scene_obj: dict[str, Any] = {
             "id": f"cena_{idx}",
@@ -421,6 +435,7 @@ def sanitize_episode(
             "fog": {"color": "#9cc8e6", "density": 0.007},
             "cameraMode": "perspective",
             "shading": "toon",
+            "subtitleChunkSize": 1 if idea.get("style") == "how_its_made" else 3,
         },
         "narrator": {
             "name": "Narrador" if lang.startswith("pt") else "Narrator",
@@ -509,6 +524,16 @@ def generate_episode(idea: dict[str, Any], aspect: str = "9:16") -> tuple[Path, 
             'Cena 4 (`"characterExpression": "dead"`, `"characterAction": "collapse"` se o cenário for letal/extremo, ou `"pain"`/`"sick"` se sobreviver).\n'
             '5. OBRIGATÓRIO: Nas Cenas 2 e 3, inclua o campo `"xray"` na cena para mostrar o RAIO-X INTERNO animado dos órgãos do corpo! '
             'Formato de `"xray"`: `{"liquidColor": "#39ff14", "targetOrgan": "stomach"|"brain"|"heart"|"lungs"|"kidneys", "effect": "burn"|"dehydrate"|"overdrive"|"freeze", "label": "RAIO-X: ESTÔMAGO"}`.'
+        )
+    elif style == "how_its_made":
+        style_rules = (
+            f'1. Crie exatamente {target_scenes} cenas no estilo 3D LOW-POLY EM CORTE ("COMO É FEITO"): '
+            'Cena 1 (ETAPA 1: A BASE / ESCAVAÇÃO), Cena 2 (ETAPA 2: A ESTRUTURA POR DENTRO), Cena 3 (O PROBLEMA SE FIZER ERRADO), Cena 4 (A SOLUÇÃO / RESULTADO FINAL).\n'
+            '2. TODAS as falas em `dialogue` DEVEM usar `characterId: "narrator"` (100% narração curiosa, direta e rápida, SEM personagens 2D!).\n'
+            '3. A Cena 1 deve abrir imediatamente explicando o passo 1 sem enrolação (ex: "Para construir uma piscina de verdade, primeiro você precisa cavar um buraco gigante no quintal...").\n'
+            '4. OBRIGATÓRIO: Em CADA cena, inclua o objeto `"cutaway3d"` com `"backdrop": "backyard"`, `"pitWidth": 4.8`, `"pitDepth": 3.6`, `"pitHeight": 2.2`, `"digParticles": true` (na cena de escavação), e `"parts"` (lista de peças 3D que aparecem em sequência usando `appearAt` de 0.0 a 0.85 e `anim`: `"pop"`, `"drop"`, `"fill"`, `"float"`).\n'
+            '   Materiais disponíveis em `"parts"`: `"dirt"`, `"concrete"`, `"pool_tile"`, `"water_dirty"`, `"water_clean"`, `"wood"`, `"metal"`, `"white"`, ou hex `#RRGGBB`.\n'
+            '   Shapes disponíveis em `"parts"`: `"box"`, `"cylinder"`, `"sphere"`, `"cone"`, `"character3d"`, `"frog"`, `"chlorinator"`.'
         )
     elif style == "business":
         style_rules = (

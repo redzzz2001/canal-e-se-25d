@@ -95,6 +95,25 @@
       "crf": 18,
       "preset": "fast"
     },
+    "pt-BR-feito": {
+      "enabled": false,
+      "channel_name": "COMO É FEITO",
+      "style": "how_its_made",
+      "lang": "pt-BR",
+      "aspect": "9:16",
+      "tts_primary": "edge",
+      "tts_fallback": "edge",
+      "upload_enabled": true,
+      "upload_privacy": "private",
+      "schedule_enabled": true,
+      "schedule_hour_local": 19,
+      "schedule_minute_local": 0,
+      "timezone_offset_hours": -3,
+      "instagram_enabled": false,
+      "course_cta": "",
+      "crf": 18,
+      "preset": "fast"
+    },
     "en-US": {
       "enabled": false,
       "channel_name": "What if...",
