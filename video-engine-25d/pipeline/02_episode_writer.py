@@ -147,6 +147,62 @@ def build_default_cast_and_assets(lang: str, schema: dict[str, Any]) -> tuple[di
     return characters_assets, cast
 
 
+def _safe_hex(val: Any, default: str) -> str:
+    s = str(val or "").strip()
+    if len(s) == 7 and s.startswith("#") and all(c in "0123456789abcdefABCDEF" for c in s[1:]):
+        return s
+    return default
+
+
+def _sanitize_custom_scene(raw_cs: Any) -> dict[str, Any] | None:
+    if not isinstance(raw_cs, dict):
+        return None
+    raw_objs = raw_cs.get("objects")
+    if not isinstance(raw_objs, list) or len(raw_objs) == 0:
+        return None
+    valid_shapes = {"box", "cylinder", "sphere", "cone"}
+    objs_out = []
+    for item in raw_objs[:16]:
+        if not isinstance(item, dict):
+            continue
+        shape = str(item.get("shape", "box")).lower()
+        if shape not in valid_shapes:
+            shape = "box"
+        raw_size = item.get("size") if isinstance(item.get("size"), list) and len(item.get("size")) == 3 else [1.2, 1.2, 1.2]
+        raw_pos = item.get("pos") if isinstance(item.get("pos"), list) and len(item.get("pos")) == 3 else [0.0, 1.0, -2.5]
+        try:
+            sw = max(0.2, min(12.0, float(raw_size[0])))
+            sh = max(0.2, min(10.0, float(raw_size[1])))
+            sd = max(0.2, min(6.0, float(raw_size[2])))
+            px = max(-7.5, min(7.5, float(raw_pos[0])))
+            py = max(0.0, min(8.0, float(raw_pos[1])))
+            pz = max(-6.5, min(-1.3, float(raw_pos[2])))
+        except Exception:
+            continue
+        obj_clean: dict[str, Any] = {
+            "shape": shape,
+            "pos": [round(px, 2), round(py, 2), round(pz, 2)],
+            "size": [round(sw, 2), round(sh, 2), round(sd, 2)],
+            "color": _safe_hex(item.get("color"), "#64748b"),
+        }
+        if item.get("emissive"):
+            em = _safe_hex(item.get("emissive"), "")
+            if em:
+                obj_clean["emissive"] = em
+        if item.get("label"):
+            obj_clean["label"] = str(item.get("label"))[:18]
+        objs_out.append(obj_clean)
+    if not objs_out:
+        return None
+    return {
+        "skyColor": _safe_hex(raw_cs.get("skyColor"), "#87ceeb"),
+        "floorColor": _safe_hex(raw_cs.get("floorColor"), "#475569"),
+        "wallColor": _safe_hex(raw_cs.get("wallColor"), "#334155"),
+        "hasBackWall": bool(raw_cs.get("hasBackWall", False)),
+        "objects": objs_out,
+    }
+
+
 def sanitize_episode(
     raw: dict[str, Any],
     idea: dict[str, Any],
@@ -318,7 +374,22 @@ def sanitize_episode(
             },
         ]
 
-        is_dark = theme in {"night", "night_street", "bedroom_lab", "reactor"}
+        is_dark = theme in {"night", "night_street", "bedroom_lab", "reactor", "underground", "elevator"}
+        custom_scene = _sanitize_custom_scene(sc.get("customScene"))
+        env_bg = custom_scene["skyColor"] if custom_scene else bg
+        env_obj: dict[str, Any] = {
+            "theme": theme,
+            "backgroundColor": env_bg,
+            "fog": {"color": env_bg, "density": 0.008 if is_dark else 0.006},
+            "lights": {
+                "keyIntensity": 1.35 if is_dark else 1.9,
+                "fillIntensity": 0.45 if is_dark else 0.6,
+                "rimIntensity": 0.95 if is_dark else 0.75,
+            },
+        }
+        if custom_scene:
+            env_obj["customScene"] = custom_scene
+
         scene_obj: dict[str, Any] = {
             "id": f"cena_{idx}",
             "duration": scene_dur,
@@ -329,17 +400,8 @@ def sanitize_episode(
                 "color": "#111113",
             },
             "transitionOut": {"duration": 0.35, "color": "#111113"},
-            "environment": {
-                "theme": theme,
-                "backgroundColor": bg,
-                "fog": {"color": bg, "density": 0.008 if is_dark else 0.006},
-                "lights": {
-                    "keyIntensity": 1.35 if is_dark else 1.9,
-                    "fillIntensity": 0.45 if is_dark else 0.6,
-                    "rimIntensity": 0.95 if is_dark else 0.75,
-                },
-            },
-            "props": scene_props,
+            "environment": env_obj,
+            "props": [] if custom_scene else scene_props,
             "camera": camera,
             "tracks": tracks_out,
             "dialogue": dialogues_out,
@@ -479,15 +541,10 @@ REGRAS DE RETENÇÃO (CRÍTICO):
    - `max` (amigo / vítima / testemunha)
    - `sofia` (amiga / especialista / cúmplice)
    - `agente` (agente / golpista de terno / autoridade)
-5. Use APENAS estes `theme` (OBRIGATÓRIO escolher o cenário que COMBINA EXATAMENTE com o local da história — NUNCA use rua/padaria para lugares fechados ou natureza!):
-   - `underground` (debaixo da terra, caixão, caverna, túnel, bunker)
-   - `elevator` (dentro de um elevador)
-   - `ocean` (mar aberto, naufrágio, tubarão, ilha)
-   - `forest` (floresta, selva, mata, acampamento)
-   - `office` (escritório, reunião de negócios, banco, empresa)
-   - `hospital` (hospital, clínica, corpo humano, laboratório médico)
-   - `bedroom_lab` (quarto, casa, laboratório)
-   - `park`, `day_street`, `night_street`, `downtown`, `night`, `reactor`, `fountain`
+5. CONSTRUÇÃO DE CENÁRIO PERSONALIZADO (`customScene` — OBRIGATÓRIO EM CADA CENA!):
+   - VOCÊ é o cenógrafo 3D! Para CADA cena, construa o ambiente EXATO onde a história acontece usando `"customScene"` com 5 a 10 objetos 2.5D (`box`, `cylinder`, `sphere`, `cone`) posicionados ATRÁS dos personagens (`z` entre `-5.0` e `-1.6`, `x` entre `-4.5` e `4.5`, `y` = metade da altura para apoiar no chão!).
+   - Exemplos: se for debaixo da terra/caixão -> chão marrom `#3b2517`, `hasBackWall: true`, vigas de madeira, montes de terra e fresta de luz; se for banco/cofre -> parede cinza, porta de cofre redonda (`cylinder`), pilhas verdes de dinheiro, placa `"COFRE"`; se for submarino/mar/vulcão/avião/Torre Eiffel/hospital -> construa os elementos visuais marcantes daquele lugar com cores hex `#RRGGBB`, luzes `"emissive"` e placas `"label"` curtas!
+   - Preencha também `"theme"` como fallback seguro dentre: `underground`, `elevator`, `ocean`, `forest`, `office`, `hospital`, `bedroom_lab`, `park`, `day_street`, `night_street`, `downtown`, `night`, `reactor`.
 6. Use APENAS estes `props`: ["banco_praca", "dinheiro_maleta", "mesa_lab", "reator_azul"]
 7. Use APENAS estas `expression`: {json.dumps(schema['characterOptions']['expression'])}
 8. Use APENAS estas `action`: ["talk", "point", "walk", "collapse"]
@@ -505,8 +562,19 @@ Responda EXCLUSIVAMENTE em JSON válido neste formato:
     {{
       "label": "DIA 1",
       "sublabel": "O INÍCIO",
-      "theme": "park",
-      "props": ["banco_praca"],
+      "theme": "office",
+      "customScene": {{
+        "skyColor": "#1e293b",
+        "floorColor": "#334155",
+        "wallColor": "#475569",
+        "hasBackWall": true,
+        "objects": [
+          {{"shape": "box", "pos": [0, 3.8, -4.6], "size": [3.2, 1.0, 0.2], "color": "#0f172a", "label": "BANCO CENTRAL"}},
+          {{"shape": "cylinder", "pos": [0, 1.8, -4.4], "size": [2.2, 0.35, 2.2], "color": "#94a3b8"}},
+          {{"shape": "box", "pos": [-2.2, 0.5, -2.5], "size": [1.4, 1.0, 1.0], "color": "#22c55e"}}
+        ]
+      }},
+      "props": [],
       "castVisible": ["leo", "max"],
       "dialogue": [
         {{"characterId": "narrator", "text": "Fala curta de gancho..."}},

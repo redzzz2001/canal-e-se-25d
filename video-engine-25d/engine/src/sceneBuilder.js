@@ -94,7 +94,11 @@ export class SceneBuilder {
 
     const themeDefaults = this._getThemeDefaults(theme);
 
-    const bgColor = env.backgroundColor || meta.backgroundColor || themeDefaults.sky;
+    const bgColor =
+      (env.customScene && env.customScene.skyColor) ||
+      env.backgroundColor ||
+      meta.backgroundColor ||
+      themeDefaults.sky;
     this.scene.background = new THREE.Color(bgColor);
 
     const fogCfg = env.fog || meta.fog;
@@ -106,7 +110,9 @@ export class SceneBuilder {
 
     this._setupLights(env.lights || {}, themeDefaults);
 
-    if (theme === 'park') {
+    if (env.customScene && Array.isArray(env.customScene.objects) && env.customScene.objects.length > 0) {
+      await this._buildCustomScene(env.customScene);
+    } else if (theme === 'park') {
       await this._buildParkScene(env, assets);
     } else if (theme === 'downtown') {
       await this._buildDowntownScene(env, assets);
@@ -1119,6 +1125,85 @@ export class SceneBuilder {
     );
     screen.position.set(-1.6, 3.9, -3.1);
     this.backgroundLayer.add(monitor, screen);
+  }
+
+  _makeSignTexture(text, bgColor = '#1e293b', textColor = '#ffffff') {
+    const canvas = document.createElement('canvas');
+    canvas.width = 512;
+    canvas.height = 192;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = bgColor;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.strokeStyle = '#111113';
+    ctx.lineWidth = 14;
+    ctx.strokeRect(7, 7, canvas.width - 14, canvas.height - 14);
+    ctx.fillStyle = textColor;
+    ctx.font = 'bold 54px Inter, Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(String(text).toUpperCase().slice(0, 18), canvas.width / 2, canvas.height / 2);
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  }
+
+  async _buildCustomScene(cs) {
+    // Floor
+    const floorColor = cs.floorColor || '#475569';
+    const floor = this._createOutlinedMesh(new THREE.BoxGeometry(36, 0.5, 36), floorColor);
+    floor.position.set(0, -0.25, 0);
+    this.backgroundLayer.add(floor);
+
+    // Optional back wall (for indoor / underground / bunker / cabin scenes)
+    if (cs.hasBackWall) {
+      const wallColor = cs.wallColor || '#334155';
+      const backWall = this._createOutlinedMesh(new THREE.BoxGeometry(20, 11, 0.6), wallColor);
+      backWall.position.set(0, 5.2, -5.2);
+      this.backgroundLayer.add(backWall);
+    }
+
+    // Procedural cartoon 2.5D objects constructed directly by the AI Director Agent
+    const objs = (cs.objects || []).slice(0, 18);
+    for (const item of objs) {
+      const shape = String(item.shape || 'box').toLowerCase();
+      const size = Array.isArray(item.size) && item.size.length === 3 ? item.size : [1.2, 1.2, 1.2];
+      const w = Math.max(0.15, Math.min(14, Number(size[0]) || 1));
+      const h = Math.max(0.15, Math.min(12, Number(size[1]) || 1));
+      const d = Math.max(0.15, Math.min(8, Number(size[2]) || 1));
+
+      let geom;
+      if (shape === 'cylinder') {
+        geom = new THREE.CylinderGeometry(w * 0.5, w * 0.5, h, 14);
+      } else if (shape === 'sphere') {
+        geom = new THREE.SphereGeometry(w * 0.5, 16, 12);
+      } else if (shape === 'cone') {
+        geom = new THREE.ConeGeometry(w * 0.5, h, 10);
+      } else {
+        geom = new THREE.BoxGeometry(w, h, d);
+      }
+
+      const color = item.color || '#64748b';
+      const emissive = item.emissive || null;
+      const map = item.label ? this._makeSignTexture(item.label, color, '#ffffff') : null;
+      const mesh = this._createOutlinedMesh(geom, map ? '#ffffff' : color, {
+        outline: shape === 'sphere' ? 'hull' : 'edges',
+        map,
+        emissive,
+        emissiveIntensity: emissive ? 0.85 : 0
+      });
+
+      const pos = Array.isArray(item.pos) && item.pos.length === 3 ? item.pos : [0, h * 0.5, -2.5];
+      const px = Math.max(-9, Math.min(9, Number(pos[0]) || 0));
+      const py = Math.max(0, Math.min(9, Number(pos[1]) || 0));
+      // Keep custom background props behind characters (z <= -1.1) so they never block cast
+      const pz = Math.max(-7.5, Math.min(-1.1, Number(pos[2]) || -2.6));
+      mesh.position.set(px, py, pz);
+
+      if (Array.isArray(item.rot) && item.rot.length === 3) {
+        mesh.rotation.set(Number(item.rot[0]) || 0, Number(item.rot[1]) || 0, Number(item.rot[2]) || 0);
+      }
+      this.backgroundLayer.add(mesh);
+    }
   }
 
   async _buildStudioStage(env, assets) {
