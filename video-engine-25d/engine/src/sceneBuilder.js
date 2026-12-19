@@ -1259,6 +1259,17 @@ export class SceneBuilder {
         ctx.moveTo(0, i); ctx.lineTo(256, i);
         ctx.stroke();
       }
+    } else if (kind === 'rebar_grid') {
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(0, 0, 256, 256);
+      ctx.strokeStyle = '#f97316';
+      ctx.lineWidth = 10;
+      for (let i = 16; i < 256; i += 32) {
+        ctx.beginPath();
+        ctx.moveTo(i, 0); ctx.lineTo(i, 256);
+        ctx.moveTo(0, i); ctx.lineTo(256, i);
+        ctx.stroke();
+      }
     } else if (kind === 'water_clean' || kind === 'water_dirty') {
       ctx.fillStyle = kind === 'water_clean' ? '#38bdf8' : '#4d7c22';
       ctx.fillRect(0, 0, 256, 256);
@@ -1298,6 +1309,14 @@ export class SceneBuilder {
       const tex = this._makeProceduralTex('pool_tile');
       tex.repeat.set(3, 2);
       return new THREE.MeshStandardMaterial({ map: tex, roughness: 0.35, flatShading: false });
+    }
+    if (key === 'rebar_grid') {
+      const tex = this._makeProceduralTex('rebar_grid');
+      tex.repeat.set(3, 2);
+      return new THREE.MeshStandardMaterial({ map: tex, roughness: 0.7, flatShading: true });
+    }
+    if (key === 'waterproof_black') {
+      return new THREE.MeshStandardMaterial({ color: '#14171a', roughness: 0.9, flatShading: true });
     }
     if (key === 'water_clean') {
       const tex = this._makeProceduralTex('water_clean');
@@ -1463,9 +1482,32 @@ export class SceneBuilder {
         fl.position.set(bx, 0.88, -2.95);
         this.backgroundLayer.add(bush, fl);
       });
+
+      // White picket fence + low-poly clouds + 3D grass tufts (exact reference look!)
+      const fenceMat = new THREE.MeshStandardMaterial({ color: '#e2e8f0', roughness: 0.85, flatShading: true });
+      for (let fx = -6.0; fx <= 6.0; fx += 0.55) {
+        if (Math.abs(fx) < 3.6) continue;
+        addBox(0.12, 1.05, 0.08, fx, 0.65, -3.6, fenceMat);
+      }
+      const tuftMat = new THREE.MeshStandardMaterial({ color: '#1b4d18', roughness: 0.9, flatShading: true });
+      for (let i = 0; i < 65; i++) {
+        const gx = ((i * 1.73) % 11) - 5.5;
+        const gz = ((i * 2.31) % 5.5) - 3.0;
+        if (Math.abs(gx) < pitW / 2 + 0.35 && Math.abs(gz) < pitD / 2 + 0.35) continue;
+        const tuft = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.24, 4), tuftMat);
+        tuft.position.set(gx, 0.28, gz);
+        this.backgroundLayer.add(tuft);
+      }
+      const cloudMat = new THREE.MeshStandardMaterial({ color: '#f8fafc', roughness: 0.95, flatShading: true });
+      for (const [cx, cy, cz, sc] of [[-4.2, 5.8, -6.5, 1.1], [3.6, 6.2, -7.0, 1.3], [0.5, 6.6, -7.8, 1.0]]) {
+        const cl = new THREE.Mesh(new THREE.DodecahedronGeometry(0.95 * sc, 0), cloudMat);
+        cl.position.set(cx, cy, cz);
+        cl.scale.set(1.6, 0.75, 0.8);
+        this.backgroundLayer.add(cl);
+      }
     }
 
-    // 3. Progressive Animated Construction Parts (built per scene!)
+    // 3. Progressive Animated Construction Parts (supports appearAt AND disappearAt for continuous one-shot!)
     for (const part of cfg.parts || []) {
       const shape = String(part.shape || 'box').toLowerCase();
       const size = Array.isArray(part.size) && part.size.length === 3 ? part.size : [1, 1, 1];
@@ -1474,9 +1516,57 @@ export class SceneBuilder {
 
       let obj;
       if (shape === 'character3d') {
-        obj = this._buildLowPolyCharacter3D(part.color || '#38bdf8', '#1e3a8a');
+        obj = this._buildLowPolyCharacter3D(part.color || '#f8fafc', part.pantsColor || '#dc2626');
+        if (part.shovel) {
+          const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.5, 6), this._makeLowPolyMat('wood'));
+          handle.position.set(0.36, 0.55, 0.38);
+          handle.rotation.x = 0.65;
+          const blade = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.38, 0.06), this._makeLowPolyMat('metal'));
+          blade.position.set(0.36, 0.02, 0.86);
+          blade.rotation.x = 0.65;
+          obj.add(handle, blade);
+        }
       } else if (shape === 'frog') {
         obj = this._buildLowPolyFrog();
+      } else if (shape === 'torus') {
+        obj = new THREE.Mesh(new THREE.TorusGeometry(size[0] * 0.42, size[0] * 0.16, 10, 18), mat);
+        obj.rotation.x = Math.PI / 2;
+      } else if (shape === 'pump_house') {
+        // Cutaway pump house on the right with blue motor + blue sand filter tank (exact t09!)
+        obj = new THREE.Group();
+        const phWall = new THREE.Mesh(new THREE.BoxGeometry(2.6, 2.0, 2.2), this._makeLowPolyMat('#e2d9c8'));
+        phWall.position.set(0, 1.0, -0.9);
+        const phRoof = new THREE.Mesh(new THREE.BoxGeometry(2.9, 0.25, 2.5), this._makeLowPolyMat('#c2410c'));
+        phRoof.position.set(0, 2.1, -0.75);
+        const phFloor = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.16, 2.2), this._makeLowPolyMat('#94a3b8'));
+        phFloor.position.set(0, 0.08, -0.7);
+        const motor = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.5, 0.55), this._makeLowPolyMat('#1d4ed8'));
+        motor.position.set(-0.55, 0.42, -0.35);
+        const tank = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.48, 1.25, 12), this._makeLowPolyMat('#2563eb'));
+        tank.position.set(0.6, 0.78, -0.45);
+        const dome = new THREE.Mesh(new THREE.SphereGeometry(0.48, 12, 8), this._makeLowPolyMat('#2563eb'));
+        dome.position.set(0.6, 1.4, -0.45);
+        obj.add(phWall, phRoof, phFloor, motor, tank, dome);
+      } else if (shape === 'pipe_flow') {
+        // Underground white PVC pipe with animated dirt/clean water dots flowing inside!
+        obj = new THREE.Group();
+        const pLen = size[0];
+        const isVert = size[1] > size[0];
+        const pipeGeo = isVert
+          ? new THREE.CylinderGeometry(0.11, 0.11, size[1], 8)
+          : new THREE.CylinderGeometry(0.11, 0.11, pLen, 8);
+        const pipeMesh = new THREE.Mesh(pipeGeo, this._makeLowPolyMat('#f1f5f9'));
+        if (!isVert) pipeMesh.rotation.z = Math.PI / 2;
+        obj.add(pipeMesh);
+        const dotMat = this._makeLowPolyMat(part.dotColor || '#38bdf8');
+        for (let k = 0; k < 6; k++) {
+          const dot = new THREE.Mesh(new THREE.SphereGeometry(0.08, 6, 6), dotMat);
+          dot.userData.pipeDotIdx = k;
+          dot.userData.pipeSpan = isVert ? size[1] : pLen;
+          dot.userData.isVert = isVert;
+          dot.userData.dir = part.dir || 1;
+          obj.add(dot);
+        }
       } else if (shape === 'chlorinator') {
         obj = new THREE.Group();
         const base = new THREE.Mesh(new THREE.SphereGeometry(0.26, 10, 8), this._makeLowPolyMat('white'));
@@ -1503,6 +1593,7 @@ export class SceneBuilder {
         basePos: new THREE.Vector3(pos[0], pos[1], pos[2]),
         size,
         appearAt: Number(part.appearAt ?? 0),
+        disappearAt: part.disappearAt !== undefined ? Number(part.disappearAt) : 1.05,
         anim: String(part.anim || 'pop').toLowerCase()
       });
     }
@@ -1744,6 +1835,11 @@ export class SceneBuilder {
     if (Array.isArray(this.cutawayAnims) && this.cutawayAnims.length > 0) {
       for (const item of this.cutawayAnims) {
         if (item.anim === 'dig_clod') {
+          if (sceneProg > 0.18) {
+            item.obj.visible = false;
+            continue;
+          }
+          item.obj.visible = true;
           const ph = (t * 1.4 + item.seed) % 1;
           const ang = item.seed * 6.2;
           const r = ph * 2.1;
@@ -1755,7 +1851,11 @@ export class SceneBuilder {
           item.obj.rotation.set(t * 4, t * 3, 0);
           continue;
         }
-        const rel = (sceneProg - item.appearAt) / 0.18;
+        if (sceneProg >= item.disappearAt) {
+          item.obj.visible = false;
+          continue;
+        }
+        const rel = (sceneProg - item.appearAt) / 0.045;
         if (rel <= 0) {
           item.obj.visible = false;
           continue;
@@ -1763,13 +1863,27 @@ export class SceneBuilder {
         item.obj.visible = true;
         const k = Math.min(1, rel);
         const ease = 1 - Math.pow(1 - k, 3);
+        // Animate pipe flow dots if present
+        item.obj.children?.forEach((ch) => {
+          if (ch.userData && ch.userData.pipeDotIdx !== undefined) {
+            const span = ch.userData.pipeSpan || 2.0;
+            const frac = ((t * 0.55 * ch.userData.dir + ch.userData.pipeDotIdx / 6) % 1 + 1) % 1;
+            const offset = (frac - 0.5) * span;
+            if (ch.userData.isVert) ch.position.set(0, offset, 0.08);
+            else ch.position.set(offset, 0, 0.08);
+          }
+        });
         if (item.anim === 'fill') {
           item.obj.scale.set(1, Math.max(0.02, ease), 1);
           const halfH = (item.size[1] || 1) * 0.5;
-          item.obj.position.y = item.basePos.y - halfH * (1 - ease) + Math.sin(t * 3.5) * 0.03;
+          item.obj.position.y = item.basePos.y - halfH * (1 - ease) + Math.sin(t * 3.5) * 0.025;
         } else if (item.anim === 'drop') {
           item.obj.scale.setScalar(1);
-          item.obj.position.y = item.basePos.y + (1 - ease) * 2.8;
+          item.obj.position.y = item.basePos.y + (1 - ease) * 2.4;
+        } else if (item.anim === 'dig_swing') {
+          item.obj.scale.setScalar(1);
+          item.obj.position.copy(item.basePos);
+          item.obj.rotation.x = Math.sin(t * 5.5) * 0.22;
         } else if (item.anim === 'float') {
           item.obj.scale.setScalar(ease);
           item.obj.position.y = item.basePos.y + Math.sin(t * 3.2 + item.basePos.x) * 0.08;

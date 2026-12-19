@@ -279,6 +279,7 @@ class VideoEngine25D {
     this.fps = meta.fps || 30;
 
     this.cameraSystem.setMode(meta.cameraMode || 'perspective');
+    document.body.classList.toggle('cutaway-mode', meta.subtitleStyle === 'cutaway');
     this._applyResolution(this.renderWidth, this.renderHeight);
 
     this.timeline.load(configObj, audioManifest);
