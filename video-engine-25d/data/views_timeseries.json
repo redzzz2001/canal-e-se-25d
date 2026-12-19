@@ -1,0 +1,30 @@
+{
+  "videos": {
+    "4h1qhRYpTh4": {
+      "channel_key": "pt-BR",
+      "channel_name": "E se...",
+      "title": "E se cada PASSO valesse 1 MILHÃO de reais?",
+      "published_at": "2026-12-19T13:00:00Z",
+      "points": [
+        {
+          "ts": "2026-12-19T11:00-03:00",
+          "hour_br": 11,
+          "views": 265
+        }
+      ]
+    },
+    "Bg-wtQdtwD0": {
+      "channel_key": "pt-BR-reddit",
+      "channel_name": "Rei Do Reddit",
+      "title": "Meu chefe tentou me humilhar mas esqueceu de um detalhe",
+      "published_at": "2026-12-18T23:30:18Z",
+      "points": [
+        {
+          "ts": "2026-12-19T11:00-03:00",
+          "hour_br": 11,
+          "views": 188
+        }
+      ]
+    }
+  }
+}
