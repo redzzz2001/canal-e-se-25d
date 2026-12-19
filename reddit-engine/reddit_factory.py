@@ -35,6 +35,7 @@ DATA_DIR = ROOT_DIR / "data"
 sys.path.insert(0, str(ENGINE_25D_DIR / "pipeline"))
 sys.path.insert(0, str(ENGINE_25D_DIR / "scripts"))
 from common import call_gemini_json, load_env, log_line, slugify  # type: ignore
+from push_video_to_site import register_video_in_dashboard  # type: ignore
 from video_validator import validate_short_mp4  # type: ignore
 
 DEFAULT_BG_YT_URL = "https://www.youtube.com/watch?v=u7kdVe8q5zs"  # Orbital - Minecraft Parkour No Copyright
@@ -631,6 +632,14 @@ def main() -> int:
         vid = mod5.upload_from_pack(pack_path, channel=channel_key, privacy="private", publish_at=publish_at, interactive=False)
         if vid:
             yt_url = f"https://youtu.be/{vid}"
+            register_video_in_dashboard(
+                channel_key=channel_key,
+                video_id=vid,
+                title=pack["title"],
+                duration_sec=int(round(total_dur)),
+                publish_at=publish_at,
+                privacy="private",
+            )
 
     hist["episodes"].append(
         {

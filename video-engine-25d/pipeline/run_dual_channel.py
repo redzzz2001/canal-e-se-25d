@@ -26,6 +26,7 @@ PIPE_DIR = Path(__file__).resolve().parent
 ROOT_DIR = PIPE_DIR.parent
 sys.path.insert(0, str(PIPE_DIR))
 from common import load_history, log_line, save_history
+from push_video_to_site import register_video_in_dashboard
 from video_validator import validate_short_mp4
 
 
@@ -146,6 +147,15 @@ def run_channel(channel_key: str, cfg: dict, skip_render: bool = False, skip_upl
             )
             if vid:
                 video_url = f"https://youtu.be/{vid}"
+                pack_info = json.loads(pack_path.read_text(encoding="utf-8"))
+                register_video_in_dashboard(
+                    channel_key=channel_key,
+                    video_id=vid,
+                    title=pack_info.get("title", slug),
+                    duration_sec=int(round(total_dur)),
+                    publish_at=publish_at,
+                    privacy="private" if publish_at else privacy,
+                )
                 if publish_at:
                     history = load_history()
                     for ep in history.get("episodes", []):
