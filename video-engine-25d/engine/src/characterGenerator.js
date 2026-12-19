@@ -264,7 +264,12 @@ export function drawCartoon2DCharacter(
 
   // --- 4. HEAD & EARS ---
   ctx.save();
-  ctx.fillStyle = cfg.skin;
+  const faceSkin =
+    expression === 'sick' ? '#b9d89c' :
+    expression === 'pain' ? '#f29b8f' :
+    expression === 'dead' ? '#c8ced6' :
+    cfg.skin;
+  ctx.fillStyle = faceSkin;
   ctx.strokeStyle = INK;
   ctx.lineWidth = STROKE;
 
@@ -334,7 +339,58 @@ export function drawCartoon2DCharacter(
   ctx.strokeStyle = INK;
   ctx.lineWidth = 9;
 
-  if (isBlinking) {
+  if (expression === 'dead') {
+    // Classic cartoon X X eyes
+    ctx.lineWidth = 11;
+    for (const ex of [leftEyeX, rightEyeX]) {
+      ctx.beginPath();
+      ctx.moveTo(ex - 20, eyeY - 20);
+      ctx.lineTo(ex + 20, eyeY + 20);
+      ctx.moveTo(ex + 20, eyeY - 20);
+      ctx.lineTo(ex - 20, eyeY + 20);
+      ctx.stroke();
+    }
+  } else if (expression === 'pain') {
+    // Squeezed > < eyes
+    ctx.lineWidth = 10;
+    ctx.beginPath();
+    ctx.moveTo(leftEyeX - 20, eyeY - 16);
+    ctx.lineTo(leftEyeX + 16, eyeY);
+    ctx.lineTo(leftEyeX - 20, eyeY + 16);
+    ctx.moveTo(rightEyeX + 20, eyeY - 16);
+    ctx.lineTo(rightEyeX - 16, eyeY);
+    ctx.lineTo(rightEyeX + 20, eyeY + 16);
+    ctx.stroke();
+  } else if (expression === 'sick') {
+    // Dizzy spiral eyes + dark under-eye bags
+    ctx.lineWidth = 7;
+    for (const ex of [leftEyeX, rightEyeX]) {
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(ex, eyeY, 24, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.beginPath();
+      for (let a = 0; a < Math.PI * 4.5; a += 0.35) {
+        const r = a * 1.45;
+        const px = ex + Math.cos(a) * r;
+        const py = eyeY + Math.sin(a) * r;
+        if (a === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      // Tired bags under eyes
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = 'rgba(65, 92, 55, 0.75)';
+      ctx.beginPath();
+      ctx.arc(ex, eyeY + 16, 22, Math.PI * 0.15, Math.PI * 0.85);
+      ctx.stroke();
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 7;
+    }
+  } else if (isBlinking) {
     for (const ex of [leftEyeX, rightEyeX]) {
       ctx.beginPath();
       ctx.moveTo(ex - 20, eyeY);
@@ -396,14 +452,14 @@ export function drawCartoon2DCharacter(
 
   // Eyebrows
   ctx.lineWidth = isFemale ? 7 : 9;
-  if (expression === 'angry') {
+  if (expression === 'angry' || expression === 'pain') {
     ctx.beginPath();
     ctx.moveTo(leftEyeX - 24, eyeY - 42);
     ctx.lineTo(leftEyeX + 18, eyeY - 26);
     ctx.moveTo(rightEyeX + 24, eyeY - 42);
     ctx.lineTo(rightEyeX - 18, eyeY - 26);
     ctx.stroke();
-  } else if (expression === 'sad') {
+  } else if (expression === 'sad' || expression === 'sick') {
     ctx.beginPath();
     ctx.moveTo(leftEyeX - 24, eyeY - 26);
     ctx.lineTo(leftEyeX + 18, eyeY - 42);
@@ -416,13 +472,31 @@ export function drawCartoon2DCharacter(
       ctx.arc(ex, eyeY - 34, 20, Math.PI * 1.15, Math.PI * 1.85);
       ctx.stroke();
     }
-  } else if (isFemale) {
+  } else if (isFemale && expression !== 'dead') {
     for (const ex of [leftEyeX, rightEyeX]) {
       ctx.beginPath();
       ctx.moveTo(ex - 16, eyeY - 36);
       ctx.quadraticCurveTo(ex, eyeY - 44, ex + 16, eyeY - 36);
       ctx.stroke();
     }
+  }
+
+  // Sweat drop for sick / pain states
+  if (expression === 'sick' || expression === 'pain') {
+    ctx.save();
+    ctx.fillStyle = '#38bdf8';
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 6;
+    const sx = cx + 92;
+    const sy = 192;
+    ctx.beginPath();
+    ctx.moveTo(sx, sy - 22);
+    ctx.quadraticCurveTo(sx + 16, sy + 4, sx, sy + 16);
+    ctx.quadraticCurveTo(sx - 16, sy + 4, sx, sy - 22);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
   }
 
   // Cute curved cartoon nose
@@ -439,7 +513,42 @@ export function drawCartoon2DCharacter(
   ctx.strokeStyle = INK;
   ctx.lineWidth = 9;
 
-  if (mouthShape === 'O' || (mouthShape === 'closed' && expression === 'surprised')) {
+  if (expression === 'dead') {
+    // Dead flat mouth with tongue sticking out
+    ctx.beginPath();
+    ctx.moveTo(cx - 26, mouthY + 2);
+    ctx.lineTo(cx + 26, mouthY + 2);
+    ctx.stroke();
+    ctx.fillStyle = '#f2849e';
+    ctx.beginPath();
+    ctx.moveTo(cx + 2, mouthY + 2);
+    ctx.quadraticCurveTo(cx + 24, mouthY + 34, cx + 6, mouthY + 36);
+    ctx.quadraticCurveTo(cx - 8, mouthY + 34, cx - 2, mouthY + 2);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+  } else if (expression === 'pain' && mouthShape === 'closed') {
+    // Clenched teeth grimace
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.roundRect(cx - 30, mouthY - 10, 60, 22, 8);
+    ctx.fill();
+    ctx.stroke();
+    ctx.lineWidth = 5;
+    for (const tx of [cx - 12, cx, cx + 12]) {
+      ctx.beginPath();
+      ctx.moveTo(tx, mouthY - 10);
+      ctx.lineTo(tx, mouthY + 12);
+      ctx.stroke();
+    }
+  } else if (expression === 'sick' && mouthShape === 'closed') {
+    // Wavy nauseous mouth
+    ctx.beginPath();
+    ctx.moveTo(cx - 26, mouthY + 4);
+    ctx.quadraticCurveTo(cx - 12, mouthY - 12, cx, mouthY + 4);
+    ctx.quadraticCurveTo(cx + 12, mouthY + 18, cx + 26, mouthY + 2);
+    ctx.stroke();
+  } else if (mouthShape === 'O' || (mouthShape === 'closed' && expression === 'surprised')) {
     ctx.fillStyle = '#6b1d33';
     ctx.beginPath();
     ctx.ellipse(cx, mouthY, 19, 21, 0, 0, Math.PI * 2);

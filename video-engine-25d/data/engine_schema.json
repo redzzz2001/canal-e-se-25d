@@ -68,8 +68,8 @@
       "headphones"
     ],
     "freckles": ["none", "dots", "blush"],
-    "expression": ["neutral", "happy", "smile", "surprised", "angry", "sad"],
-    "actions": ["walk", "talk", "point"]
+    "expression": ["neutral", "happy", "smile", "surprised", "angry", "sad", "sick", "pain", "dead"],
+    "actions": ["walk", "talk", "point", "collapse"]
   },
   "defaultVoices": {
     "pt-BR": {

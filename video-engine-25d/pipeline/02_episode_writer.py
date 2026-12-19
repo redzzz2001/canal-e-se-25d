@@ -251,6 +251,40 @@ def sanitize_episode(
 
         scene_dur = round(max(6.0, t_cursor + 0.6), 2)
 
+        # Scene-level physical state for main visible character (works even in 100% narrator scenes)
+        char_expr = sc.get("characterExpression")
+        char_act = sc.get("characterAction")
+        if (char_expr in valid_expressions or char_act in valid_actions) and cast_vis:
+            state_track: dict[str, Any] = {
+                "time": 0.0,
+                "target": cast_vis[0],
+                "duration": 99.0,
+            }
+            if char_expr in valid_expressions:
+                state_track["expression"] = char_expr
+            if char_act in valid_actions:
+                state_track["action"] = char_act
+            tracks_out.insert(0, state_track)
+
+        # Optional X-Ray internal organs overlay
+        valid_organs = {"stomach", "brain", "heart", "lungs", "kidneys"}
+        valid_effects = {"burn", "dehydrate", "overdrive", "freeze"}
+        raw_xray = sc.get("xray")
+        xray_out = None
+        if isinstance(raw_xray, dict):
+            organ = str(raw_xray.get("targetOrgan", "stomach")).lower()
+            if organ not in valid_organs:
+                organ = "stomach"
+            eff = str(raw_xray.get("effect", "burn")).lower()
+            if eff not in valid_effects:
+                eff = "burn"
+            xray_out = {
+                "liquidColor": str(raw_xray.get("liquidColor", "#39ff14"))[:20],
+                "targetOrgan": organ,
+                "effect": eff,
+                "label": str(raw_xray.get("label", "RAIO-X INTERNO"))[:32],
+            }
+
         # Dynamic 3-point camera movement
         cam_z = 8.6 if aspect == "9:16" else 6.8
         camera = [
@@ -285,34 +319,35 @@ def sanitize_episode(
         ]
 
         is_dark = theme in {"night", "night_street", "bedroom_lab", "reactor"}
-        scenes_out.append(
-            {
-                "id": f"cena_{idx}",
-                "duration": scene_dur,
-                "transitionIn": {
-                    "duration": 1.0,
-                    "label": str(sc.get("label") or f"DIA {idx}").upper()[:28],
-                    "sublabel": str(sc.get("sublabel") or "").upper()[:36],
-                    "color": "#111113",
+        scene_obj: dict[str, Any] = {
+            "id": f"cena_{idx}",
+            "duration": scene_dur,
+            "transitionIn": {
+                "duration": 1.0,
+                "label": str(sc.get("label") or f"DIA {idx}").upper()[:28],
+                "sublabel": str(sc.get("sublabel") or "").upper()[:36],
+                "color": "#111113",
+            },
+            "transitionOut": {"duration": 0.35, "color": "#111113"},
+            "environment": {
+                "theme": theme,
+                "backgroundColor": bg,
+                "fog": {"color": bg, "density": 0.008 if is_dark else 0.006},
+                "lights": {
+                    "keyIntensity": 1.35 if is_dark else 1.9,
+                    "fillIntensity": 0.45 if is_dark else 0.6,
+                    "rimIntensity": 0.95 if is_dark else 0.75,
                 },
-                "transitionOut": {"duration": 0.35, "color": "#111113"},
-                "environment": {
-                    "theme": theme,
-                    "backgroundColor": bg,
-                    "fog": {"color": bg, "density": 0.008 if is_dark else 0.006},
-                    "lights": {
-                        "keyIntensity": 1.35 if is_dark else 1.9,
-                        "fillIntensity": 0.45 if is_dark else 0.6,
-                        "rimIntensity": 0.95 if is_dark else 0.75,
-                    },
-                },
-                "props": scene_props,
-                "camera": camera,
-                "tracks": tracks_out,
-                "dialogue": dialogues_out,
-                "castVisible": cast_vis,
-            }
-        )
+            },
+            "props": scene_props,
+            "camera": camera,
+            "tracks": tracks_out,
+            "dialogue": dialogues_out,
+            "castVisible": cast_vis,
+        }
+        if xray_out:
+            scene_obj["xray"] = xray_out
+        scenes_out.append(scene_obj)
 
     video_json = {
         "meta": {
@@ -404,10 +439,14 @@ def generate_episode(idea: dict[str, Any], aspect: str = "9:16") -> tuple[Path, 
     elif style == "body_science":
         style_rules = (
             f'1. Crie exatamente {target_scenes} cenas mostrando a evolução no corpo humano em linha do tempo EXATA '
-            '(ex: label="HORA 1", label="HORA 6", label="HORA 12", label="HORA 24" — ou "10 MIN", "1 HORA", "6 HORAS", "24 HORAS").\n'
+            '(ex: label="SEGUNDO 1", label="MINUTO 1", label="MINUTO 10", label="HORA 1" — ou "HORA 1", "HORA 6", "HORA 24", "DIA 3").\n'
             '2. TODAS as falas em `dialogue` DEVEM usar `characterId: "narrator"` (100% narração em off limpa e envolvente, SEM diálogos infantis entre personagens!).\n'
-            '3. A Cena 1 deve abrir EXATAMENTE com a pergunta + o 1º marco de tempo (ex: "O que aconteceria se você parasse de beber água? Hora 1: nada acontece, você se sente bem e nem percebe...").\n'
-            '4. Nas cenas seguintes, o narrador continua anunciando o tempo e explicando os efeitos físicos reais passo a passo enquanto Léo aparece na cena encenando as reações (neutral -> surprised -> sad).'
+            '3. A Cena 1 deve abrir EXATAMENTE com a pergunta + o 1º marco de tempo (ex: "O que aconteceria se você bebesse ácido? Segundo 1: assim que encosta na boca...").\n'
+            '4. Use `"castVisible": ["leo"]` em todas as cenas e defina `"characterExpression"` e `"characterAction"` em CADA cena para mostrar a degradação física REAL do Léo: '
+            'Cena 1 (`"characterExpression": "neutral"`), Cena 2 (`"characterExpression": "sick"`), Cena 3 (`"characterExpression": "pain"`), '
+            'Cena 4 (`"characterExpression": "dead"`, `"characterAction": "collapse"` se o cenário for letal/extremo, ou `"pain"`/`"sick"` se sobreviver).\n'
+            '5. OBRIGATÓRIO: Nas Cenas 2 e 3, inclua o campo `"xray"` na cena para mostrar o RAIO-X INTERNO animado dos órgãos do corpo! '
+            'Formato de `"xray"`: `{"liquidColor": "#39ff14", "targetOrgan": "stomach"|"brain"|"heart"|"lungs"|"kidneys", "effect": "burn"|"dehydrate"|"overdrive"|"freeze", "label": "RAIO-X: ESTÔMAGO"}`.'
         )
     elif style == "business":
         style_rules = (
@@ -443,7 +482,7 @@ REGRAS DE RETENÇÃO (CRÍTICO):
 5. Use APENAS estes `theme`: {json.dumps(schema['supportedThemes'])}
 6. Use APENAS estes `props`: ["banco_praca", "dinheiro_maleta", "mesa_lab", "reator_azul"]
 7. Use APENAS estas `expression`: {json.dumps(schema['characterOptions']['expression'])}
-8. Use APENAS estas `action`: ["talk", "point", "walk"]
+8. Use APENAS estas `action`: ["talk", "point", "walk", "collapse"]
 
 Responda EXCLUSIVAMENTE em JSON válido neste formato:
 {{
@@ -495,7 +534,7 @@ def main() -> int:
     parser.add_argument("--aspect", default="9:16", choices=["9:16", "16:9"])
     args = parser.parse_args()
 
-    idea = json.loads(Path(args.idea_file).read_text(encoding="utf-8"))
+    idea = json.loads(Path(args.idea_file).read_text(encoding="utf-8-sig"))
     if "slug" not in idea:
         idea["slug"] = slugify(idea.get("concept", "episodio"))
     generate_episode(idea, aspect=args.aspect)

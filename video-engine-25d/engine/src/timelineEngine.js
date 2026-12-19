@@ -43,7 +43,8 @@ export class TimelineEngine {
         characterStates: new Map(),
         subtitle: null,
         titles: [],
-        cards: []
+        cards: [],
+        xray: null
       };
     }
 
@@ -76,11 +77,15 @@ export class TimelineEngine {
         const words = timing.words;
 
         let activeWordIndex = -1;
+        let lastSpokenIndex = 0;
         let speakingEnergy = 0;
         let mouthShape = 'closed';
 
         for (let i = 0; i < words.length; i++) {
           const w = words[i];
+          if (relT >= w.start) {
+            lastSpokenIndex = i;
+          }
           if (relT >= w.start && relT <= w.end) {
             activeWordIndex = i;
             const wDur = Math.max(0.05, w.end - w.start);
@@ -114,7 +119,8 @@ export class TimelineEngine {
           speakerName: isNarrator ? null : (speaker?.name || dlg.characterId),
           text: dlg.text,
           words,
-          activeWordIndex
+          activeWordIndex,
+          displayWordIndex: activeWordIndex >= 0 ? activeWordIndex : lastSpokenIndex
         };
       }
     }
@@ -235,6 +241,17 @@ export class TimelineEngine {
       };
     }
 
+    const xray = scene.xray
+      ? {
+          liquidColor: scene.xray.liquidColor || '#39ff14',
+          targetOrgan: (scene.xray.targetOrgan || 'stomach').toLowerCase(),
+          effect: (scene.xray.effect || 'burn').toLowerCase(),
+          label: scene.xray.label || 'RAIO-X INTERNO',
+          progress: Math.max(0, Math.min(1, localT / Math.max(0.1, activeWindow.duration))),
+          time: localT
+        }
+      : null;
+
     return {
       sceneWindow: activeWindow,
       localT,
@@ -242,7 +259,8 @@ export class TimelineEngine {
       subtitle: activeSubtitle,
       titles,
       cards,
-      transition
+      transition,
+      xray
     };
   }
 

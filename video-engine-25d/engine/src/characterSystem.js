@@ -351,13 +351,31 @@ export class CharacterSystem {
     let scaleY = 1.0;
     let wobbleZ = 0.0;
     let hopY = 0.0;
+    let offsetX = 0.0;
 
-    if (action === 'walk') {
+    if (action === 'collapse' || st.expression === 'dead') {
+      // Collapsed / dead lying flat on the ground, centered in camera frame
+      hopY = 0.58;
+      offsetX = -0.85 * flipSign;
+      wobbleZ = -Math.PI / 2 * flipSign;
+      scaleX = 0.85;
+      scaleY = 0.85;
+    } else if (action === 'walk') {
       const step = t * 9.0;
       hopY = Math.abs(Math.sin(step)) * 0.14;
       wobbleZ = Math.sin(step) * 0.085;
       scaleY = 1.0 + Math.abs(Math.sin(step)) * 0.04;
       scaleX = 1.0 - Math.abs(Math.sin(step)) * 0.03;
+    } else if (st.expression === 'pain') {
+      // Shivering / trembling in pain
+      wobbleZ = Math.sin(globalTime * 28 + char.seedOffset) * 0.055;
+      scaleY = 0.96 + Math.abs(Math.sin(globalTime * 14)) * 0.04;
+      scaleX = 1.04 - Math.abs(Math.sin(globalTime * 14)) * 0.03;
+    } else if (st.expression === 'sick') {
+      // Slow dizzy swaying
+      wobbleZ = Math.sin(globalTime * 3.4 + char.seedOffset) * 0.085;
+      scaleY = 0.97 + Math.sin(globalTime * 2.4) * 0.02;
+      scaleX = 1.02;
     } else if (action === 'talk' || lip > 0.1) {
       const talkPulse = lip * 0.05 + Math.sin(globalTime * 7.5 + char.seedOffset) * 0.012;
       scaleY = 1.0 + talkPulse;
@@ -373,6 +391,7 @@ export class CharacterSystem {
       scaleX = 1.0 - breath * 0.45;
     }
 
+    char.pivot.position.x = offsetX;
     char.pivot.position.y = hopY;
     char.pivot.rotation.z = wobbleZ;
     char.pivot.scale.set(scaleX * flipSign, scaleY, 1);
@@ -403,7 +422,8 @@ export class CharacterSystem {
     this._apply25DCartoonMotion(char, st, globalTime);
 
     const blinkCycle = (globalTime + char.seedOffset) % 3.5;
-    const isBlinking = st.expression === 'blink' || (blinkCycle > 3.36 && st.expression !== 'surprised');
+    const noBlinkExpr = ['surprised', 'dead', 'pain', 'sick'].includes(st.expression);
+    const isBlinking = st.expression === 'blink' || (blinkCycle > 3.36 && !noBlinkExpr);
 
     const expr = st.expression || 'neutral';
     const mouth = st.mouthShape || 'closed';

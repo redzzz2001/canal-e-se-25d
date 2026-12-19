@@ -167,6 +167,8 @@ class VideoEngine25D {
     this.hudCards = document.getElementById('hud-cards');
     this.hudSubtitle = document.getElementById('hud-subtitle');
     this.hudTransition = document.getElementById('hud-transition');
+    this.hudXray = document.getElementById('hud-xray');
+    this.hudXrayCtx = this.hudXray ? this.hudXray.getContext('2d') : null;
 
     // Three.js Renderer (2.5D stylized cartoon settings)
     this.renderer = new THREE.WebGLRenderer({
@@ -420,16 +422,16 @@ class VideoEngine25D {
     } else {
       const sub = state.subtitle;
       const chunkSize = 3;
-      const activeIdx = Math.max(0, sub.activeWordIndex);
-      const chunkStart = Math.floor(activeIdx / chunkSize) * chunkSize;
+      const displayIdx = Math.max(0, sub.displayWordIndex ?? sub.activeWordIndex ?? 0);
+      const chunkStart = Math.floor(displayIdx / chunkSize) * chunkSize;
       const visibleWords = sub.words.slice(chunkStart, chunkStart + chunkSize);
       const wordsHtml = visibleWords
         .map((w, localIdx) => {
           const idx = chunkStart + localIdx;
           const cls =
-            idx === sub.activeWordIndex
+            idx === displayIdx
               ? 'word active'
-              : idx < sub.activeWordIndex
+              : idx < displayIdx
                 ? 'word spoken'
                 : 'word';
           return `<span class="${cls}">${this._escapeHtml(w.word)}</span>`;
@@ -438,6 +440,9 @@ class VideoEngine25D {
       this.hudSubtitle.innerHTML = wordsHtml;
       this.hudSubtitle.classList.remove('hidden');
     }
+
+    // X-Ray Internal Organs Overlay
+    this._renderXrayOverlay(state.xray);
 
     // Scene Day Transition overlay
     if (this.hudTransition) {
@@ -455,6 +460,307 @@ class VideoEngine25D {
         this.hudTransition.classList.remove('hidden');
       }
     }
+  }
+
+  _renderXrayOverlay(xray) {
+    if (!this.hudXray || !this.hudXrayCtx) return;
+    if (!xray) {
+      this.hudXray.classList.add('hidden');
+      return;
+    }
+
+    this.hudXray.classList.remove('hidden');
+    const ctx = this.hudXrayCtx;
+    const w = this.hudXray.width;
+    const h = this.hudXray.height;
+    const p = xray.progress || 0;
+    const t = xray.time || 0;
+    const cx = w / 2;
+    const liquidColor = xray.liquidColor || '#39ff14';
+    const targetOrgan = xray.targetOrgan || 'stomach';
+    const effect = xray.effect || 'burn';
+
+    ctx.clearRect(0, 0, w, h);
+
+    // 1. Dark medical X-Ray background
+    const bg = ctx.createLinearGradient(0, 0, 0, h);
+    bg.addColorStop(0, 'rgba(5, 18, 38, 0.94)');
+    bg.addColorStop(1, 'rgba(8, 32, 58, 0.95)');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, w, h);
+
+    // Subtle scanlines
+    ctx.fillStyle = 'rgba(34, 211, 238, 0.05)';
+    for (let y = 0; y < h; y += 8) {
+      ctx.fillRect(0, y, w, 2);
+    }
+
+    // 2. Top Header Badge
+    ctx.save();
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+    ctx.strokeStyle = '#22d3ee';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.roundRect(24, 18, w - 48, 52, 14);
+    ctx.fill();
+    ctx.stroke();
+
+    // Pulsing live dot
+    const dotAlpha = 0.5 + 0.5 * Math.sin(t * 8);
+    ctx.fillStyle = `rgba(239, 68, 68, ${dotAlpha.toFixed(2)})`;
+    ctx.beginPath();
+    ctx.arc(52, 44, 9, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#e0f2fe';
+    ctx.font = 'bold 24px Inter, Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText((xray.label || 'RAIO-X INTERNO').toUpperCase(), cx + 10, 45);
+    ctx.restore();
+
+    // 3. Glowing Cyan Body Silhouette (Head + Neck + Torso)
+    ctx.save();
+    ctx.fillStyle = 'rgba(34, 211, 238, 0.08)';
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.85)';
+    ctx.lineWidth = 5;
+    ctx.shadowColor = '#22d3ee';
+    ctx.shadowBlur = 14;
+
+    // Head
+    ctx.beginPath();
+    ctx.ellipse(cx, 158, 68, 76, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Neck & Torso
+    ctx.beginPath();
+    ctx.moveTo(cx - 28, 230);
+    ctx.lineTo(cx - 28, 264);
+    ctx.quadraticCurveTo(cx - 120, 274, cx - 134, 345);
+    ctx.lineTo(cx - 122, 610);
+    ctx.quadraticCurveTo(cx, 636, cx + 122, 610);
+    ctx.lineTo(cx + 134, 345);
+    ctx.quadraticCurveTo(cx + 120, 274, cx + 28, 264);
+    ctx.lineTo(cx + 28, 230);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+
+    // Helper for target organ color/effect
+    const damageFactor = Math.max(0, Math.min(1, (p - 0.25) / 0.65));
+    const isTarget = (name) => targetOrgan === name;
+    const organFill = (name, baseColor) => {
+      if (!isTarget(name) || damageFactor <= 0.02) return baseColor;
+      if (effect === 'burn') return damageFactor > 0.45 ? '#ef4444' : '#f97316';
+      if (effect === 'dehydrate') return '#92400e';
+      if (effect === 'overdrive') return '#dc2626';
+      if (effect === 'freeze') return '#67e8f9';
+      return '#f97316';
+    };
+
+    // 4. BRAIN
+    ctx.save();
+    const brainScale = isTarget('brain') && effect === 'dehydrate' ? 1 - damageFactor * 0.18 : 1;
+    ctx.translate(cx, 134);
+    ctx.scale(brainScale, brainScale);
+    ctx.fillStyle = organFill('brain', '#f472b6');
+    ctx.strokeStyle = '#0f172a';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.ellipse(-20, 0, 26, 30, -0.2, 0, Math.PI * 2);
+    ctx.ellipse(20, 0, 26, 30, 0.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+
+    // 5. ESOPHAGUS TUBE (Mouth -> Stomach)
+    ctx.save();
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.75)';
+    ctx.lineWidth = 20;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(cx, 196);
+    ctx.lineTo(cx, 442);
+    ctx.quadraticCurveTo(cx, 466, cx + 22, 474);
+    ctx.stroke();
+    ctx.restore();
+
+    // 6. LUNGS
+    ctx.save();
+    const lungBreath = 1 + Math.sin(t * 3.5) * 0.035;
+    ctx.translate(cx, 355);
+    ctx.scale(lungBreath, lungBreath);
+    ctx.fillStyle = organFill('lungs', '#fb7185');
+    ctx.strokeStyle = '#0f172a';
+    ctx.lineWidth = 4;
+    // Left lung
+    ctx.beginPath();
+    ctx.ellipse(-56, 0, 38, 66, 0.14, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    // Right lung
+    ctx.beginPath();
+    ctx.ellipse(56, 0, 38, 66, -0.14, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+
+    // 7. HEART
+    ctx.save();
+    const heartSpeed = isTarget('heart') && effect === 'overdrive' ? 22 : 7;
+    const heartPulse = 1 + Math.abs(Math.sin(t * heartSpeed)) * (isTarget('heart') ? 0.18 : 0.08);
+    ctx.translate(cx + 18, 362);
+    ctx.scale(heartPulse, heartPulse);
+    ctx.fillStyle = organFill('heart', '#e11d48');
+    ctx.strokeStyle = '#0f172a';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(0, 26);
+    ctx.bezierCurveTo(-34, 4, -34, -26, -12, -26);
+    ctx.bezierCurveTo(-2, -26, 0, -14, 0, -12);
+    ctx.bezierCurveTo(0, -14, 2, -26, 12, -26);
+    ctx.bezierCurveTo(34, -26, 34, 4, 0, 26);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+
+    // 8. STOMACH
+    ctx.save();
+    const stomScale = isTarget('stomach') && effect === 'dehydrate' ? 1 - damageFactor * 0.15 : 1;
+    ctx.translate(cx + 12, 495);
+    ctx.scale(stomScale, stomScale);
+    ctx.fillStyle = organFill('stomach', '#fb923c');
+    ctx.strokeStyle = '#0f172a';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(-14, -36);
+    ctx.bezierCurveTo(56, -44, 72, 26, 18, 48);
+    ctx.bezierCurveTo(-24, 62, -56, 30, -34, -2);
+    ctx.bezierCurveTo(-24, -16, -24, -28, -14, -36);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+
+    // 9. KIDNEYS
+    ctx.save();
+    ctx.fillStyle = organFill('kidneys', '#b91c1c');
+    ctx.strokeStyle = '#0f172a';
+    ctx.lineWidth = 4;
+    for (const side of [-1, 1]) {
+      ctx.beginPath();
+      ctx.ellipse(cx + side * 66, 558, 19, 30, side * 0.25, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // 10. ANIMATED LIQUID FLOW DOWN ESOPHAGUS INTO STOMACH/TARGET
+    if (p > 0.02) {
+      const flowEndY = 196 + Math.min(1, p / 0.45) * 260;
+      ctx.save();
+      ctx.strokeStyle = liquidColor;
+      ctx.shadowColor = liquidColor;
+      ctx.shadowBlur = 16;
+      ctx.lineWidth = 12;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(cx, 196);
+      ctx.lineTo(cx, flowEndY);
+      ctx.stroke();
+
+      // Animated glowing liquid droplets
+      ctx.fillStyle = liquidColor;
+      for (let i = 0; i < 4; i++) {
+        const dropY = 200 + ((t * 180 + i * 68) % Math.max(20, flowEndY - 196));
+        ctx.beginPath();
+        ctx.arc(cx + Math.sin(t * 8 + i) * 3, dropY, 7, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // 11. DYNAMIC EFFECT PARTICLES ON TARGET ORGAN
+    const organCenters = {
+      brain: [cx, 134],
+      lungs: [cx, 355],
+      heart: [cx + 18, 362],
+      stomach: [cx + 18, 495],
+      kidneys: [cx, 558]
+    };
+    const [ox, oy] = organCenters[targetOrgan] || [cx + 18, 495];
+
+    if (damageFactor > 0.05) {
+      ctx.save();
+      if (effect === 'burn') {
+        // Sizzling acid/fire bubbles + rising smoke
+        for (let i = 0; i < 9; i++) {
+          const phase = (t * 2.2 + i * 0.43) % 1;
+          const bx = ox + Math.sin(i * 2.1 + t * 4) * 36;
+          const by = oy + 14 - phase * 68;
+          const r = (1 - phase) * 12 + 3;
+          ctx.fillStyle = i % 2 === 0 ? liquidColor : `rgba(255, 120, 20, ${(1 - phase).toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(bx, by, r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else if (effect === 'overdrive') {
+        // Pulsing danger rings + sparks
+        ctx.strokeStyle = '#facc15';
+        ctx.lineWidth = 4;
+        const ringR = 26 + ((t * 60) % 42);
+        ctx.globalAlpha = Math.max(0, 1 - (ringR - 26) / 42);
+        ctx.beginPath();
+        ctx.arc(ox, oy, ringR, 0, Math.PI * 2);
+        ctx.stroke();
+      } else if (effect === 'freeze') {
+        // Icy frost spikes
+        ctx.strokeStyle = '#e0f2fe';
+        ctx.lineWidth = 4;
+        for (let a = 0; a < Math.PI * 2; a += Math.PI / 4) {
+          ctx.beginPath();
+          ctx.moveTo(ox, oy);
+          ctx.lineTo(ox + Math.cos(a) * (30 + damageFactor * 24), oy + Math.sin(a) * (30 + damageFactor * 24));
+          ctx.stroke();
+        }
+      } else if (effect === 'dehydrate') {
+        // Dark dry cracks
+        ctx.strokeStyle = '#451a03';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(ox - 24, oy - 12);
+        ctx.lineTo(ox - 4, oy + 4);
+        ctx.lineTo(ox + 18, oy - 8);
+        ctx.moveTo(ox - 4, oy + 4);
+        ctx.lineTo(ox + 6, oy + 24);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // 12. Bottom Damage / Intensity Bar
+    const pct = Math.round(damageFactor * 100);
+    ctx.save();
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+    ctx.beginPath();
+    ctx.roundRect(32, h - 64, w - 64, 42, 12);
+    ctx.fill();
+
+    const barW = Math.max(12, ((w - 76) * pct) / 100);
+    ctx.fillStyle = effect === 'freeze' ? '#38bdf8' : pct > 65 ? '#ef4444' : '#f59e0b';
+    ctx.beginPath();
+    ctx.roundRect(38, h - 58, barW, 30, 8);
+    ctx.fill();
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 20px Inter, Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(`IMPACTO INTERNO: ${pct}%`, cx, h - 43);
+    ctx.restore();
   }
 
   _startPreviewLoop() {
