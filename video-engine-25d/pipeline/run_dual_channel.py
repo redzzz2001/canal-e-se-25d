@@ -25,7 +25,7 @@ from pathlib import Path
 PIPE_DIR = Path(__file__).resolve().parent
 ROOT_DIR = PIPE_DIR.parent
 sys.path.insert(0, str(PIPE_DIR))
-from common import load_history, log_line, save_history
+from common import load_history, log_line, save_history, slugify
 from push_video_to_site import register_video_in_dashboard
 from video_validator import validate_short_mp4
 
@@ -82,7 +82,14 @@ def _load_mod(name: str, filename: str):
     return mod
 
 
-def run_channel(channel_key: str, cfg: dict, skip_render: bool = False, skip_upload: bool = False) -> bool:
+def run_channel(
+    channel_key: str,
+    cfg: dict,
+    skip_render: bool = False,
+    skip_upload: bool = False,
+    custom_topic: str | None = None,
+    publish_now: bool = False,
+) -> bool:
     lang = cfg.get("lang", channel_key)
     style = cfg.get("style", "what_if")
     aspect = cfg.get("aspect", "9:16")
@@ -111,7 +118,18 @@ def run_channel(channel_key: str, cfg: dict, skip_render: bool = False, skip_upl
                 log_line("DUAL_FACTORY", f"[{channel_key}] Abortando antes do render: {auth_msg}", "ERROR")
                 return False
 
-        idea = mod1.select_idea(lang=lang, style=style)
+        if custom_topic:
+            idea = {
+                "slug": slugify(custom_topic),
+                "lang": lang,
+                "style": style,
+                "concept": custom_topic,
+                "hook": custom_topic,
+                "escalation_arc": [],
+            }
+            log_line("DUAL_FACTORY", f"[{channel_key}] Usando tema customizado: '{custom_topic}'")
+        else:
+            idea = mod1.select_idea(lang=lang, style=style)
         slug = f"{channel_key.lower().replace('-', '_')}_{idea['slug']}"
         idea["slug"] = slug
 
@@ -136,7 +154,7 @@ def run_channel(channel_key: str, cfg: dict, skip_render: bool = False, skip_upl
                 pack_path.write_text(json.dumps(pack_data, indent=2, ensure_ascii=False), encoding="utf-8")
 
         video_url = None
-        publish_at = compute_next_publish_at(channel_key, cfg) if upload_enabled else None
+        publish_at = None if publish_now else (compute_next_publish_at(channel_key, cfg) if upload_enabled else None)
         if upload_enabled and not skip_render:
             vid = mod5.upload_from_pack(
                 pack_path,
@@ -186,6 +204,8 @@ def run_channel(channel_key: str, cfg: dict, skip_render: bool = False, skip_upl
 def main() -> int:
     parser = argparse.ArgumentParser(description="Fábrica Diária Multi-Canal 2.5D")
     parser.add_argument("--only", default=None, help="Rodar apenas 1 canal específico (ex: pt-BR, pt-BR-corpo)")
+    parser.add_argument("--topic", default=None, help="Tema customizado para o episódio")
+    parser.add_argument("--now", action="store_true", help="Publicar imediatamente (sem agendar)")
     parser.add_argument("--skip-render", action="store_true")
     parser.add_argument("--skip-upload", action="store_true")
     args = parser.parse_args()
@@ -204,7 +224,14 @@ def main() -> int:
             continue
         if not ch_cfg.get("enabled", True):
             continue
-        results[ch_key] = run_channel(ch_key, ch_cfg, skip_render=args.skip_render, skip_upload=args.skip_upload)
+        results[ch_key] = run_channel(
+            ch_key,
+            ch_cfg,
+            skip_render=args.skip_render,
+            skip_upload=args.skip_upload,
+            custom_topic=args.topic,
+            publish_now=args.now,
+        )
 
     ok_count = sum(1 for v in results.values() if v)
     log_line("DUAL_FACTORY", f"RESUMO FINAL: {ok_count}/{len(results)} canais concluídos com sucesso ({results}).")
