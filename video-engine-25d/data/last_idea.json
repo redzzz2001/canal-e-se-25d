@@ -1,27 +1,22 @@
 {
-  "concept": "O que acontece se você não tomar água por 24h",
-  "hook": "Seu corpo não desliga quando você tem sede, ele começa a se auto-devorar.",
+  "concept": "O homem que comprou um Boeing 747 com milhas de cartão",
+  "hook": "Você usa seu cartão de crédito errado: esse homem comprou um avião...",
   "escalation_arc": [
-    "2 HORAS: Sede intensa e boca seca",
-    "6 HORAS: Queda de pressão e tonturas",
-    "12 HORAS: O cérebro começa a encolher",
-    "24 HORAS: Falência de órgãos e colapso total"
+    "David Phillips descobre uma falha em uma promoção de pudim da Healthy Choice",
+    "Ele gasta 3 mil dólares comprando milhares de potes de pudim",
+    "A jogada gera milhões de milhas aéreas vitalícias",
+    "Ele viajou o mundo de graça e ainda virou milionário com as milhas"
   ],
   "viral_score": 96,
-  "why_viral": "A combinação de curiosidade mórbida, sobrevivência e a escala de tempo de 24 horas garante retenção máxima, pois o espectador se sente ameaçado e quer entender o limite do próprio corpo.",
-  "slug": "o_que_acontece_se_voce_nao_tomar_agua_po",
+  "why_viral": "É a ideia com maior potencial de compartilhamento (shareability). Todo mundo quer saber o 'hack' para ganhar dinheiro ou viajar de graça, e a narrativa é rápida e visualmente divertida para uma animação 2.5D.",
+  "slug": "o_homem_que_comprou_um_boeing_747_com_mi",
   "lang": "pt-BR",
-  "style": "body_science",
+  "style": "business",
   "signals_sample": [
-    "o que acontece com seu corpo se você correr todos os dias",
-    "o que acontece com seu corpo se você não tomar água",
-    "o que acontece com seu corpo se você caminhar todos os dias",
-    "o que acontece com seu corpo se você comer aveia todos os dias",
-    "o que acontece com seu corpo se tomar bicarbonato de sódio todos os dias",
-    "o que acontece com seu corpo se tomar whey protein",
-    "30 dias sem açúcar",
-    "o que o energético faz no coração",
-    "o que o energetico faz com o nosso corpo",
-    "curiosidades do corpo humano"
+    "empresa que faliu",
+    "empresa faliu quais meus direitos",
+    "empresa falida como ficam os funcionarios",
+    "blockbuster historia",
+    "blockbuster vs netflix"
   ]
 }

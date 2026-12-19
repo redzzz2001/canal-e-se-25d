@@ -1,5 +1,5 @@
 {
-  "updated_at": "19/12/2026 16:23 (Brasília)",
+  "updated_at": "19/12/2026 18:47 (Brasília)",
   "updated_at_ts": 1797703358,
   "refresh_interval_sec": 150,
   "totals": {
@@ -9,7 +9,7 @@
     "views": 1140,
     "likes": 35,
     "comments": 1,
-    "videos": 5,
+    "videos": 6,
     "avg_engagement_pct": 3.16
   },
   "daily_summary": {
@@ -276,12 +276,30 @@
       "avatar": "https://yt3.ggpht.com/vyPN-zX9W0Vyv8Pq-9pEp1OhefUAemzKufOTmPnCT2bS_RjKY4nm_aNhRyCYRPhuzEn4l4xaIQ=s240-c-k-c0x00ffffff-no-rj",
       "subscribers": 1,
       "total_views": 0,
-      "video_count": 0,
+      "video_count": 1,
       "total_likes": 0,
       "total_comments": 0,
       "avg_engagement_pct": 0.0,
       "best_video": null,
-      "videos": []
+      "videos": [
+        {
+          "id": "2nWnOrSC8lo",
+          "channel_key": "pt-BR-negocios",
+          "channel_name": "JOGADA BILIONÁRIA",
+          "channel_color": "#22c55e",
+          "title": "Ele comprou um Boeing 747 com pudim! 🍮✈️",
+          "url": "https://youtu.be/2nWnOrSC8lo",
+          "thumbnail": "https://i.ytimg.com/vi/2nWnOrSC8lo/hqdefault.jpg",
+          "published_at": "2026-12-19T21:47:52Z",
+          "publish_at": null,
+          "privacy": "public",
+          "duration_sec": 86,
+          "views": 0,
+          "likes": 0,
+          "comments": 0,
+          "engagement_pct": 0.0
+        }
+      ]
     },
     {
       "key": "pt-BR-real",
@@ -383,6 +401,23 @@
       "publish_at": null,
       "privacy": "public",
       "duration_sec": 69,
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "engagement_pct": 0.0
+    },
+    {
+      "id": "2nWnOrSC8lo",
+      "channel_key": "pt-BR-negocios",
+      "channel_name": "JOGADA BILIONÁRIA",
+      "channel_color": "#22c55e",
+      "title": "Ele comprou um Boeing 747 com pudim! 🍮✈️",
+      "url": "https://youtu.be/2nWnOrSC8lo",
+      "thumbnail": "https://i.ytimg.com/vi/2nWnOrSC8lo/hqdefault.jpg",
+      "published_at": "2026-12-19T21:47:52Z",
+      "publish_at": null,
+      "privacy": "public",
+      "duration_sec": 86,
       "views": 0,
       "likes": 0,
       "comments": 0,
