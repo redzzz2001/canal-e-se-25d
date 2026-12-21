@@ -1,63 +1,63 @@
 {
-  "verdict_headline": "Crescimento sólido em nichos de curiosidade, mas com necessidade urgente de consistência em horários de pico.",
-  "champion_channel": "E se...",
-  "score_network": 74,
+  "channel": "pt-BR",
+  "updated_at": "2026-12-21T01:57:11",
+  "videos_analyzed": 4,
+  "published_with_views": 3,
   "winning_patterns": [
-    "Títulos com perguntas hipotéticas de alto impacto",
-    "Temas de sobrevivência e situações extremas",
-    "Engajamento elevado em histórias de conflito interpessoal (Reddit)"
+    "Uso de valores monetários altos (1 milhão) no título",
+    "Estrutura 'E se...' que propõe um dilema hipotético extremo",
+    "Foco em ações físicas cotidianas transformadas em ganho financeiro"
   ],
   "avoid_patterns": [
-    "Vídeos com duração superior a 70 segundos sem gancho forte",
-    "Títulos genéricos que não despertam curiosidade imediata"
+    "Títulos que não apresentam um dilema claro ou recompensa imediata",
+    "Temas abstratos que não geram visualização mental rápida",
+    "Vídeos com baixa interação nos primeiros 30 segundos"
   ],
-  "next_week_directives": "Focar em ganchos visuais nos primeiros 3 segundos para reter o público. Padronizar a duração dos vídeos entre 55 e 60 segundos para otimizar o alcance do algoritmo de Shorts.",
-  "action_items": [
-    "Implementar legendas dinâmicas em todos os vídeos",
-    "Aumentar a frequência de postagem para 2 vídeos diários por canal",
-    "Testar CTAs de engajamento nos primeiros 10 segundos"
+  "best_themes": [
+    "Dilemas financeiros extremos (ganhar dinheiro por ações simples)",
+    "Transformações físicas hipotéticas com custo ou benefício desproporcional"
   ],
-  "per_channel": {
-    "CORPO EXPLICADO": "Bom desempenho inicial, mas precisa de temas mais polêmicos sobre o corpo humano para subir o engajamento.",
-    "E se...": "Líder da rede. Mantenha o formato de perguntas hipotéticas e aumente a frequência de postagem.",
-    "Manual Do Perigo": "Conteúdo de alta retenção. Foque em situações de perigo cotidiano mais comuns.",
-    "Rei Do Reddit": "O engajamento por visualização é o maior da rede. Aumente o volume de vídeos, pois o nicho é altamente viciante.",
-    "JOGADA BILIONÁRIA": "Desempenho abaixo da média. Melhore a edição para tornar as histórias de negócios mais rápidas e impactantes.",
-    "ISSO ACONTECEU": "Ótimo potencial de viralização. Foque em histórias de fatos bizarros com reviravoltas rápidas."
-  },
-  "recommended_schedules": {
-    "pt-BR-corpo": {
-      "hour": 10,
-      "minute": 30,
-      "reason": "Horário de busca por bem-estar e curiosidades matinais."
+  "next_week_directives": "Aumente o CTR utilizando ganchos visuais nos primeiros 3 segundos que mostrem o resultado do dilema. Para melhorar os comentários, insira uma pergunta direta no final do roteiro pedindo a opinião do público sobre a escolha difícil apresentada.",
+  "raw_metrics": [
+    {
+      "video_id": "pXfuTTIm0Iw",
+      "title": "Ficaria gigante por 1 milhão por centímetro?",
+      "published_at": "2026-12-20T15:09:27Z",
+      "privacy": "public",
+      "views": 1055,
+      "likes": 16,
+      "comments": 1,
+      "engagement_pct": 1.71
     },
-    "pt-BR": {
-      "hour": 11,
-      "minute": 0,
-      "reason": "Antecipação ao horário de almoço para consumo rápido."
+    {
+      "video_id": "4h1qhRYpTh4",
+      "title": "E se cada PASSO valesse 1 MILHÃO de reais?",
+      "published_at": "2026-12-19T13:00:00Z",
+      "privacy": "public",
+      "views": 985,
+      "likes": 18,
+      "comments": 1,
+      "engagement_pct": 2.03
     },
-    "pt-BR-sobreviver": {
-      "hour": 15,
-      "minute": 0,
-      "reason": "Pico de atenção durante a tarde para conteúdos de utilidade."
+    {
+      "video_id": "Drf6nQkzSz8",
+      "title": "E se cada PALAVRA valesse 100 reais?",
+      "published_at": "2026-12-20T15:00:22Z",
+      "privacy": "public",
+      "views": 848,
+      "likes": 16,
+      "comments": 0,
+      "engagement_pct": 1.89
     },
-    "pt-BR-reddit": {
-      "hour": 16,
-      "minute": 30,
-      "reason": "Início da curva de engajamento vespertino."
-    },
-    "pt-BR-negocios": {
-      "hour": 17,
-      "minute": 0,
-      "reason": "Momento de transição para o público que busca entretenimento informativo."
-    },
-    "pt-BR-real": {
-      "hour": 19,
-      "minute": 0,
-      "reason": "Aproveitar a curva de crescimento noturna observada nos dados."
+    {
+      "video_id": "ESlgBhl-h_M",
+      "title": "E se cada mentira dobrasse seu QI?",
+      "published_at": "2026-12-20T16:37:47Z",
+      "privacy": "private",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "engagement_pct": 0.0
     }
-  },
-  "updated_at": "20/12/2026 22:48",
-  "mode": "active_optimization",
-  "min_data_rule": "15/5 vídeos com views | 7147/500 views"
+  ]
 }
