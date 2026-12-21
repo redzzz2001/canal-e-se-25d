@@ -537,11 +537,11 @@ def generate_episode(idea: dict[str, Any], aspect: str = "9:16") -> tuple[Path, 
         )
     elif style == "business":
         style_rules = (
-            f'1. Crie exatamente {target_scenes} cenas contando uma JOGADA BILIONÁRIA ou FRACASSO CORPORATIVO REAL '
-            '(ex: "A REUNIÃO" -> "A RECUSA" -> "A VIRADA" -> "BILHÕES PERDIDOS").\n'
-            '2. A PRIMEIRA fala da cena 1 (narrator) deve abrir com o número bilionário absurdo sem enrolação '
-            '(ex: "Em 2000, o dono da Blockbuster riu na cara da Netflix... e recusou comprar a empresa por 50 milhões!").\n'
-            '3. Use Agente (executivo de terno) e Léo/Max encenando a negociação com falas curtas e impactantes.'
+            f'1. Crie exatamente {target_scenes} cenas sobre uma FORTUNA ABSURDA, GOLPE GENIAL ou ERRO DE BILHÕES real '
+            '(ex: "A IDEIA MALUCA" -> "TODO MUNDO RIU" -> "A VIRADA DE MILHÕES" -> "O RESULTADO ABSURDO").\n'
+            '2. A PRIMEIRA fala da cena 1 (narrator) DEVE abrir nos primeiros 2 segundos com uma CIFRA GIGANTE e curiosidade extrema '
+            '(ex: "Esse cara ganhou 15 milhões vendendo PEDRAS dentro de uma caixa... e as pessoas faziam fila pra comprar!").\n'
+            '3. Ritmo ultra-rápido (vídeo curto de 45 a 55 segundos, sem papo corporativo chato!). Use Agente (de terno) e Léo/Max encenando o choque com falas curtíssimas e termine perguntando "Você compraria ou acharia golpe?".'
         )
     else:
         style_rules = (

@@ -94,15 +94,15 @@ SEEDS_BY_STYLE = {
     },
     "business": {
         "pt-BR": [
-            "como ficou bilionario historia",
-            "empresa que faliu por erro",
-            "blockbuster recusou netflix",
-            "jogada de genio negocios",
-            "maior erro empresarial da historia",
+            "ficou milionario vendendo coisa absurda",
+            "golpe genial que deu milhoes",
+            "erro de bilhoes historia real",
+            "garoto ficou rico com ideia simples",
+            "vendeu pedra e ficou milionario",
         ],
         "en-US": [
-            "biggest business mistakes in history",
-            "how they became billionaires",
+            "became millionaire selling crazy thing",
+            "biggest billion dollar mistake",
         ],
     },
     "how_its_made": {

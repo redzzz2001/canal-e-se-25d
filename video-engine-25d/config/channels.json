@@ -87,7 +87,7 @@
       "upload_enabled": true,
       "upload_privacy": "private",
       "schedule_enabled": true,
-      "schedule_hour_local": 17,
+      "schedule_hour_local": 13,
       "schedule_minute_local": 0,
       "timezone_offset_hours": -3,
       "instagram_enabled": false,

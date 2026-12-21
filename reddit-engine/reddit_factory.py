@@ -123,7 +123,7 @@ def generate_reddit_story(custom_topic: str | None = None, mode: str = "reddit")
             "vizinho folgado, traição descoberta com prova na frente de todos, ou chefe que tentou dar calote."
         )
         channel_desc = 'o maior canal brasileiro de relatos do Reddit ("Rei do Reddit", estilo @CaraDoReddit)'
-        word_target = "entre 320 e 380 palavras (para dar ~1m30s a 1m50s em 1.5x — ESTRITAMENTE abaixo de 2 minutos!)"
+        word_target = "entre 175 e 215 palavras (para dar ~55s a 72s em 1.5x — ritmo viciante de altíssima retenção para explodir no Shorts!)"
         default_tags = '["historiasdoreddit", "relatos", "eusouobabaca", "karmainstantaneo", "shorts"]'
 
     prompt = f"""
@@ -607,7 +607,7 @@ def main() -> int:
     pack_path.write_text(json.dumps(pack, indent=2, ensure_ascii=False), encoding="utf-8")
 
     hist = load_reddit_history(args.mode)
-    pub_hour, pub_min = (22, 30) if args.mode == "terror" else (16, 30)
+    pub_hour, pub_min = (22, 30) if args.mode == "terror" else (19, 30)
     # Se o Juiz semanal otimizou o horário do Rei do Reddit em analyst_insights.json, respeita automaticamente
     if args.mode == "reddit":
         ins_path = ENGINE_25D_DIR / "data" / "analyst_insights.json"
