@@ -1,0 +1,29 @@
+{
+  "verdict_headline": "Início operacional lento com validação inicial de nichos de curiosidade e histórias.",
+  "champion_channel": "Rei Do Reddit",
+  "score_network": 35,
+  "winning_patterns": [
+    "Narrativas de conflito interpessoal (Reddit)",
+    "Cenários hipotéticos de alto impacto (E se...)",
+    "Alta taxa de engajamento em vídeos curtos com ganchos fortes"
+  ],
+  "avoid_patterns": [
+    "Canais sem nenhum conteúdo publicado",
+    "Vídeos com duração superior a 60 segundos (reduzir para otimizar retenção)"
+  ],
+  "next_week_directives": "Priorizar a publicação imediata de pelo menos um vídeo em cada canal inativo. Ajustar roteiros para que o gancho inicial ocorra nos primeiros 3 segundos e a duração total fique abaixo de 60 segundos.",
+  "action_items": [
+    "Publicar 1 vídeo em cada canal zerado até quarta-feira",
+    "Reduzir duração dos vídeos de 'Rei do Reddit' e 'E se...' para menos de 60s",
+    "Implementar CTA (chamada para ação) nos roteiros para aumentar comentários"
+  ],
+  "per_channel": {
+    "CORPO EXPLICADO": "Inativo. Necessário subir o primeiro vídeo de anatomia curiosa imediatamente.",
+    "E se...": "Bom desempenho inicial, mas reduza a duração de 66s para menos de 60s para manter o alcance.",
+    "Manual Do Perigo": "Inativo. Iniciar produção com temas de sobrevivência ou curiosidades de risco.",
+    "Rei Do Reddit": "Campeão de engajamento. Mantenha o estilo de história, mas encurte o vídeo para maximizar a retenção.",
+    "JOGADA BILIONÁRIA": "Inativo. Iniciar produção focada em curiosidades sobre dinheiro e negócios.",
+    "ISSO ACONTECEU": "Inativo. Iniciar produção com fatos virais ou bizarros."
+  },
+  "updated_at": "19/12/2026 10:21"
+}

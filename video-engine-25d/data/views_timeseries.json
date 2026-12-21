@@ -10,6 +10,11 @@
           "ts": "2026-12-19T11:00-03:00",
           "hour_br": 11,
           "views": 265
+        },
+        {
+          "ts": "2026-12-20T22:48-03:00",
+          "hour_br": 22,
+          "views": 985
         }
       ]
     },
@@ -23,6 +28,180 @@
           "ts": "2026-12-19T11:00-03:00",
           "hour_br": 11,
           "views": 188
+        },
+        {
+          "ts": "2026-12-20T22:48-03:00",
+          "hour_br": 22,
+          "views": 479
+        }
+      ]
+    },
+    "pXfuTTIm0Iw": {
+      "channel_key": "pt-BR",
+      "channel_name": "E se...",
+      "title": "Ficaria gigante por 1 milhão por centímetro?",
+      "published_at": "2026-12-20T15:09:27Z",
+      "points": [
+        {
+          "ts": "2026-12-20T22:48-03:00",
+          "hour_br": 22,
+          "views": 1055
+        }
+      ]
+    },
+    "WFDj4LZuhMI": {
+      "channel_key": "pt-BR-corpo",
+      "channel_name": "CORPO EXPLICADO",
+      "title": "O que acontece se você parar de beber água?",
+      "published_at": "2026-12-19T17:35:11Z",
+      "points": [
+        {
+          "ts": "2026-12-20T22:48-03:00",
+          "hour_br": 22,
+          "views": 975
+        }
+      ]
+    },
+    "Ix1I1vji2nQ": {
+      "channel_key": "pt-BR-sobreviver",
+      "channel_name": "Manual Do Perigo",
+      "title": "O que fazer se o elevador despencar? (Não pule!)",
+      "published_at": "2026-12-19T19:23:34Z",
+      "points": [
+        {
+          "ts": "2026-12-20T22:48-03:00",
+          "hour_br": 22,
+          "views": 878
+        }
+      ]
+    },
+    "Drf6nQkzSz8": {
+      "channel_key": "pt-BR",
+      "channel_name": "E se...",
+      "title": "E se cada PALAVRA valesse 100 reais?",
+      "published_at": "2026-12-20T15:00:22Z",
+      "points": [
+        {
+          "ts": "2026-12-20T22:48-03:00",
+          "hour_br": 22,
+          "views": 848
+        }
+      ]
+    },
+    "31ERu6hB1l8": {
+      "channel_key": "pt-BR-real",
+      "channel_name": "ISSO ACONTECEU",
+      "title": "Ele trocou refrigerante por navios de guerra!",
+      "published_at": "2026-12-20T20:56:39Z",
+      "points": [
+        {
+          "ts": "2026-12-20T22:48-03:00",
+          "hour_br": 22,
+          "views": 736
+        }
+      ]
+    },
+    "xNTh3ei_0Hg": {
+      "channel_key": "pt-BR-corpo",
+      "channel_name": "CORPO EXPLICADO",
+      "title": "O que 1 energético faz no seu coração?",
+      "published_at": "2026-12-20T13:23:05Z",
+      "points": [
+        {
+          "ts": "2026-12-20T22:48-03:00",
+          "hour_br": 22,
+          "views": 643
+        }
+      ]
+    },
+    "YTJbu-R6ZdY": {
+      "channel_key": "pt-BR-sobreviver",
+      "channel_name": "Manual Do Perigo",
+      "title": "Como sobreviver se for enterrado vivo?",
+      "published_at": "2026-12-20T18:13:13Z",
+      "points": [
+        {
+          "ts": "2026-12-20T22:48-03:00",
+          "hour_br": 22,
+          "views": 324
+        }
+      ]
+    },
+    "2nWnOrSC8lo": {
+      "channel_key": "pt-BR-negocios",
+      "channel_name": "JOGADA BILIONÁRIA",
+      "title": "Ele comprou um Boeing 747 com pudim! 🍮✈️",
+      "published_at": "2026-12-19T21:48:21Z",
+      "points": [
+        {
+          "ts": "2026-12-20T22:48-03:00",
+          "hour_br": 22,
+          "views": 106
+        }
+      ]
+    },
+    "laBzcLDCl9Y": {
+      "channel_key": "pt-BR-reddit",
+      "channel_name": "Rei Do Reddit",
+      "title": "Cunhada tentou me humilhar por presente e acabou perdendo o emprego",
+      "published_at": "2026-12-19T19:44:05Z",
+      "points": [
+        {
+          "ts": "2026-12-20T22:48-03:00",
+          "hour_br": 22,
+          "views": 41
+        }
+      ]
+    },
+    "nqh594Z-zWQ": {
+      "channel_key": "pt-BR-negocios",
+      "channel_name": "JOGADA BILIONÁRIA",
+      "title": "Como a Blockbuster cuspiu em 50 milhões de dólares!",
+      "published_at": "2026-12-20T19:57:31Z",
+      "points": [
+        {
+          "ts": "2026-12-20T22:48-03:00",
+          "hour_br": 22,
+          "views": 36
+        }
+      ]
+    },
+    "pnP56QsqAFU": {
+      "channel_key": "pt-BR-reddit",
+      "channel_name": "Rei Do Reddit",
+      "title": "Cunhada exigiu que eu pagasse seu casamento e eu cancelei o buffet",
+      "published_at": "2026-12-20T19:29:14Z",
+      "points": [
+        {
+          "ts": "2026-12-20T22:48-03:00",
+          "hour_br": 22,
+          "views": 16
+        }
+      ]
+    },
+    "wccjcGE7HsY": {
+      "channel_key": "pt-BR-real",
+      "channel_name": "ISSO ACONTECEU",
+      "title": "Ele roubou 10 milhões sem usar uma arma!",
+      "published_at": "2026-12-19T21:05:23Z",
+      "points": [
+        {
+          "ts": "2026-12-20T22:48-03:00",
+          "hour_br": 22,
+          "views": 13
+        }
+      ]
+    },
+    "YJE56GqRSZI": {
+      "channel_key": "pt-BR-reddit",
+      "channel_name": "Rei Do Reddit",
+      "title": "Minha cunhada tentou me obrigar a pagar o casamento dela",
+      "published_at": "2026-12-20T19:37:38Z",
+      "points": [
+        {
+          "ts": "2026-12-20T22:48-03:00",
+          "hour_br": 22,
+          "views": 12
         }
       ]
     }

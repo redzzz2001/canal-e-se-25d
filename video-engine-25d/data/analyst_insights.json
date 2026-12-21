@@ -1,29 +1,63 @@
 {
-  "verdict_headline": "Início operacional lento com validação inicial de nichos de curiosidade e histórias.",
-  "champion_channel": "Rei Do Reddit",
-  "score_network": 35,
+  "verdict_headline": "Crescimento sólido em nichos de curiosidade, mas com necessidade urgente de consistência em horários de pico.",
+  "champion_channel": "E se...",
+  "score_network": 74,
   "winning_patterns": [
-    "Narrativas de conflito interpessoal (Reddit)",
-    "Cenários hipotéticos de alto impacto (E se...)",
-    "Alta taxa de engajamento em vídeos curtos com ganchos fortes"
+    "Títulos com perguntas hipotéticas de alto impacto",
+    "Temas de sobrevivência e situações extremas",
+    "Engajamento elevado em histórias de conflito interpessoal (Reddit)"
   ],
   "avoid_patterns": [
-    "Canais sem nenhum conteúdo publicado",
-    "Vídeos com duração superior a 60 segundos (reduzir para otimizar retenção)"
+    "Vídeos com duração superior a 70 segundos sem gancho forte",
+    "Títulos genéricos que não despertam curiosidade imediata"
   ],
-  "next_week_directives": "Priorizar a publicação imediata de pelo menos um vídeo em cada canal inativo. Ajustar roteiros para que o gancho inicial ocorra nos primeiros 3 segundos e a duração total fique abaixo de 60 segundos.",
+  "next_week_directives": "Focar em ganchos visuais nos primeiros 3 segundos para reter o público. Padronizar a duração dos vídeos entre 55 e 60 segundos para otimizar o alcance do algoritmo de Shorts.",
   "action_items": [
-    "Publicar 1 vídeo em cada canal zerado até quarta-feira",
-    "Reduzir duração dos vídeos de 'Rei do Reddit' e 'E se...' para menos de 60s",
-    "Implementar CTA (chamada para ação) nos roteiros para aumentar comentários"
+    "Implementar legendas dinâmicas em todos os vídeos",
+    "Aumentar a frequência de postagem para 2 vídeos diários por canal",
+    "Testar CTAs de engajamento nos primeiros 10 segundos"
   ],
   "per_channel": {
-    "CORPO EXPLICADO": "Inativo. Necessário subir o primeiro vídeo de anatomia curiosa imediatamente.",
-    "E se...": "Bom desempenho inicial, mas reduza a duração de 66s para menos de 60s para manter o alcance.",
-    "Manual Do Perigo": "Inativo. Iniciar produção com temas de sobrevivência ou curiosidades de risco.",
-    "Rei Do Reddit": "Campeão de engajamento. Mantenha o estilo de história, mas encurte o vídeo para maximizar a retenção.",
-    "JOGADA BILIONÁRIA": "Inativo. Iniciar produção focada em curiosidades sobre dinheiro e negócios.",
-    "ISSO ACONTECEU": "Inativo. Iniciar produção com fatos virais ou bizarros."
+    "CORPO EXPLICADO": "Bom desempenho inicial, mas precisa de temas mais polêmicos sobre o corpo humano para subir o engajamento.",
+    "E se...": "Líder da rede. Mantenha o formato de perguntas hipotéticas e aumente a frequência de postagem.",
+    "Manual Do Perigo": "Conteúdo de alta retenção. Foque em situações de perigo cotidiano mais comuns.",
+    "Rei Do Reddit": "O engajamento por visualização é o maior da rede. Aumente o volume de vídeos, pois o nicho é altamente viciante.",
+    "JOGADA BILIONÁRIA": "Desempenho abaixo da média. Melhore a edição para tornar as histórias de negócios mais rápidas e impactantes.",
+    "ISSO ACONTECEU": "Ótimo potencial de viralização. Foque em histórias de fatos bizarros com reviravoltas rápidas."
   },
-  "updated_at": "19/12/2026 10:21"
+  "recommended_schedules": {
+    "pt-BR-corpo": {
+      "hour": 10,
+      "minute": 30,
+      "reason": "Horário de busca por bem-estar e curiosidades matinais."
+    },
+    "pt-BR": {
+      "hour": 11,
+      "minute": 0,
+      "reason": "Antecipação ao horário de almoço para consumo rápido."
+    },
+    "pt-BR-sobreviver": {
+      "hour": 15,
+      "minute": 0,
+      "reason": "Pico de atenção durante a tarde para conteúdos de utilidade."
+    },
+    "pt-BR-reddit": {
+      "hour": 16,
+      "minute": 30,
+      "reason": "Início da curva de engajamento vespertino."
+    },
+    "pt-BR-negocios": {
+      "hour": 17,
+      "minute": 0,
+      "reason": "Momento de transição para o público que busca entretenimento informativo."
+    },
+    "pt-BR-real": {
+      "hour": 19,
+      "minute": 0,
+      "reason": "Aproveitar a curva de crescimento noturna observada nos dados."
+    }
+  },
+  "updated_at": "20/12/2026 22:48",
+  "mode": "active_optimization",
+  "min_data_rule": "15/5 vídeos com views | 7147/500 views"
 }
