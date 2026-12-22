@@ -1,5 +1,5 @@
 {
-  "updated_at": "22/12/2026 19:21 (Brasília)",
+  "updated_at": "22/12/2026 20:24 (Brasília)",
   "totals": {
     "channels_connected": 6,
     "channels_total": 6,
@@ -7,7 +7,7 @@
     "views": 10099,
     "likes": 171,
     "comments": 5,
-    "videos": 24,
+    "videos": 25,
     "avg_engagement_pct": 1.79
   },
   "best_video_overall": {
@@ -485,12 +485,30 @@
       "avatar": "https://yt3.ggpht.com/nErcGYRx5Kcpr87pHsit-SLnCyeF3gLtDoAGom7p9jUSVSNIZEwk3m-Vz3p7jiDpezcQQQSOz7k=s240-c-k-c0x00ffffff-no-rj",
       "subscribers": 0,
       "total_views": 0,
-      "video_count": 0,
+      "video_count": 1,
       "total_likes": 0,
       "total_comments": 0,
       "avg_engagement_pct": 0.0,
       "best_video": null,
-      "videos": []
+      "videos": [
+        {
+          "id": "_H6__u-61aQ",
+          "channel_key": "pt-BR-feito",
+          "channel_name": "COMO É FEITO",
+          "channel_color": "#38bdf8",
+          "title": "Cave um BURACO e tenha uma FAZENDA DE PATOS em casa! 🦆",
+          "url": "https://youtu.be/_H6__u-61aQ",
+          "thumbnail": "https://i.ytimg.com/vi/_H6__u-61aQ/hqdefault.jpg",
+          "published_at": "2026-12-22T23:24:23Z",
+          "publish_at": null,
+          "privacy": "public",
+          "duration_sec": 53,
+          "views": 0,
+          "likes": 0,
+          "comments": 0,
+          "engagement_pct": 0.0
+        }
+      ]
     },
     {
       "key": "pt-BR",
@@ -1034,6 +1052,23 @@
       "publish_at": "2026-12-23T14:10:00Z",
       "privacy": "private",
       "duration_sec": 46,
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "engagement_pct": 0.0
+    },
+    {
+      "id": "_H6__u-61aQ",
+      "channel_key": "pt-BR-feito",
+      "channel_name": "COMO É FEITO",
+      "channel_color": "#38bdf8",
+      "title": "Cave um BURACO e tenha uma FAZENDA DE PATOS em casa! 🦆",
+      "url": "https://youtu.be/_H6__u-61aQ",
+      "thumbnail": "https://i.ytimg.com/vi/_H6__u-61aQ/hqdefault.jpg",
+      "published_at": "2026-12-22T23:24:23Z",
+      "publish_at": null,
+      "privacy": "public",
+      "duration_sec": 53,
       "views": 0,
       "likes": 0,
       "comments": 0,
