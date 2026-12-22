@@ -116,11 +116,22 @@ def generate_reddit_story(custom_topic: str | None = None, mode: str = "reddit")
         word_target = "entre 320 e 390 palavras (para dar ~2 minutos tensos na velocidade 1.25x, com suspense crescente e plot twist arrepiante no final)"
         default_tags = '["terrordamadrugada", "relatosdeterror", "historiasdeterror", "creepypasta", "shorts"]'
     else:
+        reddit_themes = [
+            "CHEFE / TRABALHO: um chefe arrogante que tentou roubar crédito, cortar férias ou dar calote na comissão e se deu mal na frente da diretoria",
+            "VIZINHO FOLGADO: um vizinho rico/arrogante que invadiu vaga, construiu muro no seu terreno ou fazia barulho de madrugada e levou um karma instantâneo",
+            "HERANÇA / TESTAMENTO: parentes interesseiros que nunca visitaram o avô/tio e descobriram na leitura do testamento quem realmente ficou com tudo",
+            "VIAGEM / AVIÃO: um passageiro folgado exigindo trocar de assento na janela/primeira classe e levando uma resposta seca com a comissária",
+            "RESTAURANTE / CONTA: um amigo ou parente que pediu o prato mais caro achando que todos iam rachar a conta igualmente e ficou sem graça na hora de pagar",
+            "COLEGA TRAÍRA NO ESCRITÓRIO: colega que apresentou seu projeto como se fosse dele na reunião e travou quando o diretor fez uma pergunta técnica",
+            "CONDOMÍNIO / SÍNDICO: síndico aplicando multas inventadas até você mostrar as câmeras e o estatuto na assembleia lotada",
+            "TRAIÇÃO / NAMORO: descobrir traição com prova irrefutável (extrato, localização ou áudio) e expor tudo com calma na frente de quem precisava saber",
+            "EMPRÉSTIMO / CALOTE: amigo ou primo que pegou dinheiro emprestado dizendo que estava passando necessidade e postou foto viajando no mesmo fim de semana",
+            "CLIENTE FOLGADO / LOJA: cliente humilhando funcionário dizendo 'você sabe quem eu sou?' sem saber que estava falando com o dono do lugar",
+        ]
+        chosen_theme = reddit_themes[len(past_eps) % len(reddit_themes)]
         topic_hint = f"Tema obrigatório: {custom_topic}" if custom_topic else (
-            "Crie uma história estilo r/AITA (Eu sou o babaca?) ou r/ProRevenge / r/MaliciousCompliance "
-            "que pareça um desabafo REAL de brasileiro no Reddit — sobre herança/casa de família, "
-            "cunhada/sogra folgada em casamento ou almoço de domingo, colega que roubou crédito no trabalho, "
-            "vizinho folgado, traição descoberta com prova na frente de todos, ou chefe que tentou dar calote."
+            f"TEMA OBRIGATÓRIO DESTE EPISÓDIO (PROIBIDO FALAR DE CUNHADA, CASAMENTO OU BUFFET!): {chosen_theme}. "
+            "Escreva como um desabafo REAL de brasileiro no Reddit (r/EuSouOBabaca / r/ProRevenge)."
         )
         channel_desc = 'o maior canal brasileiro de relatos do Reddit ("Rei do Reddit", estilo @CaraDoReddit)'
         word_target = "entre 175 e 215 palavras (para dar ~55s a 72s em 1.5x — ritmo viciante de altíssima retenção para explodir no Shorts!)"

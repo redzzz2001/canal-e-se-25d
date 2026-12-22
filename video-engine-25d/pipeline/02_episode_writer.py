@@ -494,10 +494,11 @@ def generate_episode(idea: dict[str, Any], aspect: str = "9:16") -> tuple[Path, 
     if style == "real_stories":
         style_rules = (
             f'1. Crie exatamente {target_scenes} cenas contando essa HISTÓRIA REAL ABSURDA em 4 atos cinematográficos '
-            '(ex: "O GOLPE" -> "O PLANO" -> "A MALA DE DINHEIRO" -> "6 MESES DEPOIS").\n'
-            '2. A PRIMEIRA fala da cena 1 (narrator) DEVE abrir imediatamente com o gancho chocante sem introdução '
-            '(ex: "Esse homem vendeu a Torre Eiffel que nem era dele por uma mala de dinheiro... e voltou 6 meses depois para vender de novo!").\n'
-            '3. Use os personagens (leo, max, sofia, agente) encenando os papéis da história real (ex: agente como golpista/autoridade, leo como comprador/protagonista) com falas curtas e dramáticas.'
+            '(ex: "A APOSTA MALUCA" -> "O PLANO" -> "A VIRADA REAL" -> "O RESULTADO HISTÓRICO").\n'
+            '2. A PRIMEIRA fala da cena 1 (narrator) DEVE abrir imediatamente com o fato real mais chocante sem introdução '
+            '(ex: "Em 1989, a Pepsi trocou refrigerante por 17 submarinos de guerra... e virou a 6ª maior marinha do planeta!").\n'
+            '3. EVITE palavras sensíveis no título como "roubou", "matou", "golpe" ou "crime" (o algoritmo de Shorts trava alcance). Prefira feitos reais absurdos, trocas malucas, sobreviventes reais e erros históricos de bilhões.\n'
+            '4. Mantenha o vídeo curto (45 a 58 segundos no total) usando os personagens (leo, max, sofia, agente) com falas curtas e dramáticas.'
         )
     elif style == "survival":
         style_rules = (
