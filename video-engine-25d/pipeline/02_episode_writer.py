@@ -104,7 +104,7 @@ def build_default_cast_and_assets(lang: str, schema: dict[str, Any]) -> tuple[di
             "edgeVoice": voices["protagonist"]["edgeVoice"],
             "pitch": voices["protagonist"]["pitch"],
             "expression": "neutral",
-            "position": [-0.95, 0, 1.3],
+            "position": [-0.72, 0, 0.9],
             "rotationY": 0,
         },
         {
@@ -116,7 +116,7 @@ def build_default_cast_and_assets(lang: str, schema: dict[str, Any]) -> tuple[di
             "pitch": voices["friend"]["pitch"],
             "expression": "neutral",
             "flipX": True,
-            "position": [0.95, 0, 1.3],
+            "position": [0.72, 0, 0.9],
             "rotationY": 0,
         },
         {
@@ -128,7 +128,7 @@ def build_default_cast_and_assets(lang: str, schema: dict[str, Any]) -> tuple[di
             "pitch": voices["female"]["pitch"],
             "expression": "surprised",
             "flipX": True,
-            "position": [2.05, 0, 0.2],
+            "position": [0.78, 0, 0.75],
             "rotationY": 0,
         },
         {
@@ -140,7 +140,7 @@ def build_default_cast_and_assets(lang: str, schema: dict[str, Any]) -> tuple[di
             "pitch": voices["antagonist"]["pitch"],
             "expression": "angry",
             "flipX": True,
-            "position": [2.0, 0, -0.1],
+            "position": [0.82, 0, 0.65],
             "rotationY": 0,
         },
     ]
@@ -252,14 +252,22 @@ def sanitize_episode(
                     }
                 )
 
-        # Cast visible
+        # Cast visible (garante que TODOS os personagens com fala apareçam na tela!)
         is_cutaway = idea.get("style") == "how_its_made" or isinstance(sc.get("cutaway3d"), dict)
         if is_cutaway:
             cast_vis = []
         else:
-            cast_vis = [c for c in (sc.get("castVisible") or ["leo", "max"]) if c in valid_cast_ids]
+            cast_vis = []
+            for c in (sc.get("castVisible") or []):
+                if c in valid_cast_ids and c not in cast_vis:
+                    cast_vis.append(c)
+            for line in (sc.get("dialogue") or []):
+                cid = line.get("characterId")
+                if cid in valid_cast_ids and cid not in cast_vis:
+                    cast_vis.append(cid)
             if not cast_vis:
                 cast_vis = ["leo", "max"]
+            cast_vis = cast_vis[:3]
 
         # Dialogues
         dialogues_out = []
@@ -311,6 +319,29 @@ def sanitize_episode(
 
         scene_dur = round(max(6.0, t_cursor + 0.6), 2)
 
+        # Auto-enquadramento seguro 9:16: posiciona todos os personagens visíveis DENTRO do quadro!
+        if not is_cutaway and cast_vis:
+            if len(cast_vis) == 1:
+                slot_xs = [0.0]
+            elif len(cast_vis) == 2:
+                slot_xs = [-0.68, 0.68]
+            else:
+                slot_xs = [-0.90, 0.0, 0.90]
+            for c_idx, cid in enumerate(cast_vis):
+                sx = slot_xs[min(c_idx, len(slot_xs) - 1)]
+                sz = 0.85 if c_idx != 1 or len(cast_vis) != 3 else 0.55
+                tracks_out.insert(
+                    0,
+                    {
+                        "time": 0.0,
+                        "target": cid,
+                        "duration": 99.0,
+                        "fromPos": [sx, 0.0, sz],
+                        "toPos": [sx, 0.0, sz],
+                        "flipX": sx > 0.1,
+                    },
+                )
+
         # Scene-level physical state for main visible character (works even in 100% narrator scenes)
         char_expr = sc.get("characterExpression")
         char_act = sc.get("characterAction")
@@ -345,8 +376,8 @@ def sanitize_episode(
                 "label": str(raw_xray.get("label", "RAIO-X INTERNO"))[:32],
             }
 
-        # Dynamic 3-point camera movement
-        cam_z = 8.6 if aspect == "9:16" else 6.8
+        # Dynamic 3-point camera movement (enquadramento seguro 9:16 sem cortar nenhum personagem!)
+        cam_z = 9.8 if aspect == "9:16" else 6.8
         if is_cutaway:
             camera = [
                 {"time": 0.0, "pos": [0.4, 5.0, 7.2], "lookAt": [0.0, -0.5, -0.3], "fov": 42, "easing": "easeInOutCubic"},
@@ -358,30 +389,30 @@ def sanitize_episode(
             camera = [
                 {
                     "time": 0.0,
-                    "pos": [0.0, 2.1, cam_z],
-                    "lookAt": [0.0, 1.35, 0.4],
-                    "fov": 36,
+                    "pos": [0.0, 2.0, cam_z],
+                    "lookAt": [0.0, 1.35, 0.6],
+                    "fov": 39,
                     "easing": "easeInOutCubic",
                 },
                 {
                     "time": round(scene_dur * 0.38, 2),
-                    "pos": [-0.85, 1.7, cam_z - 2.6],
-                    "lookAt": [-0.85, 1.25, 1.2],
-                    "fov": 33,
+                    "pos": [-0.35, 1.85, cam_z - 1.1],
+                    "lookAt": [-0.15, 1.3, 0.7],
+                    "fov": 38,
                     "easing": "easeInOutCubic",
                 },
                 {
                     "time": round(scene_dur * 0.72, 2),
-                    "pos": [0.85, 1.7, cam_z - 2.6],
-                    "lookAt": [0.85, 1.25, 1.2],
-                    "fov": 33,
+                    "pos": [0.35, 1.85, cam_z - 1.1],
+                    "lookAt": [0.15, 1.3, 0.7],
+                    "fov": 38,
                     "easing": "easeInOutCubic",
                 },
                 {
                     "time": scene_dur,
-                    "pos": [0.0, 2.0, cam_z - 0.8],
-                    "lookAt": [0.0, 1.3, 0.9],
-                    "fov": 35,
+                    "pos": [0.0, 1.95, cam_z - 0.5],
+                    "lookAt": [0.0, 1.35, 0.7],
+                    "fov": 39,
                     "easing": "easeOutCubic",
                 },
             ]
