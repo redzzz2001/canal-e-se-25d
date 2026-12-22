@@ -1,63 +1,63 @@
 {
-  "channel": "pt-BR",
-  "updated_at": "2026-12-21T01:57:11",
-  "videos_analyzed": 4,
-  "published_with_views": 3,
+  "verdict_headline": "Rede em fase de tração com o canal 'E se...' dominando o engajamento e a retenção.",
+  "champion_channel": "E se...",
+  "score_network": 74,
   "winning_patterns": [
-    "Uso de valores monetários altos (1 milhão) no título",
-    "Estrutura 'E se...' que propõe um dilema hipotético extremo",
-    "Foco em ações físicas cotidianas transformadas em ganho financeiro"
+    "Títulos hipotéticos com valores monetários altos",
+    "Temas de sobrevivência e curiosidades biológicas",
+    "Narrativas de superação ou situações extremas"
   ],
   "avoid_patterns": [
-    "Títulos que não apresentam um dilema claro ou recompensa imediata",
-    "Temas abstratos que não geram visualização mental rápida",
-    "Vídeos com baixa interação nos primeiros 30 segundos"
+    "Vídeos com duração superior a 70 segundos",
+    "Títulos sem gancho de curiosidade imediato"
   ],
-  "best_themes": [
-    "Dilemas financeiros extremos (ganhar dinheiro por ações simples)",
-    "Transformações físicas hipotéticas com custo ou benefício desproporcional"
+  "next_week_directives": "Focar em roteiros com ganchos de alto impacto nos primeiros 3 segundos. Manter a duração entre 45 e 60 segundos para maximizar a retenção.",
+  "action_items": [
+    "Padronizar a duração de todos os vídeos para menos de 60 segundos",
+    "Aumentar a frequência de postagem nos canais com maior engajamento",
+    "Implementar CTAs de interação no meio do vídeo para elevar o número de comentários"
   ],
-  "next_week_directives": "Aumente o CTR utilizando ganchos visuais nos primeiros 3 segundos que mostrem o resultado do dilema. Para melhorar os comentários, insira uma pergunta direta no final do roteiro pedindo a opinião do público sobre a escolha difícil apresentada.",
-  "raw_metrics": [
-    {
-      "video_id": "pXfuTTIm0Iw",
-      "title": "Ficaria gigante por 1 milhão por centímetro?",
-      "published_at": "2026-12-20T15:09:27Z",
-      "privacy": "public",
-      "views": 1055,
-      "likes": 16,
-      "comments": 1,
-      "engagement_pct": 1.71
+  "per_channel": {
+    "CORPO EXPLICADO": "Bom desempenho, mas precisa reduzir a duração dos vídeos para manter a retenção alta.",
+    "E se...": "Canal líder. Manter a fórmula de 'hipóteses financeiras' e aumentar a frequência de postagem.",
+    "Manual Do Perigo": "Conteúdo relevante, porém com baixo volume. Aumentar a frequência para escalar as views.",
+    "Rei Do Reddit": "Excelente engajamento percentual. Precisa de títulos mais agressivos para atrair mais cliques.",
+    "JOGADA BILIONÁRIA": "Desempenho abaixo da média. Necessita de ganchos mais rápidos e temas mais populares.",
+    "ISSO ACONTECEU": "Ótimo potencial de viralização. Focar em histórias curtas e surpreendentes."
+  },
+  "recommended_schedules": {
+    "pt-BR-corpo": {
+      "hour": 14,
+      "minute": 0,
+      "reason": "Aproveitar o pico de tráfego na faixa da tarde identificado nos dados."
     },
-    {
-      "video_id": "4h1qhRYpTh4",
-      "title": "E se cada PASSO valesse 1 MILHÃO de reais?",
-      "published_at": "2026-12-19T13:00:00Z",
-      "privacy": "public",
-      "views": 985,
-      "likes": 18,
-      "comments": 1,
-      "engagement_pct": 2.03
+    "pt-BR": {
+      "hour": 19,
+      "minute": 30,
+      "reason": "Otimizar para o pico noturno onde o canal 'E se...' performa melhor."
     },
-    {
-      "video_id": "Drf6nQkzSz8",
-      "title": "E se cada PALAVRA valesse 100 reais?",
-      "published_at": "2026-12-20T15:00:22Z",
-      "privacy": "public",
-      "views": 848,
-      "likes": 16,
-      "comments": 0,
-      "engagement_pct": 1.89
+    "pt-BR-sobreviver": {
+      "hour": 15,
+      "minute": 30,
+      "reason": "Alinhar com a janela de maior atividade observada no período da tarde."
     },
-    {
-      "video_id": "ESlgBhl-h_M",
-      "title": "E se cada mentira dobrasse seu QI?",
-      "published_at": "2026-12-20T16:37:47Z",
-      "privacy": "private",
-      "views": 0,
-      "likes": 0,
-      "comments": 0,
-      "engagement_pct": 0.0
+    "pt-BR-reddit": {
+      "hour": 17,
+      "minute": 0,
+      "reason": "Antecipar o pico de engajamento noturno para capturar audiência crescente."
+    },
+    "pt-BR-negocios": {
+      "hour": 16,
+      "minute": 0,
+      "reason": "Testar novo horário para tentar romper a estagnação de views."
+    },
+    "pt-BR-real": {
+      "hour": 14,
+      "minute": 30,
+      "reason": "Capturar o fluxo de usuários no início da tarde."
     }
-  ]
+  },
+  "updated_at": "22/12/2026 15:51",
+  "mode": "active_optimization",
+  "min_data_rule": "22/5 vídeos com views | 10424/500 views"
 }
