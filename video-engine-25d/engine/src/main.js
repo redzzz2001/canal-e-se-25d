@@ -280,6 +280,7 @@ class VideoEngine25D {
 
     this.cameraSystem.setMode(meta.cameraMode || 'perspective');
     document.body.classList.toggle('cutaway-mode', meta.subtitleStyle === 'cutaway');
+    document.body.classList.toggle('magic-city-mode', meta.subtitleStyle === 'magic_city');
     this._applyResolution(this.renderWidth, this.renderHeight);
 
     this.timeline.load(configObj, audioManifest);

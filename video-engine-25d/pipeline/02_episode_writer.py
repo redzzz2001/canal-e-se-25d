@@ -342,6 +342,17 @@ def sanitize_episode(
                     },
                 )
 
+        # Optional yellow pill badge for NESSA CIDADE (magic_city)
+        badge_txt = sc.get("badgeText")
+        if badge_txt and idea.get("style") == "magic_city":
+            tracks_out.append(
+                {
+                    "type": "title",
+                    "time": 1.2,
+                    "duration": max(2.5, scene_dur - 1.8),
+                    "text": str(badge_txt).upper()[:24],
+                }
+            )
         # Scene-level physical state for main visible character (works even in 100% narrator scenes)
         char_expr = sc.get("characterExpression")
         char_act = sc.get("characterAction")
@@ -456,6 +467,7 @@ def sanitize_episode(
             scene_obj["xray"] = xray_out
         scenes_out.append(scene_obj)
 
+    is_magic_city = idea.get("style") == "magic_city"
     video_json = {
         "meta": {
             "title": raw.get("title") or idea.get("concept", "Episódio 2.5D"),
@@ -466,7 +478,8 @@ def sanitize_episode(
             "fog": {"color": "#9cc8e6", "density": 0.007},
             "cameraMode": "perspective",
             "shading": "toon",
-            "subtitleChunkSize": 1 if idea.get("style") == "how_its_made" else 3,
+            "subtitleChunkSize": 1 if (idea.get("style") in {"how_its_made", "magic_city"}) else 3,
+            "subtitleStyle": "magic_city" if is_magic_city else ("cutaway" if idea.get("style") == "how_its_made" else "default"),
         },
         "narrator": {
             "name": "Narrador" if lang.startswith("pt") else "Narrator",
@@ -556,6 +569,16 @@ def generate_episode(idea: dict[str, Any], aspect: str = "9:16") -> tuple[Path, 
             'Cena 4 (`"characterExpression": "dead"`, `"characterAction": "collapse"` se o cenário for letal/extremo, ou `"pain"`/`"sick"` se sobreviver).\n'
             '5. OBRIGATÓRIO: Nas Cenas 2 e 3, inclua o campo `"xray"` na cena para mostrar o RAIO-X INTERNO animado dos órgãos do corpo! '
             'Formato de `"xray"`: `{"liquidColor": "#39ff14", "targetOrgan": "stomach"|"brain"|"heart"|"lungs"|"kidneys", "effect": "burn"|"dehydrate"|"overdrive"|"freeze", "label": "RAIO-X: ESTÔMAGO"}`.'
+        )
+    elif style == "magic_city":
+        style_rules = (
+            f'1. Crie exatamente {target_scenes} cenas no estilo fábula viral "NESSA CIDADE..." (48 a 56 segundos no total, emocionante e viciante!):\n'
+            '   - Cena 1 (A REGRA): A PRIMEIRA fala DEVE começar EXATAMENTE com "Nessa cidade, ..." apresentando a regra mágica/absurda de forma cristalina (ex: "Nessa cidade, cada promessa te prende numa corda na pessoa que você prometeu, e ela só se solta quando a promessa é cumprida!").\n'
+            '   - Cena 2 (O PROTAGONISTA): Apresente Léo em uma situação difícil por causa da regra, sendo zoado ou desacreditado por todos. Inclua `"badgeText"` curto em MAIÚSCULO (ex: "PRESO NA CORDA!", "PIOR DA CIDADE").\n'
+            '   - Cena 3 (A CRISE): Um perigo ou reviravolta gigante acontece na cidade e ninguém consegue resolver.\n'
+            '   - Cena 4 (VIRADA HEROICA): O que parecia o maior problema do Léo vira a solução genial que salva o dia, e todo mundo comemora! Inclua `"badgeText": "HERÓI!"` e termine com uma pergunta rápida ("Você viveria nessa cidade?").\n'
+            '2. TODAS as falas em `dialogue` DEVEM usar `characterId: "narrator"` (100% narração fluida em off, SEM diálogos cortados!).\n'
+            '3. Use `"castVisible"` com `["leo", "max"]` ou `["leo", "sofia"]` e defina `"characterExpression"` em cada cena (`neutral` -> `sad`/`sick` -> `surprised`/`pain` -> `happy`).'
         )
     elif style == "how_its_made":
         style_rules = (

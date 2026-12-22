@@ -118,6 +118,19 @@ SEEDS_BY_STYLE = {
             "how a bridge is built underwater",
         ],
     },
+    "magic_city": {
+        "pt-BR": [
+            "nessa cidade cada promessa te prende numa corda na pessoa",
+            "nessa cidade a cada mentira suas pernas crescem mais",
+            "nessa cidade todo desenho na areia vira verdade",
+            "nessa cidade cada segredo vira um balao na sua cabeca",
+            "nessa cidade voce nasce com um numero em cima da cabeca",
+        ],
+        "en-US": [
+            "in this city every promise ties you with a rope",
+            "in this city every lie makes your legs grow",
+        ],
+    },
 }
 
 
