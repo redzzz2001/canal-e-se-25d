@@ -191,6 +191,12 @@ def _sanitize_custom_scene(raw_cs: Any) -> dict[str, Any] | None:
                 obj_clean["emissive"] = em
         if item.get("label"):
             obj_clean["label"] = str(item.get("label"))[:18]
+        valid_textures = {
+            "wood_fence", "red_brick", "stone_wall", "grass_lush", "dark_wood",
+            "marble", "concrete_wall", "gold_metal", "tile_blue", "fabric", "sand", "leaves",
+        }
+        if item.get("texture") and str(item.get("texture")).lower() in valid_textures:
+            obj_clean["texture"] = str(item.get("texture")).lower()
         objs_out.append(obj_clean)
     if not objs_out:
         return None
@@ -390,8 +396,8 @@ def sanitize_episode(
                 "label": str(raw_xray.get("label", "RAIO-X INTERNO"))[:32],
             }
 
-        # Dynamic 3-point camera movement (enquadramento seguro 9:16 sem cortar nenhum personagem!)
-        cam_z = 9.8 if aspect == "9:16" else 6.8
+        # Dynamic Cinematic Camera Choreography (5 cozy camera styles rotated across scenes!)
+        cam_z = 9.6 if aspect == "9:16" else 6.8
         if is_cutaway:
             camera = [
                 {"time": 0.0, "pos": [0.4, 5.0, 7.2], "lookAt": [0.0, -0.5, -0.3], "fov": 42, "easing": "easeInOutCubic"},
@@ -400,36 +406,35 @@ def sanitize_episode(
                 {"time": scene_dur, "pos": [0.2, 4.8, 6.9], "lookAt": [0.0, -0.5, -0.3], "fov": 41, "easing": "easeOutCubic"},
             ]
         else:
-            camera = [
-                {
-                    "time": 0.0,
-                    "pos": [0.0, 2.0, cam_z],
-                    "lookAt": [0.0, 1.35, 0.6],
-                    "fov": 39,
-                    "easing": "easeInOutCubic",
-                },
-                {
-                    "time": round(scene_dur * 0.38, 2),
-                    "pos": [-0.35, 1.85, cam_z - 1.1],
-                    "lookAt": [-0.15, 1.3, 0.7],
-                    "fov": 38,
-                    "easing": "easeInOutCubic",
-                },
-                {
-                    "time": round(scene_dur * 0.72, 2),
-                    "pos": [0.35, 1.85, cam_z - 1.1],
-                    "lookAt": [0.15, 1.3, 0.7],
-                    "fov": 38,
-                    "easing": "easeInOutCubic",
-                },
-                {
-                    "time": scene_dur,
-                    "pos": [0.0, 1.95, cam_z - 0.5],
-                    "lookAt": [0.0, 1.35, 0.7],
-                    "fov": 39,
-                    "easing": "easeOutCubic",
-                },
-            ]
+            cam_styles = ["wide_pan", "dolly_zoom", "close_up", "hero_low", "dynamic_arc"]
+            c_style = str(sc.get("cameraStyle") or "").lower()
+            if c_style not in cam_styles:
+                c_style = cam_styles[(idx - 1) % len(cam_styles)]
+
+            if c_style == "dolly_zoom":
+                camera = [
+                    {"time": 0.0, "pos": [0.0, 2.05, cam_z + 0.6], "lookAt": [0.0, 1.35, 0.7], "fov": 40, "easing": "easeInOutCubic"},
+                    {"time": round(scene_dur * 0.55, 2), "pos": [-0.25, 1.78, cam_z - 1.3], "lookAt": [-0.15, 1.42, 0.8], "fov": 36, "easing": "easeInOutCubic"},
+                    {"time": scene_dur, "pos": [0.2, 1.82, cam_z - 1.6], "lookAt": [0.0, 1.4, 0.8], "fov": 35, "easing": "easeOutCubic"},
+                ]
+            elif c_style == "close_up":
+                camera = [
+                    {"time": 0.0, "pos": [-0.35, 1.85, cam_z - 1.2], "lookAt": [-0.25, 1.45, 0.85], "fov": 37, "easing": "easeInOutCubic"},
+                    {"time": round(scene_dur * 0.5, 2), "pos": [0.35, 1.85, cam_z - 1.2], "lookAt": [0.25, 1.45, 0.85], "fov": 37, "easing": "easeInOutCubic"},
+                    {"time": scene_dur, "pos": [0.0, 1.9, cam_z - 0.8], "lookAt": [0.0, 1.4, 0.85], "fov": 38, "easing": "easeOutCubic"},
+                ]
+            elif c_style == "hero_low":
+                camera = [
+                    {"time": 0.0, "pos": [0.0, 1.35, cam_z - 0.2], "lookAt": [0.0, 1.65, 0.7], "fov": 40, "easing": "easeInOutCubic"},
+                    {"time": round(scene_dur * 0.5, 2), "pos": [0.45, 1.55, cam_z - 1.1], "lookAt": [0.0, 1.55, 0.7], "fov": 37, "easing": "easeInOutCubic"},
+                    {"time": scene_dur, "pos": [-0.35, 1.9, cam_z - 0.6], "lookAt": [0.0, 1.45, 0.7], "fov": 39, "easing": "easeOutCubic"},
+                ]
+            else:
+                camera = [
+                    {"time": 0.0, "pos": [-0.45, 2.05, cam_z], "lookAt": [0.0, 1.35, 0.6], "fov": 39, "easing": "easeInOutCubic"},
+                    {"time": round(scene_dur * 0.45, 2), "pos": [0.45, 1.85, cam_z - 1.0], "lookAt": [0.1, 1.35, 0.75], "fov": 37, "easing": "easeInOutCubic"},
+                    {"time": scene_dur, "pos": [0.0, 1.95, cam_z - 0.4], "lookAt": [0.0, 1.38, 0.75], "fov": 39, "easing": "easeOutCubic"},
+                ]
 
         is_dark = theme in {"night", "night_street", "bedroom_lab", "reactor", "underground", "elevator"}
         custom_scene = _sanitize_custom_scene(sc.get("customScene"))
@@ -637,7 +642,9 @@ REGRAS DE RETENÇÃO (CRÍTICO):
 5. CONSTRUÇÃO DE CENÁRIO PERSONALIZADO (`customScene` — OBRIGATÓRIO EM CADA CENA!):
    - VOCÊ é o cenógrafo 3D! Para CADA cena, construa o ambiente EXATO onde a história acontece usando `"customScene"` com 5 a 10 objetos 2.5D (`box`, `cylinder`, `sphere`, `cone`) posicionados ATRÁS dos personagens (`z` entre `-5.0` e `-1.6`, `x` entre `-4.5` e `4.5`, `y` = metade da altura para apoiar no chão!).
    - Exemplos: se for debaixo da terra/caixão -> chão marrom `#3b2517`, `hasBackWall: true`, vigas de madeira, montes de terra e fresta de luz; se for banco/cofre -> parede cinza, porta de cofre redonda (`cylinder`), pilhas verdes de dinheiro, placa `"COFRE"`; se for submarino/mar/vulcão/avião/Torre Eiffel/hospital -> construa os elementos visuais marcantes daquele lugar com cores hex `#RRGGBB`, luzes `"emissive"` e placas `"label"` curtas!
-   - Preencha também `"theme"` como fallback seguro dentre: `underground`, `elevator`, `ocean`, `forest`, `office`, `hospital`, `bedroom_lab`, `park`, `day_street`, `night_street`, `downtown`, `night`, `reactor`.
+   - Texturas ricas disponíveis em cada objeto de `customScene.objects` (use `"texture"` para deixar o cenário lindo e aconchegante!): `"wood_fence"`, `"red_brick"`, `"stone_wall"`, `"grass_lush"`, `"dark_wood"`, `"marble"`, `"concrete_wall"`, `"gold_metal"`, `"tile_blue"`, `"fabric"`, `"sand"`, `"leaves"`.
+   - Escolha também `"cameraStyle"` diferente em cada cena: `"wide_pan"`, `"dolly_zoom"`, `"close_up"`, `"hero_low"`, `"dynamic_arc"`.
+   - Preencha também `"theme"` (variando entre as cenas!) dentre: `park`, `day_street`, `night_street`, `downtown`, `forest`, `ocean`, `office`, `hospital`, `underground`, `elevator`, `bedroom_lab`.
 6. Use APENAS estes `props`: ["banco_praca", "dinheiro_maleta", "mesa_lab", "reator_azul"]
 7. Use APENAS estas `expression`: {json.dumps(schema['characterOptions']['expression'])}
 8. Use APENAS estas `action`: ["talk", "point", "walk", "collapse"]

@@ -377,18 +377,37 @@ export class CharacterSystem {
       scaleY = 0.97 + Math.sin(globalTime * 2.4) * 0.02;
       scaleX = 1.02;
     } else if (action === 'talk' || lip > 0.1) {
-      const talkPulse = lip * 0.05 + Math.sin(globalTime * 7.5 + char.seedOffset) * 0.012;
+      const talkPulse = lip * 0.065 + Math.sin(globalTime * 8.2 + char.seedOffset) * 0.022;
+      hopY = Math.abs(Math.sin(globalTime * 5.2 + char.seedOffset)) * 0.05;
       scaleY = 1.0 + talkPulse;
-      scaleX = 1.0 - talkPulse * 0.6;
-      wobbleZ = Math.sin(t * 4.2 + char.seedOffset) * 0.025;
+      scaleX = 1.0 - talkPulse * 0.55;
+      wobbleZ = Math.sin(t * 4.6 + char.seedOffset) * 0.048;
     } else if (action === 'point') {
-      scaleY = 1.03;
-      scaleX = 0.98;
-      wobbleZ = -0.04 * flipSign;
+      scaleY = 1.05 + Math.sin(globalTime * 6.0) * 0.02;
+      scaleX = 0.96;
+      wobbleZ = -0.065 * flipSign;
+      hopY = Math.abs(Math.sin(globalTime * 4.5)) * 0.04;
+    } else if (st.expression === 'happy' || st.expression === 'surprised') {
+      // Lively bouncy squash & stretch reaction!
+      const bounce = Math.abs(Math.sin(globalTime * 5.8 + char.seedOffset));
+      hopY = bounce * 0.11;
+      scaleY = 0.96 + bounce * 0.08;
+      scaleX = 1.04 - bounce * 0.06;
+      wobbleZ = Math.sin(globalTime * 3.8 + char.seedOffset) * 0.055;
+    } else if (st.expression === 'angry') {
+      // Tense rapid bobbing
+      const pulse = Math.abs(Math.sin(globalTime * 9.5 + char.seedOffset));
+      hopY = pulse * 0.05;
+      scaleY = 0.97 + pulse * 0.05;
+      scaleX = 1.04 - pulse * 0.04;
+      wobbleZ = Math.sin(globalTime * 11 + char.seedOffset) * 0.04;
     } else {
-      const breath = Math.sin(globalTime * 2.6 + char.seedOffset) * 0.016;
+      // Cozy lively idle: gentle breathing + expressive head/body weight shift (never stiff!)
+      const breath = Math.sin(globalTime * 3.4 + char.seedOffset) * 0.032;
+      hopY = Math.max(0, Math.sin(globalTime * 3.4 + char.seedOffset)) * 0.035;
       scaleY = 1.0 + breath;
-      scaleX = 1.0 - breath * 0.45;
+      scaleX = 1.0 - breath * 0.5;
+      wobbleZ = Math.sin(globalTime * 2.1 + char.seedOffset) * 0.042;
     }
 
     char.pivot.position.x = offsetX;
@@ -428,7 +447,10 @@ export class CharacterSystem {
     const expr = st.expression || 'neutral';
     const mouth = st.mouthShape || 'closed';
     const action = st.action || 'idle';
-    const poseStep = action === 'talk' || action === 'walk' ? Math.floor((st.localTime * 6) % 4) : 0;
+    const poseStep =
+      ['talk', 'walk', 'point'].includes(action) || ['happy', 'surprised', 'angry'].includes(expr)
+        ? Math.floor((globalTime * 5.5 + char.seedOffset) % 4)
+        : Math.floor((globalTime * 2.2 + char.seedOffset) % 2);
 
     const drawKey = `${expr}|${mouth}|${isBlinking ? 1 : 0}|${action}|${poseStep}`;
     if (drawKey !== char.lastDrawKey) {

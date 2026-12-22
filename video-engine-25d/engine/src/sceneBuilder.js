@@ -146,6 +146,11 @@ export class SceneBuilder {
       await this._buildParkScene(env, assets);
     }
 
+    // Cozy 2.5D foreground depth framing (grass blades & warm foliage at bottom edges)
+    if (!env.cutaway3d && ['park', 'day_street', 'forest', 'downtown'].includes(theme)) {
+      this._addCozyForeground(theme);
+    }
+
     // Optional NESSA CIDADE visual magic effects (rope between characters, confetti, floating halo/balloon)
     if (env.magicEffect) {
       this._buildMagicEffect(env.magicEffect);
@@ -1142,6 +1147,119 @@ export class SceneBuilder {
     this.backgroundLayer.add(monitor, screen);
   }
 
+  _getRichTexture(name) {
+    const key = String(name || '').toLowerCase();
+    const c = document.createElement('canvas');
+    c.width = 256; c.height = 256;
+    const g = c.getContext('2d');
+
+    if (key === 'wood_fence' || key === 'dark_wood') {
+      const base = key === 'dark_wood' ? '#5c3a21' : '#8c552b';
+      const grain = key === 'dark_wood' ? '#3d2412' : '#6e3f1d';
+      g.fillStyle = base; g.fillRect(0, 0, 256, 256);
+      for (let x = 0; x < 256; x += 64) {
+        g.fillStyle = x % 128 === 0 ? base : '#7d4a24';
+        g.fillRect(x, 0, 62, 256);
+        g.fillStyle = '#2b1608';
+        g.fillRect(x + 62, 0, 2, 256);
+        g.strokeStyle = grain; g.lineWidth = 2;
+        for (let i = 0; i < 6; i++) {
+          g.beginPath(); g.moveTo(x + 8 + i * 9, 0); g.bezierCurveTo(x + 12 + i * 9, 85, x + 4 + i * 9, 170, x + 8 + i * 9, 256); g.stroke();
+        }
+      }
+    } else if (key === 'red_brick') {
+      g.fillStyle = '#e5ddd5'; g.fillRect(0, 0, 256, 256);
+      for (let row = 0; row < 8; row++) {
+        const off = (row % 2) * 32;
+        for (let col = -1; col < 5; col++) {
+          g.fillStyle = (row + col) % 3 === 0 ? '#b84a32' : '#c8553d';
+          g.fillRect(col * 64 + off + 3, row * 32 + 3, 58, 26);
+        }
+      }
+    } else if (key === 'stone_wall') {
+      g.fillStyle = '#64748b'; g.fillRect(0, 0, 256, 256);
+      for (let r = 0; r < 6; r++) {
+        for (let col = 0; col < 4; col++) {
+          g.fillStyle = (r + col) % 2 === 0 ? '#94a3b8' : '#7c8b9e';
+          g.beginPath(); g.roundRect(col * 64 + (r % 2) * 20 - 10, r * 43 + 3, 58, 37, 10); g.fill();
+        }
+      }
+    } else if (key === 'grass_lush' || key === 'leaves') {
+      g.fillStyle = key === 'leaves' ? '#2f6e27' : '#4fa832'; g.fillRect(0, 0, 256, 256);
+      for (let i = 0; i < 180; i++) {
+        g.fillStyle = i % 2 === 0 ? '#65c443' : '#2d7a22';
+        g.beginPath(); g.ellipse((i * 53) % 256, (i * 97) % 256, 5, 16, (i % 5) * 0.2, 0, Math.PI * 2); g.fill();
+      }
+    } else if (key === 'marble') {
+      g.fillStyle = '#f8fafc'; g.fillRect(0, 0, 256, 256);
+      g.strokeStyle = 'rgba(203,180,120,0.45)'; g.lineWidth = 4;
+      for (let i = 0; i < 8; i++) {
+        g.beginPath(); g.moveTo(0, i * 36); g.bezierCurveTo(90, i * 36 + 25, 160, i * 36 - 25, 256, i * 36 + 10); g.stroke();
+      }
+    } else if (key === 'gold_metal') {
+      const grad = g.createLinearGradient(0, 0, 256, 256);
+      grad.addColorStop(0, '#fef08a'); grad.addColorStop(0.5, '#eab308'); grad.addColorStop(1, '#a16207');
+      g.fillStyle = grad; g.fillRect(0, 0, 256, 256);
+    } else if (key === 'tile_blue') {
+      g.fillStyle = '#e0f2fe'; g.fillRect(0, 0, 256, 256);
+      for (let y = 0; y < 256; y += 32) for (let x = 0; x < 256; x += 32) {
+        g.fillStyle = ((x + y) / 32) % 2 === 0 ? '#38bdf8' : '#0ea5e9';
+        g.fillRect(x + 2, y + 2, 28, 28);
+      }
+    } else if (key === 'sand') {
+      g.fillStyle = '#f3d9a4'; g.fillRect(0, 0, 256, 256);
+      for (let i = 0; i < 220; i++) {
+        g.fillStyle = i % 2 === 0 ? '#e3c07d' : '#fff0c9';
+        g.fillRect((i * 71) % 256, (i * 113) % 256, 4, 4);
+      }
+    } else if (key === 'fabric') {
+      g.fillStyle = '#e2e8f0'; g.fillRect(0, 0, 256, 256);
+      g.strokeStyle = 'rgba(100,116,139,0.22)'; g.lineWidth = 2;
+      for (let i = 0; i < 256; i += 8) {
+        g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 256); g.moveTo(0, i); g.lineTo(256, i); g.stroke();
+      }
+    } else if (key === 'concrete_wall') {
+      g.fillStyle = '#cbd5e1'; g.fillRect(0, 0, 256, 256);
+      for (let i = 0; i < 240; i++) {
+        g.fillStyle = i % 2 === 0 ? 'rgba(71,85,105,0.18)' : 'rgba(255,255,255,0.2)';
+        g.fillRect((i * 61) % 256, (i * 89) % 256, 5, 5);
+      }
+    } else {
+      return null;
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  }
+
+  _addCozyForeground(theme) {
+    // Soft lush grass tufts & botanical corner leaves in foreground for true 2.5D depth!
+    const grassColors = ['#4fa832', '#65c443', '#3b8c26'];
+    for (let i = 0; i < 14; i++) {
+      const gx = -2.2 + i * 0.34;
+      const h = 0.24 + (i % 3) * 0.1;
+      const blade = new THREE.Mesh(
+        new THREE.ConeGeometry(0.08, h, 5),
+        this._makeToonMat(grassColors[i % grassColors.length])
+      );
+      blade.position.set(gx, h * 0.42, 2.35 + (i % 2) * 0.25);
+      blade.rotation.z = Math.sin(i * 1.4) * 0.18;
+      this.foregroundLayer.add(blade);
+      this.animatedProps.push({ kind: 'sway', mesh: blade, baseRotZ: blade.rotation.z, seed: i * 0.7 });
+    }
+    if (theme === 'park' || theme === 'forest') {
+      const leafMat = this._makeToonMat('#52b736');
+      for (const side of [-1, 1]) {
+        const leaf = new THREE.Mesh(new THREE.ConeGeometry(0.42, 1.35, 6), leafMat);
+        leaf.position.set(side * 2.05, 0.75, 2.55);
+        leaf.rotation.z = side * 0.45;
+        this.foregroundLayer.add(leaf);
+        this.animatedProps.push({ kind: 'sway', mesh: leaf, baseRotZ: leaf.rotation.z, seed: side * 2.1 });
+      }
+    }
+  }
+
   _makeSignTexture(text, bgColor = '#1e293b', textColor = '#ffffff') {
     const canvas = document.createElement('canvas');
     canvas.width = 512;
@@ -1201,7 +1319,8 @@ export class SceneBuilder {
 
       const color = item.color || '#64748b';
       const emissive = item.emissive || null;
-      const map = item.label ? this._makeSignTexture(item.label, color, '#ffffff') : null;
+      const richTex = item.texture ? this._getRichTexture(item.texture) : null;
+      const map = item.label ? this._makeSignTexture(item.label, color, '#ffffff') : richTex;
       const mesh = this._createOutlinedMesh(geom, map ? '#ffffff' : color, {
         outline: shape === 'sphere' ? 'hull' : 'edges',
         map,
@@ -1984,6 +2103,8 @@ export class SceneBuilder {
         const drop = ((t * 0.85 + anim.seed) % 3.6);
         anim.mesh.position.set(anim.baseX + Math.sin(t * 3 + anim.seed) * 0.18, 3.8 - drop, anim.baseZ);
         anim.mesh.rotation.set(t * 5 + anim.seed, t * 4, t * 3);
+      } else if (anim.kind === 'sway') {
+        anim.mesh.rotation.z = anim.baseRotZ + Math.sin(t * 2.4 + anim.seed) * 0.08;
       }
     }
 

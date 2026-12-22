@@ -172,6 +172,18 @@ select:focus {
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
 }
 
+/* Cozy warm golden-hour sun glow + subtle cinematic vignette over 2.5D stage */
+#stage-container::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 12;
+  background:
+    radial-gradient(circle at 52% 8%, rgba(255, 244, 210, 0.42) 0%, rgba(255, 226, 165, 0.14) 32%, rgba(255, 226, 165, 0) 62%),
+    radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 62%, rgba(20, 14, 8, 0.24) 100%);
+}
+
 #render-canvas {
   display: block;
   width: 100%;

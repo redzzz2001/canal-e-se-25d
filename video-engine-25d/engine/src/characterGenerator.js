@@ -296,11 +296,34 @@ export function drawCartoon2DCharacter(
     ctx.strokeStyle = INK;
   }
 
-  // Head ellipse
+  // Head ellipse with soft cozy illustrated radial gradient + warm cheek glow
+  const headGrad = ctx.createRadialGradient(cx - 32, 210, 22, cx, 255, 162);
+  headGrad.addColorStop(0, '#fff5e6');
+  headGrad.addColorStop(0.28, faceSkin);
+  headGrad.addColorStop(1, faceSkin);
+  ctx.fillStyle = headGrad;
   ctx.lineWidth = STROKE;
   ctx.beginPath();
   ctx.ellipse(cx, 250, 134, 146, 0, 0, Math.PI * 2);
   ctx.fill();
+
+  // Subtle warm rosy cheek glow for cozy illustrated feel
+  if (expression !== 'dead' && expression !== 'sick') {
+    const blushGradL = ctx.createRadialGradient(cx - 72, 290, 4, cx - 72, 290, 34);
+    blushGradL.addColorStop(0, 'rgba(255, 120, 130, 0.36)');
+    blushGradL.addColorStop(1, 'rgba(255, 120, 130, 0)');
+    ctx.fillStyle = blushGradL;
+    ctx.beginPath(); ctx.arc(cx - 72, 290, 34, 0, Math.PI * 2); ctx.fill();
+
+    const blushGradR = ctx.createRadialGradient(cx + 72, 290, 4, cx + 72, 290, 34);
+    blushGradR.addColorStop(0, 'rgba(255, 120, 130, 0.36)');
+    blushGradR.addColorStop(1, 'rgba(255, 120, 130, 0)');
+    ctx.fillStyle = blushGradR;
+    ctx.beginPath(); ctx.arc(cx + 72, 290, 34, 0, Math.PI * 2); ctx.fill();
+  }
+
+  ctx.beginPath();
+  ctx.ellipse(cx, 250, 134, 146, 0, 0, Math.PI * 2);
   ctx.stroke();
   ctx.restore();
 
