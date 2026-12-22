@@ -528,8 +528,264 @@ def sanitize_episode(
     return video_json, metadata
 
 
+def _generate_viral_cutaway_episode(idea: dict[str, Any], aspect: str, schema: dict[str, Any]) -> tuple[Path, Path]:
+    """Gera episódio 100% no padrão SKILL_VIDEO_VIRAL_CUTAWAY.md usando motor_v4 (viral_cutaway + Feijãozinho 3D)."""
+    import datetime
+    lang = idea.get("lang", "pt-BR")
+    width, height = (1080, 1920) if aspect == "9:16" else (1920, 1080)
+    voices = schema["defaultVoices"].get(lang, schema["defaultVoices"]["pt-BR"])
+
+    log_line("EPISODE_WRITER", f"[MOTOR v4 CUTAWAY] Escrevendo episódio viral de 10 blocos para '{idea['concept']}'...")
+
+    prompt = f"""
+Você é o Diretor do canal viral "COMO É FEITO" (Shorts 9:16, 55s a 70s) no estilo diorama 3D cel-shaded em corte transversal com Feijãozinho 3D (inspirado em "Cave um buraco, encha de água e tenha uma fazenda de patos").
+
+Escreva um episódio COMPLETO em Português do Brasil sobre:
+- Conceito: {idea['concept']}
+- Hook inicial: {idea.get('hook', '')}
+
+REGRAS OBRIGATÓRIAS DA SKILL VIRAL CUTAWAY:
+1. EXATAMENTE 10 blocos contínuos em UM ÚNICO CENÁRIO VIVO (Problema → Solução de Engenharia → Recompensa Visual):
+   - Bloco 1 (Gancho): ação física simples + promessa desejável nos primeiros 3s (2ª pessoa: "você cava...").
+   - Bloco 2 (Problema #1): o jeito ingênuo falha (seca/vaza/quebra). Conector: "Só que no dia seguinte..."
+   - Bloco 3 (Solução #1): solução prática de engenharia + peça entra no lugar. Conector: "Então você..."
+   - Bloco 4 (Recompensa #1): o resultado chega na tela animado.
+   - Bloco 5 (Problema #2 - Caos): consequência engraçada do sucesso (suja/entope/superlota). Conector: "Aí começa a..."
+   - Bloco 6 (Solução #2 + Custo): equipamento + economia real com contraste `R$ 312 → R$ 0` (ou valor similar). Conector: "Pra não pagar caro..."
+   - Bloco 7 (Camada Extra): ecossistema/aproveitamento com medida real (ex: `250 LITROS`, `1 METRO`).
+   - Bloco 8 (Virada Noturna & Ameaça): céu vira NOITE + ameaça (frio/predador/falta de luz) + truque genial. Conector: "Mas de noite vem o perigo..."
+   - Bloco 9 (Salto de Tempo & Ciclo): amanhece + evolução (`28 DIAS DEPOIS...`) + sistema autossuficiente.
+   - Bloco 10 (Grande Final): sistema completo funcionando + colheita/recompensa diária!
+2. Cada bloco DEVE ter entre 12 e 16 palavras (curto, direto, ritmo rápido, 2ª pessoa!).
+3. Para cada bloco, escolha:
+   - `expression`: uma de ["determined", "happy", "shocked", "ew", "suspicious", "celebrate"]
+   - `char_x`: número entre -1.25 e 1.25 (posição do Feijãozinho na superfície, caminhando suavemente)
+   - `callout`: opcional `{{"text": "TEXTO CURTO", "subtext": "SUBTEXTO", "color": "#facc15"}}` (use em 6 a 8 blocos-chave: título no bloco 1, contador no 4, caos no 5, R$ 0 no 6, medida real no 7, noite no 8, salto de tempo no 9, grande final no 10! Cores: "#facc15", "#4ade80", "#38bdf8", "#fbbf24").
+   - `part`: peça 3D cel-shaded que entra na tela nesse bloco:
+     `type` escolhido APENAS entre: ["water", "water_dirty", "liner", "pump", "solar_panel", "battery", "bill_sign", "fish", "ducks", "coop", "cistern", "incubator", "fox", "fence_l", "corn", "tub", "basket", "ramp", "check_green", "pipe", "cylinder", "box"]
+     `anim`: "pop", "drop", "fill" ou "float"
+     `pos`: [x, y, z] (dentro do corte: x entre -1.6 e 1.6; y = 0.0 na superfície ou -0.5 dentro do buraco; z = 1.4 no buraco ou -0.4 atrás)
+     `scale`: 0.7 a 1.15
+
+Responda EXCLUSIVAMENTE em JSON válido neste formato:
+{{
+  "title": "Título interno",
+  "youtube_title": "Título viral curto (<65 chars) com altíssimo CTR",
+  "youtube_description": "Descrição curta + hashtags #shorts #comoeFeito #engenharia",
+  "youtube_tags": ["como e feito", "engenharia", "diy", "shorts", "curiosidades"],
+  "thumbnail_text": "TEXTO CURTO DE 3 PALAVRAS",
+  "blocks": [
+    {{
+      "text": "Fala de 12 a 16 palavras em 2ª pessoa...",
+      "expression": "determined",
+      "char_x": -0.8,
+      "callout": {{"text": "TÍTULO", "subtext": "NO QUINTAL", "color": "#facc15"}},
+      "part": {{"type": "water", "anim": "fill", "pos": [0, 0, 1.4], "scale": 1.0, "color": "#38bdf8"}}
+    }}
+  ]
+}}
+"""
+    raw = call_gemini_json(prompt, temperature=0.82)
+    blocks = raw.get("blocks") or []
+    if len(blocks) < 6:
+        raise RuntimeError(f"Gemini retornou apenas {len(blocks)} blocos para viral_cutaway (mínimo 6).")
+
+    valid_parts = {
+        "water", "water_dirty", "liner", "pump", "solar_panel", "battery", "bill_sign",
+        "fish", "ducks", "coop", "cistern", "incubator", "fox", "fence_l", "corn",
+        "tub", "basket", "ramp", "check_green", "pipe", "cylinder", "box", "sphere", "cone",
+    }
+    expr_map = {
+        "determined": "angry",
+        "happy": "happy",
+        "shocked": "surprised",
+        "ew": "sick",
+        "suspicious": "neutral",
+        "celebrate": "happy",
+    }
+
+    n = len(blocks)
+    dialogues_out = []
+    tracks_out = []
+    stage_parts = []
+    t_cursor = 0.25
+
+    for idx, blk in enumerate(blocks):
+        text = str(blk.get("text", "")).strip()
+        if not text:
+            continue
+        est_dur = max(3.6, round(len(text.split()) / 2.8, 2))
+        dlg_id = f"s01_d{idx + 1:02d}_narrator"
+        dialogues_out.append({
+            "id": dlg_id,
+            "characterId": "narrator",
+            "startTime": round(t_cursor, 2),
+            "duration": est_dur,
+            "text": text,
+        })
+
+        # Expressão e movimento suave do Feijãozinho 3D (margem segura 9:16: x in [-1.15, 1.15])
+        raw_expr = str(blk.get("expression", "happy")).lower()
+        eng_expr = expr_map.get(raw_expr, "happy")
+        cx = max(-1.15, min(1.15, float(blk.get("char_x", -0.8 + (idx % 3) * 0.8))))
+        tracks_out.append({
+            "type": "character",
+            "characterId": "leo",
+            "dialogueId": dlg_id,
+            "time": round(t_cursor, 2),
+            "duration": est_dur,
+            "expression": eng_expr,
+            "action": "walk" if idx % 2 == 1 else "point",
+            "targetPosition": [round(cx, 2), 0.0, -0.35],
+        })
+
+        # Callout no topo livre do céu (y: 14-20%)
+        co = blk.get("callout")
+        if isinstance(co, dict) and co.get("text"):
+            tilt = -3 if idx % 2 == 0 else 3
+            tracks_out.append({
+                "type": "callout",
+                "dialogueId": dlg_id,
+                "time": round(t_cursor, 2),
+                "duration": min(3.2, est_dur),
+                "text": str(co["text"])[:24],
+                "subtext": str(co.get("subtext", ""))[:24],
+                "color": str(co.get("color", "#facc15")),
+                "x": 50,
+                "y": 9 if idx % 2 == 0 else 11,
+                "tilt": tilt,
+            })
+
+        # Peça 3D cel-shaded entrando no corte transversal
+        pt = blk.get("part")
+        if isinstance(pt, dict):
+            ptype = str(pt.get("type", "box")).lower()
+            if ptype not in valid_parts:
+                ptype = "box"
+            pos = pt.get("pos") if isinstance(pt.get("pos"), list) and len(pt.get("pos")) == 3 else [0, 0, 1.4]
+            appear_at = round(max(0.01, min(0.92, idx / max(1, n))), 3)
+            part_obj = {
+                "type": ptype,
+                "anim": str(pt.get("anim", "pop")),
+                "appearAt": appear_at,
+                "pos": [max(-1.8, min(1.8, float(pos[0]))), max(-1.2, min(1.8, float(pos[1]))), max(-1.2, min(2.0, float(pos[2])))],
+                "scale": max(0.55, min(1.25, float(pt.get("scale", 0.95)))),
+                "color": str(pt.get("color", "#38bdf8")),
+            }
+            if ptype == "water_dirty":
+                part_obj["disappearAt"] = round(min(0.95, appear_at + 0.16), 3)
+            stage_parts.append(part_obj)
+
+        t_cursor += est_dur + 0.22
+
+    total_dur = round(max(45.0, t_cursor + 0.8), 2)
+
+    # Coreografia suave de câmera (10 keyframes sem cortar nada do 9:16)
+    cam_kfs = [
+        {"time": 0.0, "pos": [0.0, 2.15, 9.2], "lookAt": [0.0, 0.25, 0.2], "fov": 41, "easing": "easeOutCubic"},
+        {"time": round(total_dur * 0.14, 2), "pos": [0.0, 1.95, 8.7], "lookAt": [0.0, -0.05, 0.4], "fov": 40, "easing": "easeInOutCubic"},
+        {"time": round(total_dur * 0.28, 2), "pos": [-0.15, 2.12, 8.9], "lookAt": [0.0, 0.12, 0.3], "fov": 40, "easing": "easeInOutCubic"},
+        {"time": round(total_dur * 0.44, 2), "pos": [0.15, 2.08, 9.0], "lookAt": [0.0, 0.18, 0.3], "fov": 41, "easing": "easeInOutCubic"},
+        {"time": round(total_dur * 0.60, 2), "pos": [-0.1, 1.85, 8.5], "lookAt": [0.0, -0.15, 0.4], "fov": 40, "easing": "easeInOutCubic"},
+        {"time": round(total_dur * 0.75, 2), "pos": [0.12, 2.05, 8.8], "lookAt": [0.0, 0.30, 0.1], "fov": 41, "easing": "easeInOutCubic"},
+        {"time": round(total_dur * 0.88, 2), "pos": [0.0, 2.15, 9.1], "lookAt": [0.0, 0.28, 0.2], "fov": 41, "easing": "easeInOutCubic"},
+        {"time": total_dur, "pos": [0.0, 2.05, 8.6], "lookAt": [0.0, 0.32, 0.1], "fov": 40, "easing": "easeOutCubic"},
+    ]
+
+    video_json = {
+        "meta": {
+            "title": raw.get("title") or idea.get("concept", "Como é Feito"),
+            "width": width,
+            "height": height,
+            "fps": 30,
+            "backgroundColor": "#67beff",
+            "cameraMode": "perspective",
+            "shading": "bean3d",
+            "subtitleChunkSize": 3,
+            "subtitleStyle": "patos_viral",
+        },
+        "narrator": {
+            "name": "Narrador",
+            "voiceId": voices["narrator"]["voiceId"],
+            "edgeVoice": voices["narrator"]["edgeVoice"],
+        },
+        "assets": {
+            "characters": {
+                "leo": {
+                    "type": "cartoon2d",
+                    "gender": "boy",
+                    "skinTone": "#f6c9a0",
+                    "hairStyle": "spiky",
+                    "hairColor": "#3b2314",
+                    "outfit": "overalls",
+                    "outfitColor": "#2563eb",
+                    "pantsColor": "#1e3a8a",
+                    "accessory": "cap",
+                    "accessoryColor": "#facc15",
+                }
+            },
+            "textures": {},
+            "props": {},
+            "audio": {"bgm": {"path": "/assets/audio/bgm_cartoon.mp3", "volume": 0.12}},
+        },
+        "cast": [
+            {
+                "id": "leo",
+                "name": "Feijãozinho",
+                "assetId": "leo",
+                "voiceId": voices["protagonist"]["voiceId"],
+                "edgeVoice": voices["protagonist"]["edgeVoice"],
+                "initialPosition": [-0.85, 0.0, -0.35],
+                "scale": 0.88,
+            }
+        ],
+        "scenes": [
+            {
+                "id": "viral_cutaway_main",
+                "duration": total_dur,
+                "environment": {
+                    "theme": "viral_cutaway",
+                    "dayNight": True,
+                    "nightStart": 0.64,
+                    "nightEnd": 0.82,
+                    "stageParts": stage_parts,
+                    "lights": {"keyIntensity": 1.95, "fillIntensity": 0.7, "rimIntensity": 0.8},
+                },
+                "props": [],
+                "castVisible": ["leo"],
+                "camera": cam_kfs,
+                "tracks": tracks_out,
+                "dialogue": dialogues_out,
+            }
+        ],
+    }
+
+    metadata = {
+        "slug": idea["slug"],
+        "lang": lang,
+        "aspect": aspect,
+        "title": raw.get("youtube_title") or video_json["meta"]["title"],
+        "alt_titles": [],
+        "thumbnail_text": raw.get("thumbnail_text") or "COMO É FEITO",
+        "description": raw.get("youtube_description") or f"{video_json['meta']['title']} #shorts #comoeFeito",
+        "tags": raw.get("youtube_tags") or ["como e feito", "engenharia", "diy", "shorts"],
+        "created_at": datetime.datetime.now().isoformat(),
+    }
+
+    proj_dir = PROJECTS_DIR / idea["slug"]
+    proj_dir.mkdir(parents=True, exist_ok=True)
+    video_path = proj_dir / "video.json"
+    meta_path = proj_dir / "metadata.json"
+    video_path.write_text(json.dumps(video_json, indent=2, ensure_ascii=False), encoding="utf-8")
+    meta_path.write_text(json.dumps(metadata, indent=2, ensure_ascii=False), encoding="utf-8")
+    log_line("EPISODE_WRITER", f"[MOTOR v4 CUTAWAY] Salvo {video_path.name} ({len(dialogues_out)} blocos, {len(stage_parts)} peças 3D)!")
+    return video_path, meta_path
+
+
 def generate_episode(idea: dict[str, Any], aspect: str = "9:16") -> tuple[Path, Path]:
     schema = load_schema()
+    if idea.get("style") == "how_its_made":
+        return _generate_viral_cutaway_episode(idea, aspect, schema)
     lang = idea.get("lang", "pt-BR")
     lang_label = "Português do Brasil natural e dinâmico" if lang.startswith("pt") else "punchy American English"
     channel_brand = "E se..." if lang.startswith("pt") else "What if..."

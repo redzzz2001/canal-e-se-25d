@@ -79,6 +79,7 @@ export class TimelineEngine {
         let activeWordIndex = -1;
         let lastSpokenIndex = 0;
         let speakingEnergy = 0;
+        let activeWordProgress = 0;
         let mouthShape = 'closed';
 
         for (let i = 0; i < words.length; i++) {
@@ -90,6 +91,7 @@ export class TimelineEngine {
             activeWordIndex = i;
             const wDur = Math.max(0.05, w.end - w.start);
             const wProg = (relT - w.start) / wDur;
+            activeWordProgress = wProg;
             const syllables = Math.max(1, Math.min(4, Math.ceil(w.word.length / 3)));
             const env = Math.sin(wProg * Math.PI);
             const osc = 0.55 + 0.45 * Math.abs(Math.sin(wProg * Math.PI * syllables));
@@ -120,6 +122,7 @@ export class TimelineEngine {
           text: dlg.text,
           words,
           activeWordIndex,
+          activeWordProgress,
           displayWordIndex: activeWordIndex >= 0 ? activeWordIndex : lastSpokenIndex
         };
       }
@@ -153,6 +156,7 @@ export class TimelineEngine {
 
     const titles = [];
     const cards = [];
+    const callouts = [];
 
     for (const track of scene.tracks || []) {
       const start = Number(track.time) || 0;
@@ -163,7 +167,23 @@ export class TimelineEngine {
       const trackLocalT = localT - start;
       const progress = Math.max(0, Math.min(1, trackLocalT / dur));
 
-      if (track.type === 'title') {
+      if (track.type === 'callout' || track.type === 'burst') {
+        const popIn = Math.min(1, trackLocalT / 0.22);
+        const c1 = 1.8;
+        const c3 = c1 + 1;
+        const popScale = 1 + c3 * Math.pow(popIn - 1, 3) + c1 * Math.pow(popIn - 1, 2);
+        callouts.push({
+          kind: track.type,
+          text: track.text || '',
+          subtext: track.subtext || '',
+          color: track.color || (track.type === 'burst' ? '#e8452c' : '#facc15'),
+          x: track.x ?? 50,
+          y: track.y ?? 24,
+          tilt: track.tilt ?? -4,
+          scale: Math.max(0.01, popScale),
+          opacity: this._fadeEnvelope(progress, 0.06, 0.14)
+        });
+      } else if (track.type === 'title') {
         titles.push({
           text: track.text || '',
           subtitle: track.subtitle || '',
@@ -259,6 +279,7 @@ export class TimelineEngine {
       subtitle: activeSubtitle,
       titles,
       cards,
+      callouts,
       transition,
       xray
     };

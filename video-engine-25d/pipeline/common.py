@@ -98,6 +98,7 @@ def save_history(history: dict[str, Any]) -> None:
 
 
 DEFAULT_GEMINI_MODELS = [
+    "gemini-3.5-flash",
     "gemini-3-flash-preview",
     "gemini-3.1-flash-lite",
     "gemini-flash-lite-latest",

@@ -165,6 +165,7 @@ class VideoEngine25D {
     // 2D HUD elements
     this.hudTitles = document.getElementById('hud-titles');
     this.hudCards = document.getElementById('hud-cards');
+    this.hudCallouts = document.getElementById('hud-callouts');
     this.hudSubtitle = document.getElementById('hud-subtitle');
     this.hudTransition = document.getElementById('hud-transition');
     this.hudXray = document.getElementById('hud-xray');
@@ -174,7 +175,8 @@ class VideoEngine25D {
     this.renderer = new THREE.WebGLRenderer({
       canvas: this.canvas,
       antialias: true,
-      preserveDrawingBuffer: true
+      preserveDrawingBuffer: true,
+      logarithmicDepthBuffer: true
     });
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -281,6 +283,7 @@ class VideoEngine25D {
     this.cameraSystem.setMode(meta.cameraMode || 'perspective');
     document.body.classList.toggle('cutaway-mode', meta.subtitleStyle === 'cutaway');
     document.body.classList.toggle('magic-city-mode', meta.subtitleStyle === 'magic_city');
+    document.body.classList.toggle('patos-viral-mode', meta.subtitleStyle === 'patos_viral');
     this._applyResolution(this.renderWidth, this.renderHeight);
 
     this.timeline.load(configObj, audioManifest);
@@ -363,7 +366,7 @@ class VideoEngine25D {
       }
 
       // 1. Update camera FIRST so 2D billboard characters orient accurately toward current camera pos
-      this.cameraSystem.updateAtTime(sceneDef.camera, state.localT, this.currentTime);
+      this.cameraSystem.updateAtTime(sceneDef.camera, state.localT, this.currentTime, sceneDef.shakes);
 
       // 2. Update deterministic clouds / particles / 3D cutaway construction
       this.sceneBuilder.updateAtTime(this.currentTime, state.localT, state.sceneWindow.duration);
@@ -418,6 +421,21 @@ class VideoEngine25D {
         .join('');
     }
 
+    if (this.hudCallouts) {
+      const list = state.callouts || [];
+      if (list.length === 0) {
+        this.hudCallouts.innerHTML = '';
+      } else {
+        this.hudCallouts.innerHTML = list
+          .map((c) => {
+            const cls = c.kind === 'burst' ? 'hud-burst' : 'hud-callout';
+            const style = `left:${c.x}%;top:${c.y}%;opacity:${c.opacity.toFixed(3)};transform:translate(-50%,-50%) rotate(${c.tilt}deg) scale(${c.scale.toFixed(3)});--callout-color:${c.color};`;
+            return `<div class="${cls}" style="${style}"><span class="callout-main">${this._escapeHtml(c.text)}</span>${c.subtext ? `<span class="callout-sub">${this._escapeHtml(c.subtext)}</span>` : ''}</div>`;
+          })
+          .join('');
+      }
+    }
+
     if (!state.subtitle) {
       this.hudSubtitle.classList.add('hidden');
       this.hudSubtitle.innerHTML = '';
@@ -427,16 +445,15 @@ class VideoEngine25D {
       const displayIdx = Math.max(0, sub.displayWordIndex ?? sub.activeWordIndex ?? 0);
       const chunkStart = Math.floor(displayIdx / chunkSize) * chunkSize;
       const visibleWords = sub.words.slice(chunkStart, chunkStart + chunkSize);
+      const wProg = sub.activeWordProgress ?? 0.5;
+      const pop = 1.0 + Math.sin(Math.min(1, wProg * 3.0) * Math.PI) * 0.14;
       const wordsHtml = visibleWords
         .map((w, localIdx) => {
           const idx = chunkStart + localIdx;
-          const cls =
-            idx === displayIdx
-              ? 'word active'
-              : idx < displayIdx
-                ? 'word spoken'
-                : 'word';
-          return `<span class="${cls}">${this._escapeHtml(w.word)}</span>`;
+          const isAct = idx === displayIdx;
+          const cls = isAct ? 'word active' : idx < displayIdx ? 'word spoken' : 'word';
+          const st = isAct ? ` style="transform:scale(${pop.toFixed(3)})"` : '';
+          return `<span class="${cls}"${st}>${this._escapeHtml(w.word)}</span>`;
         })
         .join(' ');
       this.hudSubtitle.innerHTML = wordsHtml;

@@ -7,6 +7,11 @@ const EASINGS = {
   easeOutCubic: (x) => 1 - Math.pow(1 - x, 3),
   easeInOutCubic: (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2),
   easeOutExpo: (x) => (x === 1 ? 1 : 1 - Math.pow(2, -10 * x)),
+  easeOutBack: (x) => {
+    const c1 = 1.70158;
+    const c3 = c1 + 1;
+    return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+  },
   easeInOutExpo: (x) =>
     x === 0 ? 0 : x === 1 ? 1 : x < 0.5 ? Math.pow(2, 20 * x - 10) / 2 : (2 - Math.pow(2, -20 * x + 10)) / 2,
   spring: (x) => {
@@ -46,7 +51,7 @@ export class CameraSystem {
       cam.position.set(0, 2.2, 7.5);
       return cam;
     }
-    const cam = new THREE.PerspectiveCamera(32, aspect, 0.1, 120);
+    const cam = new THREE.PerspectiveCamera(32, aspect, 0.25, 120);
     cam.position.set(0, 2.2, 7.5);
     return cam;
   }
@@ -91,8 +96,9 @@ export class CameraSystem {
 
   /**
    * Deterministically evaluate camera transform at scene local time t.
+   * Supports keyframe roll (dutch angle) and deterministic impact shakes.
    */
-  updateAtTime(keyframes, localT, globalT) {
+  updateAtTime(keyframes, localT, globalT, shakes = null) {
     if (this.freeCamEnabled) {
       this.controls.update();
       return;
@@ -145,9 +151,33 @@ export class CameraSystem {
       look.y += Math.sin(globalT * 0.9) * (amp * 0.3);
     }
 
+    // Deterministic impact camera shake (e.g. lever pull, big reveal, comedic punch)
+    if (Array.isArray(shakes)) {
+      for (const sh of shakes) {
+        const st = Number(sh.time) || 0;
+        const dur = Math.max(0.05, Number(sh.duration) || 0.3);
+        if (localT >= st && localT <= st + dur) {
+          const p = (localT - st) / dur;
+          const env = (1 - p) * (1 - p);
+          const amp = (Number(sh.intensity) || 0.14) * env;
+          pos.x += Math.sin(localT * 62.0) * amp;
+          pos.y += Math.cos(localT * 74.0) * amp * 0.8;
+          look.x += Math.sin(localT * 55.0) * amp * 0.35;
+        }
+      }
+    }
+
     this.camera.position.copy(pos);
     this.currentLookAt.copy(look);
     this.camera.lookAt(look);
+
+    // Optional dutch-angle roll
+    const roll0 = prev.roll ?? 0;
+    const roll1 = next.roll ?? roll0;
+    const roll = roll0 + (roll1 - roll0) * alpha;
+    if (Math.abs(roll) > 0.0001) {
+      this.camera.rotateZ(roll);
+    }
 
     const fov0 = prev.fov ?? 32;
     const fov1 = next.fov ?? fov0;

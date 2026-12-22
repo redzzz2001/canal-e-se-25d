@@ -44,10 +44,10 @@ def probe_duration_seconds(audio_path: Path) -> float:
         return 0.0
 
 
-async def _synth_edge_line(text: str, voice: str, out_mp3: Path) -> tuple[list[dict], float]:
+async def _synth_edge_line(text: str, voice: str, out_mp3: Path, rate: str = "+0%") -> tuple[list[dict], float]:
     import edge_tts
 
-    communicate = edge_tts.Communicate(text, voice, boundary="WordBoundary")
+    communicate = edge_tts.Communicate(text, voice, rate=rate, boundary="WordBoundary")
     words: list[dict] = []
     with out_mp3.open("wb") as f:
         async for chunk in communicate.stream():
@@ -96,8 +96,9 @@ def generate_audio_edge(project: str, force: bool = False) -> None:
             mp3_path = audio_dir / f"{dlg_id}.mp3"
             rel_file = f"/projects/{project}/audio/{dlg_id}.mp3"
 
-            log_line("AUDIO_SYNC", f"[Edge-TTS] {dlg_id} ({char_id}, {voice})...")
-            words, dur = asyncio.run(_synth_edge_line(text, voice, mp3_path))
+            tts_rate = "+18%" if config.get("meta", {}).get("subtitleStyle") == "patos_viral" else "+0%"
+            log_line("AUDIO_SYNC", f"[Edge-TTS] {dlg_id} ({char_id}, {voice}, rate={tts_rate})...")
+            words, dur = asyncio.run(_synth_edge_line(text, voice, mp3_path, rate=tts_rate))
             pitch = float(dlg.get("pitch") or member.get("pitch") or 1.0)
             if abs(pitch - 1.0) >= 0.01:
                 apply_pitch_shift_ffmpeg(mp3_path, pitch)
@@ -157,7 +158,7 @@ def sync_timings(project: str, gap_sec: float = 0.28, lead_in_pad: float = 0.25,
 
     scene_cursor = 0.0
     for sc in config.get("scenes", []):
-        trans_in = float((sc.get("transitionIn") or {}).get("duration", 0.8))
+        trans_in = float((sc.get("transitionIn") or {}).get("duration", 0.0))
         old_dur = max(1.0, float(sc.get("duration", 5.0)))
         t = round(trans_in + lead_in_pad, 3)
 

@@ -241,6 +241,59 @@ select:focus {
   pointer-events: none;
 }
 
+#hud-callouts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 26;
+}
+
+.hud-callout {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  font-family: 'Lilita One', 'Arial Black', Impact, sans-serif;
+  color: var(--callout-color, #facc15);
+  font-size: clamp(50px, 8.4vw, 94px);
+  line-height: 0.96;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  -webkit-text-stroke: 15px #1d1412;
+  paint-order: stroke fill;
+  text-shadow: 0 9px 0 #1d1412, 0 14px 26px rgba(0, 0, 0, 0.45);
+  white-space: nowrap;
+}
+
+.hud-callout .callout-sub {
+  font-size: 0.56em;
+  color: #ffffff;
+  -webkit-text-stroke: 11px #1d1412;
+  margin-top: 4px;
+}
+
+.hud-burst {
+  position: absolute;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 40px;
+  background: #ffffff;
+  border: 7px solid #1d1412;
+  border-radius: 999px;
+  box-shadow: 0 10px 0 #1d1412, 0 14px 24px rgba(0, 0, 0, 0.35);
+  font-family: 'Lilita One', 'Arial Black', Impact, sans-serif;
+  color: var(--callout-color, #e8452c);
+  font-size: clamp(36px, 6.2vw, 68px);
+  line-height: 1;
+  text-transform: uppercase;
+  -webkit-text-stroke: 5px #1d1412;
+  paint-order: stroke fill;
+  white-space: nowrap;
+}
+
 #hud-xray {
   position: absolute;
   top: 5%;
@@ -330,7 +383,7 @@ select:focus {
 
 #hud-subtitle .word {
   display: inline-block;
-  margin: 0 6px;
+  margin: 0 14px;
 }
 
 #hud-subtitle .word.active {
@@ -384,9 +437,12 @@ body.cutaway-mode .hud-title-sub {
 
 /* NESSA CIDADE mode (magic_city): 1-word giant UPPERCASE yellow subtitle centered + yellow pill badge */
 body.magic-city-mode #hud-subtitle-wrap {
-  position: static;
+  position: absolute;
+  bottom: 13%;
+  left: 0;
+  right: 0;
   transform: none;
-  padding-bottom: 13%;
+  padding-bottom: 0;
   z-index: 30;
 }
 
@@ -434,6 +490,47 @@ body.magic-city-mode .hud-title-main {
 
 body.magic-city-mode .hud-title-sub {
   display: none;
+}
+
+/* PATOS VIRAL mode: exact "Fazenda de Patos" clean rounded sentence-case subtitles over cutaway earth */
+body.patos-viral-mode #stage-container::after {
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 72%, rgba(20, 14, 8, 0.14) 100%);
+}
+
+body.patos-viral-mode #hud-subtitle-wrap {
+  position: absolute;
+  bottom: 23.5%;
+  left: 0;
+  right: 0;
+  padding-bottom: 0;
+  z-index: 30;
+}
+
+body.patos-viral-mode #hud-subtitle {
+  max-width: 92%;
+  font-family: 'Segoe UI', 'Arial Rounded MT Bold', 'Trebuchet MS', sans-serif;
+  font-weight: 900;
+  font-size: clamp(44px, 5.6vw, 66px);
+  line-height: 1.15;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  -webkit-text-stroke: 11px #1d1412;
+  paint-order: stroke fill;
+  text-shadow: 0 5px 0 #1d1412, 0 8px 14px rgba(0, 0, 0, 0.45);
+}
+
+body.patos-viral-mode #hud-subtitle .word {
+  margin: 0 8px;
+}
+
+body.patos-viral-mode #hud-subtitle .word.active {
+  color: #fbbf24;
+  transform: scale(1.05);
+}
+
+body.patos-viral-mode #hud-subtitle .word.spoken {
+  color: #ffffff;
 }
 
 /* Full-stage cartoon Day Transition Card */

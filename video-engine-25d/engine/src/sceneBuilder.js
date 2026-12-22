@@ -1,5 +1,16 @@
 import * as THREE from 'three';
 import { drawCartoon2DCharacter, normalizeCharacterConfig } from './characterGenerator.js';
+import { buildKitProp } from './kitProps.js';
+import {
+  getV4ThemeDefaults,
+  buildFarmPondTheme,
+  buildLighthouseRoomTheme,
+  buildBeachTownTheme,
+  updateV4AnimatedProps
+} from './themesV4.js';
+import { buildDiyCutawayFarmTheme, updateDiyCutawayFarm } from './diyCutawayFarm.js';
+import { buildDiyCutawayFarmFullTheme, updateDiyCutawayFarmFull } from './diyCutawayFarmFull.js';
+import { buildViralCutawayTheme, updateViralCutaway } from './viralCutawayDiorama.js';
 
 /**
  * SceneBuilder: builds 5+ distinct stylized 3D Toon / Cel-Shaded 2.5D environments
@@ -113,26 +124,30 @@ export class SceneBuilder {
 
     if (env.cutaway3d) {
       await this._buildCutaway3DScene(env.cutaway3d);
+    } else if (theme === 'viral_cutaway') {
+      buildViralCutawayTheme(this, env);
+    } else if (theme === 'diy_cutaway_farm_full') {
+      buildDiyCutawayFarmFullTheme(this, env);
+    } else if (theme === 'diy_cutaway_farm') {
+      buildDiyCutawayFarmTheme(this, env);
+    } else if (theme === 'farm_pond') {
+      buildFarmPondTheme(this, env);
+    } else if (theme === 'lighthouse_room') {
+      buildLighthouseRoomTheme(this, env);
+    } else if (theme === 'beach_town') {
+      buildBeachTownTheme(this, env);
     } else if (theme === 'underground') {
       await this._buildUndergroundScene();
-      if (env.customScene?.objects?.length) await this._buildCustomScene(env.customScene, true);
     } else if (theme === 'elevator') {
       await this._buildElevatorScene();
-      if (env.customScene?.objects?.length) await this._buildCustomScene(env.customScene, true);
     } else if (theme === 'ocean') {
       await this._buildOceanScene();
-      if (env.customScene?.objects?.length) await this._buildCustomScene(env.customScene, true);
     } else if (theme === 'forest') {
       await this._buildForestScene();
-      if (env.customScene?.objects?.length) await this._buildCustomScene(env.customScene, true);
     } else if (theme === 'office') {
       await this._buildOfficeScene();
-      if (env.customScene?.objects?.length) await this._buildCustomScene(env.customScene, true);
     } else if (theme === 'hospital') {
       await this._buildHospitalScene();
-      if (env.customScene?.objects?.length) await this._buildCustomScene(env.customScene, true);
-    } else if (env.customScene && Array.isArray(env.customScene.objects) && env.customScene.objects.length >= 4) {
-      await this._buildCustomScene(env.customScene, false);
     } else if (theme === 'park') {
       await this._buildParkScene(env, assets);
     } else if (theme === 'downtown') {
@@ -142,17 +157,11 @@ export class SceneBuilder {
     } else if (theme === 'day_street' || theme === 'night' || theme === 'night_street') {
       await this._buildCartoonStreet(env, assets, theme === 'night' || theme === 'night_street');
     } else {
-      // Never fall back to blank white studio! Always build a vibrant park scene.
       await this._buildParkScene(env, assets);
     }
 
-    // Cozy 2.5D foreground depth framing (grass blades & warm foliage at bottom edges)
-    if (!env.cutaway3d && ['park', 'day_street', 'forest', 'downtown'].includes(theme)) {
-      this._addCozyForeground(theme);
-    }
-
-    // Optional NESSA CIDADE visual magic effects (rope between characters, confetti, floating halo/balloon)
-    if (env.magicEffect) {
+    // Optional NESSA CIDADE visual magic effects (clean confetti / balloon)
+    if (env.magicEffect === 'confetti' || env.magicEffect === 'balloon') {
       this._buildMagicEffect(env.magicEffect);
     }
 
@@ -192,6 +201,8 @@ export class SceneBuilder {
   }
 
   _getThemeDefaults(theme) {
+    const v4 = getV4ThemeDefaults(theme);
+    if (v4) return v4;
     if (theme === 'underground') {
       return {
         sky: '#1c120c',
@@ -1824,6 +1835,31 @@ export class SceneBuilder {
   }
 
   async _buildPropInstance(propInst, assets, shading) {
+    if (propInst.kit) {
+      const obj = buildKitProp(propInst.kit, propInst.opts || {});
+      if (!obj) return null;
+      obj.name = propInst.id || propInst.kit;
+      const pos = propInst.position || [0, 0, 0];
+      obj.position.set(pos[0], pos[1], pos[2]);
+      if (propInst.rotation) obj.rotation.set(...propInst.rotation);
+      if (propInst.rotationY !== undefined) obj.rotation.y = propInst.rotationY;
+      const baseScale = propInst.scale ?? 1.0;
+      obj.scale.multiplyScalar(baseScale);
+      if (propInst.anim || propInst.appearAt !== undefined) {
+        this.animatedProps.push({
+          kind: 'kit_prop',
+          mesh: obj,
+          anim: propInst.anim || null,
+          appearAt: propInst.appearAt ?? 0,
+          baseY: pos[1],
+          baseRotY: obj.rotation.y,
+          baseScale,
+          seed: (pos[0] * 1.3 + pos[2] * 2.1)
+        });
+      }
+      return obj;
+    }
+
     const def = assets.props?.[propInst.assetId];
     if (!def) return null;
 
@@ -2108,6 +2144,17 @@ export class SceneBuilder {
       }
     }
 
+    updateV4AnimatedProps(this.animatedProps, t, localT, sceneDur);
+    for (const anim of this.animatedProps) {
+      if (anim.kind === 'diy_cutaway_farm') {
+        updateDiyCutawayFarm(anim, localT);
+      } else if (anim.kind === 'diy_cutaway_farm_full') {
+        updateDiyCutawayFarmFull(anim, localT);
+      } else if (anim.kind === 'viral_cutaway') {
+        updateViralCutaway(anim, localT, sceneDur);
+      }
+    }
+
     if (!this.particleSystem) return;
     const attr = this.particleSystem.geometry.attributes.position;
     for (let i = 0; i < this.particleSeeds.length; i++) {
@@ -2143,10 +2190,12 @@ export class SceneBuilder {
 
   _disposeObject(obj) {
     obj.traverse?.((node) => {
-      if (node.geometry) node.geometry.dispose();
+      if (node.geometry && !node.userData?.isInk) node.geometry.dispose();
       if (node.material && node.material !== this.outlineLineMat && node.material !== this.outlineHullMat) {
         const mats = Array.isArray(node.material) ? node.material : [node.material];
-        mats.forEach((m) => m.dispose?.());
+        mats.forEach((m) => {
+          if (!m.userData?.shared) m.dispose?.();
+        });
       }
     });
   }

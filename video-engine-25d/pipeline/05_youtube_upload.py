@@ -208,7 +208,8 @@ def main() -> int:
         required=True,
         choices=[
             "pt-BR", "pt-BR-real", "pt-BR-sobreviver", "pt-BR-batalha",
-            "pt-BR-corpo", "pt-BR-negocios", "pt-BR-reddit", "pt-BR-terror", "en-US",
+            "pt-BR-corpo", "pt-BR-negocios", "pt-BR-reddit", "pt-BR-terror",
+            "pt-BR-feito", "en-US",
         ],
     )
     parser.add_argument("--project", default=None, help="Slug do projeto")

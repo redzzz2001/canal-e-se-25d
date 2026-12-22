@@ -28,12 +28,12 @@ sys.path.insert(0, str(PIPE_DIR))
 from common import DATA_DIR, call_gemini_json, log_line
 
 CHANNELS_REGISTRY = [
-    {"key": "pt-BR-corpo", "label": "CORPO EXPLICADO", "schedule": "10:30", "color": "#22d3ee"},
-    {"key": "pt-BR", "label": "E se...", "schedule": "12:00", "color": "#f59e0b"},
-    {"key": "pt-BR-sobreviver", "label": "Manual Do Perigo", "schedule": "15:00", "color": "#eab308"},
-    {"key": "pt-BR-reddit", "label": "Rei Do Reddit", "schedule": "16:30", "color": "#a855f7"},
-    {"key": "pt-BR-negocios", "label": "JOGADA BILIONÁRIA", "schedule": "17:00", "color": "#22c55e"},
-    {"key": "pt-BR-real", "label": "ISSO ACONTECEU", "schedule": "18:00", "color": "#ef4444"},
+    {"key": "pt-BR-corpo", "label": "CORPO EXPLICADO", "schedule": "14:00", "color": "#22d3ee"},
+    {"key": "pt-BR-sobreviver", "label": "Manual Do Perigo", "schedule": "15:30", "color": "#eab308"},
+    {"key": "pt-BR-negocios", "label": "JOGADA BILIONÁRIA", "schedule": "16:00", "color": "#22c55e"},
+    {"key": "pt-BR-reddit", "label": "Rei Do Reddit", "schedule": "17:00", "color": "#a855f7"},
+    {"key": "pt-BR-feito", "label": "COMO É FEITO", "schedule": "18:30", "color": "#38bdf8"},
+    {"key": "pt-BR", "label": "E se...", "schedule": "19:30", "color": "#f59e0b"},
 ]
 
 

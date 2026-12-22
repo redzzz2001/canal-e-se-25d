@@ -1,5 +1,8 @@
 import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { drawCartoon2DCharacter, normalizeCharacterConfig } from './characterGenerator.js';
+import { INK, tm, toonMat, basic, ink, canvasTex } from './toonKit.js';
+import { TEX, buildKitProp } from './kitProps.js';
 
 const MOUTH_MORPH_CANDIDATES = [
   'mouthOpen',
@@ -13,13 +16,15 @@ const MOUTH_MORPH_CANDIDATES = [
 ];
 
 /**
- * CharacterSystem:
- * Supports 3 character modes in video.json:
- *  1. "cartoon2d" (high-res 2D cutout on PlaneGeometry using characterGenerator.js,
- *     with thick black outlines, customizable skin/hair/outfit/accessories/freckles,
- *     dynamic expressions, deterministic blinking, 2D lip-sync, Y-billboard, squash & stretch).
- *  2. "sprite2d" (imported transparent PNGs per expression/mouth).
- *  3. "glb" (3D glTF/GLB with AnimationMixer.setTime + morph targets, falls back to cartoon2d).
+ * CharacterSystem v4:
+ * Upgraded bean3d ("3D que parece 2D desenhado" estilo @EfeitoFeijao / Fazenda de Patos / Farol):
+ *  - Articulated 2-segment limbs (shoulder+elbow+hand, hip+knee+boot)
+ *  - Detailed 3D outfits (buttons, overalls, raincoat, captain, dress, hoodie)
+ *  - Rich 3D hats, hair (braids, long, short, curly), glasses, mustaches & beards
+ *  - Held 3D props in hand (shovel, bucket, mug, sign)
+ *  - 512x512 expressive cartoon face (suspicious, angry, happy, surprised, scared, determined, etc.)
+ *  - 100% deterministic animation & lip-sync
+ * Maintains full backward compatibility with cartoon2d, sprite2d, and glb characters.
  */
 export class CharacterSystem {
   constructor(threeScene, assetLoader) {
@@ -48,14 +53,11 @@ export class CharacterSystem {
     }
   }
 
-  /**
-   * Live-update a cartoon2d character's appearance from the Character Generator UI.
-   */
   updateCartoon2DConfig(charId, patch) {
     const char = this.characters.get(charId);
     if (!char || char.kind !== 'cartoon2d') return null;
     char.config = { ...char.config, ...patch };
-    char.lastDrawKey = ''; // Force immediate redraw on next renderAtTime
+    char.lastDrawKey = '';
     return char.config;
   }
 
@@ -98,6 +100,10 @@ export class CharacterSystem {
     const basePos = member.position || [0, 0, 0];
     const baseRotY = member.rotationY ?? 0;
 
+    if (def.type === 'bean3d' || shading === 'bean3d') {
+      return this._createBean3DCharacter(member, def, basePos, baseRotY, seedIdx);
+    }
+
     if (def.type === 'glb' && def.path) {
       const glbChar = await this._createGLBCharacter(member, def, shading, basePos, baseRotY);
       if (glbChar) return glbChar;
@@ -111,6 +117,813 @@ export class CharacterSystem {
     return this._createCartoon2DCharacter(member, def, basePos, baseRotY, seedIdx);
   }
 
+  // =========================================================================
+  // BEAN 3D v4 — HIGH-DETAIL ARTICULATED CEL-SHADED CHARACTERS
+  // =========================================================================
+  _makePlaidTex(base = '#e25343', stripe = '#f9f3e3') {
+    return canvasTex(`plaid_${base}_${stripe}`, 256, 256, (g, w, h) => {
+      g.fillStyle = stripe;
+      g.fillRect(0, 0, w, h);
+      g.fillStyle = base;
+      for (let i = 0; i < 4; i++) {
+        g.fillRect(i * 64, 0, 26, h);
+        g.globalAlpha = 0.7;
+        g.fillRect(0, i * 64, w, 26);
+        g.globalAlpha = 1;
+      }
+    }, { repeat: [2, 2] });
+  }
+
+  _drawBeanFace(ctx, w, h, {
+    expression = 'neutral',
+    mouthShape = 'closed',
+    isBlinking = false,
+    gender = 'male',
+    freckles = false,
+    skinTone = '#fff9f0',
+    glasses = false
+  } = {}) {
+    ctx.clearRect(0, 0, w, h);
+    const inkCol = INK;
+    ctx.strokeStyle = inkCol;
+    ctx.fillStyle = inkCol;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    const lx = w * 0.355;
+    const rx = w * 0.645;
+    const ey = h * 0.43;
+
+    // 1. Soft blush cheeks
+    const blushAlpha = ['happy', 'shy', 'embarrassed'].includes(expression) ? 0.52 : 0.32;
+    const blushGrad = (cx, cy) => {
+      const grd = ctx.createRadialGradient(cx, cy, 4, cx, cy, 44);
+      grd.addColorStop(0, `rgba(255, 105, 118, ${blushAlpha})`);
+      grd.addColorStop(1, 'rgba(255, 105, 118, 0)');
+      ctx.fillStyle = grd;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, 46, 28, 0, 0, Math.PI * 2);
+      ctx.fill();
+    };
+    blushGrad(lx - 42, ey + 64);
+    blushGrad(rx + 42, ey + 64);
+
+    if (freckles) {
+      ctx.fillStyle = 'rgba(138, 76, 46, 0.55)';
+      for (const bx of [lx - 46, rx + 46]) {
+        for (const [ox, oy] of [[-12, 48], [0, 56], [12, 46], [-5, 64]]) {
+          ctx.beginPath();
+          ctx.arc(bx + ox, ey + oy, 3.8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+
+    // 2. Eyes
+    const drawLashes = (ex, side) => {
+      if (gender !== 'female') return;
+      ctx.strokeStyle = inkCol;
+      ctx.lineWidth = 10;
+      const sx = ex + side * 32;
+      ctx.beginPath();
+      ctx.moveTo(sx, ey - 18);
+      ctx.lineTo(sx + side * 18, ey - 32);
+      ctx.moveTo(sx + side * 4, ey - 4);
+      ctx.lineTo(sx + side * 20, ey - 12);
+      ctx.stroke();
+    };
+
+    if (expression === 'dead') {
+      ctx.lineWidth = 22;
+      for (const ex of [lx, rx]) {
+        ctx.beginPath();
+        ctx.moveTo(ex - 34, ey - 34); ctx.lineTo(ex + 34, ey + 34);
+        ctx.moveTo(ex + 34, ey - 34); ctx.lineTo(ex - 34, ey + 34);
+        ctx.stroke();
+      }
+    } else if (isBlinking || expression === 'happy') {
+      ctx.lineWidth = 20;
+      for (const [idx, ex] of [lx, rx].entries()) {
+        ctx.beginPath();
+        if (expression === 'happy') {
+          ctx.moveTo(ex - 38, ey + 10);
+          ctx.quadraticCurveTo(ex, ey - 36, ex + 38, ey + 10);
+        } else {
+          ctx.moveTo(ex - 38, ey + 2);
+          ctx.quadraticCurveTo(ex, ey + 24, ex + 38, ey + 2);
+        }
+        ctx.stroke();
+        drawLashes(ex, idx === 0 ? -1 : 1);
+      }
+    } else if (expression === 'suspicious' || expression === 'smug') {
+      // Iconic @EfeitoFeijao half-lidded eyes!
+      ctx.lineWidth = 14;
+      for (const [idx, ex] of [lx, rx].entries()) {
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.ellipse(ex, ey + 4, 38, 32, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Pupil looking slightly sideways
+        ctx.fillStyle = inkCol;
+        ctx.beginPath();
+        ctx.ellipse(ex + 5, ey + 8, 16, 17, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(ex + 11, ey + 1, 6, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Heavy upper eyelid cutting the top half
+        ctx.fillStyle = skinTone;
+        ctx.beginPath();
+        ctx.rect(ex - 44, ey - 40, 88, 38);
+        ctx.fill();
+        ctx.strokeStyle = inkCol;
+        ctx.lineWidth = 15;
+        ctx.beginPath();
+        ctx.moveTo(ex - 42, ey - 2);
+        ctx.lineTo(ex + 42, ey - 2);
+        ctx.stroke();
+        drawLashes(ex, idx === 0 ? -1 : 1);
+      }
+    } else {
+      const isWide = expression === 'surprised' || expression === 'scared';
+      const rX = isWide ? 44 : 36;
+      const rY = isWide ? 54 : 44;
+      const pupR = isWide ? 13 : 19;
+      ctx.lineWidth = 14;
+      for (const [idx, ex] of [lx, rx].entries()) {
+        if (expression === 'wink' && idx === 1) {
+          ctx.lineWidth = 18;
+          ctx.beginPath();
+          ctx.moveTo(ex - 36, ey + 6);
+          ctx.quadraticCurveTo(ex, ey - 24, ex + 36, ey + 6);
+          ctx.stroke();
+          continue;
+        }
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.ellipse(ex, ey, rX, rY, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = inkCol;
+        ctx.beginPath();
+        ctx.ellipse(ex + 3, ey + 4, pupR, pupR * 1.15, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Crisp double catchlights
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(ex + 10, ey - 8, isWide ? 6.5 : 8.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(ex - 5, ey + 12, 4, 0, Math.PI * 2);
+        ctx.fill();
+        drawLashes(ex, idx === 0 ? -1 : 1);
+      }
+    }
+
+    // 3. Eyebrows
+    ctx.strokeStyle = inkCol;
+    ctx.lineWidth = 18;
+    if (expression === 'angry' || expression === 'pain' || expression === 'determined') {
+      ctx.beginPath();
+      ctx.moveTo(lx - 44, ey - 72); ctx.lineTo(lx + 34, ey - 42);
+      ctx.moveTo(rx + 44, ey - 72); ctx.lineTo(rx - 34, ey - 42);
+      ctx.stroke();
+    } else if (expression === 'sad' || expression === 'sick' || expression === 'scared') {
+      ctx.beginPath();
+      ctx.moveTo(lx - 42, ey - 46); ctx.lineTo(lx + 32, ey - 74);
+      ctx.moveTo(rx + 42, ey - 46); ctx.lineTo(rx - 32, ey - 74);
+      ctx.stroke();
+    } else if (expression === 'suspicious') {
+      ctx.beginPath();
+      ctx.moveTo(lx - 42, ey - 42); ctx.lineTo(lx + 36, ey - 48);
+      ctx.moveTo(rx - 36, ey - 60); ctx.quadraticCurveTo(rx, ey - 74, rx + 42, ey - 52);
+      ctx.stroke();
+    } else if (expression === 'surprised') {
+      for (const ex of [lx, rx]) {
+        ctx.beginPath();
+        ctx.moveTo(ex - 34, ey - 76);
+        ctx.quadraticCurveTo(ex, ey - 98, ex + 34, ey - 76);
+        ctx.stroke();
+      }
+    } else {
+      for (const ex of [lx, rx]) {
+        ctx.beginPath();
+        ctx.moveTo(ex - 34, ey - 64);
+        ctx.quadraticCurveTo(ex, ey - 78, ex + 34, ey - 64);
+        ctx.stroke();
+      }
+    }
+
+    // Optional drawn glasses frame (pairs nicely with 3D rim or works standalone)
+    if (glasses) {
+      ctx.strokeStyle = '#3b2b1a';
+      ctx.lineWidth = 12;
+      ctx.fillStyle = 'rgba(220, 245, 255, 0.22)';
+      for (const ex of [lx, rx]) {
+        ctx.beginPath();
+        ctx.arc(ex, ey + 2, 54, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+      ctx.beginPath();
+      ctx.moveTo(lx + 54, ey + 2);
+      ctx.lineTo(rx - 54, ey + 2);
+      ctx.stroke();
+    }
+
+    // 4. Sweat drop (scared / pain / nervous)
+    if (expression === 'scared' || expression === 'pain') {
+      ctx.fillStyle = '#56ccf2';
+      ctx.strokeStyle = inkCol;
+      ctx.lineWidth = 9;
+      ctx.beginPath();
+      ctx.moveTo(rx + 86, ey - 78);
+      ctx.quadraticCurveTo(rx + 112, ey - 32, rx + 86, ey - 18);
+      ctx.quadraticCurveTo(rx + 60, ey - 32, rx + 86, ey - 78);
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    // 5. Expressive Mouth with teeth & tongue
+    const my = h * 0.69;
+    ctx.strokeStyle = inkCol;
+    ctx.lineWidth = 16;
+
+    if (mouthShape === 'O' || (mouthShape === 'closed' && (expression === 'surprised' || expression === 'scared'))) {
+      ctx.fillStyle = '#5c1a2e';
+      ctx.beginPath();
+      ctx.ellipse(w * 0.5, my, 36, 42, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#ef5350';
+      ctx.beginPath();
+      ctx.ellipse(w * 0.5, my + 24, 20, 12, 0, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (mouthShape === 'A') {
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(w * 0.36, my - 16);
+      ctx.quadraticCurveTo(w * 0.5, my - 22, w * 0.64, my - 16);
+      ctx.quadraticCurveTo(w * 0.65, my + 42, w * 0.5, my + 44);
+      ctx.quadraticCurveTo(w * 0.35, my + 42, w * 0.36, my - 16);
+      ctx.closePath();
+      ctx.fillStyle = '#5c1a2e';
+      ctx.fill();
+      ctx.clip();
+      // Upper teeth
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(w * 0.36, my - 24, w * 0.28, 22);
+      // Tongue
+      ctx.fillStyle = '#ef5350';
+      ctx.beginPath();
+      ctx.ellipse(w * 0.5, my + 34, 34, 18, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+      ctx.beginPath();
+      ctx.moveTo(w * 0.36, my - 16);
+      ctx.quadraticCurveTo(w * 0.5, my - 22, w * 0.64, my - 16);
+      ctx.quadraticCurveTo(w * 0.65, my + 42, w * 0.5, my + 44);
+      ctx.quadraticCurveTo(w * 0.35, my + 42, w * 0.36, my - 16);
+      ctx.closePath();
+      ctx.stroke();
+    } else if (expression === 'happy' || mouthShape === 'smile') {
+      ctx.beginPath();
+      ctx.moveTo(w * 0.36, my - 8);
+      ctx.quadraticCurveTo(w * 0.5, my + 38, w * 0.64, my - 8);
+      ctx.stroke();
+    } else if (expression === 'angry' || expression === 'pain') {
+      ctx.beginPath();
+      ctx.moveTo(w * 0.38, my + 20);
+      ctx.quadraticCurveTo(w * 0.5, my - 16, w * 0.62, my + 20);
+      ctx.stroke();
+    } else if (expression === 'sad' || expression === 'sick') {
+      ctx.beginPath();
+      ctx.moveTo(w * 0.40, my + 16);
+      ctx.quadraticCurveTo(w * 0.5, my - 8, w * 0.60, my + 16);
+      ctx.stroke();
+    } else if (expression === 'suspicious') {
+      ctx.beginPath();
+      ctx.moveTo(w * 0.42, my + 6);
+      ctx.quadraticCurveTo(w * 0.5, my + 2, w * 0.58, my - 2);
+      ctx.stroke();
+    } else {
+      ctx.beginPath();
+      ctx.moveTo(w * 0.40, my);
+      ctx.quadraticCurveTo(w * 0.5, my + 18, w * 0.60, my);
+      ctx.stroke();
+    }
+  }
+
+  _buildArticulatedLeg(side, bootColor) {
+    const inkMat = new THREE.MeshBasicMaterial({ color: INK });
+    const hip = new THREE.Group();
+    hip.position.set(side * 0.165, 0.72, 0);
+
+    // Upper leg (thigh)
+    const thigh = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.039, 0.35, 10), inkMat);
+    thigh.position.y = -0.175;
+    thigh.castShadow = true;
+    hip.add(thigh);
+
+    // Knee joint
+    const knee = new THREE.Group();
+    knee.position.y = -0.34;
+    const kneeBall = new THREE.Mesh(new THREE.SphereGeometry(0.042, 8, 6), inkMat);
+    knee.add(kneeBall);
+
+    // Lower leg (shin)
+    const shin = new THREE.Mesh(new THREE.CylinderGeometry(0.039, 0.036, 0.34, 10), inkMat);
+    shin.position.y = -0.17;
+    shin.castShadow = true;
+    knee.add(shin);
+
+    // Stylized 3D Boot / Shoe with thick ink outline
+    const bootGrp = new THREE.Group();
+    bootGrp.position.set(0, -0.34, 0.035);
+    const bootCol = bootColor || '#26201d';
+    const cuff = tm(new THREE.CylinderGeometry(0.068, 0.062, 0.14, 12), bootCol, { t: 0.018, pos: [0, 0.07, -0.025] });
+    const sole = tm(new THREE.SphereGeometry(0.088, 12, 8), bootCol, { t: 0.02 });
+    sole.scale.set(0.95, 0.58, 1.48);
+    sole.position.set(0, 0.01, 0.025);
+    bootGrp.add(cuff, sole);
+    knee.add(bootGrp);
+
+    hip.add(knee);
+    return { hip, knee };
+  }
+
+  _buildArticulatedArm(side, sleeveColor = null, handColor = INK) {
+    const inkMat = new THREE.MeshBasicMaterial({ color: INK });
+    const shoulder = new THREE.Group();
+    shoulder.position.set(side * 0.31, 0.18, 0);
+
+    // Optional sleeve cuff at shoulder
+    if (sleeveColor) {
+      const sleeve = tm(new THREE.CylinderGeometry(0.075, 0.068, 0.16, 12), sleeveColor, { t: 0.018, pos: [0, -0.06, 0] });
+      shoulder.add(sleeve);
+    }
+
+    const upper = new THREE.Mesh(new THREE.CylinderGeometry(0.037, 0.034, 0.28, 10), inkMat);
+    upper.position.y = -0.14;
+    upper.castShadow = true;
+    shoulder.add(upper);
+
+    const elbow = new THREE.Group();
+    elbow.position.y = -0.27;
+    elbow.add(new THREE.Mesh(new THREE.SphereGeometry(0.036, 8, 6), inkMat));
+
+    const fore = new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.032, 0.27, 10), inkMat);
+    fore.position.y = -0.135;
+    fore.castShadow = true;
+    elbow.add(fore);
+
+    // Rounded mitten hand with thumb
+    const hand = new THREE.Group();
+    hand.position.y = -0.27;
+    if (handColor === INK) {
+      const palm = new THREE.Mesh(new THREE.SphereGeometry(0.064, 10, 8), inkMat);
+      palm.scale.set(0.95, 1.05, 0.85);
+      hand.add(palm);
+    } else {
+      const palm = tm(new THREE.SphereGeometry(0.068, 12, 8), handColor, { t: 0.018 });
+      palm.scale.set(0.95, 1.05, 0.85);
+      hand.add(palm);
+    }
+    const propMount = new THREE.Group();
+    propMount.position.set(0, -0.02, 0.06);
+    hand.add(propMount);
+
+    elbow.add(hand);
+    shoulder.add(elbow);
+    return { shoulder, elbow, hand, propMount };
+  }
+
+  _createBean3DCharacter(member, def, basePos, baseRotY, seedIdx) {
+    const cfg = normalizeCharacterConfig(def, member.id);
+    const scale = def.scale ?? 1.0;
+    const outfit = def.outfit || (cfg.gender === 'female' ? 'dress' : 'buttons');
+    const skinTone = def.skinColor || '#fff9f0';
+    const bodyColor = def.color || cfg.color || '#f59e0b';
+    const hairColor = def.hairColor || cfg.hairColor || '#5c3118';
+    const hairStyle = def.hairStyle || (cfg.gender === 'female' ? 'long' : 'short');
+    const accessory = def.accessory ?? cfg.accessory ?? (member.id === 'leo' ? 'cap' : 'none');
+    const accColor = def.accessoryColor || cfg.accessoryColor || '#c98a3a';
+    const bootColor = def.bootColor || (outfit === 'overalls' ? '#eab308' : outfit === 'raincoat' ? '#dc2626' : '#26201d');
+    const hasGlasses = Boolean(def.glasses || accessory === 'glasses');
+
+    const group = new THREE.Group();
+    group.name = member.id;
+    group.position.set(...basePos);
+    group.rotation.y = baseRotY;
+
+    const pivot = new THREE.Group();
+    pivot.scale.setScalar(scale);
+    group.add(pivot);
+
+    // 1. Articulated 2-segment Legs + Boots
+    const legL = this._buildArticulatedLeg(-1, bootColor);
+    const legR = this._buildArticulatedLeg(1, bootColor);
+
+    // 2. 3D Cel-Shaded Bean Torso + Outfit Details
+    const bodyGroup = new THREE.Group();
+    bodyGroup.position.set(0, 1.12, 0);
+
+    let torsoMatOpts = { t: 0.038 };
+    if (outfit === 'overalls') {
+      torsoMatOpts.map = this._makePlaidTex(def.shirtColor || '#dc4a3a', '#f9f3e3');
+    }
+    const torso = tm(
+      new THREE.CapsuleGeometry(0.30, 0.40, 12, 24),
+      outfit === 'overalls' ? '#ffffff' : bodyColor,
+      torsoMatOpts
+    );
+    bodyGroup.add(torso);
+
+    // Outfit-specific 3D garments
+    if (outfit === 'overalls') {
+      const denim = def.overallsColor || '#2f62b5';
+      // Lower pants wrap
+      const lower = tm(new THREE.CylinderGeometry(0.312, 0.305, 0.34, 20), denim, { t: 0.028, pos: [0, -0.17, 0] });
+      const bottomCap = tm(new THREE.SphereGeometry(0.305, 20, 12, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), denim, { t: 0.025, pos: [0, -0.34, 0] });
+      // Front bib + pocket
+      const bib = tm(new RoundedBoxGeometry(0.34, 0.28, 0.12, 2, 0.03), denim, { t: 0.022, pos: [0, 0.06, 0.26] });
+      const pocket = tm(new RoundedBoxGeometry(0.18, 0.13, 0.06, 2, 0.02), '#244d91', { t: 0.015, pos: [0, 0.03, 0.32] });
+      // Straps + brass buttons
+      for (const sx of [-0.12, 0.12]) {
+        bodyGroup.add(tm(new RoundedBoxGeometry(0.065, 0.28, 0.06, 2, 0.015), denim, { t: 0.014, pos: [sx, 0.22, 0.25], rot: [-0.22, 0, 0] }));
+        bodyGroup.add(tm(new THREE.SphereGeometry(0.032, 10, 8), '#f5c518', { t: 0.012, pos: [sx, 0.15, 0.325] }));
+      }
+      bodyGroup.add(lower, bottomCap, bib, pocket);
+    } else if (outfit === 'raincoat') {
+      // Flared yellow raincoat + collar + buttons + pockets
+      const skirt = tm(new THREE.CylinderGeometry(0.31, 0.38, 0.38, 22), bodyColor, { t: 0.03, pos: [0, -0.22, 0] });
+      const collar = tm(new THREE.TorusGeometry(0.24, 0.065, 10, 22), bodyColor, { t: 0.022, pos: [0, 0.33, 0], rot: [Math.PI / 2, 0, 0] });
+      bodyGroup.add(skirt, collar);
+      for (const by of [0.16, 0.02, -0.12]) {
+        bodyGroup.add(tm(new THREE.SphereGeometry(0.036, 10, 8), '#5c3a21', { t: 0.012, pos: [0, by, 0.31] }));
+      }
+      for (const sx of [-0.16, 0.16]) {
+        bodyGroup.add(tm(new RoundedBoxGeometry(0.13, 0.12, 0.05, 2, 0.02), new THREE.Color(bodyColor).offsetHSL(0, 0, -0.06).getStyle(), { t: 0.014, pos: [sx, -0.16, 0.31], rot: [0, sx * 1.1, 0] }));
+      }
+    } else if (outfit === 'captain') {
+      // Navy double-breasted uniform + gold epaulettes + belt
+      const belt = tm(new THREE.CylinderGeometry(0.315, 0.315, 0.09, 20), '#1d1412', { t: 0.02, pos: [0, -0.18, 0] });
+      const buckle = tm(new RoundedBoxGeometry(0.12, 0.1, 0.06, 2, 0.015), '#f5c518', { t: 0.014, pos: [0, -0.18, 0.305] });
+      bodyGroup.add(belt, buckle);
+      for (const sx of [-0.08, 0.08]) {
+        for (const by of [0.16, 0.04, -0.07]) {
+          bodyGroup.add(tm(new THREE.SphereGeometry(0.03, 10, 8), '#f5c518', { t: 0.011, pos: [sx, by, 0.295] }));
+        }
+      }
+      for (const sx of [-0.24, 0.24]) {
+        bodyGroup.add(tm(new RoundedBoxGeometry(0.14, 0.05, 0.1, 2, 0.015), '#f5c518', { t: 0.014, pos: [sx, 0.29, 0] }));
+      }
+    } else if (outfit === 'dress') {
+      // Flared cozy dress + white hem + crossbody purse (like @FloraExplica!)
+      const skirt = tm(new THREE.CylinderGeometry(0.30, 0.40, 0.36, 22), bodyColor, { t: 0.03, pos: [0, -0.22, 0] });
+      const collar = tm(new THREE.TorusGeometry(0.22, 0.048, 8, 20), '#fff9f0', { t: 0.016, pos: [0, 0.32, 0], rot: [Math.PI / 2, 0, 0] });
+      bodyGroup.add(skirt, collar);
+      // Crossbody strap + cute purse
+      const strap = tm(new THREE.TorusGeometry(0.33, 0.018, 6, 28), '#f5c518', { t: 0.008, pos: [0.02, 0.0, 0.02], rot: [0.25, 0.2, 0.72] });
+      const bag = tm(new RoundedBoxGeometry(0.18, 0.14, 0.08, 2, 0.02), '#7c3aed', { t: 0.016, pos: [0.26, -0.22, 0.22], rot: [0, 0.5, 0] });
+      const clasp = tm(new THREE.SphereGeometry(0.022, 8, 6), '#f5c518', { t: 0.008, pos: [0.29, -0.20, 0.26] });
+      bodyGroup.add(strap, bag, clasp);
+    } else {
+      // Classic @EfeitoFeijao shirt: belt + gold buckle + 3 crisp buttons + collar
+      const belt = tm(new THREE.CylinderGeometry(0.312, 0.312, 0.095, 20), '#5c3a21', { t: 0.022, pos: [0, -0.18, 0] });
+      const buckle = tm(new RoundedBoxGeometry(0.12, 0.105, 0.055, 2, 0.015), '#f5c518', { t: 0.014, pos: [0, -0.18, 0.305] });
+      const collar = tm(new THREE.TorusGeometry(0.22, 0.045, 8, 20), new THREE.Color(bodyColor).offsetHSL(0, 0, -0.1).getStyle(), { t: 0.016, pos: [0, 0.32, 0], rot: [Math.PI / 2, 0, 0] });
+      bodyGroup.add(belt, buckle, collar);
+      for (const by of [0.16, 0.04, -0.07]) {
+        bodyGroup.add(tm(new THREE.SphereGeometry(0.04, 10, 8), '#fff8e7', { t: 0.014, pos: [0, by, 0.295] }));
+      }
+    }
+
+    // 3. Articulated 2-segment Arms
+    const sleeveCol = outfit === 'overalls' ? (def.shirtColor || '#dc4a3a') : outfit === 'raincoat' ? bodyColor : outfit === 'captain' ? bodyColor : null;
+    const handCol = def.gloveColor || INK;
+    const armL = this._buildArticulatedArm(-1, sleeveCol, handCol);
+    const armR = this._buildArticulatedArm(1, sleeveCol, handCol);
+    bodyGroup.add(armL.shoulder, armR.shoulder);
+
+    // Optional held prop in right hand
+    if (def.heldProp) {
+      const hp = typeof def.heldProp === 'string' ? { kit: def.heldProp } : def.heldProp;
+      const propObj = buildKitProp(hp.kit, hp.opts || {});
+      if (propObj) {
+        if (hp.scale) propObj.scale.multiplyScalar(hp.scale);
+        if (hp.pos) propObj.position.set(...hp.pos);
+        if (hp.rot) propObj.rotation.set(...hp.rot);
+        armR.propMount.add(propObj);
+      }
+    }
+
+    // 4. 3D Cel-Shaded Head + High-Res 512x512 Dynamic Face
+    const headGroup = new THREE.Group();
+    headGroup.position.set(0, 0.67, 0);
+    const head = tm(new THREE.SphereGeometry(0.38, 28, 20), skinTone, { t: 0.036 });
+    head.scale.set(1.05, 0.96, 0.98);
+    headGroup.add(head);
+
+    const faceCanvas = document.createElement('canvas');
+    faceCanvas.width = 512;
+    faceCanvas.height = 512;
+    const faceCtx = faceCanvas.getContext('2d');
+    const faceOpts = {
+      expression: member.expression || cfg.expression || 'neutral',
+      gender: cfg.gender || 'male',
+      freckles: Boolean(def.freckles),
+      skinTone,
+      glasses: hasGlasses
+    };
+    this._drawBeanFace(faceCtx, 512, 512, faceOpts);
+    const faceTex = new THREE.CanvasTexture(faceCanvas);
+    faceTex.colorSpace = THREE.SRGBColorSpace;
+    // Slightly curved spherical patch so the face hugs the 3D head naturally!
+    const faceGeo = new THREE.SphereGeometry(0.392, 20, 16, -Math.PI * 0.34, Math.PI * 0.68, Math.PI * 0.24, Math.PI * 0.56);
+    faceGeo.rotateY(Math.PI / 2);
+    const faceMesh = new THREE.Mesh(
+      faceGeo,
+      new THREE.MeshBasicMaterial({ map: faceTex, transparent: true, depthWrite: false })
+    );
+    faceMesh.scale.set(1.05, 0.96, 0.98);
+    headGroup.add(faceMesh);
+
+    // Optional 3D Mustache or Beard (like lighthouse captain / guard)
+    if (def.mustache) {
+      const mCol = def.mustacheColor || hairColor;
+      for (const s of [-1, 1]) {
+        const lobe = tm(new THREE.SphereGeometry(0.11, 12, 8), mCol, { t: 0.016 });
+        lobe.scale.set(1.45, 0.62, 0.65);
+        lobe.position.set(s * 0.11, -0.09, 0.36);
+        lobe.rotation.z = s * 0.28;
+        headGroup.add(lobe);
+      }
+    }
+    if (def.beard) {
+      const bCol = def.beardColor || '#e2e8f0';
+      const beard = tm(new THREE.SphereGeometry(0.28, 16, 12), bCol, { t: 0.025 });
+      beard.scale.set(1.1, 1.35, 0.65);
+      beard.position.set(0, -0.26, 0.26);
+      headGroup.add(beard);
+    }
+
+    // 5. 3D Hair (never blocking eyes!)
+    if (hairStyle === 'braids') {
+      // Hair dome + two braided pigtails with cute red ribbons (like the lighthouse woman!)
+      const dome = tm(new THREE.SphereGeometry(0.405, 22, 14, 0, Math.PI * 2, 0, Math.PI * 0.38), hairColor, { t: 0.028, pos: [0, 0.04, -0.02] });
+      headGroup.add(dome);
+      for (const s of [-1, 1]) {
+        for (let i = 0; i < 4; i++) {
+          const bead = tm(new THREE.SphereGeometry(0.082 - i * 0.008, 12, 8), hairColor, {
+            t: 0.018,
+            pos: [s * (0.38 + i * 0.02), 0.04 - i * 0.13, -0.04 + i * 0.015]
+          });
+          headGroup.add(bead);
+        }
+        const tie = tm(new THREE.SphereGeometry(0.045, 10, 8), def.ribbonColor || '#e8452c', {
+          t: 0.014,
+          pos: [s * 0.44, -0.44, 0.02]
+        });
+        headGroup.add(tie);
+      }
+    } else if (hairStyle === 'long') {
+      // Flowing back hair + bangs high on forehead + optional earrings (like @FloraExplica!)
+      const dome = tm(new THREE.SphereGeometry(0.405, 22, 14, 0, Math.PI * 2, 0, Math.PI * 0.36), hairColor, { t: 0.028, pos: [0, 0.045, -0.02] });
+      const backHair = tm(new THREE.CapsuleGeometry(0.35, 0.52, 10, 18), hairColor, { t: 0.032, pos: [0, -0.22, -0.14] });
+      backHair.scale.set(1.25, 1.0, 0.65);
+      headGroup.add(dome, backHair);
+      if (def.earrings !== false && cfg.gender === 'female') {
+        for (const s of [-1, 1]) {
+          headGroup.add(tm(new THREE.TorusGeometry(0.055, 0.016, 8, 16), '#f5c518', { t: 0.008, pos: [s * 0.40, -0.05, 0.02] }));
+        }
+      }
+    } else if (hairStyle === 'curly') {
+      const puffs = [[0, 0.32, -0.04, 0.24], [-0.26, 0.26, -0.04, 0.2], [0.26, 0.26, -0.04, 0.2], [-0.34, 0.1, -0.08, 0.18], [0.34, 0.1, -0.08, 0.18], [0, 0.22, -0.26, 0.24]];
+      for (const [x, y, z, rad] of puffs) {
+        headGroup.add(tm(new THREE.SphereGeometry(rad, 12, 10), hairColor, { t: 0.022, pos: [x, y, z] }));
+      }
+    } else if (hairStyle === 'short' && accessory === 'none') {
+      const cap = tm(new THREE.SphereGeometry(0.40, 22, 14, 0, Math.PI * 2, 0, Math.PI * 0.42), hairColor, { t: 0.028, pos: [0, 0.04, -0.02] });
+      headGroup.add(cap);
+    }
+
+    // 6. 3D Hats & Accessories
+    if (accessory === 'straw_hat') {
+      const straw = TEX.straw();
+      const crown = tm(new THREE.CylinderGeometry(0.31, 0.37, 0.24, 22), '#ffffff', { map: straw, t: 0.028, pos: [0, 0.38, 0] });
+      const ribbon = tm(new THREE.CylinderGeometry(0.365, 0.375, 0.065, 22), accColor || '#2f6fb3', { t: 0.016, pos: [0, 0.29, 0] });
+      const brim = tm(new THREE.CylinderGeometry(0.64, 0.66, 0.045, 28), '#ffffff', { map: straw, t: 0.026, pos: [0, 0.25, 0.02] });
+      brim.rotation.x = -0.08;
+      headGroup.add(crown, ribbon, brim);
+    } else if (accessory === 'rain_hat') {
+      // Iconic yellow sou'wester hat (lighthouse woman!)
+      const dome = tm(new THREE.SphereGeometry(0.41, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.46), accColor || '#eab308', { t: 0.028, pos: [0, 0.08, 0] });
+      const brim = tm(new THREE.CylinderGeometry(0.58, 0.66, 0.07, 24), accColor || '#eab308', { t: 0.026, pos: [0, 0.22, -0.04] });
+      brim.rotation.x = -0.14;
+      headGroup.add(dome, brim);
+    } else if (accessory === 'captain_hat') {
+      const base = tm(new THREE.CylinderGeometry(0.40, 0.37, 0.14, 22), '#1e293b', { t: 0.024, pos: [0, 0.31, 0] });
+      const top = tm(new THREE.CylinderGeometry(0.48, 0.40, 0.14, 22), '#f8fafc', { t: 0.026, pos: [0, 0.43, -0.02] });
+      const visor = tm(new THREE.CylinderGeometry(0.36, 0.38, 0.04, 18, 1, false, -Math.PI * 0.45, Math.PI * 0.9), '#111827', { t: 0.018, pos: [0, 0.24, 0.14] });
+      const badge = tm(new THREE.SphereGeometry(0.06, 10, 8), '#f5c518', { t: 0.012, pos: [0, 0.33, 0.39] });
+      headGroup.add(base, top, visor, badge);
+    } else if (accessory === 'beanie') {
+      const dome = tm(new THREE.SphereGeometry(0.41, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.48), accColor || '#ea580c', { t: 0.028, pos: [0, 0.08, 0] });
+      const cuff = tm(new THREE.TorusGeometry(0.39, 0.075, 10, 22), '#fff3d6', { t: 0.02, pos: [0, 0.22, 0], rot: [Math.PI / 2, 0, 0] });
+      const pom = tm(new THREE.SphereGeometry(0.11, 12, 8), '#fff3d6', { t: 0.02, pos: [0, 0.52, 0] });
+      headGroup.add(dome, cuff, pom);
+    } else if (accessory === 'cap') {
+      const dome = tm(new THREE.SphereGeometry(0.41, 22, 14, 0, Math.PI * 2, 0, Math.PI * 0.46), accColor || '#e89d3e', { t: 0.028, pos: [0, 0.06, 0] });
+      const brim = tm(new THREE.CylinderGeometry(0.50, 0.52, 0.055, 22), accColor || '#e89d3e', { t: 0.024, pos: [0, 0.17, 0.09] });
+      brim.rotation.x = 0.08;
+      headGroup.add(dome, brim);
+    } else if (accessory === 'bow' || (cfg.gender === 'female' && accessory === 'none')) {
+      const bowCol = def.bowColor || '#a855f7';
+      const bowGrp = new THREE.Group();
+      bowGrp.position.set(-0.22, 0.37, 0.08);
+      bowGrp.rotation.z = 0.42;
+      bowGrp.add(tm(new THREE.SphereGeometry(0.06, 10, 8), bowCol, { t: 0.015 }));
+      for (const s of [-1, 1]) {
+        const wing = tm(new THREE.ConeGeometry(0.09, 0.16, 8), bowCol, { t: 0.016, pos: [s * 0.10, 0, 0], rot: [0, 0, s * Math.PI / 2] });
+        bowGrp.add(wing);
+      }
+      headGroup.add(bowGrp);
+    }
+
+    bodyGroup.add(headGroup);
+    pivot.add(legL.hip, legR.hip, bodyGroup);
+    group.add(this._createContactShadow(0.48 * scale));
+
+    return {
+      id: member.id,
+      kind: 'bean3d',
+      group,
+      pivot,
+      bodyGroup,
+      headGroup,
+      legL,
+      legR,
+      armL,
+      armR,
+      faceCanvas,
+      faceCtx,
+      faceTex,
+      faceOpts,
+      config: cfg,
+      basePos: [...basePos],
+      baseRotY,
+      seedOffset: seedIdx * 1.17,
+      lastDrawKey: ''
+    };
+  }
+
+  _updateBean3DCharacter(char, st, globalTime) {
+    const t = st.localTime;
+    const action = st.action || 'idle';
+    const expr = st.expression || 'neutral';
+    const lip = Math.max(0, Math.min(1, st.lipSync || 0));
+    const s = char.seedOffset;
+
+    // Reset default limb rotations
+    char.pivot.rotation.set(0, 0, 0);
+    char.bodyGroup.rotation.set(0, 0, 0);
+    char.legL.hip.rotation.set(0, 0, 0);
+    char.legR.hip.rotation.set(0, 0, 0);
+    char.legL.knee.rotation.set(0, 0, 0);
+    char.legR.knee.rotation.set(0, 0, 0);
+    char.armL.shoulder.rotation.set(0, 0, -0.22);
+    char.armR.shoulder.rotation.set(0, 0, 0.22);
+    char.armL.elbow.rotation.set(-0.25, 0, 0);
+    char.armR.elbow.rotation.set(-0.25, 0, 0);
+
+    if (action === 'collapse' || expr === 'dead') {
+      char.pivot.position.y = 0.30;
+      char.pivot.rotation.z = -Math.PI / 2;
+    } else {
+      const breath = Math.sin(globalTime * 3.6 + s);
+      const bounce = Math.abs(Math.sin(globalTime * 5.2 + s));
+
+      if (action === 'walk') {
+        const ph = t * 8.5;
+        const sw = Math.sin(ph);
+        char.pivot.position.y = Math.abs(sw) * 0.11;
+        char.bodyGroup.rotation.z = sw * 0.05;
+        char.bodyGroup.scale.set(1 - Math.abs(sw) * 0.03, 1 + Math.abs(sw) * 0.04, 1);
+
+        char.legL.hip.rotation.x = sw * 0.65;
+        char.legR.hip.rotation.x = -sw * 0.65;
+        char.legL.knee.rotation.x = Math.max(0, -sw) * 0.7;
+        char.legR.knee.rotation.x = Math.max(0, sw) * 0.7;
+
+        char.armL.shoulder.rotation.x = -sw * 0.55;
+        char.armR.shoulder.rotation.x = sw * 0.55;
+        char.armL.elbow.rotation.x = -0.35 - Math.max(0, sw) * 0.35;
+        char.armR.elbow.rotation.x = -0.35 - Math.max(0, -sw) * 0.35;
+      } else if (action === 'dig') {
+        const cyc = Math.sin(t * 5.2);
+        char.pivot.position.y = Math.max(0, -cyc) * 0.06;
+        char.bodyGroup.rotation.x = 0.18 + cyc * 0.16;
+        char.armL.shoulder.rotation.set(-0.75 + cyc * 0.45, 0, -0.25);
+        char.armR.shoulder.rotation.set(-0.85 + cyc * 0.5, 0, 0.25);
+        char.armL.elbow.rotation.x = -0.45;
+        char.armR.elbow.rotation.x = -0.45;
+        char.legL.hip.rotation.x = -0.15;
+        char.legL.knee.rotation.x = 0.22;
+      } else if (action === 'pull_lever') {
+        const pull = Math.sin(t * 3.8) * 0.5 + 0.5;
+        char.bodyGroup.rotation.z = -0.06 + pull * 0.12;
+        char.armR.shoulder.rotation.set(-0.9 - pull * 0.5, 0, 0.45);
+        char.armR.elbow.rotation.x = -0.35;
+        char.armL.shoulder.rotation.set(-0.35, 0, -0.3);
+        char.armL.elbow.rotation.x = -0.65;
+      } else if (action === 'wave') {
+        char.pivot.position.y = bounce * 0.05;
+        char.armR.shoulder.rotation.set(0, 0, 2.35 + Math.sin(globalTime * 11) * 0.32);
+        char.armR.elbow.rotation.z = Math.sin(globalTime * 11) * 0.28;
+        char.armL.shoulder.rotation.set(-0.2, 0, -0.28);
+        char.armL.elbow.rotation.x = -0.45;
+      } else if (action === 'point') {
+        char.bodyGroup.rotation.y = -0.12;
+        char.armR.shoulder.rotation.set(-1.35, 0, 0.25);
+        char.armR.elbow.rotation.x = -0.1;
+        char.armL.shoulder.rotation.set(0, 0, -0.35);
+        char.armL.elbow.rotation.x = -0.7;
+      } else if (action === 'celebrate' || expr === 'happy' || expr === 'surprised') {
+        char.pivot.position.y = bounce * 0.14;
+        char.bodyGroup.scale.set(1 - bounce * 0.04, 1 + bounce * 0.06, 1 - bounce * 0.04);
+        char.armL.shoulder.rotation.set(-0.15, 0, -2.25 + Math.sin(globalTime * 9 + s) * 0.25);
+        char.armR.shoulder.rotation.set(-0.15, 0, 2.25 - Math.sin(globalTime * 9 + s) * 0.25);
+        char.armL.elbow.rotation.z = -0.35;
+        char.armR.elbow.rotation.z = 0.35;
+      } else if (action === 'talk' || lip > 0.1) {
+        const g1 = Math.sin(globalTime * 6.5 + s);
+        const g2 = Math.cos(globalTime * 5.1 + s);
+        char.pivot.position.y = Math.abs(g1) * 0.045;
+        char.bodyGroup.scale.set(1 - lip * 0.03, 1 + lip * 0.045, 1);
+        char.bodyGroup.rotation.z = g2 * 0.045;
+        char.armL.shoulder.rotation.set(-0.45 + g1 * 0.28, 0, -0.32 - Math.abs(g1) * 0.22);
+        char.armR.shoulder.rotation.set(-0.55 - lip * 0.45 + g2 * 0.25, 0, 0.38 + lip * 0.35);
+        char.armL.elbow.rotation.x = -0.75 + g2 * 0.25;
+        char.armR.elbow.rotation.x = -0.85 + g1 * 0.28;
+      } else if (expr === 'angry') {
+        const shake = Math.sin(globalTime * 16 + s);
+        char.pivot.position.y = Math.abs(shake) * 0.04;
+        char.bodyGroup.rotation.z = shake * 0.04;
+        // Hands on hips / clenched fists
+        char.armL.shoulder.rotation.set(-0.2, 0, -0.75);
+        char.armR.shoulder.rotation.set(-0.2, 0, 0.75);
+        char.armL.elbow.rotation.z = 1.05;
+        char.armR.elbow.rotation.z = -1.05;
+      } else if (expr === 'suspicious') {
+        // Arms crossed / hand on chin vibe
+        char.pivot.position.y = Math.max(0, breath) * 0.025;
+        char.bodyGroup.scale.set(1 - breath * 0.018, 1 + breath * 0.022, 1);
+        char.armL.shoulder.rotation.set(-0.4, 0, -0.35);
+        char.armL.elbow.rotation.set(-0.85, 0, 0.55);
+        char.armR.shoulder.rotation.set(-0.5, 0, 0.35);
+        char.armR.elbow.rotation.set(-0.95, 0, -0.55);
+      } else {
+        // Cozy lively idle
+        char.pivot.position.y = Math.max(0, breath) * 0.032;
+        char.bodyGroup.scale.set(1 - breath * 0.02, 1 + breath * 0.025, 1 - breath * 0.02);
+        char.armL.shoulder.rotation.set(-0.15 + breath * 0.08, 0, -0.25);
+        char.armR.shoulder.rotation.set(-0.15 - breath * 0.08, 0, 0.25);
+        char.armL.elbow.rotation.x = -0.35;
+        char.armR.elbow.rotation.x = -0.35;
+      }
+
+      // Expressive head tilt + subtle look
+      char.headGroup.rotation.z = Math.sin(globalTime * 2.4 + s) * 0.075;
+      char.headGroup.rotation.y = Math.sin(globalTime * 1.6 + s) * 0.13;
+      char.headGroup.rotation.x = (lip > 0.1 ? -0.05 * Math.sin(globalTime * 9) : 0) + (expr === 'sad' ? 0.12 : 0);
+    }
+
+    const blinkCycle = (globalTime + s) % 3.2;
+    const isBlinking = !['surprised', 'dead', 'pain', 'scared', 'suspicious'].includes(expr) && blinkCycle > 3.06;
+    const mouth = st.mouthShape || 'closed';
+    const key = `${expr}|${mouth}|${isBlinking ? 1 : 0}`;
+    if (key !== char.lastDrawKey) {
+      char.lastDrawKey = key;
+      this._drawBeanFace(char.faceCtx, 512, 512, {
+        ...char.faceOpts,
+        expression: expr,
+        mouthShape: mouth,
+        isBlinking
+      });
+      char.faceTex.needsUpdate = true;
+    }
+  }
+
+  // =========================================================================
+  // LEGACY MODES (sprite2d, cartoon2d, glb) — 100% preserved
+  // =========================================================================
   async _createSprite2DCharacter(member, def, basePos, baseRotY, seedIdx) {
     const textures = new Map();
     const spriteMap = def.sprites || {};
@@ -237,12 +1050,12 @@ export class CharacterSystem {
     const mat = new THREE.MeshBasicMaterial({
       color: 0x16141a,
       transparent: true,
-      opacity: 0.22,
+      opacity: 0.26,
       depthWrite: false
     });
     const disc = new THREE.Mesh(geo, mat);
     disc.rotation.x = -Math.PI / 2;
-    disc.position.y = 0.012;
+    disc.position.y = 0.015;
     return disc;
   }
 
@@ -323,6 +1136,10 @@ export class CharacterSystem {
       if (char.kind === 'glb') {
         char.group.rotation.y = st.rotationY ?? char.baseRotY;
         this._updateGLBCharacter(char, st, globalTime);
+      } else if (char.kind === 'bean3d') {
+        const targetRotY = st.rotationY ?? char.baseRotY ?? (st.flipX ? -0.32 : 0.32);
+        char.group.rotation.y = targetRotY;
+        this._updateBean3DCharacter(char, st, globalTime);
       } else {
         if (cameraPos) {
           const dx = cameraPos.x - char.group.position.x;
@@ -354,10 +1171,9 @@ export class CharacterSystem {
     let offsetX = 0.0;
 
     if (action === 'collapse' || st.expression === 'dead') {
-      // Collapsed / dead lying flat on the ground, centered in camera frame
       hopY = 0.58;
       offsetX = -0.85 * flipSign;
-      wobbleZ = -Math.PI / 2 * flipSign;
+      wobbleZ = (-Math.PI / 2) * flipSign;
       scaleX = 0.85;
       scaleY = 0.85;
     } else if (action === 'walk') {
@@ -367,12 +1183,10 @@ export class CharacterSystem {
       scaleY = 1.0 + Math.abs(Math.sin(step)) * 0.04;
       scaleX = 1.0 - Math.abs(Math.sin(step)) * 0.03;
     } else if (st.expression === 'pain') {
-      // Shivering / trembling in pain
       wobbleZ = Math.sin(globalTime * 28 + char.seedOffset) * 0.055;
       scaleY = 0.96 + Math.abs(Math.sin(globalTime * 14)) * 0.04;
       scaleX = 1.04 - Math.abs(Math.sin(globalTime * 14)) * 0.03;
     } else if (st.expression === 'sick') {
-      // Slow dizzy swaying
       wobbleZ = Math.sin(globalTime * 3.4 + char.seedOffset) * 0.085;
       scaleY = 0.97 + Math.sin(globalTime * 2.4) * 0.02;
       scaleX = 1.02;
@@ -388,21 +1202,18 @@ export class CharacterSystem {
       wobbleZ = -0.065 * flipSign;
       hopY = Math.abs(Math.sin(globalTime * 4.5)) * 0.04;
     } else if (st.expression === 'happy' || st.expression === 'surprised') {
-      // Lively bouncy squash & stretch reaction!
       const bounce = Math.abs(Math.sin(globalTime * 5.8 + char.seedOffset));
       hopY = bounce * 0.11;
       scaleY = 0.96 + bounce * 0.08;
       scaleX = 1.04 - bounce * 0.06;
       wobbleZ = Math.sin(globalTime * 3.8 + char.seedOffset) * 0.055;
     } else if (st.expression === 'angry') {
-      // Tense rapid bobbing
       const pulse = Math.abs(Math.sin(globalTime * 9.5 + char.seedOffset));
       hopY = pulse * 0.05;
       scaleY = 0.97 + pulse * 0.05;
       scaleX = 1.04 - pulse * 0.04;
       wobbleZ = Math.sin(globalTime * 11 + char.seedOffset) * 0.04;
     } else {
-      // Cozy lively idle: gentle breathing + expressive head/body weight shift (never stiff!)
       const breath = Math.sin(globalTime * 3.4 + char.seedOffset) * 0.032;
       hopY = Math.max(0, Math.sin(globalTime * 3.4 + char.seedOffset)) * 0.035;
       scaleY = 1.0 + breath;
@@ -486,28 +1297,20 @@ export class CharacterSystem {
         clipAction.reset().play();
         char.activeAction = clipAction;
       }
-      char.mixer.setTime(st.localTime);
+      const clipDur = clipAction.getClip().duration || 1.0;
+      char.mixer.setTime(st.localTime % clipDur);
     }
 
     const lip = Math.max(0, Math.min(1, st.lipSync || 0));
-    if (char.morphTargets.length > 0) {
-      for (const mt of char.morphTargets) mt.mesh.morphTargetInfluences[mt.index] = lip;
-    } else if (char.jawBone) {
-      char.jawBone.rotation.x = char.jawBaseRotX + lip * 0.35;
-    } else if (char.headBone) {
-      char.headBone.rotation.x = char.headBaseRotX + lip * 0.08 * Math.sin(globalTime * 16);
+    for (const mt of char.morphTargets) {
+      mt.mesh.morphTargetInfluences[mt.index] = lip * 0.85;
     }
-  }
-
-  _disposeChar(char) {
-    if (char.texture) char.texture.dispose();
-    char.group?.traverse?.((node) => {
-      if (node.geometry) node.geometry.dispose();
-      if (node.material) {
-        const mats = Array.isArray(node.material) ? node.material : [node.material];
-        mats.forEach((m) => m.dispose?.());
-      }
-    });
+    if (char.jawBone) {
+      char.jawBone.rotation.x = char.jawBaseRotX + lip * 0.35;
+    }
+    if (char.headBone) {
+      char.headBone.rotation.x = char.headBaseRotX + Math.sin(globalTime * 3.0) * 0.05;
+    }
   }
 
   clear() {
@@ -516,5 +1319,17 @@ export class CharacterSystem {
       this._disposeChar(char);
     }
     this.characters.clear();
+  }
+
+  _disposeChar(char) {
+    char.group.traverse?.((node) => {
+      if (node.geometry && !node.userData?.isInk) node.geometry.dispose?.();
+      if (node.material) {
+        const mats = Array.isArray(node.material) ? node.material : [node.material];
+        mats.forEach((m) => {
+          if (!m.userData?.shared) m.dispose?.();
+        });
+      }
+    });
   }
 }
