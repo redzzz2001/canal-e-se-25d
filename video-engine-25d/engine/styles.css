@@ -372,22 +372,19 @@ body.cutaway-mode .hud-title-sub {
 
 /* NESSA CIDADE mode (magic_city): 1-word giant UPPERCASE yellow subtitle centered + yellow pill badge */
 body.magic-city-mode #hud-subtitle-wrap {
-  position: absolute;
-  top: 46%;
-  left: 0;
-  right: 0;
-  transform: translateY(-50%);
-  padding-bottom: 0;
+  position: static;
+  transform: none;
+  padding-bottom: 13%;
   z-index: 30;
 }
 
 body.magic-city-mode #hud-subtitle {
-  font-size: clamp(64px, 10.5vw, 118px);
+  font-size: clamp(56px, 9.2vw, 102px);
   text-transform: uppercase;
   color: #facc15;
-  -webkit-text-stroke: 18px #000000;
+  -webkit-text-stroke: 16px #000000;
   paint-order: stroke fill;
-  text-shadow: 0 9px 0 #000000, 0 14px 24px rgba(0, 0, 0, 0.55);
+  text-shadow: 0 8px 0 #000000, 0 12px 22px rgba(0, 0, 0, 0.55);
 }
 
 body.magic-city-mode #hud-subtitle .word.active,
@@ -398,7 +395,7 @@ body.magic-city-mode #hud-subtitle .word.spoken {
 
 body.magic-city-mode #hud-titles {
   position: absolute;
-  top: 58%;
+  top: 9%;
   left: 0;
   right: 0;
   margin-top: 0;

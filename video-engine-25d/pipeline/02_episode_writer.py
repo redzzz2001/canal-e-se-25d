@@ -234,9 +234,12 @@ def sanitize_episode(
     dlg_counter = 1
 
     for idx, sc in enumerate(raw_scenes, start=1):
+        # Evita temas vazios ("fountain"/"reactor") e força variedade de cenários entre as cenas!
+        banned_blank = {"fountain", "reactor", "studio"}
         theme = sc.get("theme", "park")
-        if theme not in supported_themes:
-            theme = "park"
+        if theme not in supported_themes or theme in banned_blank:
+            fallback_cycle = ["park", "downtown", "day_street", "night_street"]
+            theme = fallback_cycle[(idx - 1) % len(fallback_cycle)]
         bg = theme_bgs.get(theme, "#8ed6ff")
 
         # Props
@@ -445,17 +448,21 @@ def sanitize_episode(
             env_obj["customScene"] = custom_scene
         if isinstance(sc.get("cutaway3d"), dict):
             env_obj["cutaway3d"] = sc["cutaway3d"]
+        if sc.get("magicEffect") in {"rope", "confetti", "balloon"}:
+            env_obj["magicEffect"] = sc["magicEffect"]
+        elif idea.get("style") == "magic_city":
+            concept_low = str(idea.get("concept", "")).lower()
+            if idx == len(raw_scenes):
+                env_obj["magicEffect"] = "confetti"
+            elif "corda" in concept_low or "promessa" in concept_low:
+                env_obj["magicEffect"] = "rope"
+            elif "balao" in concept_low or "balão" in concept_low or "segredo" in concept_low:
+                env_obj["magicEffect"] = "balloon"
 
+        # ZERO telas pretas de transição com nome! Vídeo começa direto na ação no segundo 0.00!
         scene_obj: dict[str, Any] = {
             "id": f"cena_{idx}",
             "duration": scene_dur,
-            "transitionIn": {
-                "duration": 1.0,
-                "label": str(sc.get("label") or f"DIA {idx}").upper()[:28],
-                "sublabel": str(sc.get("sublabel") or "").upper()[:36],
-                "color": "#111113",
-            },
-            "transitionOut": {"duration": 0.35, "color": "#111113"},
             "environment": env_obj,
             "props": [] if custom_scene else scene_props,
             "camera": camera,
@@ -468,6 +475,12 @@ def sanitize_episode(
         scenes_out.append(scene_obj)
 
     is_magic_city = idea.get("style") == "magic_city"
+    bgm_cfg = schema["defaultBgm"]
+    if is_magic_city:
+        numbers_bgm = ROOT_DIR / "engine" / "assets" / "audio" / "bgm_numbers.mp3"
+        if numbers_bgm.exists():
+            bgm_cfg = {"path": "/assets/audio/bgm_numbers.mp3", "volume": 0.24}
+
     video_json = {
         "meta": {
             "title": raw.get("title") or idea.get("concept", "Episódio 2.5D"),
@@ -490,7 +503,7 @@ def sanitize_episode(
             "characters": characters_assets,
             "textures": {},
             "props": props_assets,
-            "audio": {"bgm": schema["defaultBgm"]},
+            "audio": {"bgm": bgm_cfg},
         },
         "cast": cast,
         "scenes": scenes_out,

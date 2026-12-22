@@ -142,7 +142,13 @@ export class SceneBuilder {
     } else if (theme === 'day_street' || theme === 'night' || theme === 'night_street') {
       await this._buildCartoonStreet(env, assets, theme === 'night' || theme === 'night_street');
     } else {
-      await this._buildStudioStage(env, assets);
+      // Never fall back to blank white studio! Always build a vibrant park scene.
+      await this._buildParkScene(env, assets);
+    }
+
+    // Optional NESSA CIDADE visual magic effects (rope between characters, confetti, floating halo/balloon)
+    if (env.magicEffect) {
+      this._buildMagicEffect(env.magicEffect);
     }
 
     // Extra custom layers from video.json
@@ -1624,6 +1630,47 @@ export class SceneBuilder {
     }
   }
 
+  _buildMagicEffect(effectName) {
+    const eff = String(effectName || '').toLowerCase();
+    if (eff === 'rope') {
+      // Thick cartoon rope physically tying the two characters together at waist height!
+      const pts = [];
+      for (let i = 0; i <= 14; i++) {
+        const u = i / 14;
+        const x = -0.68 + u * 1.36;
+        const sag = Math.sin(u * Math.PI) * 0.24;
+        pts.push(new THREE.Vector3(x, 0.92 - sag, 0.92));
+      }
+      const curve = new THREE.CatmullRomCurve3(pts);
+      const ropeGeo = new THREE.TubeGeometry(curve, 20, 0.055, 8, false);
+      const rope = this._createOutlinedMesh(ropeGeo, '#d97706', { outline: 'hull', hullScale: 1.25 });
+      this.foregroundLayer.add(rope);
+    } else if (eff === 'confetti') {
+      // Colorful celebration confetti falling across the screen!
+      const colors = ['#f43f5e', '#facc15', '#38bdf8', '#22c55e', '#a855f7', '#fb923c'];
+      for (let i = 0; i < 36; i++) {
+        const piece = new THREE.Mesh(
+          new THREE.BoxGeometry(0.14, 0.08, 0.02),
+          new THREE.MeshBasicMaterial({ color: colors[i % colors.length] })
+        );
+        const bx = ((i * 1.37) % 3.4) - 1.7;
+        const by = 0.6 + ((i * 0.91) % 3.2);
+        const bz = 0.8 + ((i * 0.33) % 0.6);
+        piece.position.set(bx, by, bz);
+        this.foregroundLayer.add(piece);
+        this.animatedProps.push({ kind: 'confetti', mesh: piece, baseX: bx, baseY: by, baseZ: bz, seed: i * 0.53 });
+      }
+    } else if (eff === 'balloon') {
+      // Glowing red/yellow balloon floating above Leo's head
+      const bal = this._createOutlinedMesh(new THREE.SphereGeometry(0.28, 14, 12), '#ef4444', { outline: 'hull', hullScale: 1.12 });
+      bal.position.set(-0.68, 2.55, 0.9);
+      const str = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.7, 6), new THREE.MeshBasicMaterial({ color: '#111113' }));
+      str.position.set(-0.68, 2.05, 0.9);
+      this.foregroundLayer.add(bal, str);
+      this.animatedProps.push({ kind: 'fountain', mesh: bal, baseY: 2.55 });
+    }
+  }
+
   async _buildStudioStage(env, assets) {
     const floor = this._createOutlinedMesh(new THREE.PlaneGeometry(50, 50), env.floorColor || '#f1f5f9', {
       outline: 'none'
@@ -1933,6 +1980,10 @@ export class SceneBuilder {
       } else if (anim.kind === 'fountain') {
         anim.mesh.position.y = anim.baseY + Math.sin(t * 6.0) * 0.14;
         anim.mesh.scale.setScalar(0.92 + Math.sin(t * 8.0) * 0.12);
+      } else if (anim.kind === 'confetti') {
+        const drop = ((t * 0.85 + anim.seed) % 3.6);
+        anim.mesh.position.set(anim.baseX + Math.sin(t * 3 + anim.seed) * 0.18, 3.8 - drop, anim.baseZ);
+        anim.mesh.rotation.set(t * 5 + anim.seed, t * 4, t * 3);
       }
     }
 
