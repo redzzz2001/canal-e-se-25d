@@ -482,7 +482,7 @@ def sanitize_episode(
     is_magic_city = idea.get("style") == "magic_city"
     bgm_cfg = schema["defaultBgm"]
     if is_magic_city:
-        numbers_bgm = ROOT_DIR / "engine" / "assets" / "audio" / "bgm_numbers.mp3"
+        numbers_bgm = DATA_DIR.parent / "engine" / "assets" / "audio" / "bgm_numbers.mp3"
         if numbers_bgm.exists():
             bgm_cfg = {"path": "/assets/audio/bgm_numbers.mp3", "volume": 0.24}
 
