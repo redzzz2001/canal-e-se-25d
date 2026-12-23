@@ -168,11 +168,11 @@ def review_ideas_with_boss(
     past_titles: list[str] | None = None,
     round_num: int = 1,
     max_rounds: int = 5,
-    min_score: int = 90,
+    min_score: int = 80,
 ) -> dict[str, Any]:
     """
     Auditoria ULTRA-RIGOROSA do Chefe via Groq (openai/gpt-oss-20b).
-    100% das ideias fracas/mornas são recusadas — só passa vídeo com potencial viral real (nota >= 90).
+    100% das ideias fracas/mornas são recusadas — só passa vídeo com potencial viral real (nota >= 80).
     """
     if not candidates:
         return {
@@ -208,8 +208,8 @@ def review_ideas_with_boss(
         "Sua única missão é fazer CADA UM dos 15 canais do Projeto Mega Brain bater IVV >= 1.000 views por vídeo.\n"
         "REGRA DE OURO (TOLERÂNCIA ZERO):\n"
         "- 100% DAS VEZES que uma ideia for fraca, morna, genérica, educativa demais, sem gancho chocante nos primeiros 2 segundos, "
-        "parecida com os flops (<400 views), repetida ou fora da identidade exata do canal, VOCÊ DEVE RECUSAR (`approved: false`, nota < 90)!\n"
-        "- NÃO seja bonzinho. NÃO aprove ideia 'ok' ou 'interessante'. SÓ APROVE (`approved: true` E `score >= 90`) se for uma ideia "
+        "parecida com os flops (<400 views), repetida ou fora da identidade exata do canal, VOCÊ DEVE RECUSAR (`approved: false`, nota < 80)!\n"
+        "- NÃO seja bonzinho. NÃO aprove ideia 'ok' ou 'interessante'. SÓ APROVE (`approved: true` E `score >= 80`) se for uma ideia "
         "INCONTESTAVELMENTE VIRAL que faz qualquer pessoa parar o scroll na hora, assistir até o final e comentar!\n"
         "- Sempre cruze: (1) IVV e hits/flops reais da rede, (2) tendências do Pesquisador + buscas reais do YouTube BR, "
         "(3) ordens do Juiz IA, e (4) fidelidade 100% ao canal.\n"

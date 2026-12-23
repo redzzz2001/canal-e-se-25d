@@ -511,7 +511,7 @@ Responda EXCLUSIVAMENTE em JSON com este formato:
                 past_titles=past_titles,
                 round_num=round_num,
                 max_rounds=5,
-                min_score=90,
+                min_score=80,
             )
             chosen = cands[verdict["chosen_index"]]
             chosen["boss_score"] = verdict["score"]
