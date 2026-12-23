@@ -237,8 +237,17 @@ def run_judge(channels_data: list[dict], all_videos: list[dict], growth_by_chann
         for v in all_videos[:15]
     ]
 
+    now_brt = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3)))
+    project_start = datetime.date(2026, 12, 19)
+    project_day = max(1, (now_brt.date() - project_start).days + 1)
+
     prompt = f"""
-Você é o JUIZ (Agente Analista Estratégico) de uma rede automatizada de canais no YouTube Shorts no Brasil.
+Você é o JUIZ (Agente Estrategista Sênior) do "Projeto Mega Brain" — uma rede autônoma de 6 canais de YouTube Shorts no Brasil.
+HOJE É O DIA {project_day} DO PROJETO MEGA BRAIN (iniciado em 19/12/2026).
+
+PENSE COM EXTREMA PROFUNDIDADE E RIGOR ANALÍTICO antes de responder.
+Suas diretrizes NÃO são apenas texto: elas serão APLICADAS AUTOMATICAMENTE nos prompts de roteiro, mineração de temas e horários de postagem de TODOS os 6 canais (incluindo Rei Do Reddit e COMO É FEITO).
+
 Analise os dados REAIS ao vivo de TODOS os canais abaixo:
 
 RESUMO DOS CANAIS:
@@ -250,31 +259,35 @@ TOP VÍDEOS DA REDE:
 CRESCIMENTO REAL DE VIEWS POR FAIXA HORÁRIA (Brasília):
 {json.dumps(growth_by_channel, ensure_ascii=False, indent=2)}
 
-Dê um veredito semanal completo, direto, honesto e prático em Português do Brasil (geral da rede + o que mudar e melhorar em CADA canal + sugestão de melhor horário HH:MM entre 09:00 e 21:00 baseado na curva de crescimento).
+REGRAS PARA SEU VEREDITO:
+1. Comece `verdict_headline` obrigatoriamente com "Dia {project_day}:" resumindo o momento real do Projeto Mega Brain.
+2. Em `per_channel`, escreva ORDENS EXECUTÁVEIS E ESPECÍFICAS para os agentes roteiristas de cada canal (ex: tipo de gancho, duração ideal em segundos, tema que mais performou e erro exato a eliminar).
+3. Em `recommended_schedules`, sugira o melhor horário HH:MM (entre 10:00 e 20:30, escalonados sem colisão) baseado na curva de crescimento real.
+
 Responda EXCLUSIVAMENTE em JSON válido:
 {{
-  "verdict_headline": "Frase curta de impacto resumindo o desempenho da semana",
+  "verdict_headline": "Dia {project_day}: Frase curta e honesta resumindo o desempenho do Projeto Mega Brain",
   "champion_channel": "Nome do canal campeão da semana",
   "score_network": 82,
-  "winning_patterns": ["padrão vencedor 1", "padrão vencedor 2", "padrão vencedor 3"],
-  "avoid_patterns": ["o que parar de fazer 1", "o que parar de fazer 2"],
-  "next_week_directives": "Diretriz objetiva (2-3 frases) que os robôs vão aplicar automaticamente nos roteiros da próxima semana.",
-  "action_items": ["mudança prática 1", "mudança prática 2", "mudança prática 3"],
+  "winning_patterns": ["padrão vencedor comprovado 1", "padrão vencedor comprovado 2", "padrão vencedor comprovado 3"],
+  "avoid_patterns": ["erro concreto a eliminar 1", "erro concreto a eliminar 2", "erro concreto a eliminar 3"],
+  "next_week_directives": "Ordem executável (2-3 frases) que todos os agentes vão aplicar automaticamente nos próximos roteiros.",
+  "action_items": ["mudança prática aplicada 1", "mudança prática aplicada 2", "mudança prática aplicada 3"],
   "per_channel": {{
-    "CORPO EXPLICADO": "Veredito curto e o que melhorar neste canal",
-    "E se...": "Veredito curto e o que melhorar neste canal",
-    "Manual Do Perigo": "Veredito curto e o que melhorar neste canal",
-    "Rei Do Reddit": "Veredito curto e o que melhorar neste canal",
-    "JOGADA BILIONÁRIA": "Veredito curto e o que melhorar neste canal",
-    "ISSO ACONTECEU": "Veredito curto e o que melhorar neste canal"
+    "CORPO EXPLICADO": "Ordem executável específica para o roteirista deste canal",
+    "E se...": "Ordem executável específica para o roteirista deste canal",
+    "Manual Do Perigo": "Ordem executável específica para o roteirista deste canal",
+    "Rei Do Reddit": "Ordem executável específica para o roteirista deste canal",
+    "JOGADA BILIONÁRIA": "Ordem executável específica para o roteirista deste canal",
+    "COMO É FEITO": "Ordem executável específica para o roteirista deste canal"
   }},
   "recommended_schedules": {{
-    "pt-BR-corpo": {{"hour": 10, "minute": 30, "reason": "motivo curto baseado nos dados"}},
-    "pt-BR": {{"hour": 10, "minute": 0, "reason": "motivo curto baseado nos dados"}},
-    "pt-BR-sobreviver": {{"hour": 15, "minute": 0, "reason": "motivo curto baseado nos dados"}},
-    "pt-BR-reddit": {{"hour": 16, "minute": 30, "reason": "motivo curto baseado nos dados"}},
-    "pt-BR-negocios": {{"hour": 17, "minute": 0, "reason": "motivo curto baseado nos dados"}},
-    "pt-BR-real": {{"hour": 18, "minute": 0, "reason": "motivo curto baseado nos dados"}}
+    "pt-BR-corpo": {{"hour": 14, "minute": 0, "reason": "motivo curto baseado nos dados"}},
+    "pt-BR": {{"hour": 19, "minute": 30, "reason": "motivo curto baseado nos dados"}},
+    "pt-BR-sobreviver": {{"hour": 15, "minute": 30, "reason": "motivo curto baseado nos dados"}},
+    "pt-BR-reddit": {{"hour": 17, "minute": 0, "reason": "motivo curto baseado nos dados"}},
+    "pt-BR-negocios": {{"hour": 16, "minute": 0, "reason": "motivo curto baseado nos dados"}},
+    "pt-BR-feito": {{"hour": 18, "minute": 30, "reason": "motivo curto baseado nos dados"}}
   }}
 }}
 """

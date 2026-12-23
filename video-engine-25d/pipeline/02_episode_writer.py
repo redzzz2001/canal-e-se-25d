@@ -537,12 +537,29 @@ def _generate_viral_cutaway_episode(idea: dict[str, Any], aspect: str, schema: d
 
     log_line("EPISODE_WRITER", f"[MOTOR v4 CUTAWAY] Escrevendo episódio viral de 10 blocos para '{idea['concept']}'...")
 
+    judge_cutaway = ""
+    insights_path = DATA_DIR / "analyst_insights.json"
+    if insights_path.exists():
+        try:
+            ins = json.loads(insights_path.read_text(encoding="utf-8"))
+            ch_order = (ins.get("per_channel") or {}).get("COMO É FEITO", "")
+            judge_cutaway = (
+                "\nORDENS OBRIGATÓRIAS DO JUIZ (APLICAR NESTE EPISÓDIO):\n"
+                f"- Padrões vencedores: {json.dumps(ins.get('winning_patterns', []), ensure_ascii=False)}\n"
+                f"- Evitar: {json.dumps(ins.get('avoid_patterns', []), ensure_ascii=False)}\n"
+                f"- Foco da rede: {ins.get('next_week_directives', '')}\n"
+                + (f"- ORDEM ESPECÍFICA PARA COMO É FEITO: {ch_order}\n" if ch_order else "")
+            )
+        except Exception:
+            pass
+
     prompt = f"""
 Você é o Diretor do canal viral "COMO É FEITO" (Shorts 9:16, 55s a 70s) no estilo diorama 3D cel-shaded em corte transversal com Feijãozinho 3D (inspirado em "Cave um buraco, encha de água e tenha uma fazenda de patos").
 
 Escreva um episódio COMPLETO em Português do Brasil sobre:
 - Conceito: {idea['concept']}
 - Hook inicial: {idea.get('hook', '')}
+{judge_cutaway}
 
 REGRAS OBRIGATÓRIAS DA SKILL VIRAL CUTAWAY:
 1. EXATAMENTE 10 blocos contínuos em UM ÚNICO CENÁRIO VIVO (Problema → Solução de Engenharia → Recompensa Visual):
@@ -804,21 +821,30 @@ def generate_episode(idea: dict[str, Any], aspect: str = "9:16") -> tuple[Path, 
 
     log_line("EPISODE_WRITER", f"Escrevendo roteiro 2.5D ({aspect}, {lang}) para '{idea['concept']}'...")
 
+    style = idea.get("style", "what_if")
+    style_to_ch_label = {
+        "what_if": "E se...",
+        "body_science": "CORPO EXPLICADO",
+        "survival": "Manual Do Perigo",
+        "business": "JOGADA BILIONÁRIA",
+        "how_its_made": "COMO É FEITO",
+    }
     insights_block = ""
     insights_path = DATA_DIR / "analyst_insights.json"
     if insights_path.exists():
         try:
             ins = json.loads(insights_path.read_text(encoding="utf-8"))
+            ch_label = style_to_ch_label.get(style, "")
+            ch_order = (ins.get("per_channel") or {}).get(ch_label, "")
             insights_block = (
-                "\nDIRETRIZES DO AGENTE ANALISTA (aplicar neste roteiro):\n"
+                "\nORDENS OBRIGATÓRIAS DO JUIZ (APLICAR NESTE ROTEIRO):\n"
                 f"- Padrões vencedores: {json.dumps(ins.get('winning_patterns', []), ensure_ascii=False)}\n"
                 f"- Evitar: {json.dumps(ins.get('avoid_patterns', []), ensure_ascii=False)}\n"
-                f"- Foco: {ins.get('next_week_directives', '')}\n"
+                f"- Foco da rede: {ins.get('next_week_directives', '')}\n"
+                + (f"- ORDEM ESPECÍFICA PARA {ch_label}: {ch_order}\n" if ch_order else "")
             )
         except Exception:
             pass
-
-    style = idea.get("style", "what_if")
     if style == "real_stories":
         style_rules = (
             f'1. Crie exatamente {target_scenes} cenas contando essa HISTÓRIA REAL ABSURDA em 4 atos cinematográficos '

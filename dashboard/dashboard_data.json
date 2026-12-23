@@ -1,14 +1,14 @@
 {
-  "updated_at": "22/12/2026 20:24 (Brasília)",
+  "updated_at": "22/12/2026 21:24 (Brasília)",
   "totals": {
     "channels_connected": 6,
     "channels_total": 6,
-    "subscribers": 32,
-    "views": 10099,
-    "likes": 171,
+    "subscribers": 33,
+    "views": 10118,
+    "likes": 172,
     "comments": 5,
     "videos": 25,
-    "avg_engagement_pct": 1.79
+    "avg_engagement_pct": 1.8
   },
   "best_video_overall": {
     "id": "pXfuTTIm0Iw",
@@ -38,7 +38,7 @@
       "connected": true,
       "avatar": "https://yt3.ggpht.com/IfxvDZxeVNT7g9WkSTB_nHF16TnLUGYPDJZAvADWDxbuPfvfOHf1UJCKwQWG3yul6dKsnO6oQg=s240-c-k-c0x00ffffff-no-rj",
       "subscribers": 4,
-      "total_views": 2075,
+      "total_views": 2076,
       "video_count": 5,
       "total_likes": 24,
       "total_comments": 1,
@@ -107,7 +107,7 @@
           "publish_at": null,
           "privacy": "public",
           "duration_sec": 70,
-          "views": 174,
+          "views": 175,
           "likes": 1,
           "comments": 0,
           "engagement_pct": 0.57
@@ -136,7 +136,7 @@
           "channel_color": "#22d3ee",
           "title": "O que acontece se você beber 5 litros de água? (Ganhe 1 Milhão)",
           "url": "https://youtu.be/yMC9pe0LNP0",
-          "thumbnail": "https://i9.ytimg.com/vi/yMC9pe0LNP0/hqdefault.jpg?sqp=CJDvq9kG&rs=AOn4CLCfE2zVARMKnlSsXqEkfW2obMAGKw",
+          "thumbnail": "https://i9.ytimg.com/vi/yMC9pe0LNP0/hqdefault.jpg?sqp=CLCnrNkG&rs=AOn4CLCCeKOYk5RzrQNhWjpryb9KGnj1Ow",
           "published_at": "2026-12-22T18:49:35Z",
           "publish_at": "2026-12-23T13:26:00Z",
           "privacy": "private",
@@ -157,7 +157,7 @@
       "color": "#eab308",
       "connected": true,
       "avatar": "https://yt3.ggpht.com/crzWgCBko3CBAMFgrlrjbXF5MOaxo6GCBZr6ZIjmI9qn6heu2w8Bx--KXGS9dN63qv6Ph8lQiA=s240-c-k-c0x00ffffff-no-rj",
-      "subscribers": 4,
+      "subscribers": 5,
       "total_views": 1569,
       "video_count": 3,
       "total_likes": 24,
@@ -325,7 +325,7 @@
           "channel_color": "#22c55e",
           "title": "Como ele transformou 10 REAIS em 1 MILHÃO na bolsa?",
           "url": "https://youtu.be/R0u-_2LBE_Y",
-          "thumbnail": "https://i9.ytimg.com/vi/R0u-_2LBE_Y/hqdefault.jpg?sqp=CJDvq9kG&rs=AOn4CLC41AuJvhf66ZbSHxS9ID4tJ9AnQw",
+          "thumbnail": "https://i9.ytimg.com/vi/R0u-_2LBE_Y/hqdefault.jpg?sqp=CLCnrNkG&rs=AOn4CLABoSSd7MPOq5CBN3nw22HERX27EQ",
           "published_at": "2026-12-22T18:45:47Z",
           "publish_at": "2026-12-23T15:52:00Z",
           "privacy": "private",
@@ -347,11 +347,11 @@
       "connected": true,
       "avatar": "https://yt3.ggpht.com/kjNACZUjHLUkAGVjER-HvBmXuZQftDhsSoGXFG5c2RoctNinICw8pJji4H0h_SHga18NPSQvTA=s240-c-k-c0x00ffffff-no-rj",
       "subscribers": 7,
-      "total_views": 680,
+      "total_views": 683,
       "video_count": 6,
-      "total_likes": 22,
+      "total_likes": 23,
       "total_comments": 0,
-      "avg_engagement_pct": 3.24,
+      "avg_engagement_pct": 3.37,
       "best_video": {
         "id": "Bg-wtQdtwD0",
         "channel_key": "pt-BR-reddit",
@@ -450,10 +450,10 @@
           "publish_at": null,
           "privacy": "public",
           "duration_sec": 47,
-          "views": 17,
-          "likes": 1,
+          "views": 18,
+          "likes": 2,
           "comments": 0,
-          "engagement_pct": 5.88
+          "engagement_pct": 11.11
         },
         {
           "id": "MyS2at8X6EY",
@@ -462,12 +462,12 @@
           "channel_color": "#a855f7",
           "title": "Cunhada tentou vender minha casa e acabou sendo despejada no mesmo dia",
           "url": "https://youtu.be/MyS2at8X6EY",
-          "thumbnail": "https://i9.ytimg.com/vi/MyS2at8X6EY/hqdefault.jpg?sqp=CJDvq9kG&rs=AOn4CLDELaxcQHmS7Je5otkEBphsjr-0eg",
-          "published_at": "2026-12-22T18:23:04Z",
-          "publish_at": "2026-12-22T22:38:00Z",
-          "privacy": "private",
+          "thumbnail": "https://i.ytimg.com/vi/MyS2at8X6EY/hqdefault.jpg",
+          "published_at": "2026-12-22T22:38:21Z",
+          "publish_at": null,
+          "privacy": "public",
           "duration_sec": 47,
-          "views": 0,
+          "views": 2,
           "likes": 0,
           "comments": 0,
           "engagement_pct": 0.0
@@ -484,12 +484,28 @@
       "connected": true,
       "avatar": "https://yt3.ggpht.com/nErcGYRx5Kcpr87pHsit-SLnCyeF3gLtDoAGom7p9jUSVSNIZEwk3m-Vz3p7jiDpezcQQQSOz7k=s240-c-k-c0x00ffffff-no-rj",
       "subscribers": 0,
-      "total_views": 0,
+      "total_views": 15,
       "video_count": 1,
       "total_likes": 0,
       "total_comments": 0,
       "avg_engagement_pct": 0.0,
-      "best_video": null,
+      "best_video": {
+        "id": "_H6__u-61aQ",
+        "channel_key": "pt-BR-feito",
+        "channel_name": "COMO É FEITO",
+        "channel_color": "#38bdf8",
+        "title": "Cave um BURACO e tenha uma FAZENDA DE PATOS em casa! 🦆",
+        "url": "https://youtu.be/_H6__u-61aQ",
+        "thumbnail": "https://i.ytimg.com/vi/_H6__u-61aQ/hqdefault.jpg",
+        "published_at": "2026-12-22T23:24:48Z",
+        "publish_at": null,
+        "privacy": "public",
+        "duration_sec": 53,
+        "views": 15,
+        "likes": 0,
+        "comments": 0,
+        "engagement_pct": 0.0
+      },
       "videos": [
         {
           "id": "_H6__u-61aQ",
@@ -499,11 +515,11 @@
           "title": "Cave um BURACO e tenha uma FAZENDA DE PATOS em casa! 🦆",
           "url": "https://youtu.be/_H6__u-61aQ",
           "thumbnail": "https://i.ytimg.com/vi/_H6__u-61aQ/hqdefault.jpg",
-          "published_at": "2026-12-22T23:24:23Z",
+          "published_at": "2026-12-22T23:24:48Z",
           "publish_at": null,
           "privacy": "public",
           "duration_sec": 53,
-          "views": 0,
+          "views": 15,
           "likes": 0,
           "comments": 0,
           "engagement_pct": 0.0
@@ -635,7 +651,7 @@
           "channel_color": "#f59e0b",
           "title": "E se cada piscada valesse 1 Real? Fiquei Milionário!",
           "url": "https://youtu.be/bm2JteMhYc0",
-          "thumbnail": "https://i9.ytimg.com/vi/bm2JteMhYc0/hqdefault.jpg?sqp=CJDvq9kG&rs=AOn4CLBp6yWw0gQKuCMrQspCkLNo6e33uQ",
+          "thumbnail": "https://i9.ytimg.com/vi/bm2JteMhYc0/hqdefault.jpg?sqp=CLCnrNkG&rs=AOn4CLCLyq2v2pYRt0ZJCK6mn8fHJ2Eyyg",
           "published_at": "2026-12-22T18:21:38Z",
           "publish_at": "2026-12-23T14:10:00Z",
           "privacy": "private",
@@ -865,7 +881,7 @@
       "publish_at": null,
       "privacy": "public",
       "duration_sec": 70,
-      "views": 174,
+      "views": 175,
       "likes": 1,
       "comments": 0,
       "engagement_pct": 0.57
@@ -984,10 +1000,44 @@
       "publish_at": null,
       "privacy": "public",
       "duration_sec": 47,
-      "views": 17,
-      "likes": 1,
+      "views": 18,
+      "likes": 2,
       "comments": 0,
-      "engagement_pct": 5.88
+      "engagement_pct": 11.11
+    },
+    {
+      "id": "_H6__u-61aQ",
+      "channel_key": "pt-BR-feito",
+      "channel_name": "COMO É FEITO",
+      "channel_color": "#38bdf8",
+      "title": "Cave um BURACO e tenha uma FAZENDA DE PATOS em casa! 🦆",
+      "url": "https://youtu.be/_H6__u-61aQ",
+      "thumbnail": "https://i.ytimg.com/vi/_H6__u-61aQ/hqdefault.jpg",
+      "published_at": "2026-12-22T23:24:48Z",
+      "publish_at": null,
+      "privacy": "public",
+      "duration_sec": 53,
+      "views": 15,
+      "likes": 0,
+      "comments": 0,
+      "engagement_pct": 0.0
+    },
+    {
+      "id": "MyS2at8X6EY",
+      "channel_key": "pt-BR-reddit",
+      "channel_name": "Rei Do Reddit",
+      "channel_color": "#a855f7",
+      "title": "Cunhada tentou vender minha casa e acabou sendo despejada no mesmo dia",
+      "url": "https://youtu.be/MyS2at8X6EY",
+      "thumbnail": "https://i.ytimg.com/vi/MyS2at8X6EY/hqdefault.jpg",
+      "published_at": "2026-12-22T22:38:21Z",
+      "publish_at": null,
+      "privacy": "public",
+      "duration_sec": 47,
+      "views": 2,
+      "likes": 0,
+      "comments": 0,
+      "engagement_pct": 0.0
     },
     {
       "id": "yMC9pe0LNP0",
@@ -996,7 +1046,7 @@
       "channel_color": "#22d3ee",
       "title": "O que acontece se você beber 5 litros de água? (Ganhe 1 Milhão)",
       "url": "https://youtu.be/yMC9pe0LNP0",
-      "thumbnail": "https://i9.ytimg.com/vi/yMC9pe0LNP0/hqdefault.jpg?sqp=CJDvq9kG&rs=AOn4CLCfE2zVARMKnlSsXqEkfW2obMAGKw",
+      "thumbnail": "https://i9.ytimg.com/vi/yMC9pe0LNP0/hqdefault.jpg?sqp=CLCnrNkG&rs=AOn4CLCCeKOYk5RzrQNhWjpryb9KGnj1Ow",
       "published_at": "2026-12-22T18:49:35Z",
       "publish_at": "2026-12-23T13:26:00Z",
       "privacy": "private",
@@ -1013,28 +1063,11 @@
       "channel_color": "#22c55e",
       "title": "Como ele transformou 10 REAIS em 1 MILHÃO na bolsa?",
       "url": "https://youtu.be/R0u-_2LBE_Y",
-      "thumbnail": "https://i9.ytimg.com/vi/R0u-_2LBE_Y/hqdefault.jpg?sqp=CJDvq9kG&rs=AOn4CLC41AuJvhf66ZbSHxS9ID4tJ9AnQw",
+      "thumbnail": "https://i9.ytimg.com/vi/R0u-_2LBE_Y/hqdefault.jpg?sqp=CLCnrNkG&rs=AOn4CLABoSSd7MPOq5CBN3nw22HERX27EQ",
       "published_at": "2026-12-22T18:45:47Z",
       "publish_at": "2026-12-23T15:52:00Z",
       "privacy": "private",
       "duration_sec": 78,
-      "views": 0,
-      "likes": 0,
-      "comments": 0,
-      "engagement_pct": 0.0
-    },
-    {
-      "id": "MyS2at8X6EY",
-      "channel_key": "pt-BR-reddit",
-      "channel_name": "Rei Do Reddit",
-      "channel_color": "#a855f7",
-      "title": "Cunhada tentou vender minha casa e acabou sendo despejada no mesmo dia",
-      "url": "https://youtu.be/MyS2at8X6EY",
-      "thumbnail": "https://i9.ytimg.com/vi/MyS2at8X6EY/hqdefault.jpg?sqp=CJDvq9kG&rs=AOn4CLDELaxcQHmS7Je5otkEBphsjr-0eg",
-      "published_at": "2026-12-22T18:23:04Z",
-      "publish_at": "2026-12-22T22:38:00Z",
-      "privacy": "private",
-      "duration_sec": 47,
       "views": 0,
       "likes": 0,
       "comments": 0,
@@ -1047,28 +1080,11 @@
       "channel_color": "#f59e0b",
       "title": "E se cada piscada valesse 1 Real? Fiquei Milionário!",
       "url": "https://youtu.be/bm2JteMhYc0",
-      "thumbnail": "https://i9.ytimg.com/vi/bm2JteMhYc0/hqdefault.jpg?sqp=CJDvq9kG&rs=AOn4CLBp6yWw0gQKuCMrQspCkLNo6e33uQ",
+      "thumbnail": "https://i9.ytimg.com/vi/bm2JteMhYc0/hqdefault.jpg?sqp=CLCnrNkG&rs=AOn4CLCLyq2v2pYRt0ZJCK6mn8fHJ2Eyyg",
       "published_at": "2026-12-22T18:21:38Z",
       "publish_at": "2026-12-23T14:10:00Z",
       "privacy": "private",
       "duration_sec": 46,
-      "views": 0,
-      "likes": 0,
-      "comments": 0,
-      "engagement_pct": 0.0
-    },
-    {
-      "id": "_H6__u-61aQ",
-      "channel_key": "pt-BR-feito",
-      "channel_name": "COMO É FEITO",
-      "channel_color": "#38bdf8",
-      "title": "Cave um BURACO e tenha uma FAZENDA DE PATOS em casa! 🦆",
-      "url": "https://youtu.be/_H6__u-61aQ",
-      "thumbnail": "https://i.ytimg.com/vi/_H6__u-61aQ/hqdefault.jpg",
-      "published_at": "2026-12-22T23:24:23Z",
-      "publish_at": null,
-      "privacy": "public",
-      "duration_sec": 53,
       "views": 0,
       "likes": 0,
       "comments": 0,
@@ -1084,12 +1100,12 @@
     "Rei Do Reddit": {
       "manha_06_12": 0,
       "tarde_12_18": 112,
-      "noite_18_24": 300
+      "noite_18_24": 301
     },
     "CORPO EXPLICADO": {
       "manha_06_12": 0,
       "tarde_12_18": 200,
-      "noite_18_24": 1
+      "noite_18_24": 2
     },
     "Manual Do Perigo": {
       "manha_06_12": 0,
@@ -1105,70 +1121,75 @@
       "manha_06_12": 0,
       "tarde_12_18": 12,
       "noite_18_24": 78
+    },
+    "COMO É FEITO": {
+      "manha_06_12": 0,
+      "tarde_12_18": 0,
+      "noite_18_24": 0
     }
   },
   "judge": {
-    "verdict_headline": "Domínio absoluto dos cenários hipotéticos e recompensas financeiras; rede em tração inicial positiva.",
+    "verdict_headline": "Dia 4: Canal 'E se...' lidera a tração com hipóteses financeiras, enquanto 'COMO É FEITO' exige pivô imediato de formato.",
     "champion_channel": "E se...",
-    "score_network": 68,
+    "score_network": 76,
     "winning_patterns": [
-      "Cenários hipotéticos envolvendo grandes quantias de dinheiro",
-      "Dilemas de sobrevivência e perigo imediato",
-      "Ganchos baseados em curiosidade biológica extrema"
+      "Dilemas hipotéticos com recompensas financeiras absurdas e métricas quantificáveis (ex: R$ 1M por cm/passo)",
+      "Alertas de sobrevivência direta com negação no gancho (ex: 'Não pule!') e duração entre 50 e 70 segundos",
+      "Histórias de vingança/karma do Reddit com alto engajamento (3.37%), mesmo com duração mais longa"
     ],
     "avoid_patterns": [
-      "Vídeos informativos sem um elemento de urgência ou ganho pessoal",
-      "Durações superiores a 80 segundos em canais de fatos rápidos",
-      "Temas de negócios puramente corporativos sem o fator 'erro bizarro'"
+      "Misturar ganchos de recompensa financeira em canais puramente biológicos ou científicos (Corpo Explicado caiu de 1074 para 175 views)",
+      "Títulos bizarros desconectados de utilidade prática ou curiosidade industrial no canal 'COMO É FEITO'",
+      "Postagens no período da manhã (06h-12h) que registraram zero crescimento em todos os canais da rede"
     ],
-    "next_week_directives": "Priorizar roteiros que coloquem o espectador no centro de um dilema (ex: 'Você aceitaria...?'). Encurtar a edição para manter a retenção acima de 70% nos primeiros 30 segundos.",
+    "next_week_directives": "Manter a duração estrita dos roteiros entre 50 e 68 segundos para otimizar a retenção. Padronizar a estrutura do gancho nos primeiros 3 segundos com uma pergunta direta ou alerta impactante, eliminando saudações. Migrar 100% das postagens para as faixas da tarde e noite.",
     "action_items": [
-      "Replicar a fórmula de 'recompensa por ação' do canal 'E se...' no canal 'CORPO EXPLICADO'",
-      "Implementar legendas dinâmicas e coloridas no 'Manual Do Perigo' para aumentar o engajamento",
-      "Iniciar o canal 'COMO É FEITO' com foco em processos industriais satisfatórios (ASMR visual)"
+      "Reestruturar o canal 'COMO É FEITO' para focar em processos industriais e de fabricação reais em vez de tutoriais genéricos",
+      "Ajustar o pacing de 'Rei Do Reddit' para comprimir narrativas longas em no máximo 75 segundos sem perder o clímax da vingança",
+      "Eliminar ganchos hipotéticos de 'CORPO EXPLICADO' e focar 100% em reações fisiológicas de choque do cotidiano"
     ],
     "per_channel": {
-      "CORPO EXPLICADO": "Bom volume de views, mas engajamento abaixo da média. Precisa de ganchos mais alarmistas sobre o que acontece com o corpo em situações limite.",
-      "E se...": "Líder da rede em inscritos e views. O padrão de 'valor por ação' é o que mais converte; manter a frequência diária.",
-      "Manual Do Perigo": "Desempenho consistente. O vídeo do elevador provou que dicas de sobrevivência prática geram mais interesse que cenários fantasiosos.",
-      "Rei Do Reddit": "Melhor taxa de engajamento (3.24%). As histórias de vingança no trabalho funcionam; tente reduzir a duração para aumentar o replay.",
-      "JOGADA BILIONÁRIA": "Crescimento lento. Mudar o foco de 'histórias de sucesso' para 'erros caros e bizarros' para atrair mais curiosidade.",
-      "ISSO ACONTECEU": "Tração apenas no período da tarde. Precisa de títulos com maior apelo emocional ou choque visual imediato."
+      "CORPO EXPLICADO": "Foque exclusivamente em curiosidades biológicas diretas ('O que acontece se...'). Elimine ganchos de recompensa financeira ('1 milhão'). Duração ideal: 60-65s. Gancho: primeiros 3s mostrando visualmente a consequência no corpo.",
+      "E se...": "Manter o modelo vencedor de dilemas com ganhos/perdas escalonáveis ('E se cada X valesse Y'). Duração ideal: 48-66s. Otimizar chamadas de ação no final para aumentar a taxa de comentários.",
+      "Manual Do Perigo": "Priorize cenários de emergência extrema com instruções diretas de sobrevivência. Duração ideal: 60-70s. Mantenha o padrão de gancho 'O que fazer se...' com alertas claros do que NÃO fazer.",
+      "Rei Do Reddit": "Comprima os áudios e edição para manter os vídeos entre 65s e 75s (reduzir dos atuais 114s). Mantenha o foco em histórias de relato pessoal com vingança profissional ou reviravoltas no clímax.",
+      "JOGADA BILIONÁRIA": "Foque em grandes falhas financeiras reais e perdas milionárias repentinas ('Ele deletou 10 MILHÕES'). Elimine histórias bizarras de baixo apelo como 'comprar boeing com pudim'. Duração ideal: 55-60s.",
+      "COMO É FEITO": "PIVÔ DE CONTEÚDO IMEDIATO: Abandone experimentos caseiros bizarros. Passe a minerar processos de fabricação industrial hipnóticos (ex: vidro temperado, moedas, correntes). Duração ideal: 40-50s."
     },
     "recommended_schedules": {
       "pt-BR-corpo": {
-        "hour": 14,
+        "hour": 13,
         "minute": 30,
-        "reason": "Pico de crescimento registrado entre 12h e 18h, com queda drástica à noite."
+        "reason": "Capta o pico de retenção vespertino (12h-18h) onde o canal teve sua melhor performance (200 views)."
       },
       "pt-BR": {
         "hour": 19,
-        "minute": 45,
-        "reason": "Forte dominância de audiência no período noturno (18h-24h)."
+        "minute": 30,
+        "reason": "Aproveita o pico noturno massivo do canal campeão (1056 views entre 18h e 24h)."
       },
       "pt-BR-sobreviver": {
         "hour": 18,
         "minute": 15,
-        "reason": "Transição ideal entre o crescimento da tarde e o pico de visualizações da noite."
+        "reason": "Transição ideal entre a tarde e a noite, cobrindo o período de maior engajamento do público de curiosidades perigosas."
       },
       "pt-BR-reddit": {
         "hour": 20,
-        "minute": 30,
-        "reason": "Público de entretenimento narrativo consome mais conteúdo no final da noite."
+        "minute": 15,
+        "reason": "Excelente retenção noturna (301 views entre 18h-24h) para consumo de histórias antes de dormir."
       },
       "pt-BR-negocios": {
-        "hour": 19,
+        "hour": 17,
         "minute": 0,
-        "reason": "Maior atividade detectada na faixa das 18h-24h para o nicho financeiro."
+        "reason": "Captura o início do engajamento noturno do público interessado em finanças e casos de negócios."
       },
-      "pt-BR-real": {
+      "pt-BR-feito": {
         "hour": 15,
         "minute": 0,
-        "reason": "Único horário com tração real de views para este canal específico."
+        "reason": "Janela neutra no meio da tarde para testar o novo formato industrial sem colidir com os canais principais."
       }
     },
-    "updated_at": "22/12/2026 19:21",
+    "updated_at": "22/12/2026 21:24",
     "mode": "active_optimization",
-    "min_data_rule": "20/5 vídeos com views | 10099/500 views"
+    "min_data_rule": "22/5 vídeos com views | 10118/500 views"
   }
 }

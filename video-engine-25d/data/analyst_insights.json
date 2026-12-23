@@ -1,63 +1,64 @@
 {
-  "verdict_headline": "Rede em fase de tração com o canal 'E se...' dominando o engajamento e a retenção.",
+  "verdict_headline": "Dia 4: Canal 'E se...' lidera a tração com hipóteses financeiras, enquanto 'COMO É FEITO' exige pivô imediato de formato.",
   "champion_channel": "E se...",
-  "score_network": 74,
+  "score_network": 76,
   "winning_patterns": [
-    "Títulos hipotéticos com valores monetários altos",
-    "Temas de sobrevivência e curiosidades biológicas",
-    "Narrativas de superação ou situações extremas"
+    "Dilemas hipotéticos com recompensas financeiras absurdas e métricas quantificáveis (ex: R$ 1M por cm/passo)",
+    "Alertas de sobrevivência direta com negação no gancho (ex: 'Não pule!') e duração entre 50 e 70 segundos",
+    "Histórias de vingança/karma do Reddit com alto engajamento (3.37%), mesmo com duração mais longa"
   ],
   "avoid_patterns": [
-    "Vídeos com duração superior a 70 segundos",
-    "Títulos sem gancho de curiosidade imediato"
+    "Misturar ganchos de recompensa financeira em canais puramente biológicos ou científicos (Corpo Explicado caiu de 1074 para 175 views)",
+    "Títulos bizarros desconectados de utilidade prática ou curiosidade industrial no canal 'COMO É FEITO'",
+    "Postagens no período da manhã (06h-12h) que registraram zero crescimento em todos os canais da rede"
   ],
-  "next_week_directives": "Focar em roteiros com ganchos de alto impacto nos primeiros 3 segundos. Manter a duração entre 45 e 60 segundos para maximizar a retenção.",
+  "next_week_directives": "Manter a duração estrita dos roteiros entre 50 e 68 segundos para otimizar a retenção. Padronizar a estrutura do gancho nos primeiros 3 segundos com uma pergunta direta ou alerta impactante, eliminando saudações. Migrar 100% das postagens para as faixas da tarde e noite.",
   "action_items": [
-    "Padronizar a duração de todos os vídeos para menos de 60 segundos",
-    "Aumentar a frequência de postagem nos canais com maior engajamento",
-    "Implementar CTAs de interação no meio do vídeo para elevar o número de comentários"
+    "Reestruturar o canal 'COMO É FEITO' para focar em processos industriais e de fabricação reais em vez de tutoriais genéricos",
+    "Ajustar o pacing de 'Rei Do Reddit' para comprimir narrativas longas em no máximo 75 segundos sem perder o clímax da vingança",
+    "Eliminar ganchos hipotéticos de 'CORPO EXPLICADO' e focar 100% em reações fisiológicas de choque do cotidiano"
   ],
   "per_channel": {
-    "CORPO EXPLICADO": "Bom desempenho, mas precisa reduzir a duração dos vídeos para manter a retenção alta.",
-    "E se...": "Canal líder. Manter a fórmula de 'hipóteses financeiras' e aumentar a frequência de postagem.",
-    "Manual Do Perigo": "Conteúdo relevante, porém com baixo volume. Aumentar a frequência para escalar as views.",
-    "Rei Do Reddit": "Excelente engajamento percentual. Precisa de títulos mais agressivos para atrair mais cliques.",
-    "JOGADA BILIONÁRIA": "Desempenho abaixo da média. Necessita de ganchos mais rápidos e temas mais populares.",
-    "ISSO ACONTECEU": "Ótimo potencial de viralização. Focar em histórias curtas e surpreendentes."
+    "CORPO EXPLICADO": "Foque exclusivamente em curiosidades biológicas diretas ('O que acontece se...'). Elimine ganchos de recompensa financeira ('1 milhão'). Duração ideal: 60-65s. Gancho: primeiros 3s mostrando visualmente a consequência no corpo.",
+    "E se...": "Manter o modelo vencedor de dilemas com ganhos/perdas escalonáveis ('E se cada X valesse Y'). Duração ideal: 48-66s. Otimizar chamadas de ação no final para aumentar a taxa de comentários.",
+    "Manual Do Perigo": "Priorize cenários de emergência extrema com instruções diretas de sobrevivência. Duração ideal: 60-70s. Mantenha o padrão de gancho 'O que fazer se...' com alertas claros do que NÃO fazer.",
+    "Rei Do Reddit": "Comprima os áudios e edição para manter os vídeos entre 65s e 75s (reduzir dos atuais 114s). Mantenha o foco em histórias de relato pessoal com vingança profissional ou reviravoltas no clímax.",
+    "JOGADA BILIONÁRIA": "Foque em grandes falhas financeiras reais e perdas milionárias repentinas ('Ele deletou 10 MILHÕES'). Elimine histórias bizarras de baixo apelo como 'comprar boeing com pudim'. Duração ideal: 55-60s.",
+    "COMO É FEITO": "PIVÔ DE CONTEÚDO IMEDIATO: Abandone experimentos caseiros bizarros. Passe a minerar processos de fabricação industrial hipnóticos (ex: vidro temperado, moedas, correntes). Duração ideal: 40-50s."
   },
   "recommended_schedules": {
     "pt-BR-corpo": {
-      "hour": 14,
-      "minute": 0,
-      "reason": "Aproveitar o pico de tráfego na faixa da tarde identificado nos dados."
+      "hour": 13,
+      "minute": 30,
+      "reason": "Capta o pico de retenção vespertino (12h-18h) onde o canal teve sua melhor performance (200 views)."
     },
     "pt-BR": {
       "hour": 19,
       "minute": 30,
-      "reason": "Otimizar para o pico noturno onde o canal 'E se...' performa melhor."
+      "reason": "Aproveita o pico noturno massivo do canal campeão (1056 views entre 18h e 24h)."
     },
     "pt-BR-sobreviver": {
-      "hour": 15,
-      "minute": 30,
-      "reason": "Alinhar com a janela de maior atividade observada no período da tarde."
+      "hour": 18,
+      "minute": 15,
+      "reason": "Transição ideal entre a tarde e a noite, cobrindo o período de maior engajamento do público de curiosidades perigosas."
     },
     "pt-BR-reddit": {
-      "hour": 17,
-      "minute": 0,
-      "reason": "Antecipar o pico de engajamento noturno para capturar audiência crescente."
+      "hour": 20,
+      "minute": 15,
+      "reason": "Excelente retenção noturna (301 views entre 18h-24h) para consumo de histórias antes de dormir."
     },
     "pt-BR-negocios": {
-      "hour": 16,
+      "hour": 17,
       "minute": 0,
-      "reason": "Testar novo horário para tentar romper a estagnação de views."
+      "reason": "Captura o início do engajamento noturno do público interessado em finanças e casos de negócios."
     },
-    "pt-BR-real": {
-      "hour": 14,
-      "minute": 30,
-      "reason": "Capturar o fluxo de usuários no início da tarde."
+    "pt-BR-feito": {
+      "hour": 15,
+      "minute": 0,
+      "reason": "Janela neutra no meio da tarde para testar o novo formato industrial sem colidir com os canais principais."
     }
   },
-  "updated_at": "22/12/2026 15:51",
+  "updated_at": "22/12/2026 21:24",
   "mode": "active_optimization",
-  "min_data_rule": "22/5 vídeos com views | 10424/500 views"
+  "min_data_rule": "22/5 vídeos com views | 10118/500 views"
 }

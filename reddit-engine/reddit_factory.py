@@ -137,10 +137,27 @@ def generate_reddit_story(custom_topic: str | None = None, mode: str = "reddit")
         word_target = "entre 175 e 215 palavras (para dar ~55s a 72s em 1.5x — ritmo viciante de altíssima retenção para explodir no Shorts!)"
         default_tags = '["historiasdoreddit", "relatos", "eusouobabaca", "karmainstantaneo", "shorts"]'
 
+    judge_block = ""
+    try:
+        ins_path = ENGINE_25D_DIR / "data" / "analyst_insights.json"
+        if ins_path.exists():
+            ins = json.loads(ins_path.read_text(encoding="utf-8"))
+            ch_order = (ins.get("per_channel") or {}).get("Rei Do Reddit", "")
+            judge_block = (
+                "\nORDENS OBRIGATÓRIAS DO JUIZ (APLICAR NESTE ROTEIRO):\n"
+                f"- Padrões vencedores da rede: {json.dumps(ins.get('winning_patterns', []), ensure_ascii=False)}\n"
+                f"- Evitar: {json.dumps(ins.get('avoid_patterns', []), ensure_ascii=False)}\n"
+                f"- Diretriz da semana: {ins.get('next_week_directives', '')}\n"
+                + (f"- ORDEM ESPECÍFICA PARA REI DO REDDIT: {ch_order}\n" if ch_order else "")
+            )
+    except Exception:
+        pass
+
     prompt = f"""
 Você é o melhor roteirista de {channel_desc}.
 {topic_hint}
 {gender_instr}
+{judge_block}
 
 Histórias já contadas (NÃO REPETIR):
 {json.dumps(past_titles[-30:], ensure_ascii=False)}

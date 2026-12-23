@@ -188,14 +188,24 @@ def select_idea(lang: str = "pt-BR", custom_topic: str | None = None, style: str
     lang_label = "Português do Brasil (pt-BR)" if lang.startswith("pt") else "English (en-US)"
     insights_block = ""
     insights_path = DATA_DIR / "analyst_insights.json"
+    style_to_ch_label = {
+        "what_if": "E se...",
+        "body_science": "CORPO EXPLICADO",
+        "survival": "Manual Do Perigo",
+        "business": "JOGADA BILIONÁRIA",
+        "how_its_made": "COMO É FEITO",
+    }
     if insights_path.exists():
         try:
             ins = json.loads(insights_path.read_text(encoding="utf-8"))
+            ch_label = style_to_ch_label.get(style, "")
+            ch_order = (ins.get("per_channel") or {}).get(ch_label, "")
             insights_block = (
-                "\nDiretrizes recentes do Agente Analista (baseadas em métricas reais do canal):\n"
+                "\nORDENS OBRIGATÓRIAS DO JUIZ (APLICAR NESTE TEMA — baseadas em métricas reais):\n"
                 f"- Padrões vencedores: {json.dumps(ins.get('winning_patterns', []), ensure_ascii=False)}\n"
                 f"- Evitar: {json.dumps(ins.get('avoid_patterns', []), ensure_ascii=False)}\n"
-                f"- Foco da semana: {ins.get('next_week_directives', '')}\n"
+                f"- Foco da rede: {ins.get('next_week_directives', '')}\n"
+                + (f"- ORDEM ESPECÍFICA PARA {ch_label}: {ch_order}\n" if ch_order else "")
             )
         except Exception:
             pass
