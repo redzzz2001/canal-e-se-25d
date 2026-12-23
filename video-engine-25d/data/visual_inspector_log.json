@@ -1,0 +1,19 @@
+{
+  "stats": {
+    "approved": 0,
+    "blocked": 1
+  },
+  "updated_at": "23/12/2026 14:41 (Brasília)",
+  "checks": [
+    {
+      "timestamp": "23/12 14:41",
+      "channel_key": "pt-BR-historia",
+      "title": "E se você construísse um CASTELO MEDIEVAL no quintal? 🏰",
+      "approved": false,
+      "match_score": 10,
+      "what_is_shown": "Personagem cartoon no quintal com um laguinho e uma minhoca rosa (sem castelo).",
+      "reason": "Upload bloqueado: o vídeo mostra um quintal com lago em vez de um castelo medieval.",
+      "provider": "gemini_vision"
+    }
+  ]
+}
