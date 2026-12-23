@@ -49,14 +49,19 @@ CHANNEL_ESSENCES = {
         "essence": "Diorama 3D em corte transversal com Feijãozinho 3D focado em DIY, ecossistemas, fazendas no quintal, piscinas naturais, aquaponia, poços e abrigos.",
     },
     "pt-BR-animal": {
-        "name": "ANIMAL EXPLICADO",
+        "name": "ANIMAIS EXPLICADOS",
         "style": "animal_science",
         "essence": "Curiosidades incríveis por dentro de pets (gatos, cachorros) e animais extremos em corte 3D e Raio-X.",
     },
     "pt-BR-historia": {
-        "name": "HISTÓRIA BIZARRA",
+        "name": "HISTÓRIAS BIZARRAS",
         "style": "weird_history",
         "essence": "Castelos, armaduras, pirâmides, medicina antiga e invenções bizarras da história explicadas por dentro em corte 3D.",
+    },
+    "pt-BR-espaco": {
+        "name": "UNIVERSO EXPLICADO",
+        "style": "space_science",
+        "essence": "Planetas, foguetes, buracos negros, galáxias e estações espaciais abertos por dentro em corte 3D.",
     },
     "pt-BR-reddit": {
         "name": "Rei Do Reddit",

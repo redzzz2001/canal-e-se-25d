@@ -155,7 +155,7 @@
     },
     "pt-BR-animal": {
       "enabled": true,
-      "channel_name": "ANIMAL EXPLICADO",
+      "channel_name": "ANIMAIS EXPLICADOS",
       "style": "animal_science",
       "lang": "pt-BR",
       "aspect": "9:16",
@@ -178,7 +178,7 @@
     },
     "pt-BR-historia": {
       "enabled": true,
-      "channel_name": "HISTÓRIA BIZARRA",
+      "channel_name": "HISTÓRIAS BIZARRAS",
       "style": "weird_history",
       "lang": "pt-BR",
       "aspect": "9:16",
@@ -200,8 +200,8 @@
       "preset": "fast"
     },
     "pt-BR-espaco": {
-      "enabled": false,
-      "channel_name": "ESPAÇO EXPLICADO",
+      "enabled": true,
+      "channel_name": "UNIVERSOEXPLICADO",
       "style": "space_science",
       "lang": "pt-BR",
       "aspect": "9:16",
