@@ -114,7 +114,7 @@ jobs:
           rm -rf video-engine-25d/output/*.mp4 video-engine-25d/projects/*/audio/*.mp3
           git config user.name "MegaBrain Bot"
           git config user.email "bot@megabrain.local"
-          git add video-engine-25d/data/episodes_history.json video-engine-25d/data/last_idea.json dashboard/dashboard_data.json video-engine-25d/data/boss_decisions.json 2>/dev/null || git add video-engine-25d/data/episodes_history.json video-engine-25d/data/last_idea.json dashboard/dashboard_data.json
+          git add video-engine-25d/data/episodes_history.json video-engine-25d/data/last_idea.json dashboard/dashboard_data.json video-engine-25d/data/boss_decisions.json video-engine-25d/data/visual_inspector_log.json video-engine-25d/data/voice_casting_log.json 2>/dev/null || git add video-engine-25d/data/episodes_history.json video-engine-25d/data/last_idea.json dashboard/dashboard_data.json
           if ! git diff --cached --quiet; then
             git commit -m "chore(${{ github.event.inputs.channel }}): publica video sob demanda"
             for i in 1 2 3 4; do

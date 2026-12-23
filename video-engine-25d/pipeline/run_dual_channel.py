@@ -148,6 +148,13 @@ def run_channel(
             idea["elevenlabs_voice_id"] = cfg["elevenlabs_voice_id"]
 
         mod2.generate_episode(idea, aspect=aspect)
+        # Agente Diretor de Dublagem EXCLUSIVO do canal "E se..." (escolhe vozes ElevenLabs por aparência, gênero e idade!)
+        if channel_key == "pt-BR" and tts_primary == "elevenlabs":
+            try:
+                mod_cast = _load_mod("voice_casting", "14_voice_casting_agent.py")
+                mod_cast.cast_voices_for_ese(slug)
+            except Exception as cast_err:
+                log_line("DUAL_FACTORY", f"[pt-BR] Aviso Agente de Dublagem: {cast_err}", "WARN")
         tts_used = mod3.generate_audio_with_fallback(slug, primary=tts_primary, fallback=tts_fallback)
         total_dur = mod3.sync_timings(slug)
         pack_path = mod4.render_and_pack(slug, crf=crf, preset=preset, skip_render=skip_render)
