@@ -34,64 +34,64 @@ def build_default_cast_and_assets(lang: str, schema: dict[str, Any]) -> tuple[di
 
     characters_assets = {
         "leo_asset": {
-            "type": "cartoon2d",
+            "type": "bean3d",
             "gender": "male",
-            "skin": "#d99b66",
+            "skinColor": "#fff9f0",
             "hairStyle": "short",
             "hairColor": "#311b47",
-            "outfit": "tshirt",
+            "outfit": "buttons",
             "color": "#f59e0b",
             "accentColor": "#2f6f76",
             "accessory": "cap",
             "accessoryColor": "#2dd4bf",
-            "shoeColor": "#5e2b5e",
-            "freckles": "dots",
-            "scale": 1.05,
+            "bootColor": "#5e2b5e",
+            "freckles": True,
+            "scale": 0.96,
         },
         "max_asset": {
-            "type": "cartoon2d",
+            "type": "bean3d",
             "gender": "male",
-            "skin": "#f1c27d",
-            "hairStyle": "spiky",
+            "skinColor": "#fff9f0",
+            "hairStyle": "curly",
             "hairColor": "#2b2118",
-            "outfit": "hoodie",
-            "color": "#007bff",
+            "outfit": "raincoat",
+            "color": "#3b82f6",
             "accentColor": "#2b3a67",
-            "accessory": "headphones",
+            "accessory": "none",
             "accessoryColor": "#ef4444",
-            "shoeColor": "#343a40",
-            "freckles": "none",
-            "scale": 1.05,
+            "bootColor": "#1e293b",
+            "freckles": False,
+            "scale": 0.96,
         },
         "sofia_asset": {
-            "type": "cartoon2d",
+            "type": "bean3d",
             "gender": "female",
-            "skin": "#f5cba7",
-            "hairStyle": "long_wavy",
+            "skinColor": "#fff9f0",
+            "hairStyle": "long",
             "hairColor": "#4a2c1d",
             "outfit": "dress",
             "color": "#ff6b9d",
             "accentColor": "#b5179e",
             "accessory": "bow",
             "accessoryColor": "#ffd166",
-            "shoeColor": "#d6336c",
-            "freckles": "blush",
-            "scale": 1.05,
+            "bootColor": "#d6336c",
+            "freckles": False,
+            "scale": 0.95,
         },
         "agente_asset": {
-            "type": "cartoon2d",
+            "type": "bean3d",
             "gender": "male",
-            "skin": "#e0ac69",
-            "hairStyle": "side_part",
+            "skinColor": "#fff9f0",
+            "hairStyle": "short",
             "hairColor": "#1e1b24",
-            "outfit": "suit",
-            "color": "#2b2d42",
+            "outfit": "captain",
+            "color": "#1e293b",
             "accentColor": "#1e202b",
-            "accessory": "sunglasses",
+            "accessory": "glasses",
             "accessoryColor": "#111113",
-            "shoeColor": "#16141a",
-            "freckles": "none",
-            "scale": 1.08,
+            "bootColor": "#16141a",
+            "freckles": False,
+            "scale": 0.98,
         },
     }
 
@@ -154,17 +154,72 @@ def _safe_hex(val: Any, default: str) -> str:
     return default
 
 
-def _sanitize_custom_scene(raw_cs: Any) -> dict[str, Any] | None:
+def _pick_topic_worlds(topic_low: str) -> list[str]:
+    """Seleciona 4 mundos 3D variados e hiper-específicos dentre os 124 mundos do worldCatalog!"""
+    rules: list[tuple[tuple[str, ...], list[str]]] = [
+        (("raio-x", "raio x", "radiografia", "tomografia"), ["xray_clinic", "hospital_er", "operating_room", "physics_accelerator"]),
+        (("elevador", "contrapeso", "cabo de aço"), ["elevator_shaft", "construction_site", "busy_avenue", "city_rooftop"]),
+        (("telhado", "telha", "calha", "tesoura", "laje", "obra", "concreto", "cimento", "casa"), ["construction_site", "attic_wooden", "suburban_neighborhood", "cozy_living_room"]),
+        (("hospital", "açúcar", "acucar", "corpo", "coração", "coracao", "rim", "sangue", "médico", "medico", "doença", "pulmão"), ["hospital_er", "operating_room", "bloodstream_interior", "modern_kitchen"]),
+        (("cérebro", "cerebro", "sono", "sonho", "mente", "memória", "ansiedade", "psicologia"), ["brain_mindscape", "gamer_bedroom", "dna_biotech_lab", "cozy_living_room"]),
+        (("dna", "vírus", "virus", "bactéria", "bacteria", "célula", "celula", "microscópio"), ["dna_biotech_lab", "chemistry_lab", "cleanroom_chip", "hospital_er"]),
+        (("espaço", "espaco", "marte", "lua", "saturno", "júpiter", "buraco negro", "foguete", "astronauta", "planeta", "sol"), ["moon_surface", "mars_colony", "space_station_interior", "black_hole_horizon"]),
+        (("alien", "ovni", "ufo", "extraterrestre"), ["ufo_abduction_field", "alien_jungle_planet", "observatory_dome", "military_base"]),
+        (("oceano", "abismo", "submarino", "tubarão", "tubarao", "baleia", "fundo do mar", "mariana"), ["coral_reef_underwater", "abyssal_trench", "sunken_pirate_ship", "harbor_docks"]),
+        (("praia", "ilha", "surf", "mar", "farol", "navio", "barco"), ["copacabana_beach", "tropical_island", "lighthouse_cliff", "cargo_ship_deck"]),
+        (("deserto", "pirâmide", "piramide", "egito", "faraó", "areia", "cacto"), ["ancient_egypt_pyramids", "sahara_desert", "canyon_red", "oasis_desert"]),
+        (("castelo", "medieval", "rei", "cavaleiro", "viking", "roma"), ["medieval_castle_courtyard", "roman_colosseum", "viking_fjord", "secret_cave_crystals"]),
+        (("neve", "gelo", "ártico", "artico", "antártida", "frio", "iglu", "iceberg"), ["arctic_tundra", "snowy_alps", "glacier_bay", "pine_forest"]),
+        (("vulcão", "vulcao", "lava", "magma", "meteoro", "terremoto"), ["active_volcano", "lava_river_hell", "meteor_impact_crater", "canyon_red"]),
+        (("tornado", "furacão", "furacao", "enchente", "tempestade"), ["tornado_alley", "flooded_street", "weather_station", "suburban_neighborhood"]),
+        (("floresta", "selva", "mata", "abrigo", "acampar", "urso", "amazônia", "amazonia"), ["pine_forest", "tropical_jungle", "lumberjack_camp", "mountain_lake"]),
+        (("fazenda", "pato", "vaca", "trator", "milho", "abelha", "mel", "roça", "quintal"), ["sunny_farm", "cozy_backyard", "windmill_farm", "bee_apiary"]),
+        (("dinheiro", "banco", "cofre", "ouro", "bilionário", "milionário", "mansão", "rico", "fortuna"), ["bank_vault_room", "luxury_beverly_hills", "executive_office", "neon_cyber_street"]),
+        (("carro", "ferrari", "motor", "corrida", "caminhão", "trânsito", "polícia", "moto"), ["race_track_pit", "busy_avenue", "car_assembly_line", "highway_bridge"]),
+        (("avião", "aviao", "aeroporto", "helicóptero", "turbina", "jato"), ["airport_runway", "city_rooftop", "weather_station", "physics_accelerator"]),
+        (("trem", "metrô", "ferrovia"), ["train_station", "steel_foundry", "busy_avenue", "european_plaza"]),
+        (("prisão", "prisao", "cadeia", "juiz", "tribunal"), ["prison_cell", "courtroom", "rainy_night_alley", "military_base"]),
+        (("ia", "robô", "robo", "computador", "hacker", "internet", "servidor"), ["server_datacenter", "robotics_factory", "neon_cyber_street", "gamer_bedroom"]),
+        (("energia", "usina", "nuclear", "solar", "barragem", "petróleo", "mina"), ["hydroelectric_dam", "solar_power_plant", "nuclear_control_room", "gold_mine_tunnel"]),
+    ]
+    for keywords, worlds in rules:
+        if any(k in topic_low for k in keywords):
+            return worlds
+    # Deterministic hash rotation across rich diverse worlds so NO TWO TOPICS repeat the same background!
+    diverse_pool = [
+        "busy_avenue", "pine_forest", "chemistry_lab", "copacabana_beach",
+        "neon_cyber_street", "sunny_farm", "medieval_castle_courtyard", "snowy_alps",
+        "tokyo_crossing", "ancient_egypt_pyramids", "coral_reef_underwater", "mars_colony",
+        "luxury_beverly_hills", "tropical_jungle", "robotics_factory", "canyon_red",
+    ]
+    h = sum(ord(c) for c in topic_low) % len(diverse_pool)
+    return [diverse_pool[(h + i * 3) % len(diverse_pool)] for i in range(4)]
+
+
+def _sanitize_custom_scene(raw_cs: Any, schema: dict[str, Any] | None = None) -> dict[str, Any] | None:
     if not isinstance(raw_cs, dict):
         return None
     raw_objs = raw_cs.get("objects")
     if not isinstance(raw_objs, list) or len(raw_objs) == 0:
         return None
+    schema_props = set((schema or {}).get("supportedProps") or [])
     valid_shapes = {
         "box", "cylinder", "sphere", "cone",
         "supercar", "motorcycle", "bike", "castle", "mansion",
         "rocket", "planet", "volcano", "submarine", "turbine", "brain", "cash_pile",
-    }
+        "sedan_car", "car", "suv_car", "taxi_car", "police_car", "pickup_truck", "water_truck",
+        "dump_truck", "ambulance", "fire_truck", "school_bus", "tractor", "excavator", "bulldozer",
+        "forklift", "bicycle", "helicopter", "airplane", "ufo", "train", "cargo_ship",
+        "brick_block", "brick_wall", "concrete_slab", "steel_beam", "wood_plank", "roof_truss",
+        "roof_tiles_panel", "rain_gutter", "scaffolding", "cement_mixer", "crane", "ladder", "gear",
+        "elevator_cab", "counterweight", "hydraulic_piston", "valve_pipe", "wind_turbine", "generator",
+        "bunker_hatch", "xray_machine", "hospital_bed", "microscope", "telescope", "flask_lab",
+        "dna_helix", "atom_model", "heart_3d", "computer_desk", "server_rack", "radar_dish", "magnet",
+        "pine_tree", "cactus", "campfire", "camping_tent", "log_cabin", "igloo", "iceberg", "tornado",
+        "dog", "cow", "shark", "bear", "bee_hive", "safe_vault", "gold_bars", "diamond_giant",
+        "treasure_chest", "crown_3d", "pyramid", "tnt_barrel", "bomb_cartoon", "magic_portal",
+        "cauldron", "prison_bars", "traffic_light", "fire_hydrant", "coffin", "sofa", "fridge",
+    } | schema_props
     objs_out = []
     for item in raw_objs[:16]:
         if not isinstance(item, dict):
@@ -251,20 +306,11 @@ def sanitize_episode(
     )
 
     for idx, sc in enumerate(raw_scenes, start=1):
-        # Evita temas vazios ("fountain"/"reactor") e força variedade COERENTE com o tema!
+        # Evita temas vazios ("fountain"/"reactor") e usa os 124 mundos variados coerentes com o assunto!
         banned_blank = {"fountain", "reactor", "studio"}
-        theme = sc.get("theme", "")
+        theme = str(sc.get("theme", "")).strip().lower()
         if theme not in supported_themes or theme in banned_blank:
-            if any(k in episode_topic_low for k in ("hospital", "açúcar", "acucar", "corpo", "coração", "coracao", "rim", "cérebro", "cerebro", "sangue", "médico", "medico", "doença")):
-                fallback_cycle = ["hospital", "bedroom_lab", "office", "day_street"]
-            elif any(k in episode_topic_low for k in ("floresta", "selva", "mata", "abrigo", "animal", "urso", "lobo")):
-                fallback_cycle = ["forest", "night_street", "underground", "park"]
-            elif any(k in episode_topic_low for k in ("mar", "oceano", "praia", "tubarão", "navio", "ilha")):
-                fallback_cycle = ["ocean", "beach_town", "lighthouse_room", "day_street"]
-            elif any(k in episode_topic_low for k in ("elevador", "prédio", "predio", "escritório", "banco")):
-                fallback_cycle = ["elevator", "office", "downtown", "night_street"]
-            else:
-                fallback_cycle = ["downtown", "day_street", "bedroom_lab", "night_street", "forest"]
+            fallback_cycle = _pick_topic_worlds(episode_topic_low)
             theme = fallback_cycle[(idx - 1) % len(fallback_cycle)]
         bg = theme_bgs.get(theme, "#8ed6ff")
 
@@ -487,8 +533,8 @@ def sanitize_episode(
                     {"time": scene_dur, "pos": [0.0, 1.95, cam_z - 0.2], "lookAt": [0.0, 1.38, 0.75], "fov": 41, "easing": "easeOutCubic"},
                 ]
 
-        is_dark = theme in {"night", "night_street", "bedroom_lab", "reactor", "underground", "elevator"}
-        custom_scene = _sanitize_custom_scene(sc.get("customScene"))
+        is_dark = theme in {"night", "night_street", "bedroom_lab", "reactor", "underground", "elevator", "neon_cyber_street", "tokyo_crossing", "rainy_night_alley", "moon_surface", "black_hole_horizon", "active_volcano", "abyssal_trench", "server_datacenter", "dna_biotech_lab", "brain_mindscape"}
+        custom_scene = _sanitize_custom_scene(sc.get("customScene"), schema)
         # Auto-injeta cenário 3D heroico quando o diálogo/conceito mencionar supercarro, moto, castelo, mansão, espaço, vulcão, submarino, turbina ou cérebro!
         if not custom_scene and not is_cutaway:
             sc_text = f"{idea.get('concept', '')} " + " ".join(str(d.get("text", "")) for d in dialogues_out)
@@ -526,7 +572,7 @@ def sanitize_episode(
                 auto_objs.append({"shape": "brain", "pos": [0.0, 0.4, -2.2], "size": [1.6, 1.6, 1.6], "color": "#f472b6"})
             if auto_objs:
                 custom_scene = {"skyColor": sky_c, "floorColor": flr_c, "wallColor": "#1e293b", "hasBackWall": False, "objects": auto_objs}
-        env_bg = custom_scene["skyColor"] if custom_scene else bg
+        env_bg = bg if theme in theme_bgs else (custom_scene["skyColor"] if custom_scene else bg)
         env_obj: dict[str, Any] = {
             "theme": theme,
             "backgroundColor": env_bg,
@@ -583,7 +629,7 @@ def sanitize_episode(
             "backgroundColor": scenes_out[0]["environment"]["backgroundColor"] if scenes_out else "#9cc8e6",
             "fog": {"color": "#9cc8e6", "density": 0.007},
             "cameraMode": "perspective",
-            "shading": "toon",
+            "shading": "bean3d",
             "subtitleChunkSize": 1 if (idea.get("style") in {"how_its_made", "magic_city"}) else 3,
             "subtitleStyle": "magic_city" if is_magic_city else ("cutaway" if idea.get("style") == "how_its_made" else "default"),
         },
@@ -663,23 +709,27 @@ REGRAS OBRIGATÓRIAS DA SKILL VIRAL CUTAWAY:
    - Bloco 10 (Grande Final): sistema completo funcionando + colheita/recompensa diária!
 2. Cada bloco DEVE ter entre 12 e 16 palavras (curto, direto, ritmo rápido, 2ª pessoa!).
 3. Para cada bloco, escolha:
-   - `expression`: uma de ["determined", "happy", "shocked", "ew", "suspicious", "celebrate"]
+   - `backdrop` (apenas no JSON raiz): escolha o MUNDO 3D ideal dentre os 124 mundos do motor (ex: `"cozy_backyard"`, `"sunny_farm"`, `"pine_forest"`, `"tropical_jungle"`, `"sahara_desert"`, `"snowy_alps"`, `"arctic_tundra"`, `"construction_site"`, `"attic_wooden"`, `"elevator_shaft"`, `"xray_clinic"`, `"hospital_er"`, `"chemistry_lab"`, `"physics_accelerator"`, `"robotics_factory"`, `"hydroelectric_dam"`, `"solar_power_plant"`, `"gold_mine_tunnel"`, `"copacabana_beach"`, `"tropical_island"`, `"mars_colony"`, `"moon_surface"`, `"underground_bunker"`, `"busy_avenue"`, `"car_assembly_line"`).
+   - `expression` (36 expressões faciais ricas do Feijãozinho!): escolha a mais expressiva para o momento dentre:
+     `["determined", "happy", "smile", "laughing", "excited", "proud", "love", "rich", "starstruck", "surprised", "shocked", "mind_blown", "scared", "panicked", "crying", "sad", "angry", "furious", "annoyed", "suspicious", "smug", "wink", "thinking", "confused", "dizzy", "tired", "freezing", "hot", "cool", "nerd", "ew", "sick"]`
+   - `action` (19 ações corporais articuladas!): `["dig", "hammer", "carry", "pull_lever", "drive", "talk", "walk", "run", "wave", "point", "think", "shiver", "panic", "salute", "cry", "laugh", "dance", "celebrate", "idle"]`
    - `char_x`: número entre -1.25 e 1.25 (posição do Feijãozinho na superfície, caminhando suavemente)
    - `callout`: opcional `{{"text": "TEXTO CURTO", "subtext": "SUBTEXTO", "color": "#facc15"}}` (use em 6 a 8 blocos-chave: título no bloco 1, contador no 4, caos no 5, R$ 0 no 6, medida real no 7, noite no 8, salto de tempo no 9, grande final no 10! Cores: "#facc15", "#4ade80", "#38bdf8", "#fbbf24").
-   - `part`: peça 3D cel-shaded que entra na tela nesse bloco (o motor posiciona automaticamente no slot 9:16 perfeito!):
+   - `part`: peça 3D cel-shaded que entra na tela nesse bloco (mais de 115 objetos, carros, blocos de construção e máquinas disponíveis!):
      REGRAS CRÍTICAS DE COERÊNCIA VISUAL (NUNCA QUEBRE!):
      * CADA PEÇA 3D DEVE REPRESENTAR EXATAMENTE O QUE O NARRADOR FALA NAQUELE BLOCO!
      * NUNCA use `water`, `dry_cracked`, `liner`, `water_dirty`, `ducks`, `fish`, `coop` ou `incubator` a menos que o tema seja LITERALMENTE sobre lago, piscina, peixes ou patos!
-     * Para GELADEIRA NATURAL / SUBSOLO / CONSERVAÇÃO DE COMIDA: use `brick_wall`, `sand_layer`, `clay_pot`, `food_crates`, `wood_lid`, `vent_pipe`, `thermometer`, `snow_ice`, `check_green`.
-     * Para ABRIGO / BUNKER / SOBREVIVÊNCIA: use `bunker_room`, `brick_wall`, `ladder`, `wood_lid`, `vent_pipe`, `campfire`, `food_crates`, `solar_panel`, `battery`, `fence_l`, `fox`, `check_green`.
-     * Para MÁQUINAS / ENGENHARIA / ENERGIA: use `gears`, `engine`, `pipe`, `solar_panel`, `battery`, `bill_sign`, `thermometer`, `pump`, `cistern`, `check_green`.
-     * Para LAGOS / PISCINAS / FAZENDA DE PATOS / AQUICULTURA: use `water`, `dry_cracked`, `liner`, `water_dirty`, `biofilter`, `pump`, `fish`, `ducks`, `coop`, `corn`, `basket`.
-     `type` escolhido APENAS entre: ["clay_pot", "food_crates", "sand_layer", "wood_lid", "vent_pipe", "thermometer", "brick_wall", "bunker_room", "ladder", "gears", "engine", "campfire", "snow_ice", "water", "dry_cracked", "liner", "water_dirty", "biofilter", "pump", "solar_panel", "battery", "bill_sign", "fish", "ducks", "coop", "cistern", "incubator", "fox", "fence_l", "corn", "tub", "basket", "ramp", "pipe", "check_green"]
-     `action`: ação do Feijãozinho neste bloco: ["dig", "talk", "wave", "point", "celebrate", "idle"]
+     * CONSTRUÇÃO / TELHADO / CASA / OBRA: `"brick_wall"`, `"brick_block"`, `"concrete_slab"`, `"steel_beam"`, `"wood_plank"`, `"roof_truss"`, `"roof_tiles_panel"`, `"rain_gutter"`, `"scaffolding"`, `"cement_mixer"`, `"crane"`, `"ladder"`, `"excavator"`, `"bulldozer"`, `"dump_truck"`, `"check_green"`.
+     * ELEVADOR / MÁQUINAS / ENGENHARIA / ENERGIA: `"elevator_cab"`, `"counterweight"`, `"hydraulic_piston"`, `"gears"`, `"gear"`, `"engine"`, `"valve_pipe"`, `"pipe"`, `"wind_turbine"`, `"generator"`, `"solar_panel"`, `"battery"`, `"bill_sign"`, `"thermometer"`, `"pump"`, `"cistern"`, `"check_green"`.
+     * CIÊNCIA / RAIO-X / HOSPITAL / LABORATÓRIO: `"xray_machine"`, `"hospital_bed"`, `"microscope"`, `"telescope"`, `"flask_lab"`, `"dna_helix"`, `"atom_model"`, `"heart_3d"`, `"computer_desk"`, `"server_rack"`, `"radar_dish"`, `"magnet"`, `"ambulance"`.
+     * VEÍCULOS E CARROS 3D: `"sedan_car"`, `"suv_car"`, `"taxi_car"`, `"police_car"`, `"pickup_truck"`, `"water_truck"`, `"fire_truck"`, `"school_bus"`, `"tractor"`, `"forklift"`, `"helicopter"`, `"airplane"`, `"train"`, `"cargo_ship"`, `"ufo"`.
+     * GELADEIRA NATURAL / ABRIGO / SOBREVIVÊNCIA / NATUREZA: `"bunker_room"`, `"bunker_hatch"`, `"clay_pot"`, `"food_crates"`, `"sand_layer"`, `"wood_lid"`, `"vent_pipe"`, `"campfire"`, `"camping_tent"`, `"log_cabin"`, `"igloo"`, `"snow_ice"`, `"pine_tree"`, `"cactus"`, `"dog"`, `"cow"`, `"bear"`, `"bee_hive"`, `"fox"`, `"fence_l"`.
+     * LAGOS / PISCINAS / FAZENDA DE PATOS / AQUICULTURA: `"water"`, `"dry_cracked"`, `"liner"`, `"water_dirty"`, `"biofilter"`, `"pump"`, `"fish"`, `"ducks"`, `"coop"`, `"corn"`, `"tub"`, `"basket"`, `"ramp"`.
 
 Responda EXCLUSIVAMENTE em JSON válido neste formato:
 {{
   "title": "Título interno",
+  "backdrop": "construction_site",
   "youtube_title": "Título viral curto (<65 chars) com altíssimo CTR",
   "youtube_description": "Descrição curta + hashtags #shorts #comoeFeito #engenharia",
   "youtube_tags": ["como e feito", "engenharia", "diy", "shorts", "curiosidades"],
@@ -688,9 +738,10 @@ Responda EXCLUSIVAMENTE em JSON válido neste formato:
     {{
       "text": "Fala de 12 a 16 palavras em 2ª pessoa...",
       "expression": "determined",
+      "action": "hammer",
       "char_x": -0.8,
-      "callout": {{"text": "TÍTULO", "subtext": "NO QUINTAL", "color": "#facc15"}},
-      "part": {{"type": "brick_wall", "color": "#9ca3af"}}
+      "callout": {{"text": "TÍTULO", "subtext": "PASSO A PASSO", "color": "#facc15"}},
+      "part": {{"type": "roof_truss", "color": "#b4783c"}}
     }}
   ]
 }}
@@ -706,17 +757,15 @@ Responda EXCLUSIVAMENTE em JSON válido neste formato:
         "water", "dry_cracked", "water_dirty", "liner", "biofilter", "pump", "solar_panel",
         "battery", "bill_sign", "fish", "ducks", "coop", "cistern", "incubator", "fox",
         "fence_l", "corn", "tub", "basket", "ramp", "check_green", "pipe", "cylinder", "box", "sphere", "cone",
+    } | set(schema.get("supportedProps") or [])
+    all_exprs = set(schema["characterOptions"]["expression"]) - {"dead"}
+    expr_aliases = {
+        "celebrate": "excited",
+        "amazed": "starstruck",
+        "money": "rich",
+        "cold": "freezing",
     }
-    expr_map = {
-        "determined": "determined",
-        "happy": "happy",
-        "shocked": "surprised",
-        "ew": "sick",
-        "suspicious": "suspicious",
-        "celebrate": "happy",
-        "angry": "angry",
-    }
-    valid_actions = {"dig", "talk", "wave", "point", "celebrate", "walk", "idle"}
+    valid_actions = set(schema["characterOptions"]["actions"]) - {"collapse"}
 
     n = len(blocks)
     dialogues_out = []
@@ -740,8 +789,9 @@ Responda EXCLUSIVAMENTE em JSON válido neste formato:
         })
 
         # Expressão, ação e caminhada suave do Feijãozinho 3D (usando target + fromPos/toPos que o timelineEngine lê!)
-        raw_expr = str(blk.get("expression", "happy")).lower()
-        eng_expr = expr_map.get(raw_expr, "happy")
+        raw_expr = str(blk.get("expression", "happy")).lower().strip()
+        raw_expr = expr_aliases.get(raw_expr, raw_expr)
+        eng_expr = raw_expr if raw_expr in all_exprs else "happy"
         raw_act = str(blk.get("action", "")).lower()
         if raw_act not in valid_actions:
             raw_act = "dig" if idx == 0 else ("celebrate" if idx == n - 1 else ("wave" if eng_expr == "happy" else "point"))
@@ -877,15 +927,9 @@ Responda EXCLUSIVAMENTE em JSON válido neste formato:
                 "environment": {
                     "theme": "viral_cutaway",
                     "backdrop": (
-                        "forest_survival"
-                        if idea.get("style") == "shelter_3d" or any(k in f"{idea.get('concept', '')} {idea.get('hook', '')}".lower() for k in ("floresta", "abrigo", "mata", "selva", "acampar", "sobreviv"))
-                        else "machine_lab"
-                        if idea.get("style") == "machines_3d" or any(k in f"{idea.get('concept', '')} {idea.get('hook', '')}".lower() for k in ("elevador", "raio-x", "raio x", "motor", "máquina", "maquina", "turbina", "freio", "hospital"))
-                        else "construction"
-                        if any(k in f"{idea.get('concept', '')} {idea.get('hook', '')}".lower() for k in ("telhado", "telha", "ponte", "túnel", "tunel", "prédio", "predio", "obra", "concreto", "fundação", "barragem"))
-                        else "beach_island"
-                        if any(k in f"{idea.get('concept', '')} {idea.get('hook', '')}".lower() for k in ("praia", "ilha", "oceano", "mar", "navio"))
-                        else "backyard"
+                        str(raw.get("backdrop")).strip().lower()
+                        if str(raw.get("backdrop", "")).strip().lower() in set(schema.get("supportedThemes") or [])
+                        else _pick_topic_worlds(f"{idea.get('concept', '')} {idea.get('hook', '')}".lower())[0]
                     ),
                     "dayNight": True,
                     "nightStart": 0.64,
@@ -1086,15 +1130,17 @@ REGRAS DE RETENÇÃO (CRÍTICO):
    - `max` (amigo / vítima / testemunha)
    - `sofia` (amiga / especialista / cúmplice)
    - `agente` (agente / golpista de terno / autoridade)
-5. CONSTRUÇÃO DE CENÁRIO PERSONALIZADO (`customScene` — OBRIGATÓRIO EM CADA CENA!):
-   - VOCÊ é o cenógrafo 3D! Para CADA cena, construa o ambiente EXATO onde a história acontece usando `"customScene"` com 5 a 10 objetos 2.5D (`box`, `cylinder`, `sphere`, `cone`) posicionados ATRÁS dos personagens (`z` entre `-5.0` e `-1.6`, `x` entre `-4.5` e `4.5`, `y` = metade da altura para apoiar no chão!).
-   - Exemplos: se for debaixo da terra/caixão -> chão marrom `#3b2517`, `hasBackWall: true`, vigas de madeira, montes de terra e fresta de luz; se for banco/cofre -> parede cinza, porta de cofre redonda (`cylinder`), pilhas verdes de dinheiro, placa `"COFRE"`; se for submarino/mar/vulcão/avião/Torre Eiffel/hospital -> construa os elementos visuais marcantes daquele lugar com cores hex `#RRGGBB`, luzes `"emissive"` e placas `"label"` curtas!
-   - Texturas ricas disponíveis em cada objeto de `customScene.objects` (use `"texture"` para deixar o cenário lindo e aconchegante!): `"wood_fence"`, `"red_brick"`, `"stone_wall"`, `"grass_lush"`, `"dark_wood"`, `"marble"`, `"concrete_wall"`, `"gold_metal"`, `"tile_blue"`, `"fabric"`, `"sand"`, `"leaves"`.
+5. CONSTRUÇÃO DE CENÁRIO 3D VARIADO (`theme` + `customScene` — OBRIGATÓRIO MUDAR EM CADA CENA!):
+   - NUNCA repita o mesmo fundo! Escolha para CADA cena um `"theme"` diferente dentre os **124+ mundos 3D** disponíveis (exemplos: `"busy_avenue"`, `"suburban_neighborhood"`, `"neon_cyber_street"`, `"tokyo_crossing"`, `"luxury_beverly_hills"`, `"construction_site"`, `"airport_runway"`, `"train_station"`, `"harbor_docks"`, `"pine_forest"`, `"tropical_jungle"`, `"sahara_desert"`, `"snowy_alps"`, `"arctic_tundra"`, `"active_volcano"`, `"sunny_farm"`, `"cozy_backyard"`, `"copacabana_beach"`, `"tropical_island"`, `"coral_reef_underwater"`, `"abyssal_trench"`, `"moon_surface"`, `"mars_colony"`, `"space_station_interior"`, `"black_hole_horizon"`, `"ancient_egypt_pyramids"`, `"medieval_castle_courtyard"`, `"bank_vault_room"`, `"prison_cell"`, `"courtroom"`, `"elevator_shaft"`, `"attic_wooden"`, `"xray_clinic"`, `"hospital_er"`, `"operating_room"`, `"chemistry_lab"`, `"dna_biotech_lab"`, `"server_datacenter"`, `"robotics_factory"`, `"brain_mindscape"`, `"tornado_alley"`, `"race_track_pit"`).
+   - Além do mundo `"theme"`, monte objetos 3D extras em `"customScene.objects"` posicionados ATRÁS dos personagens (`z` entre `-4.8` e `-1.6`, `x` entre `-3.5` e `3.5`, `y = 0`). Você pode usar **mais de 115 objetos, carros e peças de montagem 3D prontos** em `"shape"`:
+     * Carros & Veículos: `"sedan_car"`, `"suv_car"`, `"taxi_car"`, `"police_car"`, `"pickup_truck"`, `"water_truck"`, `"dump_truck"`, `"ambulance"`, `"fire_truck"`, `"school_bus"`, `"supercar"`, `"motorcycle"`, `"tractor"`, `"excavator"`, `"bulldozer"`, `"forklift"`, `"helicopter"`, `"airplane"`, `"train"`, `"cargo_ship"`, `"submarine"`, `"rocket"`, `"ufo"`
+     * Construção & Máquinas: `"brick_wall"`, `"steel_beam"`, `"roof_truss"`, `"roof_tiles_panel"`, `"rain_gutter"`, `"scaffolding"`, `"cement_mixer"`, `"crane"`, `"ladder"`, `"gear"`, `"elevator_cab"`, `"counterweight"`, `"hydraulic_piston"`, `"wind_turbine"`, `"generator"`, `"bunker_hatch"`
+     * Ciência, Medicina & Natureza: `"xray_machine"`, `"hospital_bed"`, `"microscope"`, `"telescope"`, `"flask_lab"`, `"dna_helix"`, `"atom_model"`, `"heart_3d"`, `"brain"`, `"computer_desk"`, `"server_rack"`, `"radar_dish"`, `"magnet"`, `"pine_tree"`, `"cactus"`, `"campfire"`, `"camping_tent"`, `"log_cabin"`, `"igloo"`, `"iceberg"`, `"tornado"`, `"volcano"`, `"dog"`, `"cow"`, `"shark"`, `"bear"`, `"bee_hive"`
+     * Fortuna, Mistério & Casa: `"safe_vault"`, `"gold_bars"`, `"cash_pile"`, `"diamond_giant"`, `"treasure_chest"`, `"crown_3d"`, `"pyramid"`, `"castle"`, `"mansion"`, `"tnt_barrel"`, `"bomb_cartoon"`, `"magic_portal"`, `"cauldron"`, `"prison_bars"`, `"traffic_light"`, `"coffin"`, `"sofa"`, `"fridge"` (ou blocos `"box"`, `"cylinder"`, `"sphere"`, `"cone"`).
    - Escolha também `"cameraStyle"` diferente em cada cena: `"wide_pan"`, `"dolly_zoom"`, `"close_up"`, `"hero_low"`, `"dynamic_arc"`.
-   - Preencha também `"theme"` (variando entre as cenas!) dentre: `park`, `day_street`, `night_street`, `downtown`, `forest`, `ocean`, `office`, `hospital`, `underground`, `elevator`, `bedroom_lab`.
 6. Use APENAS estes `props`: ["banco_praca", "dinheiro_maleta", "mesa_lab", "reator_azul"]
-7. Use APENAS estas `expression`: {json.dumps(schema['characterOptions']['expression'])}
-8. Use APENAS estas `action`: ["talk", "point", "walk", "collapse"]
+7. Use as **36 expressões faciais ricas** do Feijãozinho 3D em `expression` / `characterExpression` (varie bastante conforme a emoção!): {json.dumps([e for e in schema['characterOptions']['expression'] if e != 'dead'])} (só use `"dead"` se o tema for literalmente fatal!).
+8. Use as **20 ações corporais** em `action` / `characterAction`: {json.dumps([a for a in schema['characterOptions']['actions'] if a != 'collapse'])} (só use `"collapse"` se o tema for literalmente fatal!).
 
 Responda EXCLUSIVAMENTE em JSON válido neste formato:
 {{

@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { INK, tm, toonMat, basic, skyDome } from './toonKit.js';
 import { KIT, TEX } from './kitProps.js';
+import { buildMegaObject, updateMegaObjectAnim } from './megaObjectLibrary.js';
 
 /**
  * heroScenes3D.js — Rich Cel-Shaded 3D Hero Vehicles, Landmarks & Custom Scenes!
@@ -181,9 +182,55 @@ export function buildHeroProp(kind, color = '#ef4444') {
     return g;
   }
 
+  // Check 115+ Mega Object Library (vehicles, construction blocks, animals, science equipment, etc.)
+  const mega = buildMegaObject(k, { color });
+  if (mega) return mega;
+
+  // Check KIT props directly as well
+  if (KIT[k]) return KIT[k]({ color });
+
   // Fallback generic stylized box
   g.add(tm(new RoundedBoxGeometry(1.1, 1.1, 1.1, 2, 0.06), color, { t: 0.024, pos: [0, 0.55, 0] }));
   return g;
+}
+
+export function spawnCustomObjectsOnStage(sb, customScene = {}) {
+  const objs = Array.isArray(customScene?.objects) ? customScene.objects : [];
+  const primitives = new Set(['box', 'cylinder', 'sphere', 'cone']);
+  for (const o of objs) {
+    const shape = String(o.shape || o.type || 'box').toLowerCase().trim();
+    const pos = Array.isArray(o.pos) ? o.pos : [0, 0, -2.2];
+    const size = Array.isArray(o.size) ? o.size : [1.2, 1.2, 1.2];
+    const col = o.color || '#38bdf8';
+
+    if (!primitives.has(shape)) {
+      const hero = buildHeroProp(shape, col);
+      hero.position.set(Number(pos[0] || 0), Math.max(0, Number(pos[1] || 0)), Number(pos[2] ?? -2.2));
+      const sc = Number(o.scale ?? 1.0);
+      hero.scale.multiplyScalar(Math.max(0.4, Math.min(2.4, sc)));
+      if (o.rotY !== undefined) hero.rotation.y = Number(o.rotY);
+      sb.midgroundLayer.add(hero);
+      if (hero.userData?.animType || hero.userData?.megaAnim) {
+        sb.animatedProps.push({ kind: 'hero_prop', mesh: hero, basePos: hero.position.clone() });
+      }
+      continue;
+    }
+
+    let geo;
+    if (shape === 'cylinder') geo = new THREE.CylinderGeometry(size[0] * 0.5, size[0] * 0.5, size[1], 16);
+    else if (shape === 'sphere') geo = new THREE.SphereGeometry(size[0] * 0.5, 16, 12);
+    else if (shape === 'cone') geo = new THREE.ConeGeometry(size[0] * 0.5, size[1], 14);
+    else geo = new RoundedBoxGeometry(size[0], size[1], size[2], 2, 0.05);
+
+    const mesh = tm(geo, col, {
+      t: 0.025,
+      pos: [Number(pos[0] || 0), Math.max(size[1] * 0.5, Number(pos[1] || 0)), Number(pos[2] ?? -2.6)],
+      emissive: o.emissive || null,
+      emissiveIntensity: o.emissive ? 0.45 : 0,
+    });
+    if (o.rotY !== undefined) mesh.rotation.y = Number(o.rotY);
+    sb.midgroundLayer.add(mesh);
+  }
 }
 
 export function buildCustomHeroScene(sb, customScene = {}) {
@@ -225,44 +272,12 @@ export function buildCustomHeroScene(sb, customScene = {}) {
     sb.backgroundLayer.add(wall);
   }
 
-  const objs = Array.isArray(customScene.objects) ? customScene.objects : [];
-  for (const o of objs) {
-    const shape = String(o.shape || 'box').toLowerCase();
-    const pos = Array.isArray(o.pos) ? o.pos : [0, 0, -2.2];
-    const size = Array.isArray(o.size) ? o.size : [1.2, 1.2, 1.2];
-    const col = o.color || '#38bdf8';
-
-    const heroKinds = new Set(['supercar', 'motorcycle', 'bike', 'castle', 'mansion', 'rocket', 'planet', 'volcano', 'submarine', 'turbine', 'brain', 'cash_pile']);
-    if (heroKinds.has(shape)) {
-      const hero = buildHeroProp(shape, col);
-      hero.position.set(Number(pos[0] || 0), Math.max(0, Number(pos[1] || 0)), Number(pos[2] ?? -2.2));
-      const sc = Number(o.scale ?? 1.0);
-      hero.scale.setScalar(Math.max(0.5, Math.min(2.2, sc)));
-      sb.midgroundLayer.add(hero);
-      if (hero.userData.animType) {
-        sb.animatedProps.push({ kind: 'hero_prop', mesh: hero, basePos: hero.position.clone() });
-      }
-      continue;
-    }
-
-    let geo;
-    if (shape === 'cylinder') geo = new THREE.CylinderGeometry(size[0] * 0.5, size[0] * 0.5, size[1], 16);
-    else if (shape === 'sphere') geo = new THREE.SphereGeometry(size[0] * 0.5, 16, 12);
-    else if (shape === 'cone') geo = new THREE.ConeGeometry(size[0] * 0.5, size[1], 14);
-    else geo = new RoundedBoxGeometry(size[0], size[1], size[2], 2, 0.05);
-
-    const mesh = tm(geo, col, {
-      t: 0.025,
-      pos: [Number(pos[0] || 0), Math.max(size[1] * 0.5, Number(pos[1] || 0)), Number(pos[2] ?? -2.6)],
-      emissive: o.emissive || null,
-      emissiveIntensity: o.emissive ? 0.45 : 0,
-    });
-    sb.midgroundLayer.add(mesh);
-  }
+  spawnCustomObjectsOnStage(sb, customScene);
 }
 
 export function updateHeroPropAnim(item, t) {
   const m = item.mesh;
+  updateMegaObjectAnim(m, t);
   const a = m.userData.animType;
   if (a === 'supercar') {
     m.position.y = item.basePos.y + Math.abs(Math.sin(t * 10)) * 0.025;

@@ -11,7 +11,9 @@ import {
 import { buildDiyCutawayFarmTheme, updateDiyCutawayFarm } from './diyCutawayFarm.js';
 import { buildDiyCutawayFarmFullTheme, updateDiyCutawayFarmFull } from './diyCutawayFarmFull.js';
 import { buildViralCutawayTheme, updateViralCutaway } from './viralCutawayDiorama.js';
-import { buildCustomHeroScene, updateHeroPropAnim } from './heroScenes3D.js';
+import { buildCustomHeroScene, spawnCustomObjectsOnStage, updateHeroPropAnim } from './heroScenes3D.js';
+import { WORLD_RECIPES, hasWorldRecipe, buildWorldFromCatalog } from './worldCatalog.js';
+import { buildMegaObject, updateMegaObjectAnim } from './megaObjectLibrary.js';
 
 /**
  * SceneBuilder: builds 5+ distinct stylized 3D Toon / Cel-Shaded 2.5D environments
@@ -129,10 +131,10 @@ export class SceneBuilder {
 
     this._setupLights(env.lights || {}, themeDefaults);
 
+    const hasCustomObjects = Boolean(env.customScene && Array.isArray(env.customScene.objects) && env.customScene.objects.length > 0);
+
     if (env.cutaway3d) {
       await this._buildCutaway3DScene(env.cutaway3d);
-    } else if (env.customScene && Array.isArray(env.customScene.objects) && env.customScene.objects.length > 0) {
-      buildCustomHeroScene(this, env.customScene);
     } else if (theme === 'viral_cutaway') {
       buildViralCutawayTheme(this, env);
     } else if (theme === 'diy_cutaway_farm_full') {
@@ -145,18 +147,44 @@ export class SceneBuilder {
       buildLighthouseRoomTheme(this, env);
     } else if (theme === 'beach_town') {
       buildBeachTownTheme(this, env);
+    } else if (hasWorldRecipe(theme)) {
+      const res = buildWorldFromCatalog(this, theme, { forCutaway: false });
+      if (!res.isIndoorOrNight) {
+        this.clouds = [];
+        for (const [cx, cy, cz, cs, cseed] of [[-3.1, 6.2, -14, 1.15, 1], [2.8, 6.8, -16, 1.25, 2]]) {
+          const cl = buildKitProp('cloud', { scale: cs, seed: cseed });
+          if (cl) {
+            cl.position.set(cx, cy, cz);
+            cl.userData.baseX = cx;
+            cl.userData.speed = 0.08;
+            this.backgroundLayer.add(cl);
+            this.clouds.push(cl);
+          }
+        }
+      }
+      if (hasCustomObjects) {
+        spawnCustomObjectsOnStage(this, env.customScene);
+      }
     } else if (theme === 'underground') {
       await this._buildUndergroundScene();
+      if (hasCustomObjects) spawnCustomObjectsOnStage(this, env.customScene);
     } else if (theme === 'elevator') {
       await this._buildElevatorScene();
+      if (hasCustomObjects) spawnCustomObjectsOnStage(this, env.customScene);
     } else if (theme === 'ocean') {
       await this._buildOceanScene();
+      if (hasCustomObjects) spawnCustomObjectsOnStage(this, env.customScene);
     } else if (theme === 'forest') {
       await this._buildForestScene();
+      if (hasCustomObjects) spawnCustomObjectsOnStage(this, env.customScene);
     } else if (theme === 'office') {
       await this._buildOfficeScene();
+      if (hasCustomObjects) spawnCustomObjectsOnStage(this, env.customScene);
     } else if (theme === 'hospital') {
       await this._buildHospitalScene();
+      if (hasCustomObjects) spawnCustomObjectsOnStage(this, env.customScene);
+    } else if (hasCustomObjects) {
+      buildCustomHeroScene(this, env.customScene);
     } else if (theme === 'park') {
       await this._buildParkScene(env, assets);
     } else if (theme === 'downtown') {
@@ -212,6 +240,22 @@ export class SceneBuilder {
   _getThemeDefaults(theme) {
     const v4 = getV4ThemeDefaults(theme);
     if (v4) return v4;
+    const rec = WORLD_RECIPES[String(theme || '').toLowerCase().trim()];
+    if (rec) {
+      return {
+        sky: rec.sky[1] || rec.sky[0] || '#7ec0ee',
+        fogDensity: rec.night ? 0.015 : 0.006,
+        hemiSky: rec.sky[2] || '#ffffff',
+        hemiGround: rec.floor || '#7ac774',
+        hemiInt: rec.night ? 0.8 : 1.1,
+        keyColor: rec.night ? '#c9dcff' : '#fff9db',
+        keyInt: rec.night ? 1.4 : 1.85,
+        fillColor: rec.sky[1] || '#b3e5fc',
+        fillInt: 0.6,
+        rimColor: rec.night ? '#38bdf8' : '#ffe066',
+        rimInt: rec.night ? 1.3 : 0.8,
+      };
+    }
     if (theme === 'underground') {
       return {
         sky: '#1c120c',
@@ -1845,7 +1889,7 @@ export class SceneBuilder {
 
   async _buildPropInstance(propInst, assets, shading) {
     if (propInst.kit) {
-      const obj = buildKitProp(propInst.kit, propInst.opts || {});
+      const obj = buildKitProp(propInst.kit, propInst.opts || {}) || buildMegaObject(propInst.kit, propInst.opts || {});
       if (!obj) return null;
       obj.name = propInst.id || propInst.kit;
       const pos = propInst.position || [0, 0, 0];
@@ -1870,7 +1914,20 @@ export class SceneBuilder {
     }
 
     const def = assets.props?.[propInst.assetId];
-    if (!def) return null;
+    if (!def) {
+      const directMega = buildMegaObject(propInst.type || propInst.assetId, { color: propInst.color });
+      if (directMega) {
+        directMega.name = propInst.id || propInst.assetId || 'mega_prop';
+        if (propInst.position) directMega.position.set(...propInst.position);
+        if (propInst.rotation) directMega.rotation.set(...propInst.rotation);
+        if (propInst.scale) directMega.scale.multiplyScalar(propInst.scale);
+        if (directMega.userData?.megaAnim) {
+          this.animatedProps.push({ kind: 'mega_prop', mesh: directMega, basePos: directMega.position.clone() });
+        }
+        return directMega;
+      }
+      return null;
+    }
 
     let obj = null;
     if (def.type === 'glb' && def.path) {
@@ -1889,6 +1946,11 @@ export class SceneBuilder {
         obj = this._createCashProp();
       } else if (def.type === 'procedural_reactor') {
         obj = this._createFusionReactor();
+      } else if (buildMegaObject(def.type, { color: def.color })) {
+        obj = buildMegaObject(def.type, { color: def.color });
+        if (obj.userData?.megaAnim) {
+          this.animatedProps.push({ kind: 'mega_prop', mesh: obj, basePos: new THREE.Vector3() });
+        }
       } else {
         let geo;
         let outlineMode = 'edges';
@@ -2161,8 +2223,9 @@ export class SceneBuilder {
         updateDiyCutawayFarmFull(anim, localT);
       } else if (anim.kind === 'viral_cutaway') {
         updateViralCutaway(anim, localT, sceneDur);
-      } else if (anim.kind === 'hero_prop') {
+      } else if (anim.kind === 'hero_prop' || anim.kind === 'mega_prop') {
         updateHeroPropAnim(anim, t);
+        updateMegaObjectAnim(anim.mesh, t);
       }
     }
 

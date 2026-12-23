@@ -154,15 +154,26 @@ export class CharacterSystem {
     const rx = w * 0.645;
     const ey = h * 0.43;
 
-    // 1. Soft blush cheeks
-    const blushAlpha = ['happy', 'shy', 'embarrassed'].includes(expression) ? 0.52 : 0.32;
+    // 1. Dynamic Cheeks / Blush (pink, red-hot, icy-blue, or sick-green!)
+    let cheekRgb = '255, 105, 118';
+    let blushAlpha = ['happy', 'laughing', 'love', 'shy', 'embarrassed', 'proud'].includes(expression) ? 0.54 : 0.30;
+    if (expression === 'hot' || expression === 'furious') {
+      cheekRgb = '239, 68, 68';
+      blushAlpha = 0.62;
+    } else if (expression === 'freezing') {
+      cheekRgb = '56, 189, 248';
+      blushAlpha = 0.58;
+    } else if (expression === 'sick' || expression === 'ew') {
+      cheekRgb = '132, 204, 22';
+      blushAlpha = 0.52;
+    }
     const blushGrad = (cx, cy) => {
-      const grd = ctx.createRadialGradient(cx, cy, 4, cx, cy, 44);
-      grd.addColorStop(0, `rgba(255, 105, 118, ${blushAlpha})`);
-      grd.addColorStop(1, 'rgba(255, 105, 118, 0)');
+      const grd = ctx.createRadialGradient(cx, cy, 4, cx, cy, 46);
+      grd.addColorStop(0, `rgba(${cheekRgb}, ${blushAlpha})`);
+      grd.addColorStop(1, `rgba(${cheekRgb}, 0)`);
       ctx.fillStyle = grd;
       ctx.beginPath();
-      ctx.ellipse(cx, cy, 46, 28, 0, 0, Math.PI * 2);
+      ctx.ellipse(cx, cy, 48, 30, 0, 0, Math.PI * 2);
       ctx.fill();
     };
     blushGrad(lx - 42, ey + 64);
@@ -179,7 +190,7 @@ export class CharacterSystem {
       }
     }
 
-    // 2. Eyes
+    // 2. Eyes (32+ distinct cartoon expressions!)
     const drawLashes = (ex, side) => {
       if (gender !== 'female') return;
       ctx.strokeStyle = inkCol;
@@ -193,7 +204,64 @@ export class CharacterSystem {
       ctx.stroke();
     };
 
-    if (expression === 'dead') {
+    const drawHeart = (cx, cy, sz) => {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.fillStyle = '#ec4899';
+      ctx.strokeStyle = inkCol;
+      ctx.lineWidth = 10;
+      ctx.beginPath();
+      ctx.moveTo(0, sz * 0.45);
+      ctx.bezierCurveTo(-sz, -sz * 0.25, -sz * 0.55, -sz * 0.95, 0, -sz * 0.35);
+      ctx.bezierCurveTo(sz * 0.55, -sz * 0.95, sz, -sz * 0.25, 0, sz * 0.45);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    };
+
+    const drawStar = (cx, cy, outerR, innerR, col = '#facc15') => {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.fillStyle = col;
+      ctx.strokeStyle = inkCol;
+      ctx.lineWidth = 9;
+      ctx.beginPath();
+      for (let i = 0; i < 10; i++) {
+        const r = i % 2 === 0 ? outerR : innerR;
+        const a = (i * Math.PI) / 5 - Math.PI / 2;
+        if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+        else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    };
+
+    if (expression === 'cool') {
+      // Sleek dark aviator/wayfarer sunglasses!
+      ctx.fillStyle = '#111827';
+      ctx.strokeStyle = inkCol;
+      ctx.lineWidth = 14;
+      for (const ex of [lx, rx]) {
+        ctx.beginPath();
+        ctx.roundRect(ex - 52, ey - 32, 104, 68, 18);
+        ctx.fill();
+        ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,255,255,0.65)';
+        ctx.lineWidth = 8;
+        ctx.beginPath();
+        ctx.moveTo(ex - 30, ey - 16);
+        ctx.lineTo(ex - 8, ey + 14);
+        ctx.stroke();
+        ctx.strokeStyle = inkCol;
+        ctx.lineWidth = 14;
+      }
+      ctx.beginPath();
+      ctx.moveTo(lx + 52, ey - 8);
+      ctx.lineTo(rx - 52, ey - 8);
+      ctx.stroke();
+    } else if (expression === 'dead') {
       ctx.lineWidth = 22;
       for (const ex of [lx, rx]) {
         ctx.beginPath();
@@ -201,58 +269,92 @@ export class CharacterSystem {
         ctx.moveTo(ex + 34, ey - 34); ctx.lineTo(ex - 34, ey + 34);
         ctx.stroke();
       }
-    } else if (isBlinking || expression === 'happy') {
+    } else if (expression === 'love') {
+      drawHeart(lx, ey, 46);
+      drawHeart(rx, ey, 46);
+    } else if (expression === 'starstruck' || expression === 'excited') {
+      drawStar(lx, ey, 44, 20, '#facc15');
+      drawStar(rx, ey, 44, 20, '#facc15');
+    } else if (expression === 'rich') {
+      for (const ex of [lx, rx]) {
+        ctx.fillStyle = '#dcfce7';
+        ctx.strokeStyle = inkCol;
+        ctx.lineWidth = 13;
+        ctx.beginPath(); ctx.arc(ex, ey, 42, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#16a34a';
+        ctx.font = '900 62px "Segoe UI", Arial Black, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('$', ex, ey + 4);
+      }
+    } else if (expression === 'dizzy') {
+      ctx.strokeStyle = inkCol;
+      ctx.lineWidth = 11;
+      for (const ex of [lx, rx]) {
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath(); ctx.arc(ex, ey, 40, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath();
+        for (let a = 0; a < Math.PI * 4.5; a += 0.25) {
+          const r = a * 2.4;
+          const px = ex + Math.cos(a) * r;
+          const py = ey + Math.sin(a) * r;
+          if (a === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      }
+    } else if (expression === 'ew' || expression === 'pain') {
+      // Tight > < squint eyes!
+      ctx.lineWidth = 18;
+      ctx.beginPath();
+      ctx.moveTo(lx - 30, ey - 24); ctx.lineTo(lx + 26, ey); ctx.lineTo(lx - 30, ey + 24);
+      ctx.moveTo(rx + 30, ey - 24); ctx.lineTo(rx - 26, ey); ctx.lineTo(rx + 30, ey + 24);
+      ctx.stroke();
+    } else if (isBlinking || ['happy', 'laughing', 'proud', 'sleeping'].includes(expression)) {
       ctx.lineWidth = 20;
+      const archUp = ['happy', 'laughing', 'proud'].includes(expression);
       for (const [idx, ex] of [lx, rx].entries()) {
         ctx.beginPath();
-        if (expression === 'happy') {
+        if (archUp) {
           ctx.moveTo(ex - 38, ey + 10);
           ctx.quadraticCurveTo(ex, ey - 36, ex + 38, ey + 10);
         } else {
           ctx.moveTo(ex - 38, ey + 2);
-          ctx.quadraticCurveTo(ex, ey + 24, ex + 38, ey + 2);
+          ctx.quadraticCurveTo(ex, ey + 26, ex + 38, ey + 2);
         }
         ctx.stroke();
         drawLashes(ex, idx === 0 ? -1 : 1);
       }
-    } else if (expression === 'suspicious' || expression === 'smug') {
-      // Iconic @EfeitoFeijao half-lidded eyes!
+    } else if (['suspicious', 'smug', 'annoyed', 'tired'].includes(expression)) {
       ctx.lineWidth = 14;
       for (const [idx, ex] of [lx, rx].entries()) {
         ctx.fillStyle = '#ffffff';
-        ctx.beginPath();
-        ctx.ellipse(ex, ey + 4, 38, 32, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-
-        // Pupil looking slightly sideways
+        ctx.beginPath(); ctx.ellipse(ex, ey + 4, 38, 32, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         ctx.fillStyle = inkCol;
-        ctx.beginPath();
-        ctx.ellipse(ex + 5, ey + 8, 16, 17, 0, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.ellipse(ex + (expression === 'tired' ? 0 : 5), ey + 8, 16, 17, 0, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#ffffff';
-        ctx.beginPath();
-        ctx.arc(ex + 11, ey + 1, 6, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Heavy upper eyelid cutting the top half
+        ctx.beginPath(); ctx.arc(ex + 10, ey + 1, 6, 0, Math.PI * 2); ctx.fill();
+        // Heavy upper eyelid
         ctx.fillStyle = skinTone;
-        ctx.beginPath();
-        ctx.rect(ex - 44, ey - 40, 88, 38);
-        ctx.fill();
+        ctx.beginPath(); ctx.rect(ex - 44, ey - 40, 88, 38); ctx.fill();
         ctx.strokeStyle = inkCol;
         ctx.lineWidth = 15;
-        ctx.beginPath();
-        ctx.moveTo(ex - 42, ey - 2);
-        ctx.lineTo(ex + 42, ey - 2);
-        ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(ex - 42, ey - 2); ctx.lineTo(ex + 42, ey - 2); ctx.stroke();
+        if (expression === 'tired') {
+          ctx.strokeStyle = 'rgba(71, 85, 105, 0.55)';
+          ctx.lineWidth = 8;
+          ctx.beginPath(); ctx.moveTo(ex - 26, ey + 44); ctx.quadraticCurveTo(ex, ey + 54, ex + 26, ey + 44); ctx.stroke();
+          ctx.strokeStyle = inkCol;
+        }
         drawLashes(ex, idx === 0 ? -1 : 1);
       }
     } else {
-      const isWide = expression === 'surprised' || expression === 'scared';
+      const isWide = ['surprised', 'shocked', 'mind_blown', 'scared', 'panicked', 'furious'].includes(expression);
+      const isPinpoint = ['shocked', 'mind_blown', 'panicked'].includes(expression);
       const rX = isWide ? 44 : 36;
       const rY = isWide ? 54 : 44;
-      const pupR = isWide ? 13 : 19;
+      const pupR = isPinpoint ? 9 : (isWide ? 14 : 19);
+      const lookX = expression === 'thinking' ? 10 : 3;
+      const lookY = expression === 'thinking' ? -10 : 4;
       ctx.lineWidth = 14;
       for (const [idx, ex] of [lx, rx].entries()) {
         if (expression === 'wink' && idx === 1) {
@@ -263,55 +365,67 @@ export class CharacterSystem {
           ctx.stroke();
           continue;
         }
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath();
-        ctx.ellipse(ex, ey, rX, rY, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
+        ctx.fillStyle = expression === 'furious' ? '#fee2e2' : '#ffffff';
+        ctx.beginPath(); ctx.ellipse(ex, ey, rX, rY, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 
-        ctx.fillStyle = inkCol;
-        ctx.beginPath();
-        ctx.ellipse(ex + 3, ey + 4, pupR, pupR * 1.15, 0, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.fillStyle = expression === 'furious' ? '#dc2626' : inkCol;
+        ctx.beginPath(); ctx.ellipse(ex + lookX, ey + lookY, pupR, pupR * 1.15, 0, 0, Math.PI * 2); ctx.fill();
 
-        // Crisp double catchlights
         ctx.fillStyle = '#ffffff';
-        ctx.beginPath();
-        ctx.arc(ex + 10, ey - 8, isWide ? 6.5 : 8.5, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(ex - 5, ey + 12, 4, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(ex + lookX + 6, ey + lookY - 10, isPinpoint ? 4 : 8, 0, Math.PI * 2); ctx.fill();
         drawLashes(ex, idx === 0 ? -1 : 1);
       }
+    }
+
+    // Tears for crying
+    if (expression === 'crying') {
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.78)';
+      for (const ex of [lx, rx]) {
+        ctx.beginPath();
+        ctx.roundRect(ex - 16, ey + 34, 32, 95, 14);
+        ctx.fill();
+      }
+    }
+
+    // Anime anger vein for furious!
+    if (expression === 'furious') {
+      ctx.strokeStyle = '#dc2626';
+      ctx.lineWidth = 10;
+      const vx = rx + 65; const vy = ey - 82;
+      ctx.beginPath();
+      ctx.moveTo(vx - 18, vy - 6); ctx.quadraticCurveTo(vx - 6, vy - 6, vx - 6, vy - 18);
+      ctx.moveTo(vx + 18, vy - 6); ctx.quadraticCurveTo(vx + 6, vy - 6, vx + 6, vy - 18);
+      ctx.moveTo(vx - 18, vy + 6); ctx.quadraticCurveTo(vx - 6, vy + 6, vx - 6, vy + 18);
+      ctx.moveTo(vx + 18, vy + 6); ctx.quadraticCurveTo(vx + 6, vy + 6, vx + 6, vy + 18);
+      ctx.stroke();
     }
 
     // 3. Eyebrows
     ctx.strokeStyle = inkCol;
     ctx.lineWidth = 18;
-    if (expression === 'angry' || expression === 'pain' || expression === 'determined') {
+    if (['angry', 'furious', 'pain', 'determined'].includes(expression)) {
       ctx.beginPath();
       ctx.moveTo(lx - 44, ey - 72); ctx.lineTo(lx + 34, ey - 42);
       ctx.moveTo(rx + 44, ey - 72); ctx.lineTo(rx - 34, ey - 42);
       ctx.stroke();
-    } else if (expression === 'sad' || expression === 'sick' || expression === 'scared') {
+    } else if (['sad', 'crying', 'sick', 'scared', 'panicked', 'freezing'].includes(expression)) {
       ctx.beginPath();
       ctx.moveTo(lx - 42, ey - 46); ctx.lineTo(lx + 32, ey - 74);
       ctx.moveTo(rx + 42, ey - 46); ctx.lineTo(rx - 32, ey - 74);
       ctx.stroke();
-    } else if (expression === 'suspicious') {
+    } else if (['suspicious', 'confused', 'thinking', 'smug'].includes(expression)) {
       ctx.beginPath();
-      ctx.moveTo(lx - 42, ey - 42); ctx.lineTo(lx + 36, ey - 48);
-      ctx.moveTo(rx - 36, ey - 60); ctx.quadraticCurveTo(rx, ey - 74, rx + 42, ey - 52);
+      ctx.moveTo(lx - 42, ey - 46); ctx.lineTo(lx + 36, ey - 50);
+      ctx.moveTo(rx - 36, ey - 66); ctx.quadraticCurveTo(rx, ey - 86, rx + 42, ey - 58);
       ctx.stroke();
-    } else if (expression === 'surprised') {
+    } else if (['surprised', 'shocked', 'mind_blown', 'excited'].includes(expression)) {
       for (const ex of [lx, rx]) {
         ctx.beginPath();
-        ctx.moveTo(ex - 34, ey - 76);
-        ctx.quadraticCurveTo(ex, ey - 98, ex + 34, ey - 76);
+        ctx.moveTo(ex - 34, ey - 78);
+        ctx.quadraticCurveTo(ex, ey - 102, ex + 34, ey - 78);
         ctx.stroke();
       }
-    } else {
+    } else if (expression !== 'cool') {
       for (const ex of [lx, rx]) {
         ctx.beginPath();
         ctx.moveTo(ex - 34, ey - 64);
@@ -320,25 +434,19 @@ export class CharacterSystem {
       }
     }
 
-    // Optional drawn glasses frame (pairs nicely with 3D rim or works standalone)
-    if (glasses) {
+    // Nerd or standard glasses
+    if (glasses || expression === 'nerd') {
       ctx.strokeStyle = '#3b2b1a';
-      ctx.lineWidth = 12;
-      ctx.fillStyle = 'rgba(220, 245, 255, 0.22)';
+      ctx.lineWidth = expression === 'nerd' ? 15 : 12;
+      ctx.fillStyle = 'rgba(220, 245, 255, 0.24)';
       for (const ex of [lx, rx]) {
-        ctx.beginPath();
-        ctx.arc(ex, ey + 2, 54, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
+        ctx.beginPath(); ctx.arc(ex, ey + 2, 54, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       }
-      ctx.beginPath();
-      ctx.moveTo(lx + 54, ey + 2);
-      ctx.lineTo(rx - 54, ey + 2);
-      ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(lx + 54, ey + 2); ctx.lineTo(rx - 54, ey + 2); ctx.stroke();
     }
 
-    // 4. Sweat drop (scared / pain / nervous)
-    if (expression === 'scared' || expression === 'pain') {
+    // 4. Sweat drop (scared / shocked / panicked / pain / hot)
+    if (['scared', 'shocked', 'panicked', 'pain', 'hot'].includes(expression)) {
       ctx.fillStyle = '#56ccf2';
       ctx.strokeStyle = inkCol;
       ctx.lineWidth = 9;
@@ -350,64 +458,81 @@ export class CharacterSystem {
       ctx.stroke();
     }
 
-    // 5. Expressive Mouth with teeth & tongue
+    // 5. Expressive Mouth
     const my = h * 0.69;
     ctx.strokeStyle = inkCol;
     ctx.lineWidth = 16;
 
-    if (mouthShape === 'O' || (mouthShape === 'closed' && (expression === 'surprised' || expression === 'scared'))) {
-      ctx.fillStyle = '#5c1a2e';
+    if (expression === 'freezing') {
+      // Chattering zigzag teeth box!
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.roundRect(w * 0.34, my - 16, w * 0.32, 38, 12); ctx.fill(); ctx.stroke();
+      ctx.lineWidth = 10;
       ctx.beginPath();
-      ctx.ellipse(w * 0.5, my, 36, 42, 0, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.moveTo(w * 0.34, my + 3); ctx.lineTo(w * 0.66, my + 3);
+      for (const tx of [0.42, 0.50, 0.58]) {
+        ctx.moveTo(w * tx, my - 16); ctx.lineTo(w * tx, my + 22);
+      }
       ctx.stroke();
-      ctx.fillStyle = '#ef5350';
-      ctx.beginPath();
-      ctx.ellipse(w * 0.5, my + 24, 20, 12, 0, 0, Math.PI * 2);
-      ctx.fill();
-    } else if (mouthShape === 'A') {
+    } else if (mouthShape === 'O' || (mouthShape === 'closed' && ['surprised', 'shocked', 'mind_blown', 'scared', 'panicked', 'sleeping'].includes(expression))) {
+      const rxM = expression === 'sleeping' ? 18 : 36;
+      const ryM = expression === 'sleeping' ? 18 : 42;
+      ctx.fillStyle = '#5c1a2e';
+      ctx.beginPath(); ctx.ellipse(w * 0.5, my, rxM, ryM, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      if (expression !== 'sleeping') {
+        ctx.fillStyle = '#ef5350';
+        ctx.beginPath(); ctx.ellipse(w * 0.5, my + 24, 20, 12, 0, 0, Math.PI * 2); ctx.fill();
+      }
+    } else if (mouthShape === 'A' || ['laughing', 'excited', 'hot'].includes(expression)) {
       ctx.save();
       ctx.beginPath();
-      ctx.moveTo(w * 0.36, my - 16);
-      ctx.quadraticCurveTo(w * 0.5, my - 22, w * 0.64, my - 16);
-      ctx.quadraticCurveTo(w * 0.65, my + 42, w * 0.5, my + 44);
-      ctx.quadraticCurveTo(w * 0.35, my + 42, w * 0.36, my - 16);
+      ctx.moveTo(w * 0.35, my - 16);
+      ctx.quadraticCurveTo(w * 0.5, my - 22, w * 0.65, my - 16);
+      ctx.quadraticCurveTo(w * 0.66, my + 44, w * 0.5, my + 46);
+      ctx.quadraticCurveTo(w * 0.34, my + 44, w * 0.35, my - 16);
       ctx.closePath();
       ctx.fillStyle = '#5c1a2e';
       ctx.fill();
       ctx.clip();
-      // Upper teeth
       ctx.fillStyle = '#ffffff';
-      ctx.fillRect(w * 0.36, my - 24, w * 0.28, 22);
-      // Tongue
+      ctx.fillRect(w * 0.35, my - 24, w * 0.30, 22);
       ctx.fillStyle = '#ef5350';
-      ctx.beginPath();
-      ctx.ellipse(w * 0.5, my + 34, 34, 18, 0, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.ellipse(w * 0.5, my + 34, 34, 18, 0, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
       ctx.beginPath();
-      ctx.moveTo(w * 0.36, my - 16);
-      ctx.quadraticCurveTo(w * 0.5, my - 22, w * 0.64, my - 16);
-      ctx.quadraticCurveTo(w * 0.65, my + 42, w * 0.5, my + 44);
-      ctx.quadraticCurveTo(w * 0.35, my + 42, w * 0.36, my - 16);
+      ctx.moveTo(w * 0.35, my - 16);
+      ctx.quadraticCurveTo(w * 0.5, my - 22, w * 0.65, my - 16);
+      ctx.quadraticCurveTo(w * 0.66, my + 44, w * 0.5, my + 46);
+      ctx.quadraticCurveTo(w * 0.34, my + 44, w * 0.35, my - 16);
       ctx.closePath();
       ctx.stroke();
-    } else if (expression === 'happy' || mouthShape === 'smile') {
+    } else if (expression === 'nerd') {
+      ctx.beginPath(); ctx.moveTo(w * 0.38, my - 4); ctx.quadraticCurveTo(w * 0.5, my + 28, w * 0.62, my - 4); ctx.stroke();
+      ctx.fillStyle = '#ffffff';
+      ctx.lineWidth = 10;
+      ctx.beginPath(); ctx.roundRect(w * 0.46, my + 6, 20, 22, 4); ctx.roundRect(w * 0.50, my + 6, 20, 22, 4); ctx.fill(); ctx.stroke();
+    } else if (['happy', 'smile', 'proud', 'love', 'rich', 'starstruck', 'cool'].includes(expression) || mouthShape === 'smile') {
       ctx.beginPath();
       ctx.moveTo(w * 0.36, my - 8);
       ctx.quadraticCurveTo(w * 0.5, my + 38, w * 0.64, my - 8);
       ctx.stroke();
-    } else if (expression === 'angry' || expression === 'pain') {
+    } else if (expression === 'smug') {
+      ctx.beginPath();
+      ctx.moveTo(w * 0.40, my + 6);
+      ctx.quadraticCurveTo(w * 0.52, my + 12, w * 0.63, my - 14);
+      ctx.stroke();
+    } else if (['sick', 'ew', 'confused', 'dizzy'].includes(expression)) {
+      ctx.beginPath();
+      ctx.moveTo(w * 0.38, my + 6);
+      ctx.quadraticCurveTo(w * 0.44, my - 12, w * 0.50, my + 6);
+      ctx.quadraticCurveTo(w * 0.56, my + 22, w * 0.62, my + 4);
+      ctx.stroke();
+    } else if (['angry', 'furious', 'pain', 'sad', 'crying'].includes(expression)) {
       ctx.beginPath();
       ctx.moveTo(w * 0.38, my + 20);
       ctx.quadraticCurveTo(w * 0.5, my - 16, w * 0.62, my + 20);
       ctx.stroke();
-    } else if (expression === 'sad' || expression === 'sick') {
-      ctx.beginPath();
-      ctx.moveTo(w * 0.40, my + 16);
-      ctx.quadraticCurveTo(w * 0.5, my - 8, w * 0.60, my + 16);
-      ctx.stroke();
-    } else if (expression === 'suspicious') {
+    } else if (['suspicious', 'annoyed', 'thinking', 'tired'].includes(expression)) {
       ctx.beginPath();
       ctx.moveTo(w * 0.42, my + 6);
       ctx.quadraticCurveTo(w * 0.5, my + 2, w * 0.58, my - 2);
@@ -627,7 +752,7 @@ export class CharacterSystem {
     // 4. 3D Cel-Shaded Head + High-Res 512x512 Dynamic Face
     const headGroup = new THREE.Group();
     headGroup.position.set(0, 0.67, 0);
-    const head = tm(new THREE.SphereGeometry(0.38, 28, 20), skinTone, { t: 0.036 });
+    const head = tm(new THREE.SphereGeometry(0.38, 28, 20), skinTone, { t: 0.036, receive: false });
     head.scale.set(1.05, 0.96, 0.98);
     headGroup.add(head);
 
@@ -817,22 +942,79 @@ export class CharacterSystem {
       const breath = Math.sin(globalTime * 3.6 + s);
       const bounce = Math.abs(Math.sin(globalTime * 5.2 + s));
 
-      if (action === 'walk') {
-        const ph = t * 8.5;
-        const sw = Math.sin(ph);
-        char.pivot.position.y = Math.abs(sw) * 0.11;
+      if (action === 'walk' || action === 'run') {
+        const spd = action === 'run' ? 14.0 : 8.5;
+        const amp = action === 'run' ? 0.92 : 0.65;
+        const sw = Math.sin(t * spd);
+        char.pivot.position.y = Math.abs(sw) * (action === 'run' ? 0.17 : 0.11);
+        char.bodyGroup.rotation.x = action === 'run' ? 0.16 : 0;
         char.bodyGroup.rotation.z = sw * 0.05;
         char.bodyGroup.scale.set(1 - Math.abs(sw) * 0.03, 1 + Math.abs(sw) * 0.04, 1);
 
-        char.legL.hip.rotation.x = sw * 0.65;
-        char.legR.hip.rotation.x = -sw * 0.65;
-        char.legL.knee.rotation.x = Math.max(0, -sw) * 0.7;
-        char.legR.knee.rotation.x = Math.max(0, sw) * 0.7;
+        char.legL.hip.rotation.x = sw * amp;
+        char.legR.hip.rotation.x = -sw * amp;
+        char.legL.knee.rotation.x = Math.max(0, -sw) * 0.75;
+        char.legR.knee.rotation.x = Math.max(0, sw) * 0.75;
 
-        char.armL.shoulder.rotation.x = -sw * 0.55;
-        char.armR.shoulder.rotation.x = sw * 0.55;
-        char.armL.elbow.rotation.x = -0.35 - Math.max(0, sw) * 0.35;
-        char.armR.elbow.rotation.x = -0.35 - Math.max(0, -sw) * 0.35;
+        char.armL.shoulder.rotation.x = -sw * amp * 0.85;
+        char.armR.shoulder.rotation.x = sw * amp * 0.85;
+        char.armL.elbow.rotation.x = -0.45 - Math.max(0, sw) * 0.35;
+        char.armR.elbow.rotation.x = -0.45 - Math.max(0, -sw) * 0.35;
+      } else if (action === 'hammer') {
+        const hit = Math.sin(t * 9.5);
+        char.bodyGroup.rotation.x = 0.10 + Math.max(0, hit) * 0.18;
+        char.armR.shoulder.rotation.set(-1.35 + hit * 0.85, 0, 0.25);
+        char.armR.elbow.rotation.x = -0.55;
+        char.armL.shoulder.rotation.set(-0.45, 0, -0.28);
+      } else if (action === 'carry' || action === 'drive') {
+        char.pivot.position.y = Math.abs(Math.sin(t * 7)) * 0.04;
+        const steer = action === 'drive' ? Math.sin(t * 4.5) * 0.25 : 0;
+        char.armL.shoulder.rotation.set(-1.05 + steer, 0, -0.15);
+        char.armR.shoulder.rotation.set(-1.05 - steer, 0, 0.15);
+        char.armL.elbow.rotation.x = -0.45;
+        char.armR.elbow.rotation.x = -0.45;
+      } else if (action === 'dance') {
+        const beat = Math.sin(globalTime * 8.5 + s);
+        char.pivot.position.y = Math.abs(beat) * 0.14;
+        char.bodyGroup.rotation.z = beat * 0.15;
+        char.armL.shoulder.rotation.set(-0.4, 0, -1.7 + beat * 0.55);
+        char.armR.shoulder.rotation.set(-0.4, 0, 1.7 + beat * 0.55);
+        char.legL.hip.rotation.z = Math.max(0, -beat) * 0.35;
+        char.legR.hip.rotation.z = -Math.max(0, beat) * 0.35;
+      } else if (action === 'think') {
+        char.armR.shoulder.rotation.set(-0.85, 0, 0.22);
+        char.armR.elbow.rotation.set(-1.25, 0, -0.45);
+        char.armL.shoulder.rotation.set(-0.3, 0, -0.35);
+        char.armL.elbow.rotation.set(-0.8, 0, 0.5);
+      } else if (action === 'shiver' || expr === 'freezing' || expr === 'scared') {
+        const sh = Math.sin(globalTime * 34);
+        char.pivot.position.x = sh * 0.025;
+        char.bodyGroup.rotation.z = sh * 0.035;
+        char.armL.shoulder.rotation.set(-0.6, 0, -0.12);
+        char.armR.shoulder.rotation.set(-0.6, 0, 0.12);
+        char.armL.elbow.rotation.set(-1.1, 0, 0.45);
+        char.armR.elbow.rotation.set(-1.1, 0, -0.45);
+      } else if (action === 'panic' || expr === 'panicked') {
+        const fl = Math.sin(globalTime * 16);
+        char.pivot.position.y = Math.abs(fl) * 0.15;
+        char.bodyGroup.rotation.z = fl * 0.12;
+        char.armL.shoulder.rotation.set(0, 0, -2.35 + fl * 0.45);
+        char.armR.shoulder.rotation.set(0, 0, 2.35 + fl * 0.45);
+      } else if (action === 'salute') {
+        char.armR.shoulder.rotation.set(-1.45, 0, 0.55);
+        char.armR.elbow.rotation.set(-1.15, 0, -0.65);
+      } else if (action === 'cry' || expr === 'crying') {
+        char.bodyGroup.rotation.x = 0.14;
+        char.armL.shoulder.rotation.set(-1.25, 0, -0.2);
+        char.armR.shoulder.rotation.set(-1.25, 0, 0.2);
+        char.armL.elbow.rotation.set(-0.9, 0, 0.35);
+        char.armR.elbow.rotation.set(-0.9, 0, -0.35);
+      } else if (action === 'laugh' || expr === 'laughing') {
+        const lb = Math.abs(Math.sin(globalTime * 11));
+        char.pivot.position.y = lb * 0.12;
+        char.bodyGroup.rotation.x = -0.10 * lb;
+        char.armL.shoulder.rotation.set(-0.5, 0, -0.5);
+        char.armR.shoulder.rotation.set(-0.5, 0, 0.5);
       } else if (action === 'dig') {
         const cyc = Math.sin(t * 5.2);
         char.pivot.position.y = Math.max(0, -cyc) * 0.06;
@@ -913,7 +1095,8 @@ export class CharacterSystem {
     }
 
     const blinkCycle = (globalTime + s) % 3.2;
-    const isBlinking = !['surprised', 'dead', 'pain', 'scared', 'suspicious'].includes(expr) && blinkCycle > 3.06;
+    const noBlink = ['surprised', 'shocked', 'mind_blown', 'dead', 'pain', 'ew', 'scared', 'panicked', 'suspicious', 'love', 'starstruck', 'excited', 'rich', 'dizzy', 'cool'].includes(expr);
+    const isBlinking = !noBlink && blinkCycle > 3.06;
     const mouth = st.mouthShape || 'closed';
     const key = `${expr}|${mouth}|${isBlinking ? 1 : 0}`;
     if (key !== char.lastDrawKey) {

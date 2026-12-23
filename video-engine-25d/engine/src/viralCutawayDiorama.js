@@ -2,6 +2,8 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { INK, rng, tm, toonMat, basic, canvasTex, skyDome, ease, lerp } from './toonKit.js';
 import { KIT, TEX } from './kitProps.js';
+import { buildMegaObject, updateMegaObjectAnim } from './megaObjectLibrary.js';
+import { hasWorldRecipe, buildWorldFromCatalog } from './worldCatalog.js';
 import {
   buildWoodRamp,
   buildSubmergedPump,
@@ -499,7 +501,14 @@ function buildCustomPartMesh(spec) {
   } else if (type === 'cone') {
     g.add(tm(new THREE.ConeGeometry(0.45, 0.9, 14), color, { t: 0.025, pos: [0, 0.45, 0] }));
   } else {
-    g.add(tm(new RoundedBoxGeometry(0.75, 0.75, 0.75, 2, 0.05), color, { t: 0.025, pos: [0, 0.38, 0] }));
+    const mega = buildMegaObject(type, { color });
+    if (mega) {
+      g.add(mega);
+    } else if (KIT[type]) {
+      g.add(KIT[type]({ color }));
+    } else {
+      g.add(tm(new RoundedBoxGeometry(0.75, 0.75, 0.75, 2, 0.05), color, { t: 0.025, pos: [0, 0.38, 0] }));
+    }
   }
 
   const slot = SAFE_SLOTS[type];
@@ -512,7 +521,14 @@ function buildCustomPartMesh(spec) {
 }
 
 function buildBackdropWorld(sb, backdrop) {
-  const world = String(backdrop || 'backyard').toLowerCase();
+  const world = String(backdrop || 'backyard').toLowerCase().trim();
+  const classicSet = new Set(['backyard', 'forest_survival', 'construction', 'machine_lab', 'beach_island']);
+  if (!classicSet.has(world) && hasWorldRecipe(world)) {
+    const res = buildWorldFromCatalog(sb, world, { forCutaway: true });
+    sb._isIndoorOrNightBackdrop = res.isIndoorOrNight;
+    return res.daySky;
+  }
+  sb._isIndoorOrNightBackdrop = world === 'machine_lab';
 
   if (world === 'forest_survival') {
     const daySky = skyDome({ top: '#2b6cb0', mid: '#78b8c9', bottom: '#cfead6', sunDir: [0.3, 0.5, -1], sunColor: '#fff3c4', sunStrength: 0.4 });
@@ -679,9 +695,9 @@ export function buildViralCutawayTheme(sb, env = {}) {
   nightGroup.visible = false;
   sb.backgroundLayer.add(nightGroup);
 
-  // 2. Fluffy Clouds (skipped indoors in machine_lab)
+  // 2. Fluffy Clouds (skipped indoors or night worlds)
   sb.clouds = [];
-  if (String(env.backdrop || 'backyard').toLowerCase() !== 'machine_lab') {
+  if (!sb._isIndoorOrNightBackdrop && String(env.backdrop || 'backyard').toLowerCase() !== 'machine_lab') {
     for (const [x, y, z, s, seed] of [
       [-2.8, 6.2, -14, 1.15, 1],
       [2.6, 6.8, -16, 1.25, 2],
@@ -1190,6 +1206,9 @@ export function updateViralCutawayTheme(st, t, localT, sceneDur) {
     }
     if (child?.userData?.flame) {
       child.userData.flame.scale.set(1 + Math.sin(t * 14) * 0.1, 1 + Math.cos(t * 18) * 0.14, 1);
+    }
+    if (child?.userData?.megaAnim) {
+      updateMegaObjectAnim(child, t);
     }
   }
 }
