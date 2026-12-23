@@ -174,36 +174,36 @@ def inspect_video_visuals(
     channel_key: str,
     title: str,
     script_summary: str = "",
-    min_match_score: int = 65,
+    min_match_score: int = 55,
 ) -> tuple[bool, str]:
     """
-    Olha os frames reais do vídeo pronto e decide se o visual bate com o tema.
-    Retorna (approved: bool, reason: str).
+    Check visual final LEVE (4 frames, 1 chamada rápida):
+    NÃO julga história/roteiro (O Chefe já aprovou antes!).
+    Só bloqueia se houver erro visual grave (tela preta/vazia, personagem cortado, cenário totalmente errado tipo lago de patos num vídeo de castelo).
     """
-    frames = _extract_keyframes(mp4_path, count=6)
+    frames = _extract_keyframes(mp4_path, count=4)
     if len(frames) < 2:
         return False, "Não foi possível extrair frames válidos do vídeo."
 
     prompt = f"""
-Você é o INSPETOR VISUAL RIGOROSO do Projeto Mega Brain.
-Você está vendo {len(frames)} screenshots reais extraídos ao longo de um YouTube Short pronto ANTES de postar.
+Você é um CHECK VISUAL FINAL RÁPIDO (NÃO julgue roteiro, história ou criatividade — a ideia já foi aprovada antes!).
+Você está vendo {len(frames)} frames reais do vídeo pronto ANTES de subir no YouTube.
 
-CANAL: {channel_key}
-TÍTULO DO VÍDEO: "{title}"
-RESUMO DO ROTEIRO: "{script_summary[:450]}"
+TÍTULO: "{title}"
 
-VERIFIQUE COM HONESTIDADE BRUTAL:
-1. COERÊNCIA VISUAL: O que aparece desenhado nas imagens REALMENTE tem a ver com o título e o roteiro?
-   - EXEMPLO DE REPROVAÇÃO IMEDIATA: o título fala de "Castelo Medieval", "Chuva de Diamantes em Netuno", "Geladeira Natural" ou "Submarino", mas a imagem mostra um lago azul no quintal / fazenda de patos / minhoca rosa que não tem NADA a ver com o tema!
-   - EXEMPLO DE REPROVAÇÃO IMEDIATA: o título fala de "beber água" mas aparece um líquido verde ácido descendo no raio-x!
-2. QUALIDADE TÉCNICA: há tela preta, cena totalmente vazia, bug visual grave ou texto quebrado/ilegível?
+SÓ BLOQUEIE (`approved: false`) se houver algum ERRO VISUAL ÓBVIO:
+1. Tela preta, congelada, totalmente vazia ou texto/legenda quebrado/ilegível.
+2. Cenário completamente absurdo/errado pro título (ex.: título fala de Castelo/Espaço/Submarino mas a tela mostra lago de patos com minhoca; ou título fala de água mas desce líquido verde ácido).
+3. Personagem cortado fora da tela de forma grotesca.
+
+Se o vídeo está renderizado certinho e o visual faz sentido básico pro título, APROVE (`approved: true`)!
 
 Responda EXCLUSIVAMENTE em JSON válido:
 {{
   "approved": true ou false,
-  "match_score": nota inteira de 0 a 100 (quão bem o visual corresponde ao tema),
-  "what_is_shown": "Descrição curta do que realmente aparece na tela",
-  "reason": "1 frase direta explicando por que aprovou ou por que BLOQUEOU o upload"
+  "match_score": nota inteira de 0 a 100,
+  "what_is_shown": "Descrição bem curta (1 frase) do que aparece na tela",
+  "reason": "1 frase curta confirmando se passou no check visual ou qual bug grave bloqueou"
 }}
 """
 
