@@ -440,7 +440,7 @@ const SAFE_SLOTS = {
   tub:         { pos: [-1.12, 0.0, -0.58], scale: 0.90, anim: 'pop' },
   basket:      { pos: [0.95, 0.0, -0.45], scale: 1.15, anim: 'pop' },
   ramp:        { pos: [1.68, 0.12, 0.35], scale: 0.95, anim: 'pop' },
-  check_green: { pos: [0.85, 1.15, 0.35], scale: 0.95, anim: 'float' },
+  check_green: { pos: [1.35, 2.05, 0.25], scale: 0.78, anim: 'float' },
   // Universal cutaway slots (inside the underground hole & around it)
   clay_pot:    { pos: [0.0, -1.04, 0.72], scale: 1.12, anim: 'drop' },
   food_crates: { pos: [0.0, -0.96, 0.82], scale: 1.02, anim: 'drop' },
@@ -712,15 +712,41 @@ export function buildViralCutawayTheme(sb, env = {}) {
     }
   }
 
-  // 5. CARVED U-SHAPED EARTH CUTAWAY WALL (100% identical to fazenda_patos_completo!)
-  const holeRx = 2.15;
-  const holeRy = 1.12;
+  // 5. SELECTABLE CUTAWAY HOLE SHAPE ('round' | 'square' | 'deep_shaft' | 'tunnel' | 'none') — works in ANY of the 147 worlds!
+  const holeShapeMode = String(env.holeShape || 'round').toLowerCase().trim();
+  const hasHole = holeShapeMode !== 'none';
+  const holeRx = holeShapeMode === 'deep_shaft' ? 1.08 : (holeShapeMode === 'square' ? 1.95 : 2.15);
+  const holeRy = holeShapeMode === 'deep_shaft' ? 1.78 : (holeShapeMode === 'square' ? 1.18 : (holeShapeMode === 'tunnel' ? 1.28 : 1.12));
+
+  function traceHoleCurve(shape, rx, ry) {
+    if (holeShapeMode === 'square' || holeShapeMode === 'deep_shaft') {
+      const r = 0.14;
+      shape.lineTo(-rx, -ry + r);
+      shape.quadraticCurveTo(-rx, -ry, -rx + r, -ry);
+      shape.lineTo(rx - r, -ry);
+      shape.quadraticCurveTo(rx, -ry, rx, -ry + r);
+      shape.lineTo(rx, 0);
+    } else if (holeShapeMode === 'tunnel') {
+      shape.lineTo(-rx * 0.85, -ry * 0.45);
+      shape.lineTo(-rx, -ry * 0.78);
+      shape.quadraticCurveTo(-rx, -ry, -rx * 0.72, -ry);
+      shape.lineTo(rx * 0.72, -ry);
+      shape.quadraticCurveTo(rx, -ry, rx, -ry * 0.78);
+      shape.lineTo(rx * 0.85, -ry * 0.45);
+      shape.lineTo(rx, 0);
+    } else {
+      for (let i = 0; i <= 32; i++) {
+        const a = Math.PI + (i / 32) * Math.PI;
+        shape.lineTo(Math.cos(a) * rx, Math.sin(a) * ry);
+      }
+    }
+  }
+
   const wallShape = new THREE.Shape();
   wallShape.moveTo(-6.2, 0);
-  wallShape.lineTo(-holeRx, 0);
-  for (let i = 0; i <= 32; i++) {
-    const a = Math.PI + (i / 32) * Math.PI;
-    wallShape.lineTo(Math.cos(a) * holeRx, Math.sin(a) * holeRy);
+  if (hasHole) {
+    wallShape.lineTo(-holeRx, 0);
+    traceHoleCurve(wallShape, holeRx, holeRy);
   }
   wallShape.lineTo(6.2, 0);
   wallShape.lineTo(6.2, -3.5);
@@ -745,10 +771,7 @@ export function buildViralCutawayTheme(sb, env = {}) {
   // Solid front soil plug that carves open smoothly at start!
   const plugShape = new THREE.Shape();
   plugShape.moveTo(-holeRx * 1.02, 0);
-  for (let i = 0; i <= 32; i++) {
-    const a = Math.PI + (i / 32) * Math.PI;
-    plugShape.lineTo(Math.cos(a) * holeRx * 1.02, Math.sin(a) * holeRy * 1.02);
-  }
+  traceHoleCurve(plugShape, holeRx * 1.02, holeRy * 1.02);
   plugShape.closePath();
   const plugGeo = new THREE.ShapeGeometry(plugShape, 24);
   const pPos = plugGeo.attributes.position;
@@ -764,6 +787,7 @@ export function buildViralCutawayTheme(sb, env = {}) {
   soilPlugMat.polygonOffsetUnits = -2;
   const soilPlug = new THREE.Mesh(plugGeo, soilPlugMat);
   soilPlug.position.set(0, 0, 1.24);
+  soilPlug.visible = hasHole;
   sb.foregroundLayer.add(soilPlug);
 
   const topGrassLeft = tm(new THREE.BoxGeometry(holeRx + 0.1, 0.24, 1.65), '#ffffff', {
@@ -779,23 +803,44 @@ export function buildViralCutawayTheme(sb, env = {}) {
   sb.midgroundLayer.add(topGrassLeft, topGrassRight);
 
   const rimPts = [];
-  for (let i = 0; i <= 32; i++) {
-    const a = Math.PI + (i / 32) * Math.PI;
-    rimPts.push(new THREE.Vector3(Math.cos(a) * holeRx, Math.sin(a) * holeRy, 1.25));
+  if (holeShapeMode === 'square' || holeShapeMode === 'deep_shaft') {
+    rimPts.push(
+      new THREE.Vector3(-holeRx, 0, 1.25),
+      new THREE.Vector3(-holeRx, -holeRy, 1.25),
+      new THREE.Vector3(0, -holeRy, 1.25),
+      new THREE.Vector3(holeRx, -holeRy, 1.25),
+      new THREE.Vector3(holeRx, 0, 1.25)
+    );
+  } else {
+    for (let i = 0; i <= 32; i++) {
+      const a = Math.PI + (i / 32) * Math.PI;
+      rimPts.push(new THREE.Vector3(Math.cos(a) * holeRx, Math.sin(a) * holeRy, 1.25));
+    }
   }
   const rimTube = basic(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rimPts), 32, 0.032, 6, false), INK);
+  rimTube.visible = hasHole;
   sb.foregroundLayer.add(rimTube);
 
   for (const [gx, gw] of [[-4.15, 4.0], [4.15, 4.0]]) {
     sb.foregroundLayer.add(tm(new RoundedBoxGeometry(gw, 0.16, 0.35, 2, 0.04), '#55bd38', { t: 0.02, pos: [gx, -0.02, 1.15] }));
   }
 
-  // 6. U-BASIN SHELLS (dirt, cracked mud, pleated black tarp) + WATER + STONES + CLODS
+  // 6. BASIN SHELLS (round bowl OR rectangular excavated chamber) + WATER + STONES + CLODS
   const basinGroup = new THREE.Group();
   basinGroup.position.set(0, 0, 1.20);
+  basinGroup.visible = hasHole;
   sb.midgroundLayer.add(basinGroup);
 
   const makeBowl = (color, map = null, radiusScale = 1.0) => {
+    if (holeShapeMode === 'square' || holeShapeMode === 'deep_shaft' || holeShapeMode === 'tunnel') {
+      const m = new THREE.Mesh(
+        new THREE.BoxGeometry(holeRx * 2 * radiusScale, holeRy * radiusScale, 1.56 * radiusScale),
+        toonMat(color, { map, side: THREE.BackSide })
+      );
+      m.position.set(0, -holeRy * 0.5 * radiusScale, -0.78 * radiusScale);
+      m.receiveShadow = true;
+      return m;
+    }
     const geo = new THREE.SphereGeometry(1, 28, 16, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2);
     const m = new THREE.Mesh(geo, toonMat(color, { map, side: THREE.BackSide }));
     m.scale.set(holeRx * radiusScale, holeRy * radiusScale, 1.56 * radiusScale);
@@ -1015,16 +1060,17 @@ export function buildViralCutawayTheme(sb, env = {}) {
     extraParts,
     holeRx,
     holeRy,
+    hasHole,
   });
 }
 
 export function updateViralCutawayTheme(st, t, localT, sceneDur) {
   const prog = Math.max(0, Math.min(1, localT / Math.max(0.1, sceneDur)));
 
-  // 1. Digging opening (0.0 -> 0.06 of episode)
-  const digProg = ease.smooth(0.005, 0.055, prog);
-  st.soilPlug.visible = digProg < 0.99;
-  st.rimTube.visible = digProg > 0.08;
+  // 1. Digging opening (0.0 -> 0.06 of episode) — skipped cleanly when holeShape === 'none'
+  const digProg = st.hasHole === false ? 0 : ease.smooth(0.005, 0.055, prog);
+  st.soilPlug.visible = st.hasHole !== false && digProg < 0.99;
+  st.rimTube.visible = st.hasHole !== false && digProg > 0.08;
   if (st.soilPlug.visible) {
     const rem = Math.max(0.001, 1 - digProg);
     st.soilPlug.scale.set(1, rem, 1);

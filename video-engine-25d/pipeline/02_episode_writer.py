@@ -726,10 +726,11 @@ REGRAS OBRIGATÓRIAS DA SKILL VIRAL CUTAWAY:
      * GELADEIRA NATURAL / ABRIGO / SOBREVIVÊNCIA / NATUREZA: `"bunker_room"`, `"bunker_hatch"`, `"clay_pot"`, `"food_crates"`, `"sand_layer"`, `"wood_lid"`, `"vent_pipe"`, `"campfire"`, `"camping_tent"`, `"log_cabin"`, `"igloo"`, `"snow_ice"`, `"pine_tree"`, `"cactus"`, `"dog"`, `"cow"`, `"bear"`, `"bee_hive"`, `"fox"`, `"fence_l"`.
      * LAGOS / PISCINAS / FAZENDA DE PATOS / AQUICULTURA: `"water"`, `"dry_cracked"`, `"liner"`, `"water_dirty"`, `"biofilter"`, `"pump"`, `"fish"`, `"ducks"`, `"coop"`, `"corn"`, `"tub"`, `"basket"`, `"ramp"`.
 
-Responda EXCLUSIVAMENTE em JSON válido neste formato:
+Responda EXCLUSIVAMENTE em JSON válido neste formato (escolha `backdrop` dentre os 147 cenários e `holeShape` entre `"round"`=lago/piscina, `"square"`=geladeira/bunker/porão, `"deep_shaft"`=poço/elevador/mina, `"tunnel"`=abrigo/túnel, `"none"`=construção acima do chão sem buraco):
 {{
   "title": "Título interno",
   "backdrop": "construction_site",
+  "holeShape": "square",
   "youtube_title": "Título viral curto (<65 chars) com altíssimo CTR",
   "youtube_description": "Descrição curta + hashtags #shorts #comoeFeito #engenharia",
   "youtube_tags": ["como e feito", "engenharia", "diy", "shorts", "curiosidades"],
@@ -854,6 +855,13 @@ Responda EXCLUSIVAMENTE em JSON válido neste formato:
             }
             if ptype in ("water_dirty", "bill_sign", "check_green", "fox", "coop", "cistern", "incubator", "thermometer"):
                 part_obj["disappearAt"] = round(min(0.98, appear_at + max(0.11, 1.05 / max(1, n))), 3)
+            # Anti-poluição: máximo 2 peças sobrepostas dentro do centro do buraco ao mesmo tempo!
+            center_pit_parts = {"clay_pot", "food_crates", "sand_layer", "brick_wall", "bunker_room", "snow_ice", "engine", "gears"}
+            if ptype in center_pit_parts:
+                active_center = [sp for sp in stage_parts if sp.get("type") in center_pit_parts and sp.get("disappearAt", 1.05) > appear_at]
+                while len(active_center) >= 2:
+                    oldest = active_center.pop(0)
+                    oldest["disappearAt"] = appear_at
             stage_parts.append(part_obj)
 
         t_cursor += est_dur + 0.22
@@ -926,6 +934,17 @@ Responda EXCLUSIVAMENTE em JSON válido neste formato:
                 "duration": total_dur,
                 "environment": {
                     "theme": "viral_cutaway",
+                    "holeShape": (
+                        str(raw.get("holeShape")).strip().lower()
+                        if str(raw.get("holeShape") or "").strip().lower() in {"round", "square", "deep_shaft", "tunnel", "none"}
+                        else (
+                            "square" if any(k in f"{idea.get('concept','')} {idea.get('hook','')}".lower() for k in ("geladeira", "bunker", "porão", "porao", "piscina", "cisterna", "cofre", "quarto", "abrigo"))
+                            else ("deep_shaft" if any(k in f"{idea.get('concept','')} {idea.get('hook','')}".lower() for k in ("poço", "poco", "elevador", "mina", "furo", "profundo"))
+                            else ("tunnel" if any(k in f"{idea.get('concept','')} {idea.get('hook','')}".lower() for k in ("túnel", "tunel", "formigueiro", "toca", "caverna", "metrô"))
+                            else ("none" if any(k in f"{idea.get('concept','')} {idea.get('hook','')}".lower() for k in ("telhado", "ponte", "casa na árvore", "casa na arvore", "forno", "fogão"))
+                            else "round")))
+                        )
+                    ),
                     "backdrop": (
                         str(raw.get("backdrop")).strip().lower()
                         if str(raw.get("backdrop", "")).strip().lower() in set(schema.get("supportedThemes") or [])
