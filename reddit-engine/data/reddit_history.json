@@ -73,6 +73,16 @@
       "scheduled_publish_at": "2026-12-24T20:10:00Z",
       "youtube_url": "https://youtu.be/Wl3hNfEJN5c",
       "status": "scheduled"
+    },
+    {
+      "slug": "reddit_emprestei_dinheiro_pro_leite_do_filho",
+      "title": "Emprestei dinheiro pro leite do filho dele e ele viajou pra Angra com minha ex",
+      "gender": "male",
+      "mode": "reddit",
+      "created_at": "2026-12-23T17:00:52",
+      "scheduled_publish_at": "2026-12-25T20:29:00Z",
+      "youtube_url": "https://youtu.be/psV0TQFrKQU",
+      "status": "scheduled"
     }
   ]
 }
