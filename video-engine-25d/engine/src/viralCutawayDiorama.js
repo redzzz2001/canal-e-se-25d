@@ -255,6 +255,169 @@ function buildAnimatedDuck(mallard = false, scale = 0.94) {
   return grp;
 }
 
+// ===== NEW UNIVERSAL CUTAWAY PROPS (Fridge, Shelter, Engineering, Survival, DIY) =====
+function buildClayPot() {
+  const g = new THREE.Group();
+  // Outer terracotta pot + inner pot + wet sand ring (classic Pot-in-Pot natural fridge!)
+  g.add(tm(new THREE.CylinderGeometry(0.46, 0.34, 0.72, 18), '#c8643c', { t: 0.022, pos: [0, 0.36, 0] }));
+  g.add(tm(new THREE.TorusGeometry(0.46, 0.05, 10, 22), '#b8532e', { t: 0.015, pos: [0, 0.70, 0], rot: [Math.PI / 2, 0, 0] }));
+  g.add(tm(new THREE.CylinderGeometry(0.39, 0.39, 0.06, 18), '#d9b578', { t: 0.01, pos: [0, 0.69, 0] }));
+  g.add(tm(new THREE.CylinderGeometry(0.28, 0.22, 0.60, 16), '#e2845a', { t: 0.018, pos: [0, 0.42, 0] }));
+  // Damp cloth lid on top
+  g.add(tm(new THREE.CylinderGeometry(0.47, 0.48, 0.07, 18), '#e8edf2', { t: 0.016, pos: [0, 0.76, 0] }));
+  return g;
+}
+
+function buildFoodCrates() {
+  const g = new THREE.Group();
+  const wood = '#c89254';
+  // Wooden crate
+  g.add(tm(new RoundedBoxGeometry(1.15, 0.48, 0.72, 2, 0.03), wood, { t: 0.02, pos: [0, 0.24, 0] }));
+  // Colorful fresh produce (apples, carrots, greens, jars)
+  const items = [
+    [-0.35, 0.54, 0.12, '#ef4444', 0.13],
+    [-0.12, 0.56, -0.05, '#22c55e', 0.14],
+    [0.14, 0.54, 0.10, '#f97316', 0.13],
+    [0.36, 0.55, -0.04, '#facc15', 0.13],
+    [-0.22, 0.55, -0.16, '#ef4444', 0.11],
+    [0.24, 0.55, -0.15, '#84cc16', 0.12],
+  ];
+  for (const [x, y, z, col, r] of items) {
+    g.add(tm(new THREE.SphereGeometry(r, 12, 10), col, { t: 0.014, pos: [x, y, z] }));
+  }
+  // Glass preserve jar
+  g.add(tm(new THREE.CylinderGeometry(0.11, 0.11, 0.28, 12), '#93c5fd', { t: 0.012, pos: [0.0, 0.62, 0.16], transparent: true, opacity: 0.85 }));
+  g.add(tm(new THREE.CylinderGeometry(0.12, 0.12, 0.05, 12), '#e5e7eb', { t: 0.01, pos: [0, 0.77, 0.16] }));
+  return g;
+}
+
+function buildSandLayer() {
+  const g = new THREE.Group();
+  g.add(tm(new THREE.CylinderGeometry(1.55, 1.15, 0.28, 22), '#e8c47a', { t: 0.02, pos: [0, 0.14, 0] }));
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2;
+    g.add(tm(new THREE.DodecahedronGeometry(0.10, 0), '#9ca3af', { t: 0.012, pos: [Math.cos(a) * 0.9, 0.28, Math.sin(a) * 0.5] }));
+  }
+  return g;
+}
+
+function buildWoodLid() {
+  const g = new THREE.Group();
+  const plankCol = '#a66e3a';
+  for (let i = -2; i <= 2; i++) {
+    g.add(tm(new RoundedBoxGeometry(2.6, 0.12, 0.34, 2, 0.02), i % 2 ? plankCol : '#b87d44', { t: 0.018, pos: [0, 0.06, i * 0.35] }));
+  }
+  // Metal handle on top
+  g.add(tm(new THREE.TorusGeometry(0.16, 0.035, 8, 16, Math.PI), '#475569', { t: 0.012, pos: [0, 0.14, 0.2] }));
+  return g;
+}
+
+function buildVentPipe() {
+  const g = new THREE.Group();
+  // Vertical PVC/metal chimney pipe + curved top cap
+  g.add(tm(new THREE.CylinderGeometry(0.13, 0.13, 1.65, 14), '#cbd5e1', { t: 0.02, pos: [0, 0.82, 0] }));
+  g.add(tm(new THREE.CylinderGeometry(0.16, 0.16, 0.12, 14), '#94a3b8', { t: 0.016, pos: [0, 0.06, 0] }));
+  g.add(tm(new THREE.ConeGeometry(0.28, 0.22, 14), '#64748b', { t: 0.018, pos: [0, 1.76, 0] }));
+  // Cool blue airflow chevron rings
+  g.add(tm(new THREE.TorusGeometry(0.22, 0.025, 8, 16), '#38bdf8', { t: 0.008, pos: [0, 1.38, 0], rot: [Math.PI / 2, 0, 0], emissive: '#38bdf8', emissiveIntensity: 0.35 }));
+  return g;
+}
+
+function buildThermometer() {
+  const g = new THREE.Group();
+  g.add(tm(new RoundedBoxGeometry(0.32, 1.25, 0.12, 2, 0.08), '#f8fafc', { t: 0.02, pos: [0, 0.72, 0] }));
+  g.add(tm(new THREE.SphereGeometry(0.24, 14, 12), '#38bdf8', { t: 0.018, pos: [0, 0.24, 0.04], emissive: '#0ea5e9', emissiveIntensity: 0.3 }));
+  g.add(tm(new THREE.CylinderGeometry(0.065, 0.065, 0.65, 10), '#38bdf8', { t: 0.01, pos: [0, 0.56, 0.06], emissive: '#0ea5e9', emissiveIntensity: 0.3 }));
+  // Tick marks
+  for (let i = 0; i < 4; i++) {
+    g.add(basic(new THREE.BoxGeometry(0.10, 0.025, 0.02), INK, { pos: [0.09, 0.48 + i * 0.18, 0.08] }));
+  }
+  return g;
+}
+
+function buildBrickWall() {
+  const g = new THREE.Group();
+  // U-shaped underground stone/brick lining
+  for (const sx of [-1.45, 1.45]) {
+    g.add(tm(new RoundedBoxGeometry(0.28, 1.05, 1.15, 2, 0.03), '#9ca3af', { t: 0.02, pos: [sx, 0.52, 0] }));
+  }
+  g.add(tm(new RoundedBoxGeometry(3.15, 0.22, 1.15, 2, 0.03), '#8b95a5', { t: 0.02, pos: [0, 0.11, 0] }));
+  return g;
+}
+
+function buildBunkerRoom() {
+  const g = new THREE.Group();
+  g.add(tm(new RoundedBoxGeometry(2.6, 1.15, 1.1, 2, 0.05), '#64748b', { t: 0.022, pos: [0, 0.58, 0] }));
+  g.add(tm(new RoundedBoxGeometry(2.25, 0.85, 0.85, 2, 0.03), '#1e293b', { t: 0.01, pos: [0, 0.58, 0.18] }));
+  // Warm bunker ceiling lamp
+  g.add(tm(new THREE.SphereGeometry(0.14, 12, 10), '#fde047', { t: 0.012, pos: [0, 0.94, 0.25], emissive: '#facc15', emissiveIntensity: 0.6 }));
+  return g;
+}
+
+function buildLadder() {
+  const g = new THREE.Group();
+  for (const sx of [-0.22, 0.22]) {
+    g.add(tm(new RoundedBoxGeometry(0.07, 1.45, 0.07, 2, 0.01), '#b47840', { t: 0.014, pos: [sx, 0.72, 0] }));
+  }
+  for (let i = 0; i < 5; i++) {
+    g.add(tm(new RoundedBoxGeometry(0.46, 0.06, 0.06, 2, 0.01), '#c88d52', { t: 0.012, pos: [0, 0.22 + i * 0.26, 0] }));
+  }
+  return g;
+}
+
+function buildGears() {
+  const g = new THREE.Group();
+  const mkGear = (r, col) => {
+    const gg = new THREE.Group();
+    gg.add(tm(new THREE.CylinderGeometry(r, r, 0.16, 18), col, { t: 0.018, rot: [Math.PI / 2, 0, 0] }));
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2;
+      gg.add(tm(new THREE.BoxGeometry(0.14, 0.16, 0.16), col, { t: 0.012, pos: [Math.cos(a) * (r + 0.05), Math.sin(a) * (r + 0.05), 0], rot: [0, 0, a] }));
+    }
+    gg.add(tm(new THREE.CylinderGeometry(r * 0.32, r * 0.32, 0.20, 12), '#1e293b', { t: 0.01, rot: [Math.PI / 2, 0, 0] }));
+    return gg;
+  };
+  const g1 = mkGear(0.38, '#94a3b8');
+  g1.position.set(-0.34, 0.55, 0);
+  const g2 = mkGear(0.28, '#f59e0b');
+  g2.position.set(0.32, 0.72, 0.04);
+  g.add(g1, g2);
+  g.userData.gears = [g1, g2];
+  return g;
+}
+
+function buildEngineBlock() {
+  const g = new THREE.Group();
+  g.add(tm(new RoundedBoxGeometry(1.15, 0.72, 0.75, 2, 0.06), '#64748b', { t: 0.022, pos: [0, 0.36, 0] }));
+  for (let i = -1; i <= 1; i++) {
+    g.add(tm(new THREE.CylinderGeometry(0.14, 0.14, 0.32, 12), '#ef4444', { t: 0.016, pos: [i * 0.32, 0.82, 0] }));
+  }
+  g.add(tm(new THREE.CylinderGeometry(0.18, 0.18, 0.24, 14), '#facc15', { t: 0.015, pos: [0.66, 0.36, 0], rot: [0, 0, Math.PI / 2] }));
+  return g;
+}
+
+function buildCampfire() {
+  const g = new THREE.Group();
+  for (let i = 0; i < 4; i++) {
+    const a = (i / 4) * Math.PI;
+    g.add(tm(new THREE.CylinderGeometry(0.08, 0.08, 0.85, 8), '#7c4322', { t: 0.014, pos: [0, 0.10, 0], rot: [Math.PI / 2, 0, a] }));
+  }
+  const flame = tm(new THREE.ConeGeometry(0.28, 0.72, 10), '#f97316', { t: 0.016, pos: [0, 0.44, 0], emissive: '#fb923c', emissiveIntensity: 0.6 });
+  const inner = tm(new THREE.ConeGeometry(0.16, 0.44, 8), '#fde047', { t: 0.01, pos: [0, 0.34, 0.05], emissive: '#fde047', emissiveIntensity: 0.7 });
+  g.add(flame, inner);
+  g.userData.flame = flame;
+  return g;
+}
+
+function buildSnowIce() {
+  const g = new THREE.Group();
+  g.add(tm(new RoundedBoxGeometry(1.7, 0.24, 0.9, 2, 0.08), '#bae6fd', { t: 0.018, pos: [0, 0.12, 0], emissive: '#38bdf8', emissiveIntensity: 0.2 }));
+  for (const [x, s] of [[-0.45, 0.22], [0.05, 0.28], [0.52, 0.20]]) {
+    g.add(tm(new RoundedBoxGeometry(s, s, s, 2, 0.04), '#e0f2fe', { t: 0.014, pos: [x, 0.34, 0.05], rot: [0.2, 0.4, 0.1] }));
+  }
+  return g;
+}
+
 // Tested, bug-free 9:16 safe slots for every part type (never clips, never overlaps Feijãozinho!)
 const SAFE_SLOTS = {
   biofilter:   { pos: [-1.12, 0.0, -0.58], scale: 0.86, anim: 'drop' },
@@ -276,6 +439,20 @@ const SAFE_SLOTS = {
   basket:      { pos: [0.95, 0.0, -0.45], scale: 1.15, anim: 'pop' },
   ramp:        { pos: [1.68, 0.12, 0.35], scale: 0.95, anim: 'pop' },
   check_green: { pos: [0.85, 1.15, 0.35], scale: 0.95, anim: 'float' },
+  // Universal cutaway slots (inside the underground hole & around it)
+  clay_pot:    { pos: [0.0, -1.04, 0.72], scale: 1.12, anim: 'drop' },
+  food_crates: { pos: [0.0, -0.96, 0.82], scale: 1.02, anim: 'drop' },
+  sand_layer:  { pos: [0.0, -1.12, 0.65], scale: 1.05, anim: 'pop' },
+  wood_lid:    { pos: [0.0, -0.02, 0.55], scale: 1.12, anim: 'drop' },
+  vent_pipe:   { pos: [1.28, -0.65, 0.52], scale: 0.95, anim: 'grow' },
+  thermometer: { pos: [-1.35, 0.05, 0.55], scale: 0.98, anim: 'float' },
+  brick_wall:  { pos: [0.0, -1.10, 0.60], scale: 1.04, anim: 'pop' },
+  bunker_room: { pos: [0.0, -1.12, 0.65], scale: 1.02, anim: 'pop' },
+  ladder:      { pos: [-0.92, -1.05, 0.85], scale: 0.95, anim: 'drop' },
+  gears:       { pos: [0.0, 0.10, 0.35], scale: 1.18, anim: 'pop' },
+  engine:      { pos: [0.0, -0.88, 0.68], scale: 1.08, anim: 'drop' },
+  campfire:    { pos: [1.25, 0.0, -0.45], scale: 0.95, anim: 'pop' },
+  snow_ice:    { pos: [0.0, -0.88, 0.75], scale: 1.02, anim: 'drop' },
 };
 
 function buildCustomPartMesh(spec) {
@@ -298,6 +475,19 @@ function buildCustomPartMesh(spec) {
   else if (type === 'basket') g.add(buildEggBasket());
   else if (type === 'ramp') g.add(buildWoodRamp());
   else if (type === 'check_green') g.add(buildGreenCheck());
+  else if (type === 'clay_pot') g.add(buildClayPot());
+  else if (type === 'food_crates') g.add(buildFoodCrates());
+  else if (type === 'sand_layer') g.add(buildSandLayer());
+  else if (type === 'wood_lid') g.add(buildWoodLid());
+  else if (type === 'vent_pipe') g.add(buildVentPipe());
+  else if (type === 'thermometer') g.add(buildThermometer());
+  else if (type === 'brick_wall') g.add(buildBrickWall());
+  else if (type === 'bunker_room') g.add(buildBunkerRoom());
+  else if (type === 'ladder') g.add(buildLadder());
+  else if (type === 'gears') g.add(buildGears());
+  else if (type === 'engine') g.add(buildEngineBlock());
+  else if (type === 'campfire') g.add(buildCampfire());
+  else if (type === 'snow_ice') g.add(buildSnowIce());
   else if (type === 'pipe') {
     const pipe = tm(new THREE.CylinderGeometry(0.11, 0.11, 1.4, 12), color, { t: 0.022 });
     if (spec.horizontal) pipe.rotation.z = Math.PI / 2;
@@ -596,8 +786,9 @@ export function buildViralCutawayTheme(sb, env = {}) {
   sb.foregroundLayer.add(worm);
 
   // 7. Parse AI-driven stageParts into smart kinetic actors + basin state cues!
+  // IMPORTANT: water/dry/liner are STRICTLY OPT-IN (null by default) so non-pond episodes NEVER show water/tarp!
   const specs = Array.isArray(env.stageParts) ? env.stageParts : [];
-  let waterStart = 0.08;
+  let waterStart = null;
   let dryStart = null;
   let linerStart = null;
   let dirtyStart = null;
@@ -613,7 +804,7 @@ export function buildViralCutawayTheme(sb, env = {}) {
     const dp = spec.disappearAt != null ? Number(spec.disappearAt) : 1.05;
 
     if (pt === 'water' || pt === 'water_clean') {
-      if (linerStart == null) waterStart = Math.min(waterStart, ap);
+      waterStart = waterStart == null ? ap : Math.min(waterStart, ap);
     } else if (pt === 'dry_cracked') {
       dryStart = ap;
     } else if (pt === 'liner') {
@@ -757,38 +948,48 @@ export function updateViralCutawayTheme(st, t, localT, sceneDur) {
     }
   }
 
-  // 2. Cracked mud & black tarp liner
-  const linerAt = st.linerStart ?? 0.20;
-  const tarpPop = ease.outBack(Math.min(1, Math.max(0, (prog - linerAt) / 0.025)), 1.15);
-  const dryAt = st.dryStart ?? 0.10;
-  st.crackedBowl.visible = prog >= dryAt && tarpPop < 0.98;
-  st.tarpBowl.visible = prog >= linerAt;
+  // 2. Cracked mud & black tarp liner (ONLY when episode actually uses dry_cracked or liner!)
+  const hasLiner = st.linerStart != null;
+  const hasDry = st.dryStart != null;
+  const linerAt = hasLiner ? st.linerStart : 99;
+  const dryAt = hasDry ? st.dryStart : 99;
+  const tarpPop = hasLiner ? ease.outBack(Math.min(1, Math.max(0, (prog - linerAt) / 0.025)), 1.15) : 0;
+  st.crackedBowl.visible = hasDry && prog >= dryAt && tarpPop < 0.98;
+  st.tarpBowl.visible = hasLiner && prog >= linerAt;
   if (st.tarpBowl.visible) {
     st.tarpBowl.scale.set(st.holeRx * 1.005 * tarpPop, st.holeRy * 1.005 * tarpPop, 1.56 * tarpPop);
   }
 
-  // Rim stones pop in right after liner
+  // Rim stones pop in ONLY when liner is used
   for (let i = 0; i < st.rimStones.length; i++) {
     const start = linerAt + 0.015 + i * 0.003;
     const stone = st.rimStones[i];
-    stone.visible = prog >= start;
+    stone.visible = hasLiner && prog >= start;
     if (stone.visible) stone.scale.setScalar(ease.outBack(Math.min(1, (prog - start) / 0.015), 1.6));
   }
 
-  // Water hose stream right after stones
-  const hoseStart = linerAt + 0.03;
-  const hoseEnd = linerAt + 0.08;
-  st.waterJet.visible = prog >= hoseStart && prog <= hoseEnd;
+  // Water hose stream ONLY when episode actually has water + liner
+  const hasWater = st.waterStart != null;
+  const hoseStart = hasWater && hasLiner ? linerAt + 0.03 : 99;
+  const hoseEnd = hasWater && hasLiner ? linerAt + 0.08 : -1;
+  st.waterJet.visible = hasWater && hasLiner && prog >= hoseStart && prog <= hoseEnd;
   if (st.waterJet.visible) st.waterJet.scale.y = 0.94 + Math.sin(t * 18) * 0.06;
 
-  // 3. Water level & clean/dirty color
+  // 3. Water level & clean/dirty color (ONLY when episode explicitly requests water!)
   let waterLevel = 0;
-  if (prog >= 0.05 && prog < dryAt) {
-    waterLevel = ease.outCubic(Math.min(1, (prog - 0.05) / 0.035));
-  } else if (prog >= dryAt && prog < dryAt + 0.035) {
-    waterLevel = 1 - ease.inOutCubic((prog - dryAt) / 0.035);
-  } else if (prog >= hoseStart) {
-    waterLevel = ease.outCubic(Math.min(1, (prog - hoseStart) / 0.045));
+  if (hasWater) {
+    const wStart = st.waterStart;
+    if (hasDry && hasLiner) {
+      if (prog >= wStart && prog < dryAt) {
+        waterLevel = ease.outCubic(Math.min(1, (prog - wStart) / 0.035));
+      } else if (prog >= dryAt && prog < dryAt + 0.035) {
+        waterLevel = 1 - ease.inOutCubic((prog - dryAt) / 0.035);
+      } else if (prog >= hoseStart) {
+        waterLevel = ease.outCubic(Math.min(1, (prog - hoseStart) / 0.045));
+      }
+    } else if (prog >= wStart) {
+      waterLevel = ease.outCubic(Math.min(1, (prog - wStart) / 0.04));
+    }
   }
 
   st.waterGrp.visible = waterLevel > 0.02;
@@ -892,6 +1093,15 @@ export function updateViralCutawayTheme(st, t, localT, sceneDur) {
       p.mesh.position.y = p.baseY + Math.abs(Math.sin(t * 12)) * 0.08;
     } else {
       p.mesh.scale.setScalar(p.baseScale * Math.max(0.02, ease.outBack(k, 1.5)));
+    }
+    // Live micro-animations for mechanical/fire props
+    const child = p.mesh.children[0];
+    if (child?.userData?.gears) {
+      child.userData.gears[0].rotation.z = t * 2.2;
+      child.userData.gears[1].rotation.z = -t * 3.0;
+    }
+    if (child?.userData?.flame) {
+      child.userData.flame.scale.set(1 + Math.sin(t * 14) * 0.1, 1 + Math.cos(t * 18) * 0.14, 1);
     }
   }
 }

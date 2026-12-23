@@ -579,7 +579,14 @@ REGRAS OBRIGATÓRIAS DA SKILL VIRAL CUTAWAY:
    - `char_x`: número entre -1.25 e 1.25 (posição do Feijãozinho na superfície, caminhando suavemente)
    - `callout`: opcional `{{"text": "TEXTO CURTO", "subtext": "SUBTEXTO", "color": "#facc15"}}` (use em 6 a 8 blocos-chave: título no bloco 1, contador no 4, caos no 5, R$ 0 no 6, medida real no 7, noite no 8, salto de tempo no 9, grande final no 10! Cores: "#facc15", "#4ade80", "#38bdf8", "#fbbf24").
    - `part`: peça 3D cel-shaded que entra na tela nesse bloco (o motor posiciona automaticamente no slot 9:16 perfeito!):
-     `type` escolhido APENAS entre: ["water", "dry_cracked", "liner", "water_dirty", "biofilter", "pump", "solar_panel", "battery", "bill_sign", "fish", "ducks", "coop", "cistern", "incubator", "fox", "fence_l", "corn", "tub", "basket", "ramp", "check_green"]
+     REGRAS CRÍTICAS DE COERÊNCIA VISUAL (NUNCA QUEBRE!):
+     * CADA PEÇA 3D DEVE REPRESENTAR EXATAMENTE O QUE O NARRADOR FALA NAQUELE BLOCO!
+     * NUNCA use `water`, `dry_cracked`, `liner`, `water_dirty`, `ducks`, `fish`, `coop` ou `incubator` a menos que o tema seja LITERALMENTE sobre lago, piscina, peixes ou patos!
+     * Para GELADEIRA NATURAL / SUBSOLO / CONSERVAÇÃO DE COMIDA: use `brick_wall`, `sand_layer`, `clay_pot`, `food_crates`, `wood_lid`, `vent_pipe`, `thermometer`, `snow_ice`, `check_green`.
+     * Para ABRIGO / BUNKER / SOBREVIVÊNCIA: use `bunker_room`, `brick_wall`, `ladder`, `wood_lid`, `vent_pipe`, `campfire`, `food_crates`, `solar_panel`, `battery`, `fence_l`, `fox`, `check_green`.
+     * Para MÁQUINAS / ENGENHARIA / ENERGIA: use `gears`, `engine`, `pipe`, `solar_panel`, `battery`, `bill_sign`, `thermometer`, `pump`, `cistern`, `check_green`.
+     * Para LAGOS / PISCINAS / FAZENDA DE PATOS / AQUICULTURA: use `water`, `dry_cracked`, `liner`, `water_dirty`, `biofilter`, `pump`, `fish`, `ducks`, `coop`, `corn`, `basket`.
+     `type` escolhido APENAS entre: ["clay_pot", "food_crates", "sand_layer", "wood_lid", "vent_pipe", "thermometer", "brick_wall", "bunker_room", "ladder", "gears", "engine", "campfire", "snow_ice", "water", "dry_cracked", "liner", "water_dirty", "biofilter", "pump", "solar_panel", "battery", "bill_sign", "fish", "ducks", "coop", "cistern", "incubator", "fox", "fence_l", "corn", "tub", "basket", "ramp", "pipe", "check_green"]
      `action`: ação do Feijãozinho neste bloco: ["dig", "talk", "wave", "point", "celebrate", "idle"]
 
 Responda EXCLUSIVAMENTE em JSON válido neste formato:
@@ -595,7 +602,7 @@ Responda EXCLUSIVAMENTE em JSON válido neste formato:
       "expression": "determined",
       "char_x": -0.8,
       "callout": {{"text": "TÍTULO", "subtext": "NO QUINTAL", "color": "#facc15"}},
-      "part": {{"type": "water", "anim": "fill", "pos": [0, 0, 1.4], "scale": 1.0, "color": "#38bdf8"}}
+      "part": {{"type": "brick_wall", "color": "#9ca3af"}}
     }}
   ]
 }}
@@ -606,6 +613,8 @@ Responda EXCLUSIVAMENTE em JSON válido neste formato:
         raise RuntimeError(f"Gemini retornou apenas {len(blocks)} blocos para viral_cutaway (mínimo 6).")
 
     valid_parts = {
+        "clay_pot", "food_crates", "sand_layer", "wood_lid", "vent_pipe", "thermometer",
+        "brick_wall", "bunker_room", "ladder", "gears", "engine", "campfire", "snow_ice",
         "water", "dry_cracked", "water_dirty", "liner", "biofilter", "pump", "solar_panel",
         "battery", "bill_sign", "fish", "ducks", "coop", "cistern", "incubator", "fox",
         "fence_l", "corn", "tub", "basket", "ramp", "check_green", "pipe", "cylinder", "box", "sphere", "cone",
@@ -687,18 +696,25 @@ Responda EXCLUSIVAMENTE em JSON válido neste formato:
             })
 
         # Peça 3D cel-shaded entrando no corte transversal (com janelas limpas sem empilhar!)
+        concept_low = f"{idea.get('concept', '')} {idea.get('hook', '')}".lower()
+        is_water_topic = any(k in concept_low for k in ("pato", "lago", "piscina", "peixe", "água", "agua", "açude", "acude", "poço", "poco", "chuva", "cisterna", "hidro", "tanque"))
+        water_only_parts = {"water", "water_clean", "dry_cracked", "water_dirty", "liner", "ducks", "fish", "coop", "incubator", "biofilter"}
         pt = blk.get("part")
         if isinstance(pt, dict):
-            ptype = str(pt.get("type", "biofilter")).lower()
+            ptype = str(pt.get("type", "brick_wall")).lower()
             if ptype not in valid_parts:
-                ptype = "biofilter"
+                ptype = "brick_wall"
+            if not is_water_topic and ptype in water_only_parts:
+                # Substitui automaticamente por peça seca coerente caso a IA tente vazar lago/pato
+                dry_cycle = ["brick_wall", "sand_layer", "clay_pot", "food_crates", "wood_lid", "vent_pipe", "thermometer", "check_green"]
+                ptype = dry_cycle[idx % len(dry_cycle)]
             appear_at = round(max(0.01, min(0.92, idx / max(1, n))), 3)
             part_obj = {
                 "type": ptype,
                 "appearAt": appear_at,
                 "color": str(pt.get("color", "#38bdf8")),
             }
-            if ptype in ("water_dirty", "bill_sign", "check_green", "fox", "coop", "cistern", "incubator"):
+            if ptype in ("water_dirty", "bill_sign", "check_green", "fox", "coop", "cistern", "incubator", "thermometer"):
                 part_obj["disappearAt"] = round(min(0.98, appear_at + max(0.11, 1.05 / max(1, n))), 3)
             stage_parts.append(part_obj)
 
