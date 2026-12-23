@@ -838,8 +838,18 @@ def generate_episode(idea: dict[str, Any], aspect: str = "9:16") -> tuple[Path, 
         "what_if": "E se...",
         "body_science": "CORPO EXPLICADO",
         "survival": "Manual Do Perigo",
-        "business": "JOGADA BILIONÁRIA",
+        "business": "MUNDO NO QUINTAL",
+        "backyard_diy": "MUNDO NO QUINTAL",
         "how_its_made": "COMO É FEITO",
+        "animal_science": "ANIMAIS EXPLICADOS",
+        "weird_history": "HISTÓRIAS BIZARRAS",
+        "space_science": "UNIVERSO EXPLICADO",
+        "mind_science": "MENTE EXPLICADA",
+        "battle": "QUEM VENCE?",
+        "extreme_exp": "EXPERIMENTO EXTREMO",
+        "real_mysteries": "MISTÉRIOS REAIS",
+        "machines_3d": "MÁQUINAS POR DENTRO",
+        "shelter_3d": "SOBREVIVÊNCIA EXTREMA",
     }
     insights_block = ""
     insights_path = DATA_DIR / "analyst_insights.json"
@@ -911,6 +921,24 @@ def generate_episode(idea: dict[str, Any], aspect: str = "9:16") -> tuple[Path, 
             '4. OBRIGATÓRIO: Em CADA cena, inclua o objeto `"cutaway3d"` com `"backdrop": "backyard"`, `"pitWidth": 4.8`, `"pitDepth": 3.6`, `"pitHeight": 2.2`, `"digParticles": true` (na cena de escavação), e `"parts"` (lista de peças 3D que aparecem em sequência usando `appearAt` de 0.0 a 0.85 e `anim`: `"pop"`, `"drop"`, `"fill"`, `"float"`).\n'
             '   Materiais disponíveis em `"parts"`: `"dirt"`, `"concrete"`, `"pool_tile"`, `"water_dirty"`, `"water_clean"`, `"wood"`, `"metal"`, `"white"`, ou hex `#RRGGBB`.\n'
             '   Shapes disponíveis em `"parts"`: `"box"`, `"cylinder"`, `"sphere"`, `"cone"`, `"character3d"`, `"frog"`, `"chlorinator"`.'
+        )
+    elif style == "battle":
+        style_rules = (
+            f'1. Crie exatamente {target_scenes} cenas no formato ÉPICO "QUEM VENCE?" comparando força, velocidade, defesa e física real dos dois lados '
+            '(Cena 1: O CONFRONTO -> Cena 2: VANTAGEM LADO A -> Cena 3: VIRADA LADO B -> Cena 4: O VENCEDOR REAL pela ciência).\n'
+            '2. Abra nos primeiros 2 segundos com a pergunta direta e termine perguntando quem a pessoa achou que ia ganhar!'
+        )
+    elif style == "extreme_exp":
+        style_rules = (
+            f'1. Crie exatamente {target_scenes} cenas simulando um EXPERIMENTO MALUCO DE FÍSICA segundo a segundo '
+            '(Cena 1: O TESTE -> Cena 2: PRIMEIRO IMPACTO -> Cena 3: REAÇÃO ABSURDA -> Cena 4: RESULTADO FINAL).\n'
+            '2. Use números concretos (temperatura, toneladas, velocidade) e ritmo super ágil (45 a 55s).'
+        )
+    elif style == "real_mysteries":
+        style_rules = (
+            f'1. Crie exatamente {target_scenes} cenas contando um MISTÉRIO REAL ou LUGAR PROIBIDO envolvente '
+            '(Cena 1: O LUGAR/CASO -> Cena 2: A PISTA BIZARRA -> Cena 3: AS TEORIAS -> Cena 4: O QUE A CIÊNCIA DIZ HOJE).\n'
+            '2. Abra nos primeiros 2 segundos criando curiosidade extrema sem palavras sensíveis (evite crime/morte explícita).'
         )
     elif style == "business":
         style_rules = (

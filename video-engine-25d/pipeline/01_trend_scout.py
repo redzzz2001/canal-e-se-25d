@@ -271,8 +271,18 @@ def select_idea(lang: str = "pt-BR", custom_topic: str | None = None, style: str
         "what_if": "E se...",
         "body_science": "CORPO EXPLICADO",
         "survival": "Manual Do Perigo",
-        "business": "JOGADA BILIONÁRIA",
+        "business": "MUNDO NO QUINTAL",
+        "backyard_diy": "MUNDO NO QUINTAL",
         "how_its_made": "COMO É FEITO",
+        "animal_science": "ANIMAIS EXPLICADOS",
+        "weird_history": "HISTÓRIAS BIZARRAS",
+        "space_science": "UNIVERSO EXPLICADO",
+        "mind_science": "MENTE EXPLICADA",
+        "battle": "QUEM VENCE?",
+        "extreme_exp": "EXPERIMENTO EXTREMO",
+        "real_mysteries": "MISTÉRIOS REAIS",
+        "machines_3d": "MÁQUINAS POR DENTRO",
+        "shelter_3d": "SOBREVIVÊNCIA EXTREMA",
     }
     if insights_path.exists():
         try:
@@ -338,7 +348,17 @@ def select_idea(lang: str = "pt-BR", custom_topic: str | None = None, style: str
         "body_science": "pt-BR-corpo",
         "survival": "pt-BR-sobreviver",
         "business": "pt-BR-negocios",
+        "backyard_diy": "pt-BR-negocios",
         "how_its_made": "pt-BR-feito",
+        "animal_science": "pt-BR-animal",
+        "weird_history": "pt-BR-historia",
+        "space_science": "pt-BR-espaco",
+        "mind_science": "pt-BR-real",
+        "battle": "pt-BR-batalha",
+        "extreme_exp": "pt-BR-experimento",
+        "real_mysteries": "pt-BR-misterios",
+        "machines_3d": "pt-BR-maquinas",
+        "shelter_3d": "pt-BR-abrigo",
     }
     research_path = DATA_DIR / "daily_research.json"
     if research_path.exists():
