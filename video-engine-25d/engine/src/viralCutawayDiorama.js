@@ -511,17 +511,156 @@ function buildCustomPartMesh(spec) {
   return { mesh: g, slotAnim: slot ? slot.anim : (spec.anim || 'pop'), baseScale: sc };
 }
 
-export function buildViralCutawayTheme(sb, env = {}) {
-  // 1. Vibrant Sky Dome + Night Sky Overlay (stars + glowing moon!)
-  const daySky = skyDome({
-    top: '#47a9ff',
-    mid: '#9ad6ff',
-    bottom: '#def3ff',
-    sunDir: [0.35, 0.55, -1],
-    sunColor: '#fff6d0',
-    sunStrength: 0.45,
-  });
+function buildBackdropWorld(sb, backdrop) {
+  const world = String(backdrop || 'backyard').toLowerCase();
+
+  if (world === 'forest_survival') {
+    const daySky = skyDome({ top: '#2b6cb0', mid: '#78b8c9', bottom: '#cfead6', sunDir: [0.3, 0.5, -1], sunColor: '#fff3c4', sunStrength: 0.4 });
+    sb.backgroundLayer.add(daySky);
+    sb.backgroundLayer.add(KIT.hills({ palette: ['#2f6e3a', '#245830', '#3d7d44', '#1f4d2a'] }));
+    const lawn = tm(new THREE.BoxGeometry(28, 0.24, 14), '#ffffff', { map: TEX.grass([8, 5]), outline: false, pos: [0, -0.12, -7.35] });
+    sb.floorMesh = lawn;
+    sb.midgroundLayer.add(lawn);
+    for (const sx of [-4.25, 4.25]) {
+      sb.midgroundLayer.add(tm(new THREE.BoxGeometry(4.2, 0.24, 1.65), '#ffffff', { map: TEX.grass([1.4, 0.6]), outline: false, pos: [sx, -0.12, 0.44] }));
+    }
+    // Tall layered pine trees!
+    const mkPine = (x, z, sc) => {
+      const g = new THREE.Group();
+      g.position.set(x, 0, z);
+      g.scale.setScalar(sc);
+      g.add(tm(new THREE.CylinderGeometry(0.14, 0.22, 1.4, 8), '#5c3a21', { t: 0.025, pos: [0, 0.7, 0] }));
+      g.add(tm(new THREE.ConeGeometry(1.05, 1.7, 8), '#1f6132', { t: 0.03, pos: [0, 1.75, 0] }));
+      g.add(tm(new THREE.ConeGeometry(0.82, 1.5, 8), '#287a3e', { t: 0.03, pos: [0, 2.65, 0] }));
+      g.add(tm(new THREE.ConeGeometry(0.55, 1.2, 8), '#34944d', { t: 0.025, pos: [0, 3.45, 0] }));
+      return g;
+    };
+    for (const [px, pz, ps] of [[-3.1, -4.2, 1.15], [-1.3, -5.2, 1.3], [1.4, -4.8, 1.25], [3.2, -3.8, 1.1], [-4.8, -5.8, 1.4], [4.6, -5.5, 1.35]]) {
+      sb.backgroundLayer.add(mkPine(px, pz, ps));
+    }
+    // Mossy boulders & fallen log
+    for (const [rx, rz, rs] of [[-2.4, -2.2, 0.45], [2.5, -2.4, 0.52], [0.2, -3.2, 0.38]]) {
+      const rock = KIT.rock({ size: rs, color: '#64748b', seed: rx * 10 });
+      rock.position.set(rx, 0, rz);
+      sb.midgroundLayer.add(rock);
+    }
+    const log = tm(new THREE.CylinderGeometry(0.18, 0.2, 2.2, 10), '#6b4226', { t: 0.022, pos: [-2.1, 0.18, -1.6], rot: [0, 0.3, Math.PI / 2] });
+    sb.midgroundLayer.add(log);
+    return daySky;
+  }
+
+  if (world === 'construction') {
+    const daySky = skyDome({ top: '#2b82e3', mid: '#80c4ff', bottom: '#e0f2fe', sunDir: [0.4, 0.55, -1], sunColor: '#fff8dc', sunStrength: 0.5 });
+    sb.backgroundLayer.add(daySky);
+    const slab = tm(new THREE.BoxGeometry(28, 0.24, 14), '#ffffff', { map: TEX.stoneTiles('#cbd5e1', [10, 5]), outline: false, pos: [0, -0.12, -7.35] });
+    sb.floorMesh = slab;
+    sb.midgroundLayer.add(slab);
+    for (const sx of [-4.25, 4.25]) {
+      sb.midgroundLayer.add(tm(new THREE.BoxGeometry(4.2, 0.24, 1.65), '#cbd5e1', { outline: false, pos: [sx, -0.12, 0.44] }));
+    }
+    // City buildings & construction crane/scaffolding
+    const b1 = KIT.building({ color: '#e2a36b', w: 3.2, h: 5.5, d: 2.5, floors: 4 });
+    b1.position.set(-3.2, 0, -5.8);
+    const b2 = KIT.building({ color: '#94a3b8', w: 3.6, h: 6.8, d: 2.6, floors: 5 });
+    b2.position.set(2.9, 0, -6.2);
+    sb.backgroundLayer.add(b1, b2);
+    // Steel scaffolding frame in midground
+    for (const sx of [-1.6, 1.6]) {
+      sb.midgroundLayer.add(tm(new THREE.CylinderGeometry(0.06, 0.06, 3.6, 8), '#f59e0b', { t: 0.015, pos: [sx, 1.8, -3.2] }));
+    }
+    for (const sy of [1.4, 2.8]) {
+      sb.midgroundLayer.add(tm(new THREE.BoxGeometry(3.5, 0.10, 0.45), '#d97706', { t: 0.018, pos: [0, sy, -3.2] }));
+    }
+    // Red-and-white safety cones
+    for (const cx of [-2.3, 2.3]) {
+      sb.midgroundLayer.add(tm(new THREE.ConeGeometry(0.22, 0.55, 10), '#ef4444', { t: 0.016, pos: [cx, 0.28, -1.6] }));
+    }
+    return daySky;
+  }
+
+  if (world === 'machine_lab') {
+    const daySky = skyDome({ top: '#1e293b', mid: '#334155', bottom: '#475569', sunDir: [0, 0.8, -1], sunColor: '#bae6fd', sunStrength: 0.35 });
+    sb.backgroundLayer.add(daySky);
+    const floor = tm(new THREE.BoxGeometry(28, 0.24, 14), '#ffffff', { map: TEX.stoneTiles('#e2e8f0', [12, 6]), outline: false, pos: [0, -0.12, -7.35] });
+    sb.floorMesh = floor;
+    sb.midgroundLayer.add(floor);
+    for (const sx of [-4.25, 4.25]) {
+      sb.midgroundLayer.add(tm(new THREE.BoxGeometry(4.2, 0.24, 1.65), '#cbd5e1', { outline: false, pos: [sx, -0.12, 0.44] }));
+    }
+    // Clean engineering / lab back wall + glowing blueprint screen + metal pipes
+    sb.backgroundLayer.add(tm(new THREE.BoxGeometry(14, 7.5, 0.3), '#e2e8f0', { t: 0.025, pos: [0, 3.6, -4.6] }));
+    sb.backgroundLayer.add(tm(new RoundedBoxGeometry(3.8, 2.1, 0.14, 2, 0.05), '#0f172a', { t: 0.02, pos: [0, 2.6, -4.35] }));
+    sb.backgroundLayer.add(tm(new THREE.BoxGeometry(3.45, 1.75, 0.06), '#0284c7', { outline: false, pos: [0, 2.6, -4.26], emissive: '#38bdf8', emissiveIntensity: 0.35 }));
+    for (const px of [-2.8, 2.8]) {
+      sb.midgroundLayer.add(tm(new THREE.CylinderGeometry(0.14, 0.14, 5.2, 12), '#64748b', { t: 0.02, pos: [px, 2.6, -3.8] }));
+    }
+    return daySky;
+  }
+
+  if (world === 'beach_island') {
+    const daySky = skyDome({ top: '#1e90ff', mid: '#78d2ff', bottom: '#e0f7ff', sunDir: [-0.35, 0.55, -1], sunColor: '#fff6c7', sunStrength: 0.6 });
+    sb.backgroundLayer.add(daySky);
+    const sand = tm(new THREE.BoxGeometry(28, 0.24, 14), '#ffffff', { map: TEX.sand([8, 4]), outline: false, pos: [0, -0.12, -7.35] });
+    sb.floorMesh = sand;
+    sb.midgroundLayer.add(sand);
+    for (const sx of [-4.25, 4.25]) {
+      sb.midgroundLayer.add(tm(new THREE.BoxGeometry(4.2, 0.24, 1.65), '#ffffff', { map: TEX.sand([1.4, 0.6]), outline: false, pos: [sx, -0.12, 0.44] }));
+    }
+    const ocean = new THREE.Mesh(new THREE.PlaneGeometry(50, 22), toonMat('#38bdf8', { map: TEX.water([8, 4], false) }));
+    ocean.rotation.x = -Math.PI / 2;
+    ocean.position.set(0, -0.08, -16);
+    sb.backgroundLayer.add(ocean);
+    for (const [px, pz, ps] of [[-2.6, -3.2, 0.95], [2.8, -3.4, 0.9], [-0.4, -4.5, 0.8]]) {
+      const palm = KIT.palm({ seed: px * 5, scale: ps, height: 3.1 });
+      palm.position.set(px, 0, pz);
+      sb.backgroundLayer.add(palm);
+    }
+    const tower = KIT.lifeguardTower({ scale: 0.85 });
+    tower.position.set(2.4, 0, -5.2);
+    tower.rotation.y = -0.35;
+    sb.backgroundLayer.add(tower);
+    return daySky;
+  }
+
+  // Default: "backyard"
+  const daySky = skyDome({ top: '#47a9ff', mid: '#9ad6ff', bottom: '#def3ff', sunDir: [0.35, 0.55, -1], sunColor: '#fff6d0', sunStrength: 0.45 });
   sb.backgroundLayer.add(daySky);
+  sb.backgroundLayer.add(KIT.hills());
+  const lawn = tm(new THREE.BoxGeometry(28, 0.24, 14), '#ffffff', { map: TEX.grass([8, 5]), outline: false, pos: [0, -0.12, -7.35] });
+  sb.floorMesh = lawn;
+  sb.midgroundLayer.add(lawn);
+  for (const sx of [-4.25, 4.25]) {
+    sb.midgroundLayer.add(tm(new THREE.BoxGeometry(4.2, 0.24, 1.65), '#ffffff', { map: TEX.grass([1.4, 0.6]), outline: false, pos: [sx, -0.12, 0.44] }));
+  }
+  const fence = KIT.fence({ length: 14, spacing: 1.45, color: '#a8743f', height: 0.92 });
+  fence.position.set(0, 0, -2.55);
+  sb.midgroundLayer.add(fence);
+  const house = KIT.farmhouse({ wall: '#f8f3e8', band: '#2f6fb3', roof: '#d84a2a', scale: 0.92 });
+  house.position.set(-2.35, 0, -4.6);
+  sb.backgroundLayer.add(house);
+  const palm1 = KIT.palm({ seed: 4, scale: 0.72, height: 2.8 });
+  palm1.position.set(-0.35, 0, -3.5);
+  const palm2 = KIT.palm({ seed: 9, scale: 0.62, height: 2.5 });
+  palm2.position.set(0.45, 0, -3.7);
+  sb.backgroundLayer.add(palm1, palm2);
+  const yellowTree = KIT.tree({ palette: 'yellow', seed: 12, scale: 1.25 });
+  yellowTree.position.set(2.95, 0, -3.1);
+  sb.backgroundLayer.add(yellowTree);
+  sb.animatedProps.push({ kind: 'sway', mesh: yellowTree, baseRotZ: 0, seed: 0.8 });
+  const greenTree = KIT.tree({ palette: 'green', seed: 15, scale: 1.35 });
+  greenTree.position.set(-4.8, 0, -4.4);
+  sb.backgroundLayer.add(greenTree);
+  const flowers = KIT.flowers({ count: 32, w: 7.2, d: 2.0, seed: 6 });
+  flowers.position.set(0, 0, -1.4);
+  const tufts = KIT.grassTufts({ count: 24, w: 7.2, d: 1.6, seed: 8 });
+  tufts.position.set(0, 0, -1.6);
+  sb.midgroundLayer.add(flowers, tufts);
+  return daySky;
+}
+
+export function buildViralCutawayTheme(sb, env = {}) {
+  // 1. Build topic-matched world backdrop (backyard | forest_survival | construction | machine_lab | beach_island)
+  const daySky = buildBackdropWorld(sb, env.backdrop || 'backyard');
 
   const nightGroup = new THREE.Group();
   const nightDome = skyDome({
@@ -540,73 +679,22 @@ export function buildViralCutawayTheme(sb, env = {}) {
   nightGroup.visible = false;
   sb.backgroundLayer.add(nightGroup);
 
-  // 2. Hills + Fluffy Clouds
-  sb.backgroundLayer.add(KIT.hills());
+  // 2. Fluffy Clouds (skipped indoors in machine_lab)
   sb.clouds = [];
-  for (const [x, y, z, s, seed] of [
-    [-2.8, 6.2, -14, 1.15, 1],
-    [2.6, 6.8, -16, 1.25, 2],
-    [-0.2, 7.6, -18, 0.95, 3],
-  ]) {
-    const cl = KIT.cloud({ scale: s, seed });
-    cl.position.set(x, y, z);
-    cl.userData.baseX = x;
-    cl.userData.speed = 0.07 + s * 0.02;
-    sb.backgroundLayer.add(cl);
-    sb.clouds.push(cl);
+  if (String(env.backdrop || 'backyard').toLowerCase() !== 'machine_lab') {
+    for (const [x, y, z, s, seed] of [
+      [-2.8, 6.2, -14, 1.15, 1],
+      [2.6, 6.8, -16, 1.25, 2],
+      [-0.2, 7.6, -18, 0.95, 3],
+    ]) {
+      const cl = KIT.cloud({ scale: s, seed });
+      cl.position.set(x, y, z);
+      cl.userData.baseX = x;
+      cl.userData.speed = 0.07 + s * 0.02;
+      sb.backgroundLayer.add(cl);
+      sb.clouds.push(cl);
+    }
   }
-
-  // 3. Meadow Grass stopping cleanly behind the curved U-pond rim!
-  const lawn = tm(new THREE.BoxGeometry(28, 0.24, 14), '#ffffff', {
-    map: TEX.grass([8, 5]),
-    outline: false,
-    pos: [0, -0.12, -7.35],
-  });
-  sb.floorMesh = lawn;
-  sb.midgroundLayer.add(lawn);
-  for (const sx of [-4.25, 4.25]) {
-    sb.midgroundLayer.add(
-      tm(new THREE.BoxGeometry(4.2, 0.24, 1.65), '#ffffff', {
-        map: TEX.grass([1.4, 0.6]),
-        outline: false,
-        pos: [sx, -0.12, 0.44],
-      })
-    );
-  }
-
-  // 4. Cozy Backyard Diorama Props
-  const fence = KIT.fence({ length: 14, spacing: 1.45, color: '#a8743f', height: 0.92 });
-  fence.position.set(0, 0, -2.55);
-  sb.midgroundLayer.add(fence);
-
-  const house = KIT.farmhouse({ wall: '#f8f3e8', band: '#2f6fb3', roof: '#d84a2a', scale: 0.92 });
-  house.position.set(-2.35, 0, -4.6);
-  sb.backgroundLayer.add(house);
-
-  const palm1 = KIT.palm({ seed: 4, scale: 0.72, height: 2.8 });
-  palm1.position.set(-0.35, 0, -3.5);
-  sb.backgroundLayer.add(palm1);
-
-  const palm2 = KIT.palm({ seed: 9, scale: 0.62, height: 2.5 });
-  palm2.position.set(0.45, 0, -3.7);
-  sb.backgroundLayer.add(palm2);
-
-  const yellowTree = KIT.tree({ palette: 'yellow', seed: 12, scale: 1.25 });
-  yellowTree.position.set(2.95, 0, -3.1);
-  sb.backgroundLayer.add(yellowTree);
-  sb.animatedProps.push({ kind: 'sway', mesh: yellowTree, baseRotZ: 0, seed: 0.8 });
-
-  const greenTree = KIT.tree({ palette: 'green', seed: 15, scale: 1.35 });
-  greenTree.position.set(-4.8, 0, -4.4);
-  sb.backgroundLayer.add(greenTree);
-
-  const flowers = KIT.flowers({ count: 32, w: 7.2, d: 2.0, seed: 6 });
-  flowers.position.set(0, 0, -1.4);
-  sb.midgroundLayer.add(flowers);
-
-  const tufts = KIT.grassTufts({ count: 24, w: 7.2, d: 1.6, seed: 8 });
-  tufts.position.set(0, 0, -1.6);
-  sb.midgroundLayer.add(tufts);
 
   // 5. CARVED U-SHAPED EARTH CUTAWAY WALL (100% identical to fazenda_patos_completo!)
   const holeRx = 2.15;

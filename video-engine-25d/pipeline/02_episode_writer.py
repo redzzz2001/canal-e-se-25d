@@ -243,12 +243,28 @@ def sanitize_episode(
     raw_scenes = raw.get("scenes") or []
     dlg_counter = 1
 
+    # Guardrail contra mortes aleatórias: só permite dead/collapse se o tema for literalmente letal!
+    episode_topic_low = f"{idea.get('concept', '')} {idea.get('hook', '')} {raw.get('title', '')}".lower()
+    is_lethal_episode = any(
+        k in episode_topic_low
+        for k in ("ácido", "acido", "veneno", "morrer", "morte", "letal", "lava", "sem respirar", "espaço", "espaco", "radiação", "radiacao", "afogar", "queda", "matar", "raio")
+    )
+
     for idx, sc in enumerate(raw_scenes, start=1):
-        # Evita temas vazios ("fountain"/"reactor") e força variedade de cenários entre as cenas!
+        # Evita temas vazios ("fountain"/"reactor") e força variedade COERENTE com o tema!
         banned_blank = {"fountain", "reactor", "studio"}
-        theme = sc.get("theme", "park")
+        theme = sc.get("theme", "")
         if theme not in supported_themes or theme in banned_blank:
-            fallback_cycle = ["park", "downtown", "day_street", "night_street"]
+            if any(k in episode_topic_low for k in ("hospital", "açúcar", "acucar", "corpo", "coração", "coracao", "rim", "cérebro", "cerebro", "sangue", "médico", "medico", "doença")):
+                fallback_cycle = ["hospital", "bedroom_lab", "office", "day_street"]
+            elif any(k in episode_topic_low for k in ("floresta", "selva", "mata", "abrigo", "animal", "urso", "lobo")):
+                fallback_cycle = ["forest", "night_street", "underground", "park"]
+            elif any(k in episode_topic_low for k in ("mar", "oceano", "praia", "tubarão", "navio", "ilha")):
+                fallback_cycle = ["ocean", "beach_town", "lighthouse_room", "day_street"]
+            elif any(k in episode_topic_low for k in ("elevador", "prédio", "predio", "escritório", "banco")):
+                fallback_cycle = ["elevator", "office", "downtown", "night_street"]
+            else:
+                fallback_cycle = ["downtown", "day_street", "bedroom_lab", "night_street", "forest"]
             theme = fallback_cycle[(idx - 1) % len(fallback_cycle)]
         bg = theme_bgs.get(theme, "#8ed6ff")
 
@@ -299,6 +315,11 @@ def sanitize_episode(
             action = line.get("action", "talk")
             if action not in valid_actions:
                 action = "talk"
+            if not is_lethal_episode:
+                if expr == "dead":
+                    expr = "happy" if idx == len(raw_scenes) else "surprised"
+                if action == "collapse":
+                    action = "talk"
 
             est_dur = max(2.2, round(len(text.split()) / 2.6, 2))
             dlg_id = f"s{idx:02d}_d{dlg_counter:02d}_{char_id}"
@@ -369,6 +390,11 @@ def sanitize_episode(
         # Scene-level physical state for main visible character (works even in 100% narrator scenes)
         char_expr = sc.get("characterExpression")
         char_act = sc.get("characterAction")
+        if not is_lethal_episode:
+            if char_expr == "dead":
+                char_expr = "happy" if idx == len(raw_scenes) else "surprised"
+            if char_act == "collapse":
+                char_act = "talk"
         if (char_expr in valid_expressions or char_act in valid_actions) and cast_vis:
             state_track: dict[str, Any] = {
                 "time": 0.0,
@@ -850,6 +876,17 @@ Responda EXCLUSIVAMENTE em JSON válido neste formato:
                 "duration": total_dur,
                 "environment": {
                     "theme": "viral_cutaway",
+                    "backdrop": (
+                        "forest_survival"
+                        if idea.get("style") == "shelter_3d" or any(k in f"{idea.get('concept', '')} {idea.get('hook', '')}".lower() for k in ("floresta", "abrigo", "mata", "selva", "acampar", "sobreviv"))
+                        else "machine_lab"
+                        if idea.get("style") == "machines_3d" or any(k in f"{idea.get('concept', '')} {idea.get('hook', '')}".lower() for k in ("elevador", "raio-x", "raio x", "motor", "máquina", "maquina", "turbina", "freio", "hospital"))
+                        else "construction"
+                        if any(k in f"{idea.get('concept', '')} {idea.get('hook', '')}".lower() for k in ("telhado", "telha", "ponte", "túnel", "tunel", "prédio", "predio", "obra", "concreto", "fundação", "barragem"))
+                        else "beach_island"
+                        if any(k in f"{idea.get('concept', '')} {idea.get('hook', '')}".lower() for k in ("praia", "ilha", "oceano", "mar", "navio"))
+                        else "backyard"
+                    ),
                     "dayNight": True,
                     "nightStart": 0.64,
                     "nightEnd": 0.82,
@@ -893,6 +930,7 @@ CUTAWAY_V4_STYLES = {
     "how_its_made",
     "backyard_diy",
     "shelter_3d",
+    "machines_3d",
 }
 
 
@@ -971,9 +1009,9 @@ def generate_episode(idea: dict[str, Any], aspect: str = "9:16") -> tuple[Path, 
             '(ex: label="SEGUNDO 1", label="MINUTO 10", label="HORA 1", label="HORA 24" — ou "DIA 1", "DIA 7", "DIA 15", "DIA 30").\n'
             '2. TODAS as falas em `dialogue` DEVEM usar `characterId: "narrator"` (100% narração em off limpa e envolvente, SEM diálogos infantis entre personagens!).\n'
             '3. A Cena 1 deve abrir EXATAMENTE com a pergunta absurda + o 1º marco de tempo (NUNCA copie ácido — crie cenários 100% originais!).\n'
-            '4. Use `"castVisible": ["leo"]` em todas as cenas e defina `"characterExpression"` e `"characterAction"` em CADA cena para mostrar a evolução física REAL do Léo: '
-            'Cena 1 (`"characterExpression": "neutral"`), Cena 2 (`"characterExpression": "sick"` ou `"surprised"`), Cena 3 (`"characterExpression": "pain"`), '
-            'Cena 4 (`"characterExpression": "dead"`, `"characterAction": "collapse"` se o cenário for letal/extremo, ou `"happy"`/`"sick"` se sobreviver).\n'
+            '4. Use `"castVisible": ["leo"]` em todas as cenas e defina `"characterExpression"` e `"characterAction"` coerentes com o tema REAL: '
+            'se for hábito saudável/positivo (ex: 30 dias sem açúcar, beber água, dormir bem, exercício): Cena 1 `"neutral"` -> Cena 2 `"sick"` ou `"surprised"` (adaptação) -> Cena 3 `"happy"` -> Cena 4 `"happy"` com `"talk"` (PROIBIDO usar `"dead"` ou `"collapse"`!). '
+            'SÓ use `"dead"` / `"collapse"` se o tema for literalmente letal (veneno, ácido, lava, sem respirar).\n'
             '5. RAIO-X COERENTE COM O TEMA (NUNCA USE LÍQUIDO VERDE À TOA!): Nas Cenas 2 e 3, inclua `"xray"` combinando 100% com o assunto real:\n'
             '   - Se o vídeo NÃO envolver beber/ingerir líquido (ex: sem dormir, sem açúcar, prender respiração, frio extremo, correr 100km): defina `"showLiquid": false, "liquidColor": null` e foque no órgão real (`"brain"`, `"heart"`, `"lungs"`, `"kidneys"`).\n'
             '   - Se o vídeo envolver beber/ingerir algo, use a COR REAL da bebida: água = `"#38bdf8"` (azul), energético/café/refrigerante = `"#f59e0b"` (âmbar) ou `"#78350f"` (marrom), leite = `"#f8fafc"` (branco), pimenta/lava = `"#ef4444"` (vermelho). PROIBIDO usar verde `"#39ff14"` a menos que seja LITERALMENTE ácido ou veneno!\n'
