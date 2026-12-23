@@ -1,0 +1,21 @@
+{
+  "stats": {
+    "approved": 1,
+    "rejected": 0
+  },
+  "decisions": [
+    {
+      "timestamp": "23/12 14:11",
+      "channel_key": "pt-BR-feito",
+      "channel_name": "COMO É FEITO",
+      "round": 1,
+      "approved": true,
+      "score": 88,
+      "concept": "Como construir uma geladeira natural debaixo da terra sem energia elétrica",
+      "hook": "Você cava um buraco no quintal e guarda comida gelada o ano inteiro pagando R$ 0 de luz!",
+      "reason": "Hook forte e conceito de engenharia sustentável que se encaixa na identidade do canal.",
+      "feedback": ""
+    }
+  ],
+  "updated_at": "23/12/2026 14:11 (Brasília)"
+}

@@ -18,22 +18,27 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
-from common import DATA_DIR, load_env_file, log_line
+from common import DATA_DIR, ROOT_DIR, log_line
 
 BOSS_LOG_PATH = DATA_DIR / "boss_decisions.json"
 GROQ_MODELS = [
+    "openai/gpt-oss-20b",
     "llama-3.3-70b-versatile",
     "llama-3.1-8b-instant",
 ]
 
 
 def _get_groq_key() -> str:
-    env_vars = load_env_file()
-    return (
-        os.environ.get("GROQ_API_KEY")
-        or env_vars.get("GROQ_API_KEY")
-        or ""
-    ).strip()
+    val = os.environ.get("GROQ_API_KEY", "").strip()
+    if val:
+        return val
+    env_path = ROOT_DIR / ".env"
+    if env_path.exists():
+        for line in env_path.read_text(encoding="utf-8", errors="ignore").splitlines():
+            line = line.strip()
+            if line.startswith("GROQ_API_KEY="):
+                return line.split("=", 1)[1].strip().strip('"').strip("'")
+    return ""
 
 
 def _call_groq_json(system_prompt: str, user_prompt: str, temperature: float = 0.45) -> dict[str, Any]:
