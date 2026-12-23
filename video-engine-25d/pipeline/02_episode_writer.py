@@ -846,14 +846,11 @@ Responda EXCLUSIVAMENTE em JSON válido neste formato:
     return video_path, meta_path
 
 
+# ONLY backyard/earth-cutaway DIY channels use the backyard cutaway diorama!
+# Space, History, Animals, Mind, Machines use custom per-episode 2.5D/3D procedural scenes so they NEVER show a backyard pond!
 CUTAWAY_V4_STYLES = {
     "how_its_made",
     "backyard_diy",
-    "animal_science",
-    "weird_history",
-    "space_science",
-    "mind_science",
-    "machines_3d",
     "shelter_3d",
 }
 

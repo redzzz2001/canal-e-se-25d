@@ -28,6 +28,7 @@ sys.path.insert(0, str(PIPE_DIR))
 from common import load_history, log_line, save_history, slugify
 from push_video_to_site import register_video_in_dashboard
 from video_validator import validate_short_mp4
+import importlib.util as _ilu
 
 
 def compute_next_publish_at(channel_key: str, cfg: dict, slot: int | None = None) -> str | None:
@@ -160,6 +161,22 @@ def run_channel(
                 log_line("DUAL_FACTORY", f"[{channel_key}] GATEKEEPER BLOQUEOU UPLOAD: {vid_msg}", "ERROR")
                 return False
             log_line("DUAL_FACTORY", f"[{channel_key}] Validação ffprobe: {vid_msg}")
+
+            # 2b. Inspetor Visual IA (Visão Gratuita Gemini / Groq): vê 6 frames reais do MP4 antes de postar!
+            try:
+                vis_mod = _load_mod("visual_inspector", "13_visual_inspector.py")
+                vis_ok, vis_msg = vis_mod.inspect_video_visuals(
+                    mp4_file,
+                    channel_key=channel_key,
+                    title=pack_data.get("title", idea.get("concept", slug)),
+                    script_summary=f"{idea.get('concept', '')} | {idea.get('hook', '')}",
+                )
+                if not vis_ok:
+                    log_line("DUAL_FACTORY", f"[{channel_key}] INSPETOR VISUAL BLOQUEOU UPLOAD: {vis_msg}", "ERROR")
+                    return False
+                log_line("DUAL_FACTORY", f"[{channel_key}] Inspetor Visual APROVOU: {vis_msg}")
+            except Exception as vis_err:
+                log_line("DUAL_FACTORY", f"[{channel_key}] Aviso Inspetor Visual: {vis_err}", "WARN")
 
             # Injeta CTA do curso na descrição do pacote antes do upload
             if course_cta and course_cta not in pack_data.get("description", ""):
