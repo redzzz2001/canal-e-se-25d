@@ -1,9 +1,57 @@
 {
   "stats": {
-    "approved": 1,
-    "rejected": 1
+    "approved": 2,
+    "rejected": 4
   },
   "decisions": [
+    {
+      "timestamp": "23/12 17:25",
+      "channel_key": "pt-BR-reddit",
+      "channel_name": "Rei Do Reddit",
+      "round": 4,
+      "approved": true,
+      "score": 90,
+      "concept": "O taxista tentou me dar um golpe de 500 reais e o tribunal revelou que ele é o atual da mi",
+      "hook": "O taxista tentou me extorquir 500 reais e a humilhação que ele passou no tribunal foi épica. Tenho 31 anos e sou dona de",
+      "reason": "Hook imediato, twist chocante, alinhado ao estilo e tendências do canal, potencial de 1.000+ views.",
+      "feedback": ""
+    },
+    {
+      "timestamp": "23/12 17:25",
+      "channel_key": "pt-BR-reddit",
+      "channel_name": "Rei Do Reddit",
+      "round": 3,
+      "approved": false,
+      "score": 70,
+      "concept": "Um taxista tentou me dar um golpe de 500 reais e o tribunal revelou que ele era o novo mar",
+      "hook": "Eu peguei um táxi comum em São Paulo e a corrida deveria custar cinquenta reais. No fim, o motorista travou as portas, a",
+      "reason": "Hook não é chocante o suficiente e falta arco de escalada visual; não atinge 80/100",
+      "feedback": "Comece com um gancho visual chocante em até 3 segundos, tipo: \"Eu estava no táxi e o motorista tentou me cobrar 500 reais! Descobri que ele era o marido da minh"
+    },
+    {
+      "timestamp": "23/12 17:22",
+      "channel_key": "pt-BR-reddit",
+      "channel_name": "Rei Do Reddit",
+      "round": 2,
+      "approved": false,
+      "score": 0,
+      "concept": "Uma cliente humilhou um taxista na minha loja até descobrir que sou a dona",
+      "hook": "Tenho 29 anos e sou dona de uma ótica no centro de Curitiba. Ontem uma mulher desceu de um táxi batendo a porta, deu cal",
+      "reason": "Não corresponde ao formato de relato do Reddit nem ao gancho chocante exigido.",
+      "feedback": "Crie um relato 100% do Reddit: um taxista tentou te enganar com 500 R$, você o levou ao tribunal e descobriu que ele era o novo marido da sua ex. Comece os prim"
+    },
+    {
+      "timestamp": "23/12 17:20",
+      "channel_key": "pt-BR-reddit",
+      "channel_name": "Rei Do Reddit",
+      "round": 1,
+      "approved": false,
+      "score": 0,
+      "concept": "Uma cliente tentou me demitir da minha loja até eu mostrar o contrato social",
+      "hook": "Tenho trinta e dois anos e investi duzentos mil reais para abrir meu próprio empório no centro de Curitiba. Na última te",
+      "reason": "Hook não é chocante nem segue padrão de viral; não há dilema financeiro nem elemento de tribunal/taxista.",
+      "feedback": "Crie um gancho que chame atenção nos primeiros 3 segundos, por exemplo: \"Um taxista tentou me cobrar 500 reais e eu descobri que ele era o marido da minha ex\". "
+    },
     {
       "timestamp": "23/12 14:26",
       "channel_key": "pt-BR-corpo",
@@ -29,5 +77,5 @@
       "feedback": ""
     }
   ],
-  "updated_at": "23/12/2026 14:26 (Brasília)"
+  "updated_at": "23/12/2026 17:25 (Brasília)"
 }
