@@ -816,6 +816,8 @@ CUTAWAY_V4_STYLES = {
     "weird_history",
     "space_science",
     "mind_science",
+    "machines_3d",
+    "shelter_3d",
 }
 
 

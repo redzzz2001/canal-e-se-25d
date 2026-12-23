@@ -187,12 +187,22 @@ SEEDS_BY_STYLE = {
             "a cidade subterranea descoberta por acidente numa reforma",
         ],
     },
-    "future_2100": {
+    "machines_3d": {
         "pt-BR": [
-            "como serao as cidades debaixo dagua no ano 2100",
-            "como vai ser um dia normal com robos domesticos em 2100",
-            "como funcionarao os carros voadores em 2100",
-            "como sera a primeira cidade humana em marte",
+            "como funciona uma turbina de aviao por dentro em 3d",
+            "como um submarino afunda e sobe debaixo dagua por dentro",
+            "como funciona o motor de um carro por dentro",
+            "como a montanha russa nao cai no looping por dentro",
+            "como funciona a caixa preta de um aviao por dentro",
+        ],
+    },
+    "shelter_3d": {
+        "pt-BR": [
+            "como construir um abrigo na floresta que nao gela a noite",
+            "como construir um iglu na neve que esquenta por dentro",
+            "como fazer um abrigo subterraneo no deserto contra calor extremo",
+            "como sobreviver 30 dias numa ilha deserta construindo abrigo",
+            "como fazer uma cabana na arvore a prova de tempestade",
         ],
     },
     "magic_city": {

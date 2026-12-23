@@ -211,6 +211,7 @@ def main() -> int:
             "pt-BR-corpo", "pt-BR-negocios", "pt-BR-reddit", "pt-BR-terror",
             "pt-BR-feito", "pt-BR-animal", "pt-BR-historia", "pt-BR-espaco",
             "pt-BR-mente", "pt-BR-experimento", "pt-BR-misterios", "pt-BR-futuro",
+            "pt-BR-maquinas", "pt-BR-abrigo",
             "en-US",
         ],
     )
