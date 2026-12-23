@@ -37,6 +37,7 @@ CHANNELS_REGISTRY = [
     {"key": "pt-BR-espaco", "label": "UNIVERSO EXPLICADO", "schedule": "12:30 · 17:30", "color": "#6366f1"},
     {"key": "pt-BR-negocios", "label": "MUNDO NO QUINTAL", "schedule": "12:45 · 17:45", "color": "#22c55e"},
     {"key": "pt-BR-feito", "label": "COMO É FEITO", "schedule": "13:00 · 18:00", "color": "#38bdf8"},
+    {"key": "pt-BR-real", "label": "MENTE EXPLICADA", "schedule": "13:15 · 18:15", "color": "#ec4899"},
 ]
 
 

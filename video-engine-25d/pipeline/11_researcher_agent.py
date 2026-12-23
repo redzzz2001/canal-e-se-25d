@@ -63,6 +63,11 @@ CHANNEL_ESSENCES = {
         "style": "space_science",
         "essence": "Planetas, foguetes, buracos negros, galáxias e estações espaciais abertos por dentro em corte 3D.",
     },
+    "pt-BR-real": {
+        "name": "MENTE EXPLICADA",
+        "style": "mind_science",
+        "essence": "Sono, sonhos, paralisia do sono, déjà vu, ilusões e truques bizarros do cérebro humano em corte 3D e Raio-X.",
+    },
     "pt-BR-reddit": {
         "name": "Rei Do Reddit",
         "style": "reddit",
