@@ -40,7 +40,13 @@ export class SceneBuilder {
 
     this.toonGradient = this._createToonGradient();
     this.outlineLineMat = new THREE.LineBasicMaterial({ color: 0x111113 });
-    this.outlineHullMat = new THREE.MeshBasicMaterial({ color: 0x111113, side: THREE.BackSide });
+    this.outlineHullMat = new THREE.MeshBasicMaterial({
+      color: 0x111113,
+      side: THREE.BackSide,
+      polygonOffset: true,
+      polygonOffsetFactor: 2,
+      polygonOffsetUnits: 2
+    });
 
     this.particleSystem = null;
     this.particleSeeds = [];

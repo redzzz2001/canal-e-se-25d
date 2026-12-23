@@ -171,7 +171,7 @@ class VideoEngine25D {
     this.hudXray = document.getElementById('hud-xray');
     this.hudXrayCtx = this.hudXray ? this.hudXray.getContext('2d') : null;
 
-    // Three.js Renderer (2.5D stylized cartoon settings)
+    // Three.js Renderer (2.5D stylized cartoon settings + logarithmicDepthBuffer to eliminate Z-fighting!)
     this.renderer = new THREE.WebGLRenderer({
       canvas: this.canvas,
       antialias: true,

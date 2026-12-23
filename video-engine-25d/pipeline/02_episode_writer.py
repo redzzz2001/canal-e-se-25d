@@ -561,11 +561,9 @@ REGRAS OBRIGATÓRIAS DA SKILL VIRAL CUTAWAY:
    - `expression`: uma de ["determined", "happy", "shocked", "ew", "suspicious", "celebrate"]
    - `char_x`: número entre -1.25 e 1.25 (posição do Feijãozinho na superfície, caminhando suavemente)
    - `callout`: opcional `{{"text": "TEXTO CURTO", "subtext": "SUBTEXTO", "color": "#facc15"}}` (use em 6 a 8 blocos-chave: título no bloco 1, contador no 4, caos no 5, R$ 0 no 6, medida real no 7, noite no 8, salto de tempo no 9, grande final no 10! Cores: "#facc15", "#4ade80", "#38bdf8", "#fbbf24").
-   - `part`: peça 3D cel-shaded que entra na tela nesse bloco:
-     `type` escolhido APENAS entre: ["water", "water_dirty", "liner", "pump", "solar_panel", "battery", "bill_sign", "fish", "ducks", "coop", "cistern", "incubator", "fox", "fence_l", "corn", "tub", "basket", "ramp", "check_green", "pipe", "cylinder", "box"]
-     `anim`: "pop", "drop", "fill" ou "float"
-     `pos`: [x, y, z] (dentro do corte: x entre -1.6 e 1.6; y = 0.0 na superfície ou -0.5 dentro do buraco; z = 1.4 no buraco ou -0.4 atrás)
-     `scale`: 0.7 a 1.15
+   - `part`: peça 3D cel-shaded que entra na tela nesse bloco (o motor posiciona automaticamente no slot 9:16 perfeito!):
+     `type` escolhido APENAS entre: ["water", "dry_cracked", "liner", "water_dirty", "biofilter", "pump", "solar_panel", "battery", "bill_sign", "fish", "ducks", "coop", "cistern", "incubator", "fox", "fence_l", "corn", "tub", "basket", "ramp", "check_green"]
+     `action`: ação do Feijãozinho neste bloco: ["dig", "talk", "wave", "point", "celebrate", "idle"]
 
 Responda EXCLUSIVAMENTE em JSON válido neste formato:
 {{
@@ -591,24 +589,27 @@ Responda EXCLUSIVAMENTE em JSON válido neste formato:
         raise RuntimeError(f"Gemini retornou apenas {len(blocks)} blocos para viral_cutaway (mínimo 6).")
 
     valid_parts = {
-        "water", "water_dirty", "liner", "pump", "solar_panel", "battery", "bill_sign",
-        "fish", "ducks", "coop", "cistern", "incubator", "fox", "fence_l", "corn",
-        "tub", "basket", "ramp", "check_green", "pipe", "cylinder", "box", "sphere", "cone",
+        "water", "dry_cracked", "water_dirty", "liner", "biofilter", "pump", "solar_panel",
+        "battery", "bill_sign", "fish", "ducks", "coop", "cistern", "incubator", "fox",
+        "fence_l", "corn", "tub", "basket", "ramp", "check_green", "pipe", "cylinder", "box", "sphere", "cone",
     }
     expr_map = {
-        "determined": "angry",
+        "determined": "determined",
         "happy": "happy",
         "shocked": "surprised",
         "ew": "sick",
-        "suspicious": "neutral",
+        "suspicious": "suspicious",
         "celebrate": "happy",
+        "angry": "angry",
     }
+    valid_actions = {"dig", "talk", "wave", "point", "celebrate", "walk", "idle"}
 
     n = len(blocks)
     dialogues_out = []
     tracks_out = []
     stage_parts = []
     t_cursor = 0.25
+    prev_x = -0.95
 
     for idx, blk in enumerate(blocks):
         text = str(blk.get("text", "")).strip()
@@ -624,22 +625,34 @@ Responda EXCLUSIVAMENTE em JSON válido neste formato:
             "text": text,
         })
 
-        # Expressão e movimento suave do Feijãozinho 3D (margem segura 9:16: x in [-1.15, 1.15])
+        # Expressão, ação e caminhada suave do Feijãozinho 3D (usando target + fromPos/toPos que o timelineEngine lê!)
         raw_expr = str(blk.get("expression", "happy")).lower()
         eng_expr = expr_map.get(raw_expr, "happy")
-        cx = max(-1.15, min(1.15, float(blk.get("char_x", -0.8 + (idx % 3) * 0.8))))
+        raw_act = str(blk.get("action", "")).lower()
+        if raw_act not in valid_actions:
+            raw_act = "dig" if idx == 0 else ("celebrate" if idx == n - 1 else ("wave" if eng_expr == "happy" else "point"))
+        cx = max(-1.02, min(1.02, float(blk.get("char_x", -0.95 if idx % 2 == 0 else 0.95))))
+        # Evita colidir com biofiltro/tina à esquerda
+        pt_preview = str((blk.get("part") or {}).get("type", "")).lower()
+        if pt_preview in ("biofilter", "tub", "solar_panel") and cx < 0.2:
+            cx = 0.98
+        elif pt_preview in ("corn", "battery", "fox") and cx > -0.2:
+            cx = -0.98
+
         tracks_out.append({
-            "type": "character",
-            "characterId": "leo",
+            "target": "leo",
             "dialogueId": dlg_id,
             "time": round(t_cursor, 2),
             "duration": est_dur,
             "expression": eng_expr,
-            "action": "walk" if idx % 2 == 1 else "point",
-            "targetPosition": [round(cx, 2), 0.0, -0.35],
+            "action": "walk" if abs(cx - prev_x) > 0.45 else raw_act,
+            "fromPos": [round(prev_x, 2), 0.0, -0.78],
+            "toPos": [round(cx, 2), 0.0, -0.78],
+            "rotationY": 0.22 if cx < 0 else -0.22,
         })
+        prev_x = cx
 
-        # Callout no topo livre do céu (y: 14-20%)
+        # Callout no topo livre do céu (y: 14%, nunca sobrepõe o chapéu do Feijãozinho!)
         co = blk.get("callout")
         if isinstance(co, dict) and co.get("text"):
             tilt = -3 if idx % 2 == 0 else 3
@@ -652,44 +665,39 @@ Responda EXCLUSIVAMENTE em JSON válido neste formato:
                 "subtext": str(co.get("subtext", ""))[:24],
                 "color": str(co.get("color", "#facc15")),
                 "x": 50,
-                "y": 9 if idx % 2 == 0 else 11,
+                "y": 14,
                 "tilt": tilt,
             })
 
-        # Peça 3D cel-shaded entrando no corte transversal
+        # Peça 3D cel-shaded entrando no corte transversal (com janelas limpas sem empilhar!)
         pt = blk.get("part")
         if isinstance(pt, dict):
-            ptype = str(pt.get("type", "box")).lower()
+            ptype = str(pt.get("type", "biofilter")).lower()
             if ptype not in valid_parts:
-                ptype = "box"
-            pos = pt.get("pos") if isinstance(pt.get("pos"), list) and len(pt.get("pos")) == 3 else [0, 0, 1.4]
+                ptype = "biofilter"
             appear_at = round(max(0.01, min(0.92, idx / max(1, n))), 3)
             part_obj = {
                 "type": ptype,
-                "anim": str(pt.get("anim", "pop")),
                 "appearAt": appear_at,
-                "pos": [max(-1.8, min(1.8, float(pos[0]))), max(-1.2, min(1.8, float(pos[1]))), max(-1.2, min(2.0, float(pos[2])))],
-                "scale": max(0.55, min(1.25, float(pt.get("scale", 0.95)))),
                 "color": str(pt.get("color", "#38bdf8")),
             }
-            if ptype == "water_dirty":
-                part_obj["disappearAt"] = round(min(0.95, appear_at + 0.16), 3)
+            if ptype in ("water_dirty", "bill_sign", "check_green", "fox", "coop", "cistern", "incubator"):
+                part_obj["disappearAt"] = round(min(0.98, appear_at + max(0.11, 1.05 / max(1, n))), 3)
             stage_parts.append(part_obj)
 
         t_cursor += est_dur + 0.22
 
     total_dur = round(max(45.0, t_cursor + 0.8), 2)
 
-    # Coreografia suave de câmera (10 keyframes sem cortar nada do 9:16)
+    # Coreografia suave de câmera (idêntica ao fazenda_patos_completo.mp4 auditado!)
     cam_kfs = [
-        {"time": 0.0, "pos": [0.0, 2.15, 9.2], "lookAt": [0.0, 0.25, 0.2], "fov": 41, "easing": "easeOutCubic"},
-        {"time": round(total_dur * 0.14, 2), "pos": [0.0, 1.95, 8.7], "lookAt": [0.0, -0.05, 0.4], "fov": 40, "easing": "easeInOutCubic"},
-        {"time": round(total_dur * 0.28, 2), "pos": [-0.15, 2.12, 8.9], "lookAt": [0.0, 0.12, 0.3], "fov": 40, "easing": "easeInOutCubic"},
-        {"time": round(total_dur * 0.44, 2), "pos": [0.15, 2.08, 9.0], "lookAt": [0.0, 0.18, 0.3], "fov": 41, "easing": "easeInOutCubic"},
-        {"time": round(total_dur * 0.60, 2), "pos": [-0.1, 1.85, 8.5], "lookAt": [0.0, -0.15, 0.4], "fov": 40, "easing": "easeInOutCubic"},
-        {"time": round(total_dur * 0.75, 2), "pos": [0.12, 2.05, 8.8], "lookAt": [0.0, 0.30, 0.1], "fov": 41, "easing": "easeInOutCubic"},
-        {"time": round(total_dur * 0.88, 2), "pos": [0.0, 2.15, 9.1], "lookAt": [0.0, 0.28, 0.2], "fov": 41, "easing": "easeInOutCubic"},
-        {"time": total_dur, "pos": [0.0, 2.05, 8.6], "lookAt": [0.0, 0.32, 0.1], "fov": 40, "easing": "easeOutCubic"},
+        {"time": 0.0, "pos": [0.0, 2.15, 9.2], "lookAt": [0.0, 0.35, 0.2], "fov": 41, "easing": "easeOutCubic"},
+        {"time": round(total_dur * 0.16, 2), "pos": [0.0, 1.95, 8.7], "lookAt": [0.0, 0.05, 0.35], "fov": 40, "easing": "easeInOutCubic"},
+        {"time": round(total_dur * 0.32, 2), "pos": [-0.08, 2.12, 8.9], "lookAt": [0.0, 0.18, 0.3], "fov": 40, "easing": "easeInOutCubic"},
+        {"time": round(total_dur * 0.50, 2), "pos": [0.08, 2.08, 9.0], "lookAt": [0.0, 0.20, 0.3], "fov": 41, "easing": "easeInOutCubic"},
+        {"time": round(total_dur * 0.68, 2), "pos": [0.0, 2.02, 8.8], "lookAt": [0.0, 0.25, 0.15], "fov": 41, "easing": "easeInOutCubic"},
+        {"time": round(total_dur * 0.85, 2), "pos": [0.0, 2.12, 9.1], "lookAt": [0.0, 0.28, 0.2], "fov": 41, "easing": "easeInOutCubic"},
+        {"time": total_dur, "pos": [0.0, 2.05, 8.7], "lookAt": [0.0, 0.32, 0.15], "fov": 40, "easing": "easeOutCubic"},
     ]
 
     video_json = {
@@ -712,16 +720,17 @@ Responda EXCLUSIVAMENTE em JSON válido neste formato:
         "assets": {
             "characters": {
                 "leo": {
-                    "type": "cartoon2d",
-                    "gender": "boy",
-                    "skinTone": "#f6c9a0",
-                    "hairStyle": "spiky",
-                    "hairColor": "#3b2314",
+                    "type": "bean3d",
+                    "gender": "male",
                     "outfit": "overalls",
-                    "outfitColor": "#2563eb",
-                    "pantsColor": "#1e3a8a",
-                    "accessory": "cap",
-                    "accessoryColor": "#facc15",
+                    "shirtColor": "#dc4a3a",
+                    "overallsColor": "#2f62b5",
+                    "skinColor": "#fff9f0",
+                    "hairStyle": "short",
+                    "accessory": "straw_hat",
+                    "accessoryColor": "#2f6fb3",
+                    "bootColor": "#eab308",
+                    "scale": 0.86,
                 }
             },
             "textures": {},
@@ -735,8 +744,9 @@ Responda EXCLUSIVAMENTE em JSON válido neste formato:
                 "assetId": "leo",
                 "voiceId": voices["protagonist"]["voiceId"],
                 "edgeVoice": voices["protagonist"]["edgeVoice"],
-                "initialPosition": [-0.85, 0.0, -0.35],
-                "scale": 0.88,
+                "expression": "determined",
+                "position": [-0.95, 0.0, -0.78],
+                "rotationY": 0.22,
             }
         ],
         "scenes": [

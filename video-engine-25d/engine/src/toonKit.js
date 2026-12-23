@@ -137,7 +137,10 @@ export function basic(geo, color, opts = {}) {
     opacity: opts.opacity ?? 1,
     side: opts.side ?? THREE.FrontSide,
     depthWrite: opts.depthWrite ?? true,
-    fog: opts.fog ?? true
+    fog: opts.fog ?? true,
+    polygonOffset: opts.polygonOffset ?? true,
+    polygonOffsetFactor: opts.polygonOffsetFactor ?? -1,
+    polygonOffsetUnits: opts.polygonOffsetUnits ?? -1
   });
   const mesh = new THREE.Mesh(geo, mat);
   if (opts.pos) mesh.position.set(...opts.pos);

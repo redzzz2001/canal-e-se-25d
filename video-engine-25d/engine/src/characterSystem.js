@@ -650,7 +650,14 @@ export class CharacterSystem {
     faceGeo.rotateY(Math.PI / 2);
     const faceMesh = new THREE.Mesh(
       faceGeo,
-      new THREE.MeshBasicMaterial({ map: faceTex, transparent: true, depthWrite: false })
+      new THREE.MeshBasicMaterial({
+        map: faceTex,
+        transparent: true,
+        depthWrite: false,
+        polygonOffset: true,
+        polygonOffsetFactor: -2,
+        polygonOffsetUnits: -2
+      })
     );
     faceMesh.scale.set(1.05, 0.96, 0.98);
     headGroup.add(faceMesh);

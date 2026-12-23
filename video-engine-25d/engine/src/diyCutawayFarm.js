@@ -407,7 +407,17 @@ export function buildBeanFarmer() {
 
   const faceGeo = new THREE.SphereGeometry(0.367, 20, 16, -Math.PI * 0.34, Math.PI * 0.68, Math.PI * 0.24, Math.PI * 0.56);
   faceGeo.rotateY(Math.PI / 2);
-  const faceMesh = new THREE.Mesh(faceGeo, new THREE.MeshBasicMaterial({ map: ftex, transparent: true, depthWrite: false }));
+  const faceMesh = new THREE.Mesh(
+    faceGeo,
+    new THREE.MeshBasicMaterial({
+      map: ftex,
+      transparent: true,
+      depthWrite: false,
+      polygonOffset: true,
+      polygonOffsetFactor: -2,
+      polygonOffsetUnits: -2
+    })
+  );
   faceMesh.scale.set(1.05, 0.96, 0.98);
   headGrp.add(faceMesh);
 
@@ -630,8 +640,12 @@ export function buildDiyCutawayFarmTheme(sb, env = {}) {
     pUv[i * 2 + 1] = 1 - (-pPos.getY(i) / 3.5);
   }
   plugGeo.setAttribute('uv', new THREE.BufferAttribute(pUv, 2));
-  const soilPlug = new THREE.Mesh(plugGeo, toonMat('#ffffff', { map: soilTex }));
-  soilPlug.position.set(0, 0, 1.226);
+  const soilPlugMat = toonMat('#ffffff', { map: soilTex });
+  soilPlugMat.polygonOffset = true;
+  soilPlugMat.polygonOffsetFactor = -2;
+  soilPlugMat.polygonOffsetUnits = -2;
+  const soilPlug = new THREE.Mesh(plugGeo, soilPlugMat);
+  soilPlug.position.set(0, 0, 1.24);
   sb.foregroundLayer.add(soilPlug);
 
   // Intact top grass over the hole at t=0 (smoothly parts open as the hole is dug!)
@@ -692,7 +706,15 @@ export function buildDiyCutawayFarmTheme(sb, env = {}) {
     waterFrontShape.lineTo(Math.cos(a) * holeRx * 1.01, Math.sin(a) * holeRy * 1.01);
   }
   waterFrontShape.closePath();
-  const waterFrontMat = new THREE.MeshBasicMaterial({ color: '#4cb5ec', transparent: true, opacity: 0.94 });
+  const waterFrontMat = new THREE.MeshBasicMaterial({
+    color: '#4cb5ec',
+    transparent: true,
+    opacity: 0.78,
+    depthWrite: false,
+    polygonOffset: true,
+    polygonOffsetFactor: -1,
+    polygonOffsetUnits: -1
+  });
   const waterFront = new THREE.Mesh(new THREE.ShapeGeometry(waterFrontShape, 24), waterFrontMat);
   waterFront.position.set(0, -0.02, 0.01);
   waterGrp.add(waterFront);

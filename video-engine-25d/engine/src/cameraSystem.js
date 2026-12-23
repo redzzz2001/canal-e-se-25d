@@ -51,7 +51,7 @@ export class CameraSystem {
       cam.position.set(0, 2.2, 7.5);
       return cam;
     }
-    const cam = new THREE.PerspectiveCamera(32, aspect, 0.25, 120);
+    const cam = new THREE.PerspectiveCamera(32, aspect, 0.25, 110);
     cam.position.set(0, 2.2, 7.5);
     return cam;
   }
