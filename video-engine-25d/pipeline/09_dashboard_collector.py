@@ -244,6 +244,7 @@ def run_judge(channels_data: list[dict], all_videos: list[dict], growth_by_chann
     prompt = f"""
 Você é o JUIZ (Agente Estrategista Sênior) do "Projeto Mega Brain" — uma rede autônoma de 6 canais de YouTube Shorts no Brasil.
 HOJE É O DIA {project_day} DO PROJETO MEGA BRAIN (iniciado em 19/12/2026).
+META OFICIAL DO PROJETO: atingir IVV (Índice de Views por Vídeo = média de views por vídeo publicado) >= 1.000 em TODOS os canais!
 
 PENSE COM EXTREMA PROFUNDIDADE E RIGOR ANALÍTICO antes de responder.
 Suas diretrizes NÃO são apenas texto: elas serão APLICADAS AUTOMATICAMENTE nos prompts de roteiro, mineração de temas e horários de postagem de TODOS os 6 canais (incluindo Rei Do Reddit e COMO É FEITO).
