@@ -253,6 +253,31 @@ def select_idea(lang: str = "pt-BR", custom_topic: str | None = None, style: str
         )
         arc_example = '["Dia 1: ...", "Dia 5: ...", "Dia 15: ...", "Dia 30: ..."]'
 
+    research_block = ""
+    style_to_ch_key = {
+        "what_if": "pt-BR",
+        "body_science": "pt-BR-corpo",
+        "survival": "pt-BR-sobreviver",
+        "business": "pt-BR-negocios",
+        "how_its_made": "pt-BR-feito",
+    }
+    research_path = DATA_DIR / "daily_research.json"
+    if research_path.exists():
+        try:
+            res_data = json.loads(research_path.read_text(encoding="utf-8"))
+            ch_key = style_to_ch_key.get(style, "")
+            ch_res = (res_data.get("channels") or {}).get(ch_key)
+            if isinstance(ch_res, dict) and ch_res.get("concept"):
+                research_block = (
+                    f"\nPESQUISA DE TENDÊNCIAS DE HOJE ({res_data.get('date', '')} — Agente Pesquisador):\n"
+                    f"- Tendência em alta no Brasil: {ch_res.get('trend_used', '')}\n"
+                    f"- Conceito sugerido (mantendo 100% a essência do canal): {ch_res.get('concept', '')}\n"
+                    f"- Gancho sugerido: {ch_res.get('hook', '')}\n"
+                    "- USE essa tendência como inspiração principal se ainda não tiver sido postada, SEM perder o formato e a essência original do canal!\n"
+                )
+        except Exception:
+            pass
+
     prompt = f"""
 Você é o Agente Caçador de Tendências de {style_desc}
 
@@ -263,6 +288,7 @@ Sinais reais de busca no YouTube agora:
 Episódios já produzidos (NÃO REPETIR):
 {json.dumps(past_titles, ensure_ascii=False)}
 {insights_block}
+{research_block}
 
 Gere 5 ideias originais com altíssimo potencial de retenção (curiosidade imediata nos primeiros 2 segundos, visual fácil de encenar em cidade/parque/laboratório/noite/dinheiro) e escolha a MELHOR ideia (campo "winner").
 

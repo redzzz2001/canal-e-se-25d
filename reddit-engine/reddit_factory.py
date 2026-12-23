@@ -153,11 +153,28 @@ def generate_reddit_story(custom_topic: str | None = None, mode: str = "reddit")
     except Exception:
         pass
 
+    research_block = ""
+    try:
+        res_path = ENGINE_25D_DIR / "data" / "daily_research.json"
+        if res_path.exists():
+            res_data = json.loads(res_path.read_text(encoding="utf-8"))
+            ch_res = (res_data.get("channels") or {}).get("pt-BR-reddit")
+            if isinstance(ch_res, dict) and ch_res.get("concept"):
+                research_block = (
+                    f"\nTENDÊNCIA QUENTE DO DIA NO BRASIL (Agente Pesquisador · {res_data.get('date', '')}):\n"
+                    f"- Assunto em alta: {ch_res.get('trend_used', '')}\n"
+                    f"- Ângulo sugerido (mantendo 100% o estilo real do Reddit): {ch_res.get('concept', '')}\n"
+                    f"- Gancho sugerido: {ch_res.get('hook', '')}\n"
+                )
+    except Exception:
+        pass
+
     prompt = f"""
 Você é o melhor roteirista de {channel_desc}.
 {topic_hint}
 {gender_instr}
 {judge_block}
+{research_block}
 
 Histórias já contadas (NÃO REPETIR):
 {json.dumps(past_titles[-30:], ensure_ascii=False)}

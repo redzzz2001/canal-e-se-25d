@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-22",
+  "project_day": 4,
+  "top_brazil_trends": [
+    "o que acontece com o corpo sem açúcar",
+    "como sobreviver sem energia eletrica",
+    "diy quintal",
+    "garrett mcnamara",
+    "24 de dezembro"
+  ],
+  "channels": {
+    "pt-BR": {
+      "trend_used": "24 de dezembro + acúmulo de riqueza",
+      "concept": "E se cada HORA do dia 24 de Dezembro valesse R$ 1 MILHÃO?",
+      "hook": "Você aceitaria passar o dia 24 de dezembro inteiramente sozinho num quarto escuro para virar bilionário antes da meia-noite?",
+      "why_it_fits": "Mantém o estilo clássico de dilema hipotético com escalada absurda de dinheiro e tempo, sem virar formato de notícia."
+    },
+    "pt-BR-corpo": {
+      "trend_used": "o que acontece com o corpo sem açúcar",
+      "concept": "O que acontece no seu corpo se você PARAR de comer açúcar?",
+      "hook": "Hora 12: seu cérebro entra em pânico... Veja o que acontece nas suas artérias quando o açúcar cai a zero!",
+      "why_it_fits": "Explora a curiosidade biológica com visão Raio-X em linha do tempo progressiva (Hora 12, Dia 3, Dia 14, Dia 30)."
+    },
+    "pt-BR-sobreviver": {
+      "trend_used": "como sobreviver sem energia eletrica / sem geladeira",
+      "concept": "Como sobreviver a um APAGÃO TOTAL de 7 dias sem energia",
+      "hook": "NÃO abra a geladeira se a luz acabar! Esse erro fatal vai estragar toda a sua comida em menos de 4 horas!",
+      "why_it_fits": "Formato de sobrevivência prática e direta ao ponto, ensinando regras de emergência urbana passo a passo."
+    },
+    "pt-BR-negocios": {
+      "trend_used": "garrett mcnamara",
+      "concept": "O surfista que transformou uma vila pobre em um negócio de R$ 100 MILHÕES",
+      "hook": "Como esse homem usou uma onda monstruosa para transformar uma vila de pescadores falida na maior fábrica de dinheiro do surfe!",
+      "why_it_fits": "Ritmo acelerado focado em uma jogada genial de negócios, turismo e estratégia de marca sem papo corporativo chato."
+    },
+    "pt-BR-reddit": {
+      "trend_used": "24 de dezembro (conflitos de festas da empresa / fim de ano)",
+      "concept": "Fui babaca por me recusar a pagar a festa de fim de ano da empresa depois de ser demitido?",
+      "hook": "Meu chefe me demitiu no dia 20 de dezembro e ainda exigiu que eu pagasse minha cota do churrasco da firma...",
+      "why_it_fits": "História em 1ª pessoa com alto engajamento moral de karma/injustiça no trabalho no contexto de fim de ano brasileiro."
+    },
+    "pt-BR-feito": {
+      "trend_used": "diy quintal + como sobreviver sem geladeira",
+      "concept": "Como é construída uma GELADEIRA SUBTERRÂNEA no quintal sem gastar energia",
+      "hook": "O Feijãozinho 3D ficou sem energia no verão, então ele escavou o próprio quintal para criar uma geladeira natural de terra!",
+      "why_it_fits": "Utiliza diorama 3D em corte transversal com o personagem Feijãozinho resolvendo um problema de engenharia caseira no quintal."
+    }
+  },
+  "updated_at": "22/12/2026 22:15:44 (Brasília)",
+  "sources_counts": {
+    "google_trends_br": 10,
+    "youtube_suggest_br": 9,
+    "reddit_br": 0
+  }
+}

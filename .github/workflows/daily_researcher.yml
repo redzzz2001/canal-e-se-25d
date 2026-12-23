@@ -1,0 +1,53 @@
+name: Mega Brain - Agente Pesquisador Diario (08h)
+
+on:
+  schedule:
+    # Roda todo dia as 08:00 (Horario de Brasilia, UTC-3 = 11:00 UTC), 30 min antes da fabrica!
+    - cron: "0 11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  daily-research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: mega-brain-researcher
+      cancel-in-progress: false
+
+    steps:
+      - name: Checkout do repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Configurar credenciais Gemini
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          cat <<EOF > video-engine-25d/.env
+          GEMINI_API_KEY=${GEMINI_API_KEY}
+          EOF
+
+      - name: Rodar Agente Pesquisador (Google Trends BR + YouTube Suggest + Reddit BR)
+        working-directory: video-engine-25d
+        run: |
+          python pipeline/11_researcher_agent.py
+
+      - name: Salvar daily_research.json no repositorio
+        run: |
+          git config user.name "MegaBrain Pesquisador"
+          git config user.email "pesquisador@megabrain.local"
+          git add video-engine-25d/data/daily_research.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(pesquisador): tendencias diarias do Brasil aplicadas aos 6 canais"
+            for i in 1 2 3 4; do
+              git pull --rebase origin main && git push && break
+              sleep $((i * 3))
+            done
+          fi
