@@ -200,7 +200,70 @@ Responda EXCLUSIVAMENTE em JSON válido:
   "gender": "{target_gender}"
 }}
 """
-    data = call_gemini_json(prompt, temperature=0.92)
+    # Loop de aprovação com O CHEFE (Groq) — todos os vídeos automáticos passam pelo Chefe (exceto tema manual do Nicolas!)
+    boss_mod = None
+    if not custom_topic:
+        try:
+            import importlib.util
+            boss_path = ENGINE_25D_DIR / "pipeline" / "12_boss_approver.py"
+            if boss_path.exists():
+                spec = importlib.util.spec_from_file_location("boss_approver", boss_path)
+                if spec and spec.loader:
+                    boss_mod = importlib.util.module_from_spec(spec)
+                    spec.loader.exec_module(boss_mod)
+        except Exception:
+            boss_mod = None
+
+    rejected_notes = []
+    best_data = None
+    best_score = -1
+    data = None
+
+    max_rounds = 4 if boss_mod is not None else 1
+    for round_num in range(1, max_rounds + 1):
+        boss_fb = ""
+        if rejected_notes:
+            boss_fb = (
+                "\nBRONCA DO CHEFE NAS RODADAS ANTERIORES (CORRIGIR OBRIGATORIAMENTE!):\n"
+                + "\n".join(f"- {n}" for n in rejected_notes)
+                + "\nEscreva uma história COMPLETAMENTE NOVA, muito mais impactante, real e impossível de pular!\n"
+            )
+        cand_data = call_gemini_json(prompt + boss_fb, temperature=0.92)
+        if boss_mod is None:
+            data = cand_data
+            break
+
+        verdict = boss_mod.review_ideas_with_boss(
+            channel_key="pt-BR-reddit",
+            channel_label="Rei Do Reddit",
+            style="reddit",
+            style_desc=channel_desc,
+            candidates=[{
+                "concept": cand_data.get("card_title", ""),
+                "hook": str(cand_data.get("story_body", ""))[:180],
+                "why_viral": cand_data.get("youtube_title", ""),
+            }],
+            research_block=research_block,
+            insights_block=judge_block,
+            past_titles=past_titles,
+            round_num=round_num,
+            max_rounds=max_rounds,
+            min_score=80,
+        )
+        if verdict["score"] > best_score:
+            best_score = verdict["score"]
+            best_data = cand_data
+        if verdict["approved"]:
+            data = cand_data
+            break
+        rejected_notes.append(
+            f"Rodada {round_num} RECUSADA ({verdict['score']}/100): '{cand_data.get('card_title', '')}' — "
+            f"Motivo: {verdict['reason']} | Correção: {verdict['feedback_for_gemini']}"
+        )
+
+    if data is None:
+        data = best_data or {}
+
     data["gender"] = target_gender
     prefix = "terror_" if mode == "terror" else "reddit_"
     data["slug"] = prefix + slugify(data.get("card_title", "relato"), max_len=38)

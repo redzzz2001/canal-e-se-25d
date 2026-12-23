@@ -37,12 +37,13 @@ jobs:
       - name: Restaurar credenciais via GitHub Secrets
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           YT_CLIENT_SECRET_JSON: ${{ secrets.YT_CLIENT_SECRET_JSON }}
           YT_TOKEN_PT_BR_REDDIT_JSON: ${{ secrets.YT_TOKEN_PT_BR_REDDIT_JSON }}
           YT_TOKEN_PT_BR_TERROR_JSON: ${{ secrets.YT_TOKEN_PT_BR_TERROR_JSON }}
         run: |
           mkdir -p video-engine-25d/tokens
-          printf 'GEMINI_API_KEY=%s\n' "$GEMINI_API_KEY" > video-engine-25d/.env
+          printf 'GEMINI_API_KEY=%s\nGROQ_API_KEY=%s\n' "$GEMINI_API_KEY" "$GROQ_API_KEY" > video-engine-25d/.env
           if [ -n "$YT_CLIENT_SECRET_JSON" ]; then
             printf '%s' "$YT_CLIENT_SECRET_JSON" > video-engine-25d/client_secret.json
           fi
@@ -69,5 +70,5 @@ jobs:
         run: |
           git config user.name "MegaBrain Reddit Bot"
           git config user.email "redditbot@megabrain.local"
-          git add reddit-engine/data/reddit_history.json
+          git add reddit-engine/data/reddit_history.json video-engine-25d/data/boss_decisions.json 2>/dev/null || git add reddit-engine/data/reddit_history.json
           git diff --cached --quiet || (git commit -m "chore: registra relato diario do Rei do Reddit" && git pull --rebase --autostash origin main && git push)

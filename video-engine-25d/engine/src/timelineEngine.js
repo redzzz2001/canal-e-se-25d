@@ -263,9 +263,10 @@ export class TimelineEngine {
 
     const xray = scene.xray
       ? {
-          liquidColor: scene.xray.liquidColor || '#39ff14',
+          showLiquid: scene.xray.showLiquid !== false && Boolean(scene.xray.liquidColor) && String(scene.xray.liquidColor).toLowerCase() !== 'none',
+          liquidColor: scene.xray.liquidColor || null,
           targetOrgan: (scene.xray.targetOrgan || 'stomach').toLowerCase(),
-          effect: (scene.xray.effect || 'burn').toLowerCase(),
+          effect: (scene.xray.effect || 'overdrive').toLowerCase(),
           label: scene.xray.label || 'RAIO-X INTERNO',
           progress: Math.max(0, Math.min(1, localT / Math.max(0.1, activeWindow.duration))),
           time: localT

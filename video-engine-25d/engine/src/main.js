@@ -495,9 +495,10 @@ class VideoEngine25D {
     const p = xray.progress || 0;
     const t = xray.time || 0;
     const cx = w / 2;
-    const liquidColor = xray.liquidColor || '#39ff14';
+    const showLiquid = xray.showLiquid !== false && Boolean(xray.liquidColor) && String(xray.liquidColor).toLowerCase() !== 'none';
+    const liquidColor = showLiquid ? xray.liquidColor : '#38bdf8';
     const targetOrgan = xray.targetOrgan || 'stomach';
-    const effect = xray.effect || 'burn';
+    const effect = xray.effect || 'overdrive';
 
     ctx.clearRect(0, 0, w, h);
 
@@ -677,8 +678,8 @@ class VideoEngine25D {
     }
     ctx.restore();
 
-    // 10. ANIMATED LIQUID FLOW DOWN ESOPHAGUS INTO STOMACH/TARGET
-    if (p > 0.02) {
+    // 10. ANIMATED LIQUID FLOW DOWN ESOPHAGUS INTO STOMACH/TARGET (ONLY when episode actually involves drinking/ingesting a liquid!)
+    if (showLiquid && p > 0.02) {
       const flowEndY = 196 + Math.min(1, p / 0.45) * 260;
       ctx.save();
       ctx.strokeStyle = liquidColor;

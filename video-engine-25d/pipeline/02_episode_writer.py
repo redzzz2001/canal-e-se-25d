@@ -386,11 +386,32 @@ def sanitize_episode(
             organ = str(raw_xray.get("targetOrgan", "stomach")).lower()
             if organ not in valid_organs:
                 organ = "stomach"
-            eff = str(raw_xray.get("effect", "burn")).lower()
+            eff = str(raw_xray.get("effect", "overdrive")).lower()
             if eff not in valid_effects:
-                eff = "burn"
+                eff = "overdrive"
+            concept_low = f"{idea.get('concept', '')} {idea.get('hook', '')}".lower()
+            is_acid_topic = any(k in concept_low for k in ("ácido", "acido", "veneno", "tóxico", "toxico", "cloro", "alvejante"))
+            is_drink_topic = any(k in concept_low for k in ("beber", "tomar", "água", "agua", "energético", "energetico", "café", "cafe", "refrigerante", "leite", "suco", "álcool", "alcool", "cerveja", "óleo", "oleo", "sal", "lava", "pimenta")) or is_acid_topic
+            raw_col = raw_xray.get("liquidColor")
+            col_str = str(raw_col).strip()[:20] if raw_col else ""
+            show_liq = bool(raw_xray.get("showLiquid", is_drink_topic)) and is_drink_topic
+            if show_liq:
+                if not col_str or col_str.lower() == "none" or (col_str.lower() == "#39ff14" and not is_acid_topic):
+                    if any(k in concept_low for k in ("água", "agua")):
+                        col_str = "#38bdf8"
+                    elif any(k in concept_low for k in ("energético", "energetico", "café", "cafe", "refrigerante", "cerveja", "óleo", "oleo")):
+                        col_str = "#f59e0b"
+                    elif "leite" in concept_low:
+                        col_str = "#f8fafc"
+                    elif any(k in concept_low for k in ("lava", "pimenta", "sangue")):
+                        col_str = "#ef4444"
+                    else:
+                        col_str = "#38bdf8"
+            else:
+                col_str = None
             xray_out = {
-                "liquidColor": str(raw_xray.get("liquidColor", "#39ff14"))[:20],
+                "showLiquid": show_liq,
+                "liquidColor": col_str,
                 "targetOrgan": organ,
                 "effect": eff,
                 "label": str(raw_xray.get("label", "RAIO-X INTERNO"))[:32],
@@ -909,14 +930,16 @@ def generate_episode(idea: dict[str, Any], aspect: str = "9:16") -> tuple[Path, 
     elif style == "body_science":
         style_rules = (
             f'1. Crie exatamente {target_scenes} cenas mostrando a evolução no corpo humano em linha do tempo EXATA '
-            '(ex: label="SEGUNDO 1", label="MINUTO 1", label="MINUTO 10", label="HORA 1" — ou "HORA 1", "HORA 6", "HORA 24", "DIA 3").\n'
+            '(ex: label="SEGUNDO 1", label="MINUTO 10", label="HORA 1", label="HORA 24" — ou "DIA 1", "DIA 7", "DIA 15", "DIA 30").\n'
             '2. TODAS as falas em `dialogue` DEVEM usar `characterId: "narrator"` (100% narração em off limpa e envolvente, SEM diálogos infantis entre personagens!).\n'
-            '3. A Cena 1 deve abrir EXATAMENTE com a pergunta + o 1º marco de tempo (ex: "O que aconteceria se você bebesse ácido? Segundo 1: assim que encosta na boca...").\n'
-            '4. Use `"castVisible": ["leo"]` em todas as cenas e defina `"characterExpression"` e `"characterAction"` em CADA cena para mostrar a degradação física REAL do Léo: '
-            'Cena 1 (`"characterExpression": "neutral"`), Cena 2 (`"characterExpression": "sick"`), Cena 3 (`"characterExpression": "pain"`), '
-            'Cena 4 (`"characterExpression": "dead"`, `"characterAction": "collapse"` se o cenário for letal/extremo, ou `"pain"`/`"sick"` se sobreviver).\n'
-            '5. OBRIGATÓRIO: Nas Cenas 2 e 3, inclua o campo `"xray"` na cena para mostrar o RAIO-X INTERNO animado dos órgãos do corpo! '
-            'Formato de `"xray"`: `{"liquidColor": "#39ff14", "targetOrgan": "stomach"|"brain"|"heart"|"lungs"|"kidneys", "effect": "burn"|"dehydrate"|"overdrive"|"freeze", "label": "RAIO-X: ESTÔMAGO"}`.'
+            '3. A Cena 1 deve abrir EXATAMENTE com a pergunta absurda + o 1º marco de tempo (NUNCA copie ácido — crie cenários 100% originais!).\n'
+            '4. Use `"castVisible": ["leo"]` em todas as cenas e defina `"characterExpression"` e `"characterAction"` em CADA cena para mostrar a evolução física REAL do Léo: '
+            'Cena 1 (`"characterExpression": "neutral"`), Cena 2 (`"characterExpression": "sick"` ou `"surprised"`), Cena 3 (`"characterExpression": "pain"`), '
+            'Cena 4 (`"characterExpression": "dead"`, `"characterAction": "collapse"` se o cenário for letal/extremo, ou `"happy"`/`"sick"` se sobreviver).\n'
+            '5. RAIO-X COERENTE COM O TEMA (NUNCA USE LÍQUIDO VERDE À TOA!): Nas Cenas 2 e 3, inclua `"xray"` combinando 100% com o assunto real:\n'
+            '   - Se o vídeo NÃO envolver beber/ingerir líquido (ex: sem dormir, sem açúcar, prender respiração, frio extremo, correr 100km): defina `"showLiquid": false, "liquidColor": null` e foque no órgão real (`"brain"`, `"heart"`, `"lungs"`, `"kidneys"`).\n'
+            '   - Se o vídeo envolver beber/ingerir algo, use a COR REAL da bebida: água = `"#38bdf8"` (azul), energético/café/refrigerante = `"#f59e0b"` (âmbar) ou `"#78350f"` (marrom), leite = `"#f8fafc"` (branco), pimenta/lava = `"#ef4444"` (vermelho). PROIBIDO usar verde `"#39ff14"` a menos que seja LITERALMENTE ácido ou veneno!\n'
+            '   - Formato de `"xray"`: `{"showLiquid": true|false, "liquidColor": "#38bdf8"|null, "targetOrgan": "stomach"|"brain"|"heart"|"lungs"|"kidneys", "effect": "overdrive"|"dehydrate"|"freeze"|"burn", "label": "RAIO-X: CÉREBRO"}`.'
         )
     elif style == "magic_city":
         style_rules = (
