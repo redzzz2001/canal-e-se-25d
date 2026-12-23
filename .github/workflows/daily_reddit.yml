@@ -2,9 +2,8 @@ name: Mega Brain - Fabrica Diaria RELATOS DA NET (Reddit + Minecraft)
 
 on:
   schedule:
-    # Roda todo dia as 08:45 (Horario de Brasilia, UTC-3 = 11:45 UTC)
-    # e programa o Short automaticamente para as 10:00 no YouTube
-    - cron: "45 11 * * *"
+    # Roda todo dia as 07:15 (Horario de Brasilia, UTC-3 = 10:15 UTC) — com folga apos o Pesquisador das 06:00!
+    - cron: "15 10 * * *"
   workflow_dispatch:
 
 permissions:
