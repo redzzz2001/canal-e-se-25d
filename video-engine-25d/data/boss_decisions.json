@@ -1,9 +1,21 @@
 {
   "stats": {
     "approved": 1,
-    "rejected": 0
+    "rejected": 1
   },
   "decisions": [
+    {
+      "timestamp": "23/12 14:26",
+      "channel_key": "pt-BR-corpo",
+      "channel_name": "CORPO EXPLICADO",
+      "round": 1,
+      "approved": false,
+      "score": 0,
+      "concept": "Benefícios de beber água todo dia",
+      "hook": "Beber água faz bem para a saúde.",
+      "reason": "Ideias são genéricas, sem gancho chocante nem cenário extremo, não atendem à identidade do canal.",
+      "feedback": "Crie um vídeo com um cenário absurdo e extremo dentro do corpo humano, como: ‘Se seu coração batisse 1 milhão de vezes por segundo, o que aconteceria?’ Use um g"
+    },
     {
       "timestamp": "23/12 14:11",
       "channel_key": "pt-BR-feito",
@@ -17,5 +29,5 @@
       "feedback": ""
     }
   ],
-  "updated_at": "23/12/2026 14:11 (Brasília)"
+  "updated_at": "23/12/2026 14:26 (Brasília)"
 }

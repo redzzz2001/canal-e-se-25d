@@ -261,10 +261,12 @@ Audite TODAS as ideias acima com rigor máximo e responda em JSON:
 
     try:
         res = _call_groq_json(system_prompt, user_prompt)
-        idx = int(res.get("chosen_index", 0))
+        raw_idx = res.get("chosen_index")
+        idx = int(raw_idx) if raw_idx is not None else 0
         if idx < 0 or idx >= len(candidates):
             idx = 0
-        score = max(0, min(100, int(res.get("score", 65))))
+        raw_score = res.get("score")
+        score = max(0, min(100, int(raw_score) if raw_score is not None else 40))
         approved = bool(res.get("approved", False)) and score >= min_score
         reason = str(res.get("reason", "")).strip() or ("Aprovada pelo Chefe (potencial viral real)!" if approved else "Recusada: abaixo do padrão viral para bater 1.000+ views.")
         feedback = str(res.get("feedback_for_gemini", "")).strip()
