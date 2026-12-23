@@ -250,7 +250,7 @@
       "preset": "fast"
     },
     "pt-BR-batalha": {
-      "enabled": false,
+      "enabled": true,
       "channel_name": "QUEM VENCE?",
       "style": "battle",
       "lang": "pt-BR",
@@ -273,7 +273,7 @@
       "preset": "fast"
     },
     "pt-BR-experimento": {
-      "enabled": false,
+      "enabled": true,
       "channel_name": "EXPERIMENTO EXTREMO",
       "style": "extreme_exp",
       "lang": "pt-BR",
@@ -296,7 +296,7 @@
       "preset": "fast"
     },
     "pt-BR-misterios": {
-      "enabled": false,
+      "enabled": true,
       "channel_name": "MISTÉRIOS REAIS",
       "style": "real_mysteries",
       "lang": "pt-BR",
@@ -319,7 +319,7 @@
       "preset": "fast"
     },
     "pt-BR-maquinas": {
-      "enabled": false,
+      "enabled": true,
       "channel_name": "MÁQUINAS POR DENTRO",
       "style": "machines_3d",
       "lang": "pt-BR",
@@ -342,7 +342,7 @@
       "preset": "fast"
     },
     "pt-BR-abrigo": {
-      "enabled": false,
+      "enabled": true,
       "channel_name": "SOBREVIVÊNCIA EXTREMA",
       "style": "shelter_3d",
       "lang": "pt-BR",

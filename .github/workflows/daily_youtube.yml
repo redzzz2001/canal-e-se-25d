@@ -29,6 +29,11 @@ jobs:
           - pt-BR-animal
           - pt-BR-historia
           - pt-BR-espaco
+          - pt-BR-batalha
+          - pt-BR-experimento
+          - pt-BR-misterios
+          - pt-BR-maquinas
+          - pt-BR-abrigo
     concurrency:
       group: yt-25d-${{ matrix.channel }}
       cancel-in-progress: false
@@ -64,6 +69,11 @@ jobs:
           YT_TOKEN_PT_BR_ANIMAL_JSON: ${{ secrets.YT_TOKEN_PT_BR_ANIMAL_JSON }}
           YT_TOKEN_PT_BR_HISTORIA_JSON: ${{ secrets.YT_TOKEN_PT_BR_HISTORIA_JSON }}
           YT_TOKEN_PT_BR_ESPACO_JSON: ${{ secrets.YT_TOKEN_PT_BR_ESPACO_JSON }}
+          YT_TOKEN_PT_BR_BATALHA_JSON: ${{ secrets.YT_TOKEN_PT_BR_BATALHA_JSON }}
+          YT_TOKEN_PT_BR_EXPERIMENTO_JSON: ${{ secrets.YT_TOKEN_PT_BR_EXPERIMENTO_JSON }}
+          YT_TOKEN_PT_BR_MISTERIOS_JSON: ${{ secrets.YT_TOKEN_PT_BR_MISTERIOS_JSON }}
+          YT_TOKEN_PT_BR_MAQUINAS_JSON: ${{ secrets.YT_TOKEN_PT_BR_MAQUINAS_JSON }}
+          YT_TOKEN_PT_BR_ABRIGO_JSON: ${{ secrets.YT_TOKEN_PT_BR_ABRIGO_JSON }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
         run: |
@@ -85,6 +95,11 @@ jobs:
           [ -n "$YT_TOKEN_PT_BR_ANIMAL_JSON" ] && printf '%s' "$YT_TOKEN_PT_BR_ANIMAL_JSON" > video-engine-25d/tokens/token_pt-BR-animal.json
           [ -n "$YT_TOKEN_PT_BR_HISTORIA_JSON" ] && printf '%s' "$YT_TOKEN_PT_BR_HISTORIA_JSON" > video-engine-25d/tokens/token_pt-BR-historia.json
           [ -n "$YT_TOKEN_PT_BR_ESPACO_JSON" ] && printf '%s' "$YT_TOKEN_PT_BR_ESPACO_JSON" > video-engine-25d/tokens/token_pt-BR-espaco.json
+          [ -n "$YT_TOKEN_PT_BR_BATALHA_JSON" ] && printf '%s' "$YT_TOKEN_PT_BR_BATALHA_JSON" > video-engine-25d/tokens/token_pt-BR-batalha.json
+          [ -n "$YT_TOKEN_PT_BR_EXPERIMENTO_JSON" ] && printf '%s' "$YT_TOKEN_PT_BR_EXPERIMENTO_JSON" > video-engine-25d/tokens/token_pt-BR-experimento.json
+          [ -n "$YT_TOKEN_PT_BR_MISTERIOS_JSON" ] && printf '%s' "$YT_TOKEN_PT_BR_MISTERIOS_JSON" > video-engine-25d/tokens/token_pt-BR-misterios.json
+          [ -n "$YT_TOKEN_PT_BR_MAQUINAS_JSON" ] && printf '%s' "$YT_TOKEN_PT_BR_MAQUINAS_JSON" > video-engine-25d/tokens/token_pt-BR-maquinas.json
+          [ -n "$YT_TOKEN_PT_BR_ABRIGO_JSON" ] && printf '%s' "$YT_TOKEN_PT_BR_ABRIGO_JSON" > video-engine-25d/tokens/token_pt-BR-abrigo.json
 
       - name: Gerar, validar (ffprobe) e programar canal ${{ matrix.channel }}
         working-directory: video-engine-25d

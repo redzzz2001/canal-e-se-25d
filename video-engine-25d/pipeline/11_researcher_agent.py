@@ -68,6 +68,31 @@ CHANNEL_ESSENCES = {
         "style": "mind_science",
         "essence": "Sono, sonhos, paralisia do sono, déjà vu, ilusões e truques bizarros do cérebro humano em corte 3D e Raio-X.",
     },
+    "pt-BR-batalha": {
+        "name": "QUEM VENCE?",
+        "style": "battle",
+        "essence": "Batalhas hipotéticas épicas de animais e física extrema ('100 humanos vs 1 gorila', 'tubarão vs crocodilo').",
+    },
+    "pt-BR-experimento": {
+        "name": "EXPERIMENTO EXTREMO",
+        "style": "extreme_exp",
+        "essence": "Experimentos malucos de física e objetos extremos ('1 tonelada de gelo num vulcão', 'prensa hidráulica').",
+    },
+    "pt-BR-misterios": {
+        "name": "MISTÉRIOS REAIS",
+        "style": "real_mysteries",
+        "essence": "Lugares proibidos, ilhas secretas e casos reais inexplicáveis contados em animação 2.5D.",
+    },
+    "pt-BR-maquinas": {
+        "name": "MÁQUINAS POR DENTRO",
+        "style": "machines_3d",
+        "essence": "Motor de avião, submarino, montanha-russa e carros abertos por dentro em corte 3D (motor_v4).",
+    },
+    "pt-BR-abrigo": {
+        "name": "SOBREVIVÊNCIA EXTREMA",
+        "style": "shelter_3d",
+        "essence": "Construindo abrigos na neve, floresta, deserto e ilha deserta em corte 3D com Feijãozinho (motor_v4).",
+    },
     "pt-BR-reddit": {
         "name": "Rei Do Reddit",
         "style": "reddit",

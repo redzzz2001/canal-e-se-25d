@@ -38,6 +38,11 @@ CHANNELS_REGISTRY = [
     {"key": "pt-BR-negocios", "label": "MUNDO NO QUINTAL", "schedule": "12:45 · 17:45", "color": "#22c55e"},
     {"key": "pt-BR-feito", "label": "COMO É FEITO", "schedule": "13:00 · 18:00", "color": "#38bdf8"},
     {"key": "pt-BR-real", "label": "MENTE EXPLICADA", "schedule": "13:15 · 18:15", "color": "#ec4899"},
+    {"key": "pt-BR-batalha", "label": "QUEM VENCE?", "schedule": "13:30 · 18:30", "color": "#ef4444"},
+    {"key": "pt-BR-experimento", "label": "EXPERIMENTO EXTREMO", "schedule": "13:45 · 18:45", "color": "#84cc16"},
+    {"key": "pt-BR-misterios", "label": "MISTÉRIOS REAIS", "schedule": "14:00 · 19:00", "color": "#8b5cf6"},
+    {"key": "pt-BR-maquinas", "label": "MÁQUINAS POR DENTRO", "schedule": "14:15 · 19:15", "color": "#f59e0b"},
+    {"key": "pt-BR-abrigo", "label": "SOBREVIVÊNCIA EXTREMA", "schedule": "14:30 · 19:30", "color": "#10b981"},
 ]
 
 
