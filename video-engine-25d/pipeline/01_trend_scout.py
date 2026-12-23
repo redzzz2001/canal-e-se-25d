@@ -337,9 +337,9 @@ def select_idea(lang: str = "pt-BR", custom_topic: str | None = None, style: str
         arc_example = '["PASSO 1: A Ideia", "PROBLEMA: Deu Ruim", "SOLUÇÃO: O Truque", "FINAL: Sistema Pronto"]'
     elif style == "how_its_made":
         style_desc = (
-            'um canal viral chamado "COMO É FEITO" em diorama 3D de corte transversal mostrando construções, engenharia prática e mecanismos engenhosos '
-            '(telhado à prova de chuva, geladeira natural subterrânea, filtro de água caseiro, elevador por dentro, ponte). '
-            'Explicação visual passo a passo em 2ª pessoa, ritmo rápido e recompensa no final!'
+            'um canal viral chamado "COMO É FEITO" em diorama 3D de corte transversal mostrando o Feijãozinho CONSTRUINDO coisas reais passo a passo '
+            '(telhado à prova de chuva, geladeira natural subterrânea, filtro de água caseiro, forno de barro, ponte de madeira, piscina natural, casa na árvore, poço artesanal, estufa). '
+            'PROIBIDO falar de jato, avião ou Fórmula 1 (isso é de outro canal)! Foco 100% em CONSTRUÇÃO passo a passo em 2ª pessoa com recompensa visual no final!'
         )
         arc_example = '["INÍCIO: O Desafio", "ERRO COMUM", "TRUQUE DE ENGENHARIA", "RESULTADO FINAL"]'
     elif style == "animal_science":
