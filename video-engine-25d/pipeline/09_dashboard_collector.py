@@ -259,9 +259,17 @@ TOP VÍDEOS DA REDE:
 CRESCIMENTO REAL DE VIEWS POR FAIXA HORÁRIA (Brasília):
 {json.dumps(growth_by_channel, ensure_ascii=False, indent=2)}
 
+REGRAS INVIOLÁVEIS DE IDENTIDADE (O JUIZ NUNCA PODE QUEBRAR A ESSÊNCIA DE NENHUM CANAL):
+- "COMO É FEITO": Diorama 3D em corte transversal com personagem Feijãozinho 3D explicando engenharia prática, construção, ciência por dentro e DIY no quintal (estilo "Fazenda de Patos", "Como um telhado funciona", "Piscina natural", "Elevador por dentro"). PROIBIDO sugerir "processos industriais" ou mudar o formato 3D cutaway!
+- "CORPO EXPLICADO": Cenários ABSURDOS, EXTREMOS e curiosos sobre o corpo humano em linha do tempo ("O que acontece se você parar de beber água", "48h sem dormir", "beber 5L de energético") com visão interna/Raio-X. MANTER cenários absurdos e chocantes — NUNCA pedir para remover ganchos hipotéticos/absurdos!
+- "E se...": Hipóteses malucas com escalada de dinheiro, poder ou tempo.
+- "Manual Do Perigo": Sobrevivência prática em situações extremas ("O que fazer se...").
+- "Rei Do Reddit": Relatos em 1ª pessoa estilo desabafo/karma brasileiro (<= 75s, temas variados, sem repetir cunhada/buffet).
+- "JOGADA BILIONÁRIA": Fortunas absurdas, golpes geniais ou erros bilionários em ritmo rápido (45-55s).
+
 REGRAS PARA SEU VEREDITO:
 1. Comece `verdict_headline` obrigatoriamente com "Dia {project_day}:" resumindo o momento real do Projeto Mega Brain.
-2. Em `per_channel`, escreva ORDENS EXECUTÁVEIS E ESPECÍFICAS para os agentes roteiristas de cada canal (ex: tipo de gancho, duração ideal em segundos, tema que mais performou e erro exato a eliminar).
+2. Em `per_channel`, escreva ORDENS EXECUTÁVEIS E ESPECÍFICAS para os agentes roteiristas de cada canal DENTRO da identidade inviolável acima (ex: melhorar gancho, ritmo, duração, clareza visual — NUNCA mudar o nicho ou formato!).
 3. Em `recommended_schedules`, sugira o melhor horário HH:MM estritamente dentro da janela nobre entre 11:00 e 18:00 (Brasília, escalonados sem colisão) para aproveitar almoço + tarde + noite inteira nas primeiras horas do vídeo.
 
 Responda EXCLUSIVAMENTE em JSON válido:
@@ -405,14 +413,14 @@ def main() -> int:
                         ch_cfg["channels"][ckey]["schedule_hour_local"] = h
                         ch_cfg["channels"][ckey]["schedule_minute_local"] = m
                         # Atualiza também o horário no payload do site imediatamente!
-                        for ch_item in payload.get("channels", []):
+                        for ch_item in dashboard_payload.get("channels", []):
                             if ch_item.get("key") == ckey:
                                 ch_item["schedule"] = f"{h:02d}:{m:02d}"
                         changed += 1
             if changed:
                 ch_cfg_path.write_text(json.dumps(ch_cfg, indent=2, ensure_ascii=False), encoding="utf-8")
                 (DASHBOARD_DIR / "dashboard_data.json").write_text(
-                    json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8"
+                    json.dumps(dashboard_payload, indent=2, ensure_ascii=False), encoding="utf-8"
                 )
                 log_line("DASHBOARD", f"Juiz otimizou horários de {changed} canais em channels.json + dashboard_data.json.")
 

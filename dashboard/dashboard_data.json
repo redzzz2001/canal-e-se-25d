@@ -1,14 +1,14 @@
 {
-  "updated_at": "22/12/2026 21:24 (Brasília)",
+  "updated_at": "22/12/2026 23:23 (Brasília)",
   "totals": {
     "channels_connected": 6,
     "channels_total": 6,
-    "subscribers": 33,
-    "views": 10118,
-    "likes": 172,
-    "comments": 5,
+    "subscribers": 36,
+    "views": 10812,
+    "likes": 185,
+    "comments": 6,
     "videos": 25,
-    "avg_engagement_pct": 1.8
+    "avg_engagement_pct": 1.82
   },
   "best_video_overall": {
     "id": "pXfuTTIm0Iw",
@@ -29,11 +29,148 @@
   },
   "channels": [
     {
+      "key": "pt-BR",
+      "id": "UC_Fh-hTmXYf0YyR0LzYjEdA",
+      "name": "E se...",
+      "handle": "@ese....1-w8v",
+      "schedule": "13:00",
+      "color": "#f59e0b",
+      "connected": true,
+      "avatar": "https://yt3.ggpht.com/jpFfFS6eDdiE_BxUsC1FsYMQ-KWJeczLYPiu-wFQkDgcqWKyYcWw26S7zPLI1e1uXwPVBQaVFIc=s240-c-k-c0x00ffffff-no-rj",
+      "subscribers": 15,
+      "total_views": 5300,
+      "video_count": 6,
+      "total_likes": 91,
+      "total_comments": 4,
+      "avg_engagement_pct": 1.87,
+      "best_video": {
+        "id": "pXfuTTIm0Iw",
+        "channel_key": "pt-BR",
+        "channel_name": "E se...",
+        "channel_color": "#f59e0b",
+        "title": "Ficaria gigante por 1 milhão por centímetro?",
+        "url": "https://youtu.be/pXfuTTIm0Iw",
+        "thumbnail": "https://i.ytimg.com/vi/pXfuTTIm0Iw/hqdefault.jpg",
+        "published_at": "2026-12-20T15:09:27Z",
+        "publish_at": null,
+        "privacy": "public",
+        "duration_sec": 51,
+        "views": 1167,
+        "likes": 17,
+        "comments": 1,
+        "engagement_pct": 1.63
+      },
+      "videos": [
+        {
+          "id": "pXfuTTIm0Iw",
+          "channel_key": "pt-BR",
+          "channel_name": "E se...",
+          "channel_color": "#f59e0b",
+          "title": "Ficaria gigante por 1 milhão por centímetro?",
+          "url": "https://youtu.be/pXfuTTIm0Iw",
+          "thumbnail": "https://i.ytimg.com/vi/pXfuTTIm0Iw/hqdefault.jpg",
+          "published_at": "2026-12-20T15:09:27Z",
+          "publish_at": null,
+          "privacy": "public",
+          "duration_sec": 51,
+          "views": 1167,
+          "likes": 17,
+          "comments": 1,
+          "engagement_pct": 1.63
+        },
+        {
+          "id": "4h1qhRYpTh4",
+          "channel_key": "pt-BR",
+          "channel_name": "E se...",
+          "channel_color": "#f59e0b",
+          "title": "E se cada PASSO valesse 1 MILHÃO de reais?",
+          "url": "https://youtu.be/4h1qhRYpTh4",
+          "thumbnail": "https://i.ytimg.com/vi/4h1qhRYpTh4/hqdefault.jpg",
+          "published_at": "2026-12-19T13:00:00Z",
+          "publish_at": null,
+          "privacy": "public",
+          "duration_sec": 66,
+          "views": 1118,
+          "likes": 21,
+          "comments": 1,
+          "engagement_pct": 2.06
+        },
+        {
+          "id": "Drf6nQkzSz8",
+          "channel_key": "pt-BR",
+          "channel_name": "E se...",
+          "channel_color": "#f59e0b",
+          "title": "E se cada PALAVRA valesse 100 reais?",
+          "url": "https://youtu.be/Drf6nQkzSz8",
+          "thumbnail": "https://i.ytimg.com/vi/Drf6nQkzSz8/hqdefault.jpg",
+          "published_at": "2026-12-20T15:00:22Z",
+          "publish_at": null,
+          "privacy": "public",
+          "duration_sec": 68,
+          "views": 1031,
+          "likes": 18,
+          "comments": 0,
+          "engagement_pct": 1.75
+        },
+        {
+          "id": "ESlgBhl-h_M",
+          "channel_key": "pt-BR",
+          "channel_name": "E se...",
+          "channel_color": "#f59e0b",
+          "title": "E se cada mentira dobrasse seu QI?",
+          "url": "https://youtu.be/ESlgBhl-h_M",
+          "thumbnail": "https://i.ytimg.com/vi/ESlgBhl-h_M/hqdefault.jpg",
+          "published_at": "2026-12-21T14:58:34Z",
+          "publish_at": null,
+          "privacy": "public",
+          "duration_sec": 48,
+          "views": 995,
+          "likes": 19,
+          "comments": 1,
+          "engagement_pct": 2.11
+        },
+        {
+          "id": "mGKgJ2p4Ha8",
+          "channel_key": "pt-BR",
+          "channel_name": "E se...",
+          "channel_color": "#f59e0b",
+          "title": "E se cada 'NÃO' que você ouvisse valesse 10 mil reais?",
+          "url": "https://youtu.be/mGKgJ2p4Ha8",
+          "thumbnail": "https://i.ytimg.com/vi/mGKgJ2p4Ha8/hqdefault.jpg",
+          "published_at": "2026-12-22T14:01:21Z",
+          "publish_at": null,
+          "privacy": "public",
+          "duration_sec": 70,
+          "views": 989,
+          "likes": 16,
+          "comments": 1,
+          "engagement_pct": 1.82
+        },
+        {
+          "id": "bm2JteMhYc0",
+          "channel_key": "pt-BR",
+          "channel_name": "E se...",
+          "channel_color": "#f59e0b",
+          "title": "E se cada piscada valesse 1 Real? Fiquei Milionário!",
+          "url": "https://youtu.be/bm2JteMhYc0",
+          "thumbnail": "https://i9.ytimg.com/vi/bm2JteMhYc0/hqdefault.jpg?sqp=CNDfrNkG&rs=AOn4CLD8agRYXkTFzihI4ccK0-_6a2mCKQ",
+          "published_at": "2026-12-22T18:21:38Z",
+          "publish_at": "2026-12-23T14:10:00Z",
+          "privacy": "private",
+          "duration_sec": 46,
+          "views": 0,
+          "likes": 0,
+          "comments": 0,
+          "engagement_pct": 0.0
+        }
+      ]
+    },
+    {
       "key": "pt-BR-corpo",
       "id": "UCbDI0-DVzBUyT0X9FeaIdiA",
       "name": "CORPO EXPLICADO",
       "handle": "@corpoexplicado-e3z",
-      "schedule": "12:30",
+      "schedule": "11:30",
       "color": "#22d3ee",
       "connected": true,
       "avatar": "https://yt3.ggpht.com/IfxvDZxeVNT7g9WkSTB_nHF16TnLUGYPDJZAvADWDxbuPfvfOHf1UJCKwQWG3yul6dKsnO6oQg=s240-c-k-c0x00ffffff-no-rj",
@@ -136,7 +273,7 @@
           "channel_color": "#22d3ee",
           "title": "O que acontece se você beber 5 litros de água? (Ganhe 1 Milhão)",
           "url": "https://youtu.be/yMC9pe0LNP0",
-          "thumbnail": "https://i9.ytimg.com/vi/yMC9pe0LNP0/hqdefault.jpg?sqp=CLCnrNkG&rs=AOn4CLCCeKOYk5RzrQNhWjpryb9KGnj1Ow",
+          "thumbnail": "https://i9.ytimg.com/vi/yMC9pe0LNP0/hqdefault.jpg?sqp=CNDfrNkG&rs=AOn4CLA7gvbPhUEAM0wAf9ajwj6HsjKYKA",
           "published_at": "2026-12-22T18:49:35Z",
           "publish_at": "2026-12-23T13:26:00Z",
           "privacy": "private",
@@ -153,16 +290,16 @@
       "id": "UCOD8fsG2juBvgEkR31d6vag",
       "name": "Manual Do Perigo",
       "handle": "@manualdoperigo",
-      "schedule": "14:00",
+      "schedule": "14:30",
       "color": "#eab308",
       "connected": true,
       "avatar": "https://yt3.ggpht.com/crzWgCBko3CBAMFgrlrjbXF5MOaxo6GCBZr6ZIjmI9qn6heu2w8Bx--KXGS9dN63qv6Ph8lQiA=s240-c-k-c0x00ffffff-no-rj",
       "subscribers": 5,
-      "total_views": 1569,
+      "total_views": 1598,
       "video_count": 3,
       "total_likes": 24,
       "total_comments": 0,
-      "avg_engagement_pct": 1.53,
+      "avg_engagement_pct": 1.5,
       "best_video": {
         "id": "Ix1I1vji2nQ",
         "channel_key": "pt-BR-sobreviver",
@@ -175,7 +312,7 @@
         "publish_at": null,
         "privacy": "public",
         "duration_sec": 70,
-        "views": 915,
+        "views": 916,
         "likes": 15,
         "comments": 0,
         "engagement_pct": 1.64
@@ -193,7 +330,7 @@
           "publish_at": null,
           "privacy": "public",
           "duration_sec": 70,
-          "views": 915,
+          "views": 916,
           "likes": 15,
           "comments": 0,
           "engagement_pct": 1.64
@@ -227,113 +364,10 @@
           "publish_at": null,
           "privacy": "public",
           "duration_sec": 61,
-          "views": 214,
+          "views": 242,
           "likes": 5,
           "comments": 0,
-          "engagement_pct": 2.34
-        }
-      ]
-    },
-    {
-      "key": "pt-BR-negocios",
-      "id": "UCzV8meIq3Sd6kyaWiGSHuXQ",
-      "name": "JOGADA BILIONÁRIA",
-      "handle": "@jogadabilionaria",
-      "schedule": "16:15",
-      "color": "#22c55e",
-      "connected": true,
-      "avatar": "https://yt3.ggpht.com/vyPN-zX9W0Vyv8Pq-9pEp1OhefUAemzKufOTmPnCT2bS_RjKY4nm_aNhRyCYRPhuzEn4l4xaIQ=s240-c-k-c0x00ffffff-no-rj",
-      "subscribers": 2,
-      "total_views": 485,
-      "video_count": 4,
-      "total_likes": 10,
-      "total_comments": 0,
-      "avg_engagement_pct": 2.06,
-      "best_video": {
-        "id": "DQwiGvnbGK0",
-        "channel_key": "pt-BR-negocios",
-        "channel_name": "JOGADA BILIONÁRIA",
-        "channel_color": "#22c55e",
-        "title": "Ele deletou 10 MILHÕES em 1 clique!",
-        "url": "https://youtu.be/DQwiGvnbGK0",
-        "thumbnail": "https://i.ytimg.com/vi/DQwiGvnbGK0/hqdefault.jpg",
-        "published_at": "2026-12-22T16:11:33Z",
-        "publish_at": null,
-        "privacy": "public",
-        "duration_sec": 59,
-        "views": 331,
-        "likes": 6,
-        "comments": 0,
-        "engagement_pct": 1.81
-      },
-      "videos": [
-        {
-          "id": "DQwiGvnbGK0",
-          "channel_key": "pt-BR-negocios",
-          "channel_name": "JOGADA BILIONÁRIA",
-          "channel_color": "#22c55e",
-          "title": "Ele deletou 10 MILHÕES em 1 clique!",
-          "url": "https://youtu.be/DQwiGvnbGK0",
-          "thumbnail": "https://i.ytimg.com/vi/DQwiGvnbGK0/hqdefault.jpg",
-          "published_at": "2026-12-22T16:11:33Z",
-          "publish_at": null,
-          "privacy": "public",
-          "duration_sec": 59,
-          "views": 331,
-          "likes": 6,
-          "comments": 0,
-          "engagement_pct": 1.81
-        },
-        {
-          "id": "2nWnOrSC8lo",
-          "channel_key": "pt-BR-negocios",
-          "channel_name": "JOGADA BILIONÁRIA",
-          "channel_color": "#22c55e",
-          "title": "Ele comprou um Boeing 747 com pudim! 🍮✈️",
-          "url": "https://youtu.be/2nWnOrSC8lo",
-          "thumbnail": "https://i.ytimg.com/vi/2nWnOrSC8lo/hqdefault.jpg",
-          "published_at": "2026-12-19T21:48:21Z",
-          "publish_at": null,
-          "privacy": "public",
-          "duration_sec": 86,
-          "views": 108,
-          "likes": 2,
-          "comments": 0,
-          "engagement_pct": 1.85
-        },
-        {
-          "id": "nqh594Z-zWQ",
-          "channel_key": "pt-BR-negocios",
-          "channel_name": "JOGADA BILIONÁRIA",
-          "channel_color": "#22c55e",
-          "title": "Como a Blockbuster cuspiu em 50 milhões de dólares!",
-          "url": "https://youtu.be/nqh594Z-zWQ",
-          "thumbnail": "https://i.ytimg.com/vi/nqh594Z-zWQ/hqdefault.jpg",
-          "published_at": "2026-12-20T19:57:31Z",
-          "publish_at": null,
-          "privacy": "public",
-          "duration_sec": 59,
-          "views": 46,
-          "likes": 2,
-          "comments": 0,
-          "engagement_pct": 4.35
-        },
-        {
-          "id": "R0u-_2LBE_Y",
-          "channel_key": "pt-BR-negocios",
-          "channel_name": "JOGADA BILIONÁRIA",
-          "channel_color": "#22c55e",
-          "title": "Como ele transformou 10 REAIS em 1 MILHÃO na bolsa?",
-          "url": "https://youtu.be/R0u-_2LBE_Y",
-          "thumbnail": "https://i9.ytimg.com/vi/R0u-_2LBE_Y/hqdefault.jpg?sqp=CLCnrNkG&rs=AOn4CLABoSSd7MPOq5CBN3nw22HERX27EQ",
-          "published_at": "2026-12-22T18:45:47Z",
-          "publish_at": "2026-12-23T15:52:00Z",
-          "privacy": "private",
-          "duration_sec": 78,
-          "views": 0,
-          "likes": 0,
-          "comments": 0,
-          "engagement_pct": 0.0
+          "engagement_pct": 2.07
         }
       ]
     },
@@ -475,20 +509,123 @@
       ]
     },
     {
+      "key": "pt-BR-negocios",
+      "id": "UCzV8meIq3Sd6kyaWiGSHuXQ",
+      "name": "JOGADA BILIONÁRIA",
+      "handle": "@jogadabilionaria",
+      "schedule": "15:45",
+      "color": "#22c55e",
+      "connected": true,
+      "avatar": "https://yt3.ggpht.com/vyPN-zX9W0Vyv8Pq-9pEp1OhefUAemzKufOTmPnCT2bS_RjKY4nm_aNhRyCYRPhuzEn4l4xaIQ=s240-c-k-c0x00ffffff-no-rj",
+      "subscribers": 2,
+      "total_views": 529,
+      "video_count": 4,
+      "total_likes": 11,
+      "total_comments": 0,
+      "avg_engagement_pct": 2.08,
+      "best_video": {
+        "id": "DQwiGvnbGK0",
+        "channel_key": "pt-BR-negocios",
+        "channel_name": "JOGADA BILIONÁRIA",
+        "channel_color": "#22c55e",
+        "title": "Ele deletou 10 MILHÕES em 1 clique!",
+        "url": "https://youtu.be/DQwiGvnbGK0",
+        "thumbnail": "https://i.ytimg.com/vi/DQwiGvnbGK0/hqdefault.jpg",
+        "published_at": "2026-12-22T16:11:33Z",
+        "publish_at": null,
+        "privacy": "public",
+        "duration_sec": 59,
+        "views": 375,
+        "likes": 7,
+        "comments": 0,
+        "engagement_pct": 1.87
+      },
+      "videos": [
+        {
+          "id": "DQwiGvnbGK0",
+          "channel_key": "pt-BR-negocios",
+          "channel_name": "JOGADA BILIONÁRIA",
+          "channel_color": "#22c55e",
+          "title": "Ele deletou 10 MILHÕES em 1 clique!",
+          "url": "https://youtu.be/DQwiGvnbGK0",
+          "thumbnail": "https://i.ytimg.com/vi/DQwiGvnbGK0/hqdefault.jpg",
+          "published_at": "2026-12-22T16:11:33Z",
+          "publish_at": null,
+          "privacy": "public",
+          "duration_sec": 59,
+          "views": 375,
+          "likes": 7,
+          "comments": 0,
+          "engagement_pct": 1.87
+        },
+        {
+          "id": "2nWnOrSC8lo",
+          "channel_key": "pt-BR-negocios",
+          "channel_name": "JOGADA BILIONÁRIA",
+          "channel_color": "#22c55e",
+          "title": "Ele comprou um Boeing 747 com pudim! 🍮✈️",
+          "url": "https://youtu.be/2nWnOrSC8lo",
+          "thumbnail": "https://i.ytimg.com/vi/2nWnOrSC8lo/hqdefault.jpg",
+          "published_at": "2026-12-19T21:48:21Z",
+          "publish_at": null,
+          "privacy": "public",
+          "duration_sec": 86,
+          "views": 108,
+          "likes": 2,
+          "comments": 0,
+          "engagement_pct": 1.85
+        },
+        {
+          "id": "nqh594Z-zWQ",
+          "channel_key": "pt-BR-negocios",
+          "channel_name": "JOGADA BILIONÁRIA",
+          "channel_color": "#22c55e",
+          "title": "Como a Blockbuster cuspiu em 50 milhões de dólares!",
+          "url": "https://youtu.be/nqh594Z-zWQ",
+          "thumbnail": "https://i.ytimg.com/vi/nqh594Z-zWQ/hqdefault.jpg",
+          "published_at": "2026-12-20T19:57:31Z",
+          "publish_at": null,
+          "privacy": "public",
+          "duration_sec": 59,
+          "views": 46,
+          "likes": 2,
+          "comments": 0,
+          "engagement_pct": 4.35
+        },
+        {
+          "id": "R0u-_2LBE_Y",
+          "channel_key": "pt-BR-negocios",
+          "channel_name": "JOGADA BILIONÁRIA",
+          "channel_color": "#22c55e",
+          "title": "Como ele transformou 10 REAIS em 1 MILHÃO na bolsa?",
+          "url": "https://youtu.be/R0u-_2LBE_Y",
+          "thumbnail": "https://i9.ytimg.com/vi/R0u-_2LBE_Y/hqdefault.jpg?sqp=CNDfrNkG&rs=AOn4CLDvCHODGJJMidBvetFgs8lUXQbxHw",
+          "published_at": "2026-12-22T18:45:47Z",
+          "publish_at": "2026-12-23T15:52:00Z",
+          "privacy": "private",
+          "duration_sec": 78,
+          "views": 0,
+          "likes": 0,
+          "comments": 0,
+          "engagement_pct": 0.0
+        }
+      ]
+    },
+    {
       "key": "pt-BR-feito",
       "id": "UCLWkN7gH_dHoCsg_VmbcVug",
       "name": "COMO É FEITO",
       "handle": "@comoefeito-t4i",
-      "schedule": "17:15",
+      "schedule": "17:30",
       "color": "#38bdf8",
       "connected": true,
       "avatar": "https://yt3.ggpht.com/nErcGYRx5Kcpr87pHsit-SLnCyeF3gLtDoAGom7p9jUSVSNIZEwk3m-Vz3p7jiDpezcQQQSOz7k=s240-c-k-c0x00ffffff-no-rj",
-      "subscribers": 0,
-      "total_views": 15,
+      "subscribers": 3,
+      "total_views": 626,
       "video_count": 1,
-      "total_likes": 0,
-      "total_comments": 0,
-      "avg_engagement_pct": 0.0,
+      "total_likes": 12,
+      "total_comments": 1,
+      "avg_engagement_pct": 2.24,
       "best_video": {
         "id": "_H6__u-61aQ",
         "channel_key": "pt-BR-feito",
@@ -501,10 +638,10 @@
         "publish_at": null,
         "privacy": "public",
         "duration_sec": 53,
-        "views": 15,
-        "likes": 0,
-        "comments": 0,
-        "engagement_pct": 0.0
+        "views": 626,
+        "likes": 12,
+        "comments": 1,
+        "engagement_pct": 2.24
       },
       "videos": [
         {
@@ -519,147 +656,10 @@
           "publish_at": null,
           "privacy": "public",
           "duration_sec": 53,
-          "views": 15,
-          "likes": 0,
-          "comments": 0,
-          "engagement_pct": 0.0
-        }
-      ]
-    },
-    {
-      "key": "pt-BR",
-      "id": "UC_Fh-hTmXYf0YyR0LzYjEdA",
-      "name": "E se...",
-      "handle": "@ese....1-w8v",
-      "schedule": "11:30",
-      "color": "#f59e0b",
-      "connected": true,
-      "avatar": "https://yt3.ggpht.com/jpFfFS6eDdiE_BxUsC1FsYMQ-KWJeczLYPiu-wFQkDgcqWKyYcWw26S7zPLI1e1uXwPVBQaVFIc=s240-c-k-c0x00ffffff-no-rj",
-      "subscribers": 15,
-      "total_views": 5290,
-      "video_count": 6,
-      "total_likes": 91,
-      "total_comments": 4,
-      "avg_engagement_pct": 1.87,
-      "best_video": {
-        "id": "pXfuTTIm0Iw",
-        "channel_key": "pt-BR",
-        "channel_name": "E se...",
-        "channel_color": "#f59e0b",
-        "title": "Ficaria gigante por 1 milhão por centímetro?",
-        "url": "https://youtu.be/pXfuTTIm0Iw",
-        "thumbnail": "https://i.ytimg.com/vi/pXfuTTIm0Iw/hqdefault.jpg",
-        "published_at": "2026-12-20T15:09:27Z",
-        "publish_at": null,
-        "privacy": "public",
-        "duration_sec": 51,
-        "views": 1167,
-        "likes": 17,
-        "comments": 1,
-        "engagement_pct": 1.63
-      },
-      "videos": [
-        {
-          "id": "pXfuTTIm0Iw",
-          "channel_key": "pt-BR",
-          "channel_name": "E se...",
-          "channel_color": "#f59e0b",
-          "title": "Ficaria gigante por 1 milhão por centímetro?",
-          "url": "https://youtu.be/pXfuTTIm0Iw",
-          "thumbnail": "https://i.ytimg.com/vi/pXfuTTIm0Iw/hqdefault.jpg",
-          "published_at": "2026-12-20T15:09:27Z",
-          "publish_at": null,
-          "privacy": "public",
-          "duration_sec": 51,
-          "views": 1167,
-          "likes": 17,
+          "views": 626,
+          "likes": 12,
           "comments": 1,
-          "engagement_pct": 1.63
-        },
-        {
-          "id": "4h1qhRYpTh4",
-          "channel_key": "pt-BR",
-          "channel_name": "E se...",
-          "channel_color": "#f59e0b",
-          "title": "E se cada PASSO valesse 1 MILHÃO de reais?",
-          "url": "https://youtu.be/4h1qhRYpTh4",
-          "thumbnail": "https://i.ytimg.com/vi/4h1qhRYpTh4/hqdefault.jpg",
-          "published_at": "2026-12-19T13:00:00Z",
-          "publish_at": null,
-          "privacy": "public",
-          "duration_sec": 66,
-          "views": 1118,
-          "likes": 21,
-          "comments": 1,
-          "engagement_pct": 2.06
-        },
-        {
-          "id": "Drf6nQkzSz8",
-          "channel_key": "pt-BR",
-          "channel_name": "E se...",
-          "channel_color": "#f59e0b",
-          "title": "E se cada PALAVRA valesse 100 reais?",
-          "url": "https://youtu.be/Drf6nQkzSz8",
-          "thumbnail": "https://i.ytimg.com/vi/Drf6nQkzSz8/hqdefault.jpg",
-          "published_at": "2026-12-20T15:00:22Z",
-          "publish_at": null,
-          "privacy": "public",
-          "duration_sec": 68,
-          "views": 1031,
-          "likes": 18,
-          "comments": 0,
-          "engagement_pct": 1.75
-        },
-        {
-          "id": "ESlgBhl-h_M",
-          "channel_key": "pt-BR",
-          "channel_name": "E se...",
-          "channel_color": "#f59e0b",
-          "title": "E se cada mentira dobrasse seu QI?",
-          "url": "https://youtu.be/ESlgBhl-h_M",
-          "thumbnail": "https://i.ytimg.com/vi/ESlgBhl-h_M/hqdefault.jpg",
-          "published_at": "2026-12-21T14:58:34Z",
-          "publish_at": null,
-          "privacy": "public",
-          "duration_sec": 48,
-          "views": 994,
-          "likes": 19,
-          "comments": 1,
-          "engagement_pct": 2.11
-        },
-        {
-          "id": "mGKgJ2p4Ha8",
-          "channel_key": "pt-BR",
-          "channel_name": "E se...",
-          "channel_color": "#f59e0b",
-          "title": "E se cada 'NÃO' que você ouvisse valesse 10 mil reais?",
-          "url": "https://youtu.be/mGKgJ2p4Ha8",
-          "thumbnail": "https://i.ytimg.com/vi/mGKgJ2p4Ha8/hqdefault.jpg",
-          "published_at": "2026-12-22T14:01:21Z",
-          "publish_at": null,
-          "privacy": "public",
-          "duration_sec": 70,
-          "views": 980,
-          "likes": 16,
-          "comments": 1,
-          "engagement_pct": 1.84
-        },
-        {
-          "id": "bm2JteMhYc0",
-          "channel_key": "pt-BR",
-          "channel_name": "E se...",
-          "channel_color": "#f59e0b",
-          "title": "E se cada piscada valesse 1 Real? Fiquei Milionário!",
-          "url": "https://youtu.be/bm2JteMhYc0",
-          "thumbnail": "https://i9.ytimg.com/vi/bm2JteMhYc0/hqdefault.jpg?sqp=CLCnrNkG&rs=AOn4CLCLyq2v2pYRt0ZJCK6mn8fHJ2Eyyg",
-          "published_at": "2026-12-22T18:21:38Z",
-          "publish_at": "2026-12-23T14:10:00Z",
-          "privacy": "private",
-          "duration_sec": 46,
-          "views": 0,
-          "likes": 0,
-          "comments": 0,
-          "engagement_pct": 0.0
+          "engagement_pct": 2.24
         }
       ]
     }
@@ -745,7 +745,7 @@
       "publish_at": null,
       "privacy": "public",
       "duration_sec": 48,
-      "views": 994,
+      "views": 995,
       "likes": 19,
       "comments": 1,
       "engagement_pct": 2.11
@@ -762,10 +762,10 @@
       "publish_at": null,
       "privacy": "public",
       "duration_sec": 70,
-      "views": 980,
+      "views": 989,
       "likes": 16,
       "comments": 1,
-      "engagement_pct": 1.84
+      "engagement_pct": 1.82
     },
     {
       "id": "Ix1I1vji2nQ",
@@ -779,7 +779,7 @@
       "publish_at": null,
       "privacy": "public",
       "duration_sec": 70,
-      "views": 915,
+      "views": 916,
       "likes": 15,
       "comments": 0,
       "engagement_pct": 1.64
@@ -800,6 +800,23 @@
       "likes": 6,
       "comments": 0,
       "engagement_pct": 0.81
+    },
+    {
+      "id": "_H6__u-61aQ",
+      "channel_key": "pt-BR-feito",
+      "channel_name": "COMO É FEITO",
+      "channel_color": "#38bdf8",
+      "title": "Cave um BURACO e tenha uma FAZENDA DE PATOS em casa! 🦆",
+      "url": "https://youtu.be/_H6__u-61aQ",
+      "thumbnail": "https://i.ytimg.com/vi/_H6__u-61aQ/hqdefault.jpg",
+      "published_at": "2026-12-22T23:24:48Z",
+      "publish_at": null,
+      "privacy": "public",
+      "duration_sec": 53,
+      "views": 626,
+      "likes": 12,
+      "comments": 1,
+      "engagement_pct": 2.24
     },
     {
       "id": "Bg-wtQdtwD0",
@@ -847,10 +864,10 @@
       "publish_at": null,
       "privacy": "public",
       "duration_sec": 59,
-      "views": 331,
-      "likes": 6,
+      "views": 375,
+      "likes": 7,
       "comments": 0,
-      "engagement_pct": 1.81
+      "engagement_pct": 1.87
     },
     {
       "id": "gc-BIaOGXoQ",
@@ -864,10 +881,10 @@
       "publish_at": null,
       "privacy": "public",
       "duration_sec": 61,
-      "views": 214,
+      "views": 242,
       "likes": 5,
       "comments": 0,
-      "engagement_pct": 2.34
+      "engagement_pct": 2.07
     },
     {
       "id": "mBwiWmbzBKM",
@@ -1006,23 +1023,6 @@
       "engagement_pct": 11.11
     },
     {
-      "id": "_H6__u-61aQ",
-      "channel_key": "pt-BR-feito",
-      "channel_name": "COMO É FEITO",
-      "channel_color": "#38bdf8",
-      "title": "Cave um BURACO e tenha uma FAZENDA DE PATOS em casa! 🦆",
-      "url": "https://youtu.be/_H6__u-61aQ",
-      "thumbnail": "https://i.ytimg.com/vi/_H6__u-61aQ/hqdefault.jpg",
-      "published_at": "2026-12-22T23:24:48Z",
-      "publish_at": null,
-      "privacy": "public",
-      "duration_sec": 53,
-      "views": 15,
-      "likes": 0,
-      "comments": 0,
-      "engagement_pct": 0.0
-    },
-    {
       "id": "MyS2at8X6EY",
       "channel_key": "pt-BR-reddit",
       "channel_name": "Rei Do Reddit",
@@ -1046,7 +1046,7 @@
       "channel_color": "#22d3ee",
       "title": "O que acontece se você beber 5 litros de água? (Ganhe 1 Milhão)",
       "url": "https://youtu.be/yMC9pe0LNP0",
-      "thumbnail": "https://i9.ytimg.com/vi/yMC9pe0LNP0/hqdefault.jpg?sqp=CLCnrNkG&rs=AOn4CLCCeKOYk5RzrQNhWjpryb9KGnj1Ow",
+      "thumbnail": "https://i9.ytimg.com/vi/yMC9pe0LNP0/hqdefault.jpg?sqp=CNDfrNkG&rs=AOn4CLA7gvbPhUEAM0wAf9ajwj6HsjKYKA",
       "published_at": "2026-12-22T18:49:35Z",
       "publish_at": "2026-12-23T13:26:00Z",
       "privacy": "private",
@@ -1063,7 +1063,7 @@
       "channel_color": "#22c55e",
       "title": "Como ele transformou 10 REAIS em 1 MILHÃO na bolsa?",
       "url": "https://youtu.be/R0u-_2LBE_Y",
-      "thumbnail": "https://i9.ytimg.com/vi/R0u-_2LBE_Y/hqdefault.jpg?sqp=CLCnrNkG&rs=AOn4CLABoSSd7MPOq5CBN3nw22HERX27EQ",
+      "thumbnail": "https://i9.ytimg.com/vi/R0u-_2LBE_Y/hqdefault.jpg?sqp=CNDfrNkG&rs=AOn4CLDvCHODGJJMidBvetFgs8lUXQbxHw",
       "published_at": "2026-12-22T18:45:47Z",
       "publish_at": "2026-12-23T15:52:00Z",
       "privacy": "private",
@@ -1080,7 +1080,7 @@
       "channel_color": "#f59e0b",
       "title": "E se cada piscada valesse 1 Real? Fiquei Milionário!",
       "url": "https://youtu.be/bm2JteMhYc0",
-      "thumbnail": "https://i9.ytimg.com/vi/bm2JteMhYc0/hqdefault.jpg?sqp=CLCnrNkG&rs=AOn4CLCLyq2v2pYRt0ZJCK6mn8fHJ2Eyyg",
+      "thumbnail": "https://i9.ytimg.com/vi/bm2JteMhYc0/hqdefault.jpg?sqp=CNDfrNkG&rs=AOn4CLD8agRYXkTFzihI4ccK0-_6a2mCKQ",
       "published_at": "2026-12-22T18:21:38Z",
       "publish_at": "2026-12-23T14:10:00Z",
       "privacy": "private",
@@ -1095,7 +1095,7 @@
     "E se...": {
       "manha_06_12": 0,
       "tarde_12_18": 422,
-      "noite_18_24": 1056
+      "noite_18_24": 1066
     },
     "Rei Do Reddit": {
       "manha_06_12": 0,
@@ -1110,7 +1110,7 @@
     "Manual Do Perigo": {
       "manha_06_12": 0,
       "tarde_12_18": 145,
-      "noite_18_24": 218
+      "noite_18_24": 247
     },
     "ISSO ACONTECEU": {
       "manha_06_12": 0,
@@ -1120,76 +1120,76 @@
     "JOGADA BILIONÁRIA": {
       "manha_06_12": 0,
       "tarde_12_18": 12,
-      "noite_18_24": 78
+      "noite_18_24": 122
     },
     "COMO É FEITO": {
       "manha_06_12": 0,
       "tarde_12_18": 0,
-      "noite_18_24": 0
+      "noite_18_24": 611
     }
   },
   "judge": {
-    "verdict_headline": "Dia 4: Canal 'E se...' lidera a tração com hipóteses financeiras, enquanto 'COMO É FEITO' exige pivô imediato de formato.",
+    "verdict_headline": "Dia 4: Tração forte em dilemas monetários e dioramas 3D, exigindo ajuste de retenção nos canais de storytelling e sobrevivência.",
     "champion_channel": "E se...",
-    "score_network": 76,
+    "score_network": 78,
     "winning_patterns": [
-      "Dilemas hipotéticos com recompensas financeiras absurdas e métricas quantificáveis (ex: R$ 1M por cm/passo)",
-      "Alertas de sobrevivência direta com negação no gancho (ex: 'Não pule!') e duração entre 50 e 70 segundos",
-      "Histórias de vingança/karma do Reddit com alto engajamento (3.37%), mesmo com duração mais longa"
+      "Dilemas hipotéticos com escalada gradual de valores financeiros e consequências visuais",
+      "Estrutura de diorama 3D em corte transversal com o personagem Feijãozinho mostrando o funcionamento interno",
+      "Perguntas de sobrevivência direta ('O que fazer se...') respondidas nos primeiros 3 segundos"
     ],
     "avoid_patterns": [
-      "Misturar ganchos de recompensa financeira em canais puramente biológicos ou científicos (Corpo Explicado caiu de 1074 para 175 views)",
-      "Títulos bizarros desconectados de utilidade prática ou curiosidade industrial no canal 'COMO É FEITO'",
-      "Postagens no período da manhã (06h-12h) que registraram zero crescimento em todos os canais da rede"
+      "Roteiros do Rei Do Reddit acima de 75 segundos que reduzem a retenção completa",
+      "Introduzir dinheiro/premiação em canais cujo foco primário é choque biológico puramente fisiológico",
+      "Demorar mais de 3 segundos para apresentar a ameaça visual em vídeos de perigo"
     ],
-    "next_week_directives": "Manter a duração estrita dos roteiros entre 50 e 68 segundos para otimizar a retenção. Padronizar a estrutura do gancho nos primeiros 3 segundos com uma pergunta direta ou alerta impactante, eliminando saudações. Migrar 100% das postagens para as faixas da tarde e noite.",
+    "next_week_directives": "Todos os agentes de roteiro devem garantir um elemento chocante nos primeiros 3 segundos de vídeo. Manter durações entre 45s e 60s (exceto Rei Do Reddit em até 75s) e sincronizar as postagens na janela vespertina entre 11:00 e 18:00.",
     "action_items": [
-      "Reestruturar o canal 'COMO É FEITO' para focar em processos industriais e de fabricação reais em vez de tutoriais genéricos",
-      "Ajustar o pacing de 'Rei Do Reddit' para comprimir narrativas longas em no máximo 75 segundos sem perder o clímax da vingança",
-      "Eliminar ganchos hipotéticos de 'CORPO EXPLICADO' e focar 100% em reações fisiológicas de choque do cotidiano"
+      "Limitar a duração do canal Rei Do Reddit para no máximo 75s com reviravoltas no meio do roteiro",
+      "Manter o formato de Raio-X/linha do tempo em Corpo Explicado sem misturar temas de recompensa financeira",
+      "Escalonar os lançamentos entre 11:30 e 17:45 para otimizar a distribuição do algoritmo do YouTube antes do horário nobre"
     ],
     "per_channel": {
-      "CORPO EXPLICADO": "Foque exclusivamente em curiosidades biológicas diretas ('O que acontece se...'). Elimine ganchos de recompensa financeira ('1 milhão'). Duração ideal: 60-65s. Gancho: primeiros 3s mostrando visualmente a consequência no corpo.",
-      "E se...": "Manter o modelo vencedor de dilemas com ganhos/perdas escalonáveis ('E se cada X valesse Y'). Duração ideal: 48-66s. Otimizar chamadas de ação no final para aumentar a taxa de comentários.",
-      "Manual Do Perigo": "Priorize cenários de emergência extrema com instruções diretas de sobrevivência. Duração ideal: 60-70s. Mantenha o padrão de gancho 'O que fazer se...' com alertas claros do que NÃO fazer.",
-      "Rei Do Reddit": "Comprima os áudios e edição para manter os vídeos entre 65s e 75s (reduzir dos atuais 114s). Mantenha o foco em histórias de relato pessoal com vingança profissional ou reviravoltas no clímax.",
-      "JOGADA BILIONÁRIA": "Foque em grandes falhas financeiras reais e perdas milionárias repentinas ('Ele deletou 10 MILHÕES'). Elimine histórias bizarras de baixo apelo como 'comprar boeing com pudim'. Duração ideal: 55-60s.",
-      "COMO É FEITO": "PIVÔ DE CONTEÚDO IMEDIATO: Abandone experimentos caseiros bizarros. Passe a minerar processos de fabricação industrial hipnóticos (ex: vidro temperado, moedas, correntes). Duração ideal: 40-50s."
+      "CORPO EXPLICADO": "Manter os cenários biológicos extremos e hipotéticos (ex: 48h sem dormir, 5L de energético) usando corte em Raio-X e linha do tempo; proibir adição de elementos de dinheiro ao roteiro.",
+      "E se...": "Manter dilemas malucos de dinheiro e poder com impacto visual imediato; ajustar duração máxima para 50-55s para maximizar a taxa de retenção.",
+      "Manual Do Perigo": "Iniciar instantaneamente na situação de emergência nos primeiros 2 segundos e entregar 3 passos práticos de sobrevivência em até 60s.",
+      "Rei Do Reddit": "Compactar desabafos e relatos de revanche em no máximo 75 segundos, focando na virada do conflito antes dos 40 segundos.",
+      "JOGADA BILIONÁRIA": "Manter foco em erros operacionais e golpes bilionários reais, mantendo ritmo acelerado de 45s a 55s com dados financeiros exibidos em tela.",
+      "COMO É FEITO": "Produzir roteiros focados exclusivamente no Feijãozinho 3D demonstrando engenharia prática e DIY em diorama cutaway (ex: por dentro do elevador, piscina natural)."
     },
     "recommended_schedules": {
       "pt-BR-corpo": {
-        "hour": 13,
+        "hour": 11,
         "minute": 30,
-        "reason": "Capta o pico de retenção vespertino (12h-18h) onde o canal teve sua melhor performance (200 views)."
+        "reason": "Horário que capta a audiência no intervalo do almoço com temas chocantes."
       },
       "pt-BR": {
-        "hour": 19,
-        "minute": 30,
-        "reason": "Aproveita o pico noturno massivo do canal campeão (1056 views entre 18h e 24h)."
+        "hour": 13,
+        "minute": 0,
+        "reason": "Aproveita o pico de tráfego inicial da tarde onde o canal tem alto desempenho."
       },
       "pt-BR-sobreviver": {
-        "hour": 18,
-        "minute": 15,
-        "reason": "Transição ideal entre a tarde e a noite, cobrindo o período de maior engajamento do público de curiosidades perigosas."
-      },
-      "pt-BR-reddit": {
-        "hour": 20,
-        "minute": 15,
-        "reason": "Excelente retenção noturna (301 views entre 18h-24h) para consumo de histórias antes de dormir."
+        "hour": 14,
+        "minute": 30,
+        "reason": "Janela vespertina com bom engajamento para curiosidades e sobrevivência."
       },
       "pt-BR-negocios": {
-        "hour": 17,
-        "minute": 0,
-        "reason": "Captura o início do engajamento noturno do público interessado em finanças e casos de negócios."
+        "hour": 15,
+        "minute": 45,
+        "reason": "Horário estratégico para conteúdos de negócios e casos financeiros rapidos."
+      },
+      "pt-BR-reddit": {
+        "hour": 16,
+        "minute": 45,
+        "reason": "Captura o público em encerramento de expediente buscando relatos e entretenimento."
       },
       "pt-BR-feito": {
-        "hour": 15,
-        "minute": 0,
-        "reason": "Janela neutra no meio da tarde para testar o novo formato industrial sem colidir com os canais principais."
+        "hour": 17,
+        "minute": 30,
+        "reason": "Prepara o vídeo para acumular engajamento e estourar no período noturno."
       }
     },
-    "updated_at": "22/12/2026 21:24",
+    "updated_at": "22/12/2026 23:23",
     "mode": "active_optimization",
-    "min_data_rule": "22/5 vídeos com views | 10118/500 views"
+    "min_data_rule": "22/5 vídeos com views | 10812/500 views"
   }
 }

@@ -1,64 +1,64 @@
 {
-  "verdict_headline": "Dia 4: Canal 'E se...' lidera a tração com hipóteses financeiras, enquanto 'COMO É FEITO' exige pivô imediato de formato.",
+  "verdict_headline": "Dia 4: Tração forte em dilemas monetários e dioramas 3D, exigindo ajuste de retenção nos canais de storytelling e sobrevivência.",
   "champion_channel": "E se...",
-  "score_network": 76,
+  "score_network": 78,
   "winning_patterns": [
-    "Dilemas hipotéticos com recompensas financeiras absurdas e métricas quantificáveis (ex: R$ 1M por cm/passo)",
-    "Alertas de sobrevivência direta com negação no gancho (ex: 'Não pule!') e duração entre 50 e 70 segundos",
-    "Histórias de vingança/karma do Reddit com alto engajamento (3.37%), mesmo com duração mais longa"
+    "Dilemas hipotéticos com escalada gradual de valores financeiros e consequências visuais",
+    "Estrutura de diorama 3D em corte transversal com o personagem Feijãozinho mostrando o funcionamento interno",
+    "Perguntas de sobrevivência direta ('O que fazer se...') respondidas nos primeiros 3 segundos"
   ],
   "avoid_patterns": [
-    "Misturar ganchos de recompensa financeira em canais puramente biológicos ou científicos (Corpo Explicado caiu de 1074 para 175 views)",
-    "Títulos bizarros desconectados de utilidade prática ou curiosidade industrial no canal 'COMO É FEITO'",
-    "Postagens no período da manhã (06h-12h) que registraram zero crescimento em todos os canais da rede"
+    "Roteiros do Rei Do Reddit acima de 75 segundos que reduzem a retenção completa",
+    "Introduzir dinheiro/premiação em canais cujo foco primário é choque biológico puramente fisiológico",
+    "Demorar mais de 3 segundos para apresentar a ameaça visual em vídeos de perigo"
   ],
-  "next_week_directives": "Manter a duração estrita dos roteiros entre 50 e 68 segundos para otimizar a retenção. Padronizar a estrutura do gancho nos primeiros 3 segundos com uma pergunta direta ou alerta impactante, eliminando saudações. Migrar 100% das postagens para as faixas da tarde e noite.",
+  "next_week_directives": "Todos os agentes de roteiro devem garantir um elemento chocante nos primeiros 3 segundos de vídeo. Manter durações entre 45s e 60s (exceto Rei Do Reddit em até 75s) e sincronizar as postagens na janela vespertina entre 11:00 e 18:00.",
   "action_items": [
-    "Reestruturar o canal 'COMO É FEITO' para focar em processos industriais e de fabricação reais em vez de tutoriais genéricos",
-    "Ajustar o pacing de 'Rei Do Reddit' para comprimir narrativas longas em no máximo 75 segundos sem perder o clímax da vingança",
-    "Eliminar ganchos hipotéticos de 'CORPO EXPLICADO' e focar 100% em reações fisiológicas de choque do cotidiano"
+    "Limitar a duração do canal Rei Do Reddit para no máximo 75s com reviravoltas no meio do roteiro",
+    "Manter o formato de Raio-X/linha do tempo em Corpo Explicado sem misturar temas de recompensa financeira",
+    "Escalonar os lançamentos entre 11:30 e 17:45 para otimizar a distribuição do algoritmo do YouTube antes do horário nobre"
   ],
   "per_channel": {
-    "CORPO EXPLICADO": "Foque exclusivamente em curiosidades biológicas diretas ('O que acontece se...'). Elimine ganchos de recompensa financeira ('1 milhão'). Duração ideal: 60-65s. Gancho: primeiros 3s mostrando visualmente a consequência no corpo.",
-    "E se...": "Manter o modelo vencedor de dilemas com ganhos/perdas escalonáveis ('E se cada X valesse Y'). Duração ideal: 48-66s. Otimizar chamadas de ação no final para aumentar a taxa de comentários.",
-    "Manual Do Perigo": "Priorize cenários de emergência extrema com instruções diretas de sobrevivência. Duração ideal: 60-70s. Mantenha o padrão de gancho 'O que fazer se...' com alertas claros do que NÃO fazer.",
-    "Rei Do Reddit": "Comprima os áudios e edição para manter os vídeos entre 65s e 75s (reduzir dos atuais 114s). Mantenha o foco em histórias de relato pessoal com vingança profissional ou reviravoltas no clímax.",
-    "JOGADA BILIONÁRIA": "Foque em grandes falhas financeiras reais e perdas milionárias repentinas ('Ele deletou 10 MILHÕES'). Elimine histórias bizarras de baixo apelo como 'comprar boeing com pudim'. Duração ideal: 55-60s.",
-    "COMO É FEITO": "PIVÔ DE CONTEÚDO IMEDIATO: Abandone experimentos caseiros bizarros. Passe a minerar processos de fabricação industrial hipnóticos (ex: vidro temperado, moedas, correntes). Duração ideal: 40-50s."
+    "CORPO EXPLICADO": "Manter os cenários biológicos extremos e hipotéticos (ex: 48h sem dormir, 5L de energético) usando corte em Raio-X e linha do tempo; proibir adição de elementos de dinheiro ao roteiro.",
+    "E se...": "Manter dilemas malucos de dinheiro e poder com impacto visual imediato; ajustar duração máxima para 50-55s para maximizar a taxa de retenção.",
+    "Manual Do Perigo": "Iniciar instantaneamente na situação de emergência nos primeiros 2 segundos e entregar 3 passos práticos de sobrevivência em até 60s.",
+    "Rei Do Reddit": "Compactar desabafos e relatos de revanche em no máximo 75 segundos, focando na virada do conflito antes dos 40 segundos.",
+    "JOGADA BILIONÁRIA": "Manter foco em erros operacionais e golpes bilionários reais, mantendo ritmo acelerado de 45s a 55s com dados financeiros exibidos em tela.",
+    "COMO É FEITO": "Produzir roteiros focados exclusivamente no Feijãozinho 3D demonstrando engenharia prática e DIY em diorama cutaway (ex: por dentro do elevador, piscina natural)."
   },
   "recommended_schedules": {
     "pt-BR-corpo": {
-      "hour": 12,
-      "minute": 30,
-      "reason": "Janela nobre 11:30-17:15 BRT (almoço + tarde + pico noturno)"
-    },
-    "pt-BR": {
       "hour": 11,
       "minute": 30,
-      "reason": "Janela nobre 11:30-17:15 BRT (almoço + tarde + pico noturno)"
+      "reason": "Horário que capta a audiência no intervalo do almoço com temas chocantes."
+    },
+    "pt-BR": {
+      "hour": 13,
+      "minute": 0,
+      "reason": "Aproveita o pico de tráfego inicial da tarde onde o canal tem alto desempenho."
     },
     "pt-BR-sobreviver": {
       "hour": 14,
-      "minute": 0,
-      "reason": "Janela nobre 11:30-17:15 BRT (almoço + tarde + pico noturno)"
-    },
-    "pt-BR-reddit": {
-      "hour": 15,
-      "minute": 15,
-      "reason": "Janela nobre 11:30-17:15 BRT (almoço + tarde + pico noturno)"
+      "minute": 30,
+      "reason": "Janela vespertina com bom engajamento para curiosidades e sobrevivência."
     },
     "pt-BR-negocios": {
+      "hour": 15,
+      "minute": 45,
+      "reason": "Horário estratégico para conteúdos de negócios e casos financeiros rapidos."
+    },
+    "pt-BR-reddit": {
       "hour": 16,
-      "minute": 15,
-      "reason": "Janela nobre 11:30-17:15 BRT (almoço + tarde + pico noturno)"
+      "minute": 45,
+      "reason": "Captura o público em encerramento de expediente buscando relatos e entretenimento."
     },
     "pt-BR-feito": {
       "hour": 17,
-      "minute": 15,
-      "reason": "Janela nobre 11:30-17:15 BRT (almoço + tarde + pico noturno)"
+      "minute": 30,
+      "reason": "Prepara o vídeo para acumular engajamento e estourar no período noturno."
     }
   },
-  "updated_at": "22/12/2026 21:24",
+  "updated_at": "22/12/2026 23:23",
   "mode": "active_optimization",
-  "min_data_rule": "22/5 vídeos com views | 10118/500 views"
+  "min_data_rule": "22/5 vídeos com views | 10812/500 views"
 }
