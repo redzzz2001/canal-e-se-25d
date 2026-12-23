@@ -55,6 +55,8 @@ jobs:
           YT_TOKEN_PT_BR_CORPO_JSON: ${{ secrets.YT_TOKEN_PT_BR_CORPO_JSON }}
           YT_TOKEN_PT_BR_NEGOCIOS_JSON: ${{ secrets.YT_TOKEN_PT_BR_NEGOCIOS_JSON }}
           YT_TOKEN_PT_BR_FEITO_JSON: ${{ secrets.YT_TOKEN_PT_BR_FEITO_JSON }}
+          YT_TOKEN_PT_BR_ANIMAL_JSON: ${{ secrets.YT_TOKEN_PT_BR_ANIMAL_JSON }}
+          YT_TOKEN_PT_BR_HISTORIA_JSON: ${{ secrets.YT_TOKEN_PT_BR_HISTORIA_JSON }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
         run: |
@@ -73,6 +75,8 @@ jobs:
           [ -n "$YT_TOKEN_PT_BR_CORPO_JSON" ] && printf '%s' "$YT_TOKEN_PT_BR_CORPO_JSON" > video-engine-25d/tokens/token_pt-BR-corpo.json
           [ -n "$YT_TOKEN_PT_BR_NEGOCIOS_JSON" ] && printf '%s' "$YT_TOKEN_PT_BR_NEGOCIOS_JSON" > video-engine-25d/tokens/token_pt-BR-negocios.json
           [ -n "$YT_TOKEN_PT_BR_FEITO_JSON" ] && printf '%s' "$YT_TOKEN_PT_BR_FEITO_JSON" > video-engine-25d/tokens/token_pt-BR-feito.json
+          [ -n "$YT_TOKEN_PT_BR_ANIMAL_JSON" ] && printf '%s' "$YT_TOKEN_PT_BR_ANIMAL_JSON" > video-engine-25d/tokens/token_pt-BR-animal.json
+          [ -n "$YT_TOKEN_PT_BR_HISTORIA_JSON" ] && printf '%s' "$YT_TOKEN_PT_BR_HISTORIA_JSON" > video-engine-25d/tokens/token_pt-BR-historia.json
 
       - name: Gerar, validar (ffprobe) e publicar video sob demanda
         working-directory: video-engine-25d

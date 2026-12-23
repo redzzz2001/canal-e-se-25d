@@ -44,9 +44,19 @@ CHANNEL_ESSENCES = {
         "essence": "Sobrevivência prática passo a passo ('O que fazer se... / NÃO faça isso!'). Adapte tendências de clima extremo, viagens, acidentes comuns ou perigos cotidianos.",
     },
     "pt-BR-negocios": {
-        "name": "JOGADA BILIONÁRIA",
-        "style": "business",
-        "essence": "Fortunas absurdas, erros bilionários ou jogadas geniais de dinheiro em ritmo rápido (45-55s). Adapte tendências de marcas, tecnologia, consumo ou economia sem papo corporativo chato.",
+        "name": "MUNDO NO QUINTAL",
+        "style": "backyard_diy",
+        "essence": "Diorama 3D em corte transversal com Feijãozinho 3D focado em DIY, ecossistemas, fazendas no quintal, piscinas naturais, aquaponia, poços e abrigos.",
+    },
+    "pt-BR-animal": {
+        "name": "ANIMAL EXPLICADO",
+        "style": "animal_science",
+        "essence": "Curiosidades incríveis por dentro de pets (gatos, cachorros) e animais extremos em corte 3D e Raio-X.",
+    },
+    "pt-BR-historia": {
+        "name": "HISTÓRIA BIZARRA",
+        "style": "weird_history",
+        "essence": "Castelos, armaduras, pirâmides, medicina antiga e invenções bizarras da história explicadas por dentro em corte 3D.",
     },
     "pt-BR-reddit": {
         "name": "Rei Do Reddit",

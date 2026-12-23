@@ -154,7 +154,7 @@
       "preset": "fast"
     },
     "pt-BR-animal": {
-      "enabled": false,
+      "enabled": true,
       "channel_name": "ANIMAL EXPLICADO",
       "style": "animal_science",
       "lang": "pt-BR",
@@ -177,7 +177,7 @@
       "preset": "fast"
     },
     "pt-BR-historia": {
-      "enabled": false,
+      "enabled": true,
       "channel_name": "HISTÓRIA BIZARRA",
       "style": "weird_history",
       "lang": "pt-BR",

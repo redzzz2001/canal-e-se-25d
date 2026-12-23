@@ -28,12 +28,14 @@ sys.path.insert(0, str(PIPE_DIR))
 from common import DATA_DIR, call_gemini_json, log_line
 
 CHANNELS_REGISTRY = [
-    {"key": "pt-BR", "label": "E se...", "schedule": "11:30", "color": "#f59e0b"},
-    {"key": "pt-BR-corpo", "label": "CORPO EXPLICADO", "schedule": "12:30", "color": "#22d3ee"},
-    {"key": "pt-BR-sobreviver", "label": "Manual Do Perigo", "schedule": "14:00", "color": "#eab308"},
-    {"key": "pt-BR-reddit", "label": "Rei Do Reddit", "schedule": "15:15", "color": "#a855f7"},
+    {"key": "pt-BR-corpo", "label": "CORPO EXPLICADO", "schedule": "11:00 · 16:00", "color": "#22d3ee"},
+    {"key": "pt-BR-animal", "label": "ANIMAL EXPLICADO", "schedule": "11:15 · 16:15", "color": "#14b8a6"},
+    {"key": "pt-BR", "label": "E se...", "schedule": "11:30 · 16:30", "color": "#f59e0b"},
+    {"key": "pt-BR-historia", "label": "HISTÓRIA BIZARRA", "schedule": "11:45 · 16:45", "color": "#f97316"},
+    {"key": "pt-BR-sobreviver", "label": "Manual Do Perigo", "schedule": "12:00 · 17:00", "color": "#eab308"},
+    {"key": "pt-BR-reddit", "label": "Rei Do Reddit", "schedule": "12:15 · 17:15", "color": "#a855f7"},
     {"key": "pt-BR-negocios", "label": "MUNDO NO QUINTAL", "schedule": "12:45 · 17:45", "color": "#22c55e"},
-    {"key": "pt-BR-feito", "label": "COMO É FEITO", "schedule": "17:15", "color": "#38bdf8"},
+    {"key": "pt-BR-feito", "label": "COMO É FEITO", "schedule": "13:00 · 18:00", "color": "#38bdf8"},
 ]
 
 
