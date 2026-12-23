@@ -323,22 +323,77 @@ def select_idea(lang: str = "pt-BR", custom_topic: str | None = None, style: str
         arc_example = '["ROUND 1: O Encontro", "ROUND 2: A Vantagem", "ROUND 3: A Virada", "FINAL: O Vencedor"]'
     elif style == "body_science":
         style_desc = (
-            'um canal viral chamado "CORPO EXPLICADO" em animação 2.5D sobre ciência do corpo humano minuto a minuto ou dia a dia '
-            '(ex: "O que acontece com seu cérebro após 48h sem dormir", "O que 1 energético faz no seu coração minuto a minuto", '
-            '"30 dias sem açúcar: o que muda no seu corpo"). Curiosidade imediata, linguagem acessível e linha do tempo viciante!'
+            'um canal viral chamado "CORPO EXPLICADO" em animação 2.5D sobre cenários ABSURDOS e extremos no corpo humano '
+            '(ex: "O que acontece se você tomar 10 energéticos seguidos", "E se você não dormir por 10 dias", '
+            '"O que acontece se você só beber refrigerante por 1 mês"). Curiosidade extrema, ritmo viciante e escalada chocante!'
         )
-        arc_example = '["10 MINUTOS: O Início", "1 HORA: O Pico", "6 HORAS: A Queda", "24 HORAS: O Efeito Real"]'
-    elif style == "business":
+        arc_example = '["10 MINUTOS: O Início", "1 HORA: O Pico", "24 HORAS: O Alerta", "FINAL: O Limite"]'
+    elif style in ("business", "backyard_diy"):
         style_desc = (
-            'um canal viral chamado "JOGADA BILIONÁRIA" em animação 2.5D sobre negócios, jogadas de gênio e fracassos corporativos bilionários '
-            '(ex: "O dia em que a Blockbuster riu da Netflix", "Como o McDonald\'s ganha dinheiro com imóveis", "O erro de 1 clique que custou 440 milhões"). '
-            'Foco em drama empresarial rápido, números chocantes e lição surpreendente no final!'
+            'um canal viral chamado "MUNDO NO QUINTAL" em diorama 3D de corte transversal sobre projetos incríveis de quintal '
+            '(fazenda de patos, piscina natural, horta subterrânea, bunker no quintal, casa na árvore, poço artesanal). '
+            'Foco em Problema -> Solução criativa -> Economia real -> Recompensa visual satisfatória!'
         )
-        arc_example = '["A SITUAÇÃO", "A JOGADA", "A VIRADA BILIONÁRIA", "O RESULTADO HOJE"]'
+        arc_example = '["PASSO 1: A Ideia", "PROBLEMA: Deu Ruim", "SOLUÇÃO: O Truque", "FINAL: Sistema Pronto"]'
+    elif style == "how_its_made":
+        style_desc = (
+            'um canal viral chamado "COMO É FEITO" em diorama 3D de corte transversal mostrando construções, engenharia prática e mecanismos engenhosos '
+            '(telhado à prova de chuva, geladeira natural subterrânea, filtro de água caseiro, elevador por dentro, ponte). '
+            'Explicação visual passo a passo em 2ª pessoa, ritmo rápido e recompensa no final!'
+        )
+        arc_example = '["INÍCIO: O Desafio", "ERRO COMUM", "TRUQUE DE ENGENHARIA", "RESULTADO FINAL"]'
+    elif style == "animal_science":
+        style_desc = (
+            'um canal viral chamado "ANIMAIS EXPLICADOS" em 3D mostrando superpoderes, tocas subterrâneas e segredos bizarros de animais '
+            '(ex: "Como os castores constroem represas por dentro", "Por que o formigueiro não alaga na chuva", "Como o polvo escapa de qualquer lugar").'
+        )
+        arc_example = '["O SEGREDO", "POR DENTRO", "A ARMADILHA", "O RESULTADO"]'
+    elif style == "weird_history":
+        style_desc = (
+            'um canal viral chamado "HISTÓRIAS BIZARRAS" em 3D mostrando invenções antigas, armadilhas de pirâmides, castelos medievais e fatos históricos chocantes.'
+        )
+        arc_example = '["O MISTÉRIO ANTIGO", "COMO FUNCIONAVA", "A VIRADA", "O QUE DESCOBRIRAM"]'
+    elif style == "space_science":
+        style_desc = (
+            'um canal viral chamado "UNIVERSO EXPLICADO" em 3D sobre planetas bizarros, buracos negros, foguetes por dentro e sobrevivência no espaço.'
+        )
+        arc_example = '["NO ESPAÇO", "O FENÔMENO", "O EXTREMO", "O FINAL CÓSMICO"]'
+    elif style == "mind_science":
+        style_desc = (
+            'um canal viral chamado "MENTE EXPLICADA" em 3D sobre truques do cérebro, paralisia do sono, déjà vu, ilusões mentais e psicologia extrema.'
+        )
+        arc_example = '["O SINTOMA", "DENTRO DO CÉREBRO", "A EXPLICAÇÃO", "O TRUQUE FINAL"]'
+    elif style == "battle":
+        style_desc = (
+            'um canal viral chamado "QUEM VENCE?" em animação 2.5D simulando batalhas absurdas e comparações épicas '
+            '(ex: "100 humanos vs 1 gorila", "Tubarão branco vs crocodilo gigante"). Suspense até o vencedor no final!'
+        )
+        arc_example = '["ROUND 1: O Encontro", "ROUND 2: A Vantagem", "ROUND 3: A Virada", "FINAL: O Vencedor"]'
+    elif style == "extreme_exp":
+        style_desc = (
+            'um canal viral chamado "EXPERIMENTO EXTREMO" em animação 2.5D testando experimentos malucos de física e química '
+            '(ex: "O que acontece se jogar 1 tonelada de gelo num vulcão", "Prensa hidráulica vs diamante").'
+        )
+        arc_example = '["O TESTE", "IMPACTO INICIAL", "REAÇÃO EXTREMA", "O RESULTADO"]'
+    elif style == "real_mysteries":
+        style_desc = (
+            'um canal viral chamado "MISTÉRIOS REAIS" em animação 2.5D sobre lugares proibidos, cidades subterrâneas, navios fantasmas e enigmas reais.'
+        )
+        arc_example = '["A DESCOBERTA", "AS PISTAS", "O MISTÉRIO", "A VERDADE"]'
+    elif style == "machines_3d":
+        style_desc = (
+            'um canal viral chamado "MÁQUINAS POR DENTRO" em 3D de corte transversal mostrando turbinas de avião, submarinos, motores, caixas-pretas e montanhas-russas por dentro.'
+        )
+        arc_example = '["A MÁQUINA", "POR DENTRO", "O SEGREDO MECÂNICO", "FUNCIONANDO"]'
+    elif style == "shelter_3d":
+        style_desc = (
+            'um canal viral chamado "SOBREVIVÊNCIA EXTREMA" em 3D de corte transversal construindo abrigos na floresta, iglus na neve, bunkers no deserto e cabanas à prova de tempestade.'
+        )
+        arc_example = '["O PERIGO", "A CONSTRUÇÃO", "A NOITE EXTREMA", "ABRIGO SEGURO"]'
     else:
         style_desc = (
-            'um canal viral de animações cartoon 2.5D no YouTube '
-            '(estilo "O Dia em que o QI do Léo Dobrou" — histórias hipotéticas com escalada exponencial por dias: Dia 1 -> Dia 3 -> Dia 10 -> Dia 30 com plot twist).'
+            'um canal viral chamado "E se..." de animações cartoon 2.5D no YouTube '
+            '(histórias hipotéticas absurdas com escalada exponencial: Dia 1 -> Dia 5 -> Dia 15 -> Dia 30 com plot twist).'
         )
         arc_example = '["Dia 1: ...", "Dia 5: ...", "Dia 15: ...", "Dia 30: ..."]'
 
@@ -377,7 +432,30 @@ def select_idea(lang: str = "pt-BR", custom_topic: str | None = None, style: str
         except Exception:
             pass
 
-    prompt = f"""
+    # Loop de aprovação: Gemini gera 5 ideias -> O CHEFE (Groq) aprova ou recusa com feedback (até 3 rodadas!)
+    import importlib.util
+    boss_spec = importlib.util.spec_from_file_location("boss_approver", Path(__file__).resolve().parent / "12_boss_approver.py")
+    boss_mod = importlib.util.module_from_spec(boss_spec) if boss_spec and boss_spec.loader else None
+    if boss_spec and boss_spec.loader and boss_mod:
+        boss_spec.loader.exec_module(boss_mod)
+
+    ch_key_eff = style_to_ch_key.get(style, lang)
+    ch_label_eff = style_to_ch_label.get(style, style)
+    rejected_notes: list[str] = []
+    best_overall: dict | None = None
+    best_overall_score = -1
+    winner: dict = {}
+
+    for round_num in range(1, 4):
+        boss_feedback_block = ""
+        if rejected_notes:
+            boss_feedback_block = (
+                "\nBRONCA DO CHEFE NAS RODADAS ANTERIORES (OBRIGATÓRIO CORRIGIR AGORA!):\n"
+                + "\n".join(f"- {note}" for note in rejected_notes)
+                + "\nGere 5 ideias COMPLETAMENTE NOVAS, muito mais fortes, virais e fiéis ao canal!\n"
+            )
+
+        prompt = f"""
 Você é o Agente Caçador de Tendências de {style_desc}
 
 Idioma do canal: {lang_label}
@@ -388,15 +466,16 @@ Episódios já produzidos (NÃO REPETIR):
 {json.dumps(past_titles, ensure_ascii=False)}
 {insights_block}
 {research_block}
+{boss_feedback_block}
 
-Gere 5 ideias originais com altíssimo potencial de retenção (curiosidade imediata nos primeiros 2 segundos, visual fácil de encenar em cidade/parque/laboratório/noite/dinheiro) e escolha a MELHOR ideia (campo "winner").
+Gere 5 ideias originais com altíssimo potencial de retenção (curiosidade imediata nos primeiros 2 segundos, meta de 1.000+ views) e escolha a MELHOR ideia (campo "winner").
 
 Responda EXCLUSIVAMENTE em JSON com este formato:
 {{
   "candidates": [
     {{
       "concept": "Título-conceito curto e magnético",
-      "hook": "Frase de gancho dos primeiros 3 segundos (estilo: 'Esse homem vendeu a Torre Eiffel que nem era dele...')",
+      "hook": "Frase de gancho dos primeiros 3 segundos",
       "escalation_arc": {arc_example},
       "viral_score": 92,
       "why_viral": "Por que gera curiosidade e comentários"
@@ -411,8 +490,53 @@ Responda EXCLUSIVAMENTE em JSON com este formato:
   }}
 }}
 """
-    result = call_gemini_json(prompt, temperature=0.9)
-    winner = result.get("winner") or (result.get("candidates") or [{}])[0]
+        result = call_gemini_json(prompt, temperature=0.9)
+        cands = list(result.get("candidates") or [])
+        gem_winner = result.get("winner")
+        if isinstance(gem_winner, dict) and gem_winner.get("concept"):
+            if not any(c.get("concept") == gem_winner.get("concept") for c in cands):
+                cands.insert(0, gem_winner)
+        if not cands:
+            cands = [gem_winner or {}]
+
+        if boss_mod is not None:
+            verdict = boss_mod.review_ideas_with_boss(
+                channel_key=ch_key_eff,
+                channel_label=ch_label_eff,
+                style=style,
+                style_desc=style_desc,
+                candidates=cands,
+                research_block=research_block,
+                insights_block=insights_block,
+                past_titles=past_titles,
+                round_num=round_num,
+                min_score=82,
+            )
+            chosen = cands[verdict["chosen_index"]]
+            chosen["boss_score"] = verdict["score"]
+            chosen["boss_reason"] = verdict["reason"]
+            chosen["boss_round"] = round_num
+
+            if verdict["score"] > best_overall_score:
+                best_overall_score = verdict["score"]
+                best_overall = chosen
+
+            if verdict["approved"]:
+                winner = chosen
+                break
+            else:
+                rejected_notes.append(
+                    f"Rodada {round_num} RECUSADA ({verdict['score']}/100): '{chosen.get('concept', '')}' — "
+                    f"Motivo: {verdict['reason']} | Correção: {verdict['feedback_for_gemini']}"
+                )
+        else:
+            winner = cands[0]
+            break
+
+    if not winner:
+        winner = best_overall or {}
+        log_line("TREND_SCOUT", f"[{ch_label_eff}] Após 3 rodadas, seguindo com a melhor nota do Chefe ({best_overall_score}/100): '{winner.get('concept', '')}'")
+
     base_slug = slugify(winner.get("concept", "episodio_viral"))
     slug = base_slug
     suffix = 2
