@@ -2,8 +2,11 @@ name: Mega Brain - Fabrica Diaria YouTube 2.5D
 
 on:
   schedule:
-    # Roda todo dia as 07:00 (Horario de Brasilia, UTC-3 = 10:00 UTC) — 4h30 de folga antes do 1o video (11:30)!
-    - cron: "0 10 * * *"
+    # 2x por dia (Minutos ilimitados no repo publico!):
+    # Turno 1: 06:45 BRT (09:45 UTC) -> agenda videos de Almoco (11:00 - 13:15 BRT)
+    # Turno 2: 11:30 BRT (14:30 UTC) -> agenda videos da Tarde  (16:00 - 18:15 BRT)
+    - cron: "45 9 * * *"
+    - cron: "30 14 * * *"
   workflow_dispatch:
 
 permissions:

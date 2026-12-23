@@ -12,12 +12,16 @@
       "upload_privacy": "private",
       "schedule_enabled": true,
       "schedule_hour_local": 11,
-      "schedule_minute_local": 30,
+      "schedule_minute_local": 0,
       "timezone_offset_hours": -3,
       "instagram_enabled": false,
       "course_cta": "",
       "crf": 18,
-      "preset": "fast"
+      "preset": "fast",
+      "slot1_hour": 11,
+      "slot1_minute": 0,
+      "slot2_hour": 16,
+      "slot2_minute": 0
     },
     "pt-BR": {
       "enabled": true,
@@ -30,13 +34,17 @@
       "upload_enabled": true,
       "upload_privacy": "private",
       "schedule_enabled": true,
-      "schedule_hour_local": 13,
-      "schedule_minute_local": 0,
+      "schedule_hour_local": 11,
+      "schedule_minute_local": 30,
       "timezone_offset_hours": -3,
       "instagram_enabled": true,
       "course_cta": "Quer aprender a criar animações 2.5D automáticas como essa? Link na bio!",
       "crf": 18,
-      "preset": "fast"
+      "preset": "fast",
+      "slot1_hour": 11,
+      "slot1_minute": 30,
+      "slot2_hour": 16,
+      "slot2_minute": 30
     },
     "pt-BR-sobreviver": {
       "enabled": true,
@@ -49,13 +57,17 @@
       "upload_enabled": true,
       "upload_privacy": "private",
       "schedule_enabled": true,
-      "schedule_hour_local": 14,
-      "schedule_minute_local": 30,
+      "schedule_hour_local": 12,
+      "schedule_minute_local": 0,
       "timezone_offset_hours": -3,
       "instagram_enabled": false,
       "course_cta": "",
       "crf": 18,
-      "preset": "fast"
+      "preset": "fast",
+      "slot1_hour": 12,
+      "slot1_minute": 0,
+      "slot2_hour": 17,
+      "slot2_minute": 0
     },
     "pt-BR-real": {
       "enabled": false,
@@ -87,13 +99,17 @@
       "upload_enabled": true,
       "upload_privacy": "private",
       "schedule_enabled": true,
-      "schedule_hour_local": 15,
+      "schedule_hour_local": 12,
       "schedule_minute_local": 45,
       "timezone_offset_hours": -3,
       "instagram_enabled": false,
       "course_cta": "",
       "crf": 18,
-      "preset": "fast"
+      "preset": "fast",
+      "slot1_hour": 12,
+      "slot1_minute": 45,
+      "slot2_hour": 17,
+      "slot2_minute": 45
     },
     "pt-BR-feito": {
       "enabled": true,
@@ -106,13 +122,17 @@
       "upload_enabled": true,
       "upload_privacy": "private",
       "schedule_enabled": true,
-      "schedule_hour_local": 17,
-      "schedule_minute_local": 30,
+      "schedule_hour_local": 13,
+      "schedule_minute_local": 0,
       "timezone_offset_hours": -3,
       "instagram_enabled": false,
       "course_cta": "",
       "crf": 18,
-      "preset": "fast"
+      "preset": "fast",
+      "slot1_hour": 13,
+      "slot1_minute": 0,
+      "slot2_hour": 18,
+      "slot2_minute": 0
     },
     "en-US": {
       "enabled": false,

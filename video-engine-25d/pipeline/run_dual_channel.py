@@ -30,28 +30,37 @@ from push_video_to_site import register_video_in_dashboard
 from video_validator import validate_short_mp4
 
 
-def compute_next_publish_at(channel_key: str, cfg: dict) -> str | None:
-    """Calcula o próximo slot livre com jitter aleatório anti-spam (±12 min) convertido para ISO-8601 UTC."""
+def compute_next_publish_at(channel_key: str, cfg: dict, slot: int | None = None) -> str | None:
+    """Calcula o próximo slot livre (2 vídeos/dia: Turno 1 Almoço + Turno 2 Tarde) com jitter anti-spam."""
     if not cfg.get("schedule_enabled", False):
         return None
 
     tz_offset = int(cfg.get("timezone_offset_hours", -3))
     tz = datetime.timezone(datetime.timedelta(hours=tz_offset))
-    hour = int(cfg.get("schedule_hour_local", 10))
-    minute = int(cfg.get("schedule_minute_local", 0))
-
     now_local = datetime.datetime.now(tz)
+
+    # Auto-detecta turno pelo horário de execução (manhã < 11h = Turno 1; 11h+ = Turno 2)
+    eff_slot = slot if slot in (1, 2) else (1 if now_local.hour < 11 else 2)
+    base_h = int(cfg.get("schedule_hour_local", 12))
+    base_m = int(cfg.get("schedule_minute_local", 0))
+    if eff_slot == 1:
+        hour = int(cfg.get("slot1_hour", min(13, base_h)))
+        minute = int(cfg.get("slot1_minute", base_m))
+    else:
+        hour = int(cfg.get("slot2_hour", min(18, max(16, base_h + 5))))
+        minute = int(cfg.get("slot2_minute", base_m))
+
     candidate = now_local.replace(hour=hour, minute=minute, second=0, microsecond=0)
-    # Jitter aleatório entre -8 e +14 minutos para evitar padrão robótico em hora exata :00
-    jitter_min = random.randint(-8, 14)
+    # Jitter aleatório entre -6 e +10 minutos para evitar padrão robótico em hora exata :00
+    jitter_min = random.randint(-6, 10)
     candidate += datetime.timedelta(minutes=jitter_min)
 
     if candidate <= now_local + datetime.timedelta(minutes=20):
         candidate += datetime.timedelta(days=1)
 
-    # Evita colidir com dias já agendados no histórico PARA ESTE MESMO CANAL
+    # Evita colidir com o MESMO turno (AM < 15h vs PM >= 15h) no histórico PARA ESTE MESMO CANAL
     history = load_history()
-    booked_dates = set()
+    booked_slots = set()
     ch_prefix = f"{channel_key.lower().replace('-', '_')}_"
     for ep in history.get("episodes", []):
         ep_ch = ep.get("channel")
@@ -59,17 +68,19 @@ def compute_next_publish_at(channel_key: str, cfg: dict) -> str | None:
         if same_channel and ep.get("scheduled_publish_at"):
             try:
                 dt_utc = datetime.datetime.fromisoformat(ep["scheduled_publish_at"].replace("Z", "+00:00"))
-                booked_dates.add(dt_utc.astimezone(tz).date())
+                dt_loc = dt_utc.astimezone(tz)
+                booked_slots.add((dt_loc.date(), "AM" if dt_loc.hour < 15 else "PM"))
             except Exception:
                 pass
 
-    while candidate.date() in booked_dates:
+    bucket = "AM" if candidate.hour < 15 else "PM"
+    while (candidate.date(), bucket) in booked_slots:
         candidate += datetime.timedelta(days=1)
 
     utc_str = candidate.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     log_line(
         "DUAL_FACTORY",
-        f"[{channel_key}] Agendamento calculado: {candidate.strftime('%d/%m/%Y %H:%M')} (UTC: {utc_str})",
+        f"[{channel_key}] Agendamento Turno {eff_slot} calculado: {candidate.strftime('%d/%m/%Y %H:%M')} (UTC: {utc_str})",
     )
     return utc_str
 
@@ -205,6 +216,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Fábrica Diária Multi-Canal 2.5D")
     parser.add_argument("--only", default=None, help="Rodar apenas 1 canal específico (ex: pt-BR, pt-BR-corpo)")
     parser.add_argument("--topic", default=None, help="Tema customizado para o episódio")
+    parser.add_argument("--slot", type=int, default=None, choices=[1, 2], help="Turno do dia (1=Almoço, 2=Tarde)")
     parser.add_argument("--now", action="store_true", help="Publicar imediatamente (sem agendar)")
     parser.add_argument("--skip-render", action="store_true")
     parser.add_argument("--skip-upload", action="store_true")

@@ -574,10 +574,12 @@ def compute_next_publish_utc(history: dict, hour: int = 16, minute: int = 30) ->
         if ep.get("scheduled_publish_at"):
             try:
                 dt = datetime.datetime.fromisoformat(ep["scheduled_publish_at"].replace("Z", "+00:00"))
-                booked.add(dt.astimezone(tz).date())
+                dt_loc = dt.astimezone(tz)
+                booked.add((dt_loc.date(), "AM" if dt_loc.hour < 15 else "PM"))
             except Exception:
                 pass
-    while cand.date() in booked:
+    bucket = "AM" if cand.hour < 15 else "PM"
+    while (cand.date(), bucket) in booked:
         cand += datetime.timedelta(days=1)
     return cand.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -652,18 +654,12 @@ def main() -> int:
     pack_path.write_text(json.dumps(pack, indent=2, ensure_ascii=False), encoding="utf-8")
 
     hist = load_reddit_history(args.mode)
-    pub_hour, pub_min = (22, 30) if args.mode == "terror" else (19, 30)
-    # Se o Juiz semanal otimizou o horário do Rei do Reddit em analyst_insights.json, respeita automaticamente
-    if args.mode == "reddit":
-        ins_path = ENGINE_25D_DIR / "data" / "analyst_insights.json"
-        if ins_path.exists():
-            try:
-                rec = (json.loads(ins_path.read_text(encoding="utf-8")).get("recommended_schedules") or {}).get("pt-BR-reddit")
-                if isinstance(rec, dict) and 9 <= int(rec.get("hour", 16)) <= 21:
-                    pub_hour = int(rec["hour"])
-                    pub_min = int(rec.get("minute", 30))
-            except Exception:
-                pass
+    tz_br = datetime.timezone(datetime.timedelta(hours=-3))
+    is_slot2 = datetime.datetime.now(tz_br).hour >= 11
+    if args.mode == "terror":
+        pub_hour, pub_min = (22, 30)
+    else:
+        pub_hour, pub_min = (17, 15) if is_slot2 else (12, 15)
     channel_key = "pt-BR-terror" if args.mode == "terror" else "pt-BR-reddit"
     publish_at = compute_next_publish_utc(hist, hour=pub_hour, minute=pub_min)
     yt_url = None
