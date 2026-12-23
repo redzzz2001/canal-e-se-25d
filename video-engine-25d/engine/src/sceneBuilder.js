@@ -11,6 +11,7 @@ import {
 import { buildDiyCutawayFarmTheme, updateDiyCutawayFarm } from './diyCutawayFarm.js';
 import { buildDiyCutawayFarmFullTheme, updateDiyCutawayFarmFull } from './diyCutawayFarmFull.js';
 import { buildViralCutawayTheme, updateViralCutaway } from './viralCutawayDiorama.js';
+import { buildCustomHeroScene, updateHeroPropAnim } from './heroScenes3D.js';
 
 /**
  * SceneBuilder: builds 5+ distinct stylized 3D Toon / Cel-Shaded 2.5D environments
@@ -130,6 +131,8 @@ export class SceneBuilder {
 
     if (env.cutaway3d) {
       await this._buildCutaway3DScene(env.cutaway3d);
+    } else if (env.customScene && Array.isArray(env.customScene.objects) && env.customScene.objects.length > 0) {
+      buildCustomHeroScene(this, env.customScene);
     } else if (theme === 'viral_cutaway') {
       buildViralCutawayTheme(this, env);
     } else if (theme === 'diy_cutaway_farm_full') {
@@ -2158,6 +2161,8 @@ export class SceneBuilder {
         updateDiyCutawayFarmFull(anim, localT);
       } else if (anim.kind === 'viral_cutaway') {
         updateViralCutaway(anim, localT, sceneDur);
+      } else if (anim.kind === 'hero_prop') {
+        updateHeroPropAnim(anim, t);
       }
     }
 

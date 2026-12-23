@@ -104,7 +104,7 @@ def build_default_cast_and_assets(lang: str, schema: dict[str, Any]) -> tuple[di
             "edgeVoice": voices["protagonist"]["edgeVoice"],
             "pitch": voices["protagonist"]["pitch"],
             "expression": "neutral",
-            "position": [-0.72, 0, 0.9],
+            "position": [-0.56, 0, 0.9],
             "rotationY": 0,
         },
         {
@@ -116,7 +116,7 @@ def build_default_cast_and_assets(lang: str, schema: dict[str, Any]) -> tuple[di
             "pitch": voices["friend"]["pitch"],
             "expression": "neutral",
             "flipX": True,
-            "position": [0.72, 0, 0.9],
+            "position": [0.56, 0, 0.9],
             "rotationY": 0,
         },
         {
@@ -128,7 +128,7 @@ def build_default_cast_and_assets(lang: str, schema: dict[str, Any]) -> tuple[di
             "pitch": voices["female"]["pitch"],
             "expression": "surprised",
             "flipX": True,
-            "position": [0.78, 0, 0.75],
+            "position": [0.58, 0, 0.78],
             "rotationY": 0,
         },
         {
@@ -140,7 +140,7 @@ def build_default_cast_and_assets(lang: str, schema: dict[str, Any]) -> tuple[di
             "pitch": voices["antagonist"]["pitch"],
             "expression": "angry",
             "flipX": True,
-            "position": [0.82, 0, 0.65],
+            "position": [0.58, 0, 0.70],
             "rotationY": 0,
         },
     ]
@@ -160,7 +160,11 @@ def _sanitize_custom_scene(raw_cs: Any) -> dict[str, Any] | None:
     raw_objs = raw_cs.get("objects")
     if not isinstance(raw_objs, list) or len(raw_objs) == 0:
         return None
-    valid_shapes = {"box", "cylinder", "sphere", "cone"}
+    valid_shapes = {
+        "box", "cylinder", "sphere", "cone",
+        "supercar", "motorcycle", "bike", "castle", "mansion",
+        "rocket", "planet", "volcano", "submarine", "turbine", "brain", "cash_pile",
+    }
     objs_out = []
     for item in raw_objs[:16]:
         if not isinstance(item, dict):
@@ -417,8 +421,8 @@ def sanitize_episode(
                 "label": str(raw_xray.get("label", "RAIO-X INTERNO"))[:32],
             }
 
-        # Dynamic Cinematic Camera Choreography (5 cozy camera styles rotated across scenes!)
-        cam_z = 9.6 if aspect == "9:16" else 6.8
+        # Dynamic Cinematic Camera Choreography (enquadramento 9:16 seguro — ZERO personagem cortado fora da tela!)
+        cam_z = 10.4 if aspect == "9:16" else 6.8
         if is_cutaway:
             camera = [
                 {"time": 0.0, "pos": [0.4, 5.0, 7.2], "lookAt": [0.0, -0.5, -0.3], "fov": 42, "easing": "easeInOutCubic"},
@@ -434,31 +438,68 @@ def sanitize_episode(
 
             if c_style == "dolly_zoom":
                 camera = [
-                    {"time": 0.0, "pos": [0.0, 2.05, cam_z + 0.6], "lookAt": [0.0, 1.35, 0.7], "fov": 40, "easing": "easeInOutCubic"},
-                    {"time": round(scene_dur * 0.55, 2), "pos": [-0.25, 1.78, cam_z - 1.3], "lookAt": [-0.15, 1.42, 0.8], "fov": 36, "easing": "easeInOutCubic"},
-                    {"time": scene_dur, "pos": [0.2, 1.82, cam_z - 1.6], "lookAt": [0.0, 1.4, 0.8], "fov": 35, "easing": "easeOutCubic"},
+                    {"time": 0.0, "pos": [0.0, 2.0, cam_z + 0.4], "lookAt": [0.0, 1.35, 0.7], "fov": 41, "easing": "easeInOutCubic"},
+                    {"time": round(scene_dur * 0.55, 2), "pos": [-0.14, 1.85, cam_z - 0.5], "lookAt": [0.0, 1.38, 0.8], "fov": 39, "easing": "easeInOutCubic"},
+                    {"time": scene_dur, "pos": [0.14, 1.88, cam_z - 0.6], "lookAt": [0.0, 1.38, 0.8], "fov": 39, "easing": "easeOutCubic"},
                 ]
             elif c_style == "close_up":
                 camera = [
-                    {"time": 0.0, "pos": [-0.35, 1.85, cam_z - 1.2], "lookAt": [-0.25, 1.45, 0.85], "fov": 37, "easing": "easeInOutCubic"},
-                    {"time": round(scene_dur * 0.5, 2), "pos": [0.35, 1.85, cam_z - 1.2], "lookAt": [0.25, 1.45, 0.85], "fov": 37, "easing": "easeInOutCubic"},
-                    {"time": scene_dur, "pos": [0.0, 1.9, cam_z - 0.8], "lookAt": [0.0, 1.4, 0.85], "fov": 38, "easing": "easeOutCubic"},
+                    {"time": 0.0, "pos": [-0.16, 1.88, cam_z - 0.4], "lookAt": [0.0, 1.4, 0.85], "fov": 40, "easing": "easeInOutCubic"},
+                    {"time": round(scene_dur * 0.5, 2), "pos": [0.16, 1.88, cam_z - 0.4], "lookAt": [0.0, 1.4, 0.85], "fov": 40, "easing": "easeInOutCubic"},
+                    {"time": scene_dur, "pos": [0.0, 1.92, cam_z - 0.2], "lookAt": [0.0, 1.4, 0.85], "fov": 41, "easing": "easeOutCubic"},
                 ]
             elif c_style == "hero_low":
                 camera = [
-                    {"time": 0.0, "pos": [0.0, 1.35, cam_z - 0.2], "lookAt": [0.0, 1.65, 0.7], "fov": 40, "easing": "easeInOutCubic"},
-                    {"time": round(scene_dur * 0.5, 2), "pos": [0.45, 1.55, cam_z - 1.1], "lookAt": [0.0, 1.55, 0.7], "fov": 37, "easing": "easeInOutCubic"},
-                    {"time": scene_dur, "pos": [-0.35, 1.9, cam_z - 0.6], "lookAt": [0.0, 1.45, 0.7], "fov": 39, "easing": "easeOutCubic"},
+                    {"time": 0.0, "pos": [0.0, 1.45, cam_z], "lookAt": [0.0, 1.55, 0.7], "fov": 41, "easing": "easeInOutCubic"},
+                    {"time": round(scene_dur * 0.5, 2), "pos": [0.18, 1.62, cam_z - 0.4], "lookAt": [0.0, 1.5, 0.7], "fov": 40, "easing": "easeInOutCubic"},
+                    {"time": scene_dur, "pos": [-0.16, 1.85, cam_z - 0.2], "lookAt": [0.0, 1.45, 0.7], "fov": 41, "easing": "easeOutCubic"},
                 ]
             else:
                 camera = [
-                    {"time": 0.0, "pos": [-0.45, 2.05, cam_z], "lookAt": [0.0, 1.35, 0.6], "fov": 39, "easing": "easeInOutCubic"},
-                    {"time": round(scene_dur * 0.45, 2), "pos": [0.45, 1.85, cam_z - 1.0], "lookAt": [0.1, 1.35, 0.75], "fov": 37, "easing": "easeInOutCubic"},
-                    {"time": scene_dur, "pos": [0.0, 1.95, cam_z - 0.4], "lookAt": [0.0, 1.38, 0.75], "fov": 39, "easing": "easeOutCubic"},
+                    {"time": 0.0, "pos": [-0.18, 2.0, cam_z], "lookAt": [0.0, 1.35, 0.6], "fov": 41, "easing": "easeInOutCubic"},
+                    {"time": round(scene_dur * 0.45, 2), "pos": [0.18, 1.88, cam_z - 0.4], "lookAt": [0.0, 1.35, 0.75], "fov": 40, "easing": "easeInOutCubic"},
+                    {"time": scene_dur, "pos": [0.0, 1.95, cam_z - 0.2], "lookAt": [0.0, 1.38, 0.75], "fov": 41, "easing": "easeOutCubic"},
                 ]
 
         is_dark = theme in {"night", "night_street", "bedroom_lab", "reactor", "underground", "elevator"}
         custom_scene = _sanitize_custom_scene(sc.get("customScene"))
+        # Auto-injeta cenário 3D heroico quando o diálogo/conceito mencionar supercarro, moto, castelo, mansão, espaço, vulcão, submarino, turbina ou cérebro!
+        if not custom_scene and not is_cutaway:
+            sc_text = f"{idea.get('concept', '')} " + " ".join(str(d.get("text", "")) for d in dialogues_out)
+            tl = sc_text.lower()
+            auto_objs = []
+            sky_c, flr_c = "#47a9ff", "#475569"
+            if any(k in tl for k in ("supercarro", "ferrari", "lamborghini", "bugatti", "carro de luxo", "carro esportivo")):
+                auto_objs.append({"shape": "supercar", "pos": [0.0, 0.0, -1.8], "size": [2.6, 1.0, 1.2], "color": "#ef4444"})
+                flr_c = "#334155"
+            elif any(k in tl for k in ("moto", "grau", "bike", "bicicleta")):
+                auto_objs.append({"shape": "motorcycle", "pos": [0.0, 0.0, -1.7], "size": [1.8, 1.1, 0.8], "color": "#f97316"})
+                flr_c = "#334155"
+            elif any(k in tl for k in ("castelo", "medieval", "fortaleza", "rei", "torre")):
+                auto_objs.append({"shape": "castle", "pos": [0.0, 0.0, -3.2], "size": [3.2, 3.0, 1.8], "color": "#94a3b8"})
+                flr_c = "#4d7c0f"
+            elif any(k in tl for k in ("mansão", "mansao", "milionário", "milionario", "bilionário", "bilionario", "rico", "milhão", "milhao")):
+                auto_objs.append({"shape": "mansion", "pos": [0.0, 0.0, -3.4], "size": [3.6, 2.8, 1.8], "color": "#f8fafc"})
+                auto_objs.append({"shape": "cash_pile", "pos": [-1.2, 0.0, -1.5], "size": [1.2, 1.0, 0.8], "color": "#22c55e"})
+                flr_c = "#15803d"
+            elif any(k in tl for k in ("espaço", "espaco", "netuno", "júpiter", "jupiter", "saturno", "buraco negro", "foguete", "planeta", "astronauta")):
+                sky_c, flr_c = "#090d24", "#1e1b4b"
+                auto_objs.append({"shape": "planet", "pos": [0.6, 1.4, -3.5], "size": [2.2, 2.2, 2.2], "color": "#38bdf8"})
+                auto_objs.append({"shape": "rocket", "pos": [-0.9, 0.2, -2.4], "size": [1.0, 2.4, 1.0], "color": "#f8fafc"})
+            elif any(k in tl for k in ("vulcão", "vulcao", "lava", "magma")):
+                sky_c, flr_c = "#2b1010", "#3f3f46"
+                auto_objs.append({"shape": "volcano", "pos": [0.0, 0.0, -3.4], "size": [3.5, 2.8, 3.5], "color": "#57534e"})
+            elif any(k in tl for k in ("submarino", "oceano", "abismo", "fundo do mar")):
+                sky_c, flr_c = "#082f49", "#0c4a6e"
+                auto_objs.append({"shape": "submarine", "pos": [0.0, 0.4, -2.4], "size": [2.6, 1.4, 1.2], "color": "#facc15"})
+            elif any(k in tl for k in ("turbina", "avião", "aviao", "motor", "engrenagem")):
+                sky_c, flr_c = "#1e293b", "#334155"
+                auto_objs.append({"shape": "turbine", "pos": [0.0, 0.3, -2.2], "size": [2.0, 1.8, 1.8], "color": "#94a3b8"})
+            elif any(k in tl for k in ("cérebro", "cerebro", "paralisia do sono", "mente", "déjà vu", "deja vu")):
+                sky_c, flr_c = "#0f172a", "#1e1b4b"
+                auto_objs.append({"shape": "brain", "pos": [0.0, 0.4, -2.2], "size": [1.6, 1.6, 1.6], "color": "#f472b6"})
+            if auto_objs:
+                custom_scene = {"skyColor": sky_c, "floorColor": flr_c, "wallColor": "#1e293b", "hasBackWall": False, "objects": auto_objs}
         env_bg = custom_scene["skyColor"] if custom_scene else bg
         env_obj: dict[str, Any] = {
             "theme": theme,

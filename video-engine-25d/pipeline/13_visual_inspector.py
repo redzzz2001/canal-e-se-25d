@@ -87,7 +87,7 @@ def _call_gemini_vision(frames: list[bytes], prompt: str) -> dict[str, Any]:
     }
 
     last_err = None
-    for mdl in ("gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-flash-latest"):
+    for mdl in ("gemini-3-flash-preview", "gemini-3.1-flash-lite", "gemini-flash-latest", "gemini-flash-lite-latest"):
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{mdl}:generateContent?key={api_key}"
         req = urllib.request.Request(
             url,
