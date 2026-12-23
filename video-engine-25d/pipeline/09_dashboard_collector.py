@@ -28,12 +28,12 @@ sys.path.insert(0, str(PIPE_DIR))
 from common import DATA_DIR, call_gemini_json, log_line
 
 CHANNELS_REGISTRY = [
-    {"key": "pt-BR-corpo", "label": "CORPO EXPLICADO", "schedule": "14:00", "color": "#22d3ee"},
-    {"key": "pt-BR-sobreviver", "label": "Manual Do Perigo", "schedule": "15:30", "color": "#eab308"},
-    {"key": "pt-BR-negocios", "label": "JOGADA BILIONÁRIA", "schedule": "16:00", "color": "#22c55e"},
-    {"key": "pt-BR-reddit", "label": "Rei Do Reddit", "schedule": "17:00", "color": "#a855f7"},
-    {"key": "pt-BR-feito", "label": "COMO É FEITO", "schedule": "18:30", "color": "#38bdf8"},
-    {"key": "pt-BR", "label": "E se...", "schedule": "19:30", "color": "#f59e0b"},
+    {"key": "pt-BR", "label": "E se...", "schedule": "11:30", "color": "#f59e0b"},
+    {"key": "pt-BR-corpo", "label": "CORPO EXPLICADO", "schedule": "12:30", "color": "#22d3ee"},
+    {"key": "pt-BR-sobreviver", "label": "Manual Do Perigo", "schedule": "14:00", "color": "#eab308"},
+    {"key": "pt-BR-reddit", "label": "Rei Do Reddit", "schedule": "15:15", "color": "#a855f7"},
+    {"key": "pt-BR-negocios", "label": "JOGADA BILIONÁRIA", "schedule": "16:15", "color": "#22c55e"},
+    {"key": "pt-BR-feito", "label": "COMO É FEITO", "schedule": "17:15", "color": "#38bdf8"},
 ]
 
 
@@ -262,7 +262,7 @@ CRESCIMENTO REAL DE VIEWS POR FAIXA HORÁRIA (Brasília):
 REGRAS PARA SEU VEREDITO:
 1. Comece `verdict_headline` obrigatoriamente com "Dia {project_day}:" resumindo o momento real do Projeto Mega Brain.
 2. Em `per_channel`, escreva ORDENS EXECUTÁVEIS E ESPECÍFICAS para os agentes roteiristas de cada canal (ex: tipo de gancho, duração ideal em segundos, tema que mais performou e erro exato a eliminar).
-3. Em `recommended_schedules`, sugira o melhor horário HH:MM (entre 10:00 e 20:30, escalonados sem colisão) baseado na curva de crescimento real.
+3. Em `recommended_schedules`, sugira o melhor horário HH:MM estritamente dentro da janela nobre entre 11:00 e 18:00 (Brasília, escalonados sem colisão) para aproveitar almoço + tarde + noite inteira nas primeiras horas do vídeo.
 
 Responda EXCLUSIVAMENTE em JSON válido:
 {{

@@ -28,34 +28,34 @@
   },
   "recommended_schedules": {
     "pt-BR-corpo": {
-      "hour": 13,
+      "hour": 12,
       "minute": 30,
-      "reason": "Capta o pico de retenção vespertino (12h-18h) onde o canal teve sua melhor performance (200 views)."
+      "reason": "Janela nobre 11:30-17:15 BRT (almoço + tarde + pico noturno)"
     },
     "pt-BR": {
-      "hour": 19,
+      "hour": 11,
       "minute": 30,
-      "reason": "Aproveita o pico noturno massivo do canal campeão (1056 views entre 18h e 24h)."
+      "reason": "Janela nobre 11:30-17:15 BRT (almoço + tarde + pico noturno)"
     },
     "pt-BR-sobreviver": {
-      "hour": 18,
-      "minute": 15,
-      "reason": "Transição ideal entre a tarde e a noite, cobrindo o período de maior engajamento do público de curiosidades perigosas."
+      "hour": 14,
+      "minute": 0,
+      "reason": "Janela nobre 11:30-17:15 BRT (almoço + tarde + pico noturno)"
     },
     "pt-BR-reddit": {
-      "hour": 20,
+      "hour": 15,
       "minute": 15,
-      "reason": "Excelente retenção noturna (301 views entre 18h-24h) para consumo de histórias antes de dormir."
+      "reason": "Janela nobre 11:30-17:15 BRT (almoço + tarde + pico noturno)"
     },
     "pt-BR-negocios": {
-      "hour": 17,
-      "minute": 0,
-      "reason": "Captura o início do engajamento noturno do público interessado em finanças e casos de negócios."
+      "hour": 16,
+      "minute": 15,
+      "reason": "Janela nobre 11:30-17:15 BRT (almoço + tarde + pico noturno)"
     },
     "pt-BR-feito": {
-      "hour": 15,
-      "minute": 0,
-      "reason": "Janela neutra no meio da tarde para testar o novo formato industrial sem colidir com os canais principais."
+      "hour": 17,
+      "minute": 15,
+      "reason": "Janela nobre 11:30-17:15 BRT (almoço + tarde + pico noturno)"
     }
   },
   "updated_at": "22/12/2026 21:24",
