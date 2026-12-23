@@ -143,6 +143,8 @@ def run_channel(
             idea = mod1.select_idea(lang=lang, style=style)
         slug = f"{channel_key.lower().replace('-', '_')}_{idea['slug']}"
         idea["slug"] = slug
+        if cfg.get("elevenlabs_voice_id"):
+            idea["elevenlabs_voice_id"] = cfg["elevenlabs_voice_id"]
 
         mod2.generate_episode(idea, aspect=aspect)
         tts_used = mod3.generate_audio_with_fallback(slug, primary=tts_primary, fallback=tts_fallback)

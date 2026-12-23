@@ -731,7 +731,7 @@ Responda EXCLUSIVAMENTE em JSON válido neste formato:
         },
         "narrator": {
             "name": "Narrador",
-            "voiceId": voices["narrator"]["voiceId"],
+            "voiceId": idea.get("elevenlabs_voice_id") or voices["narrator"]["voiceId"],
             "edgeVoice": voices["narrator"]["edgeVoice"],
         },
         "assets": {
