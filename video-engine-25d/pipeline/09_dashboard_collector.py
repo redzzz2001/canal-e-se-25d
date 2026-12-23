@@ -216,21 +216,24 @@ def update_views_timeseries(all_videos: list[dict], tz_br) -> dict:
 
 def run_judge(channels_data: list[dict], all_videos: list[dict], growth_by_channel: dict) -> dict:
     """O JUIZ (Agente Analista Global) avalia todos os canais, curva de crescimento por horário e gera veredito + horários ideais."""
-    summary_for_ai = [
-        {
+    summary_for_ai = []
+    for c in channels_data:
+        pub_vids = [v for v in (c.get("videos") or []) if str(v.get("privacy", "public")).lower() == "public"]
+        ivv_ch = round(c["total_views"] / len(pub_vids)) if pub_vids else 0
+        summary_for_ai.append({
             "canal": c["name"],
             "conectado": c["connected"],
             "inscritos": c["subscribers"],
             "views_totais": c["total_views"],
-            "videos": c["video_count"],
+            "videos_publicados": len(pub_vids),
+            "ivv_views_por_video": ivv_ch,
+            "status_meta_ivv_1000": "META BATIDA (>=1000)" if ivv_ch >= 1000 else f"ABAIXO DA META ({ivv_ch}/1000)",
             "likes": c["total_likes"],
             "comentarios": c["total_comments"],
             "engajamento_pct": c["avg_engagement_pct"],
             "melhor_video": c["best_video"]["title"] if c.get("best_video") else None,
             "melhor_video_views": c["best_video"]["views"] if c.get("best_video") else 0,
-        }
-        for c in channels_data
-    ]
+        })
 
     top_vids = [
         {
