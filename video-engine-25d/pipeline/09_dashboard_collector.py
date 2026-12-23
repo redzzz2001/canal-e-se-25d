@@ -423,12 +423,17 @@ def main() -> int:
                     h = int(rec.get("hour", 12))
                     m = int(rec.get("minute", 0))
                     if 11 <= h <= 18 and 0 <= m <= 59:
-                        ch_cfg["channels"][ckey]["schedule_hour_local"] = h
-                        ch_cfg["channels"][ckey]["schedule_minute_local"] = m
-                        # Atualiza também o horário no payload do site imediatamente!
+                        c_entry = ch_cfg["channels"][ckey]
+                        c_entry["schedule_hour_local"] = h
+                        c_entry["schedule_minute_local"] = m
+                        s1_h = int(c_entry.get("slot1_hour", min(14, h)))
+                        s1_m = int(c_entry.get("slot1_minute", m))
+                        s2_h = int(c_entry.get("slot2_hour", min(21, max(16, s1_h + 5))))
+                        s2_m = int(c_entry.get("slot2_minute", s1_m))
+                        # Atualiza mantendo SEMPRE os 2 horários diários no site!
                         for ch_item in dashboard_payload.get("channels", []):
                             if ch_item.get("key") == ckey:
-                                ch_item["schedule"] = f"{h:02d}:{m:02d}"
+                                ch_item["schedule"] = f"{s1_h:02d}:{s1_m:02d} · {s2_h:02d}:{s2_m:02d}"
                         changed += 1
             if changed:
                 ch_cfg_path.write_text(json.dumps(ch_cfg, indent=2, ensure_ascii=False), encoding="utf-8")
