@@ -98,12 +98,49 @@ def save_history(history: dict[str, Any]) -> None:
 
 
 DEFAULT_GEMINI_MODELS = [
-    "gemini-3.5-flash",
+    "gemini-2.5-flash",
     "gemini-3-flash-preview",
-    "gemini-3.1-flash-lite",
-    "gemini-flash-lite-latest",
+    "gemini-2.5-flash-lite",
     "gemini-flash-latest",
+    "gemini-flash-lite-latest",
 ]
+
+
+def _fallback_groq_json(prompt: str, system_instruction: str | None = None, temperature: float = 0.8) -> Any:
+    """Fallback automático de emergência para a API do Groq caso todos os modelos Gemini retornem 429."""
+    groq_key = os.environ.get("GROQ_API_KEY", "").strip()
+    if not groq_key:
+        return None
+    messages = []
+    if system_instruction:
+        messages.append({"role": "system", "content": system_instruction})
+    messages.append({"role": "user", "content": prompt})
+    for gmdl in ("openai/gpt-oss-20b", "llama-3.3-70b-versatile"):
+        try:
+            payload = {
+                "model": gmdl,
+                "temperature": temperature,
+                "response_format": {"type": "json_object"},
+                "messages": messages,
+            }
+            req = urllib.request.Request(
+                "https://api.groq.com/openai/v1/chat/completions",
+                data=json.dumps(payload).encode("utf-8"),
+                headers={
+                    "Authorization": f"Bearer {groq_key}",
+                    "Content-Type": "application/json",
+                    "User-Agent": "ProjetoMegaBrain-Fallback/1.0",
+                },
+                method="POST",
+            )
+            with urllib.request.urlopen(req, timeout=45) as resp:
+                body = json.loads(resp.read().decode("utf-8"))
+            content = body["choices"][0]["message"]["content"]
+            log_line("GEMINI", f"Fallback automático via Groq ({gmdl}) funcionou com sucesso!", "WARN")
+            return json.loads(content)
+        except Exception as ge:
+            log_line("GEMINI", f"Fallback Groq ({gmdl}) falhou: {redact_secrets(str(ge))}", "WARN")
+    return None
 
 
 def call_gemini_json(
@@ -111,9 +148,10 @@ def call_gemini_json(
     system_instruction: str | None = None,
     model: str | None = None,
     temperature: float = 0.8,
-    retries: int = 2,
+    retries: int = 3,
 ) -> Any:
-    """Chama a API Gemini (AI Studio v1beta) com fallback automático de modelos e saída JSON."""
+    """Chama a API Gemini (AI Studio v1beta) com fallback automático de modelos, backoff 429 e emergência via Groq."""
+    import random
     load_env()
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
@@ -160,10 +198,16 @@ def call_gemini_json(
                 log_line("GEMINI", f"{mdl} tentativa {attempt}/{retries} falhou: HTTP {e.code}", "WARN")
                 if e.code in (404, 400):
                     break  # Pula direto para o próximo modelo
-                time.sleep(min(20, (2 ** attempt) + 1))
+                wait_s = (8 * attempt) + random.uniform(1.0, 5.0) if e.code == 429 else min(20, (2 ** attempt) + 1)
+                time.sleep(wait_s)
             except Exception as e:
                 last_err = RuntimeError(redact_secrets(str(e)))
                 log_line("GEMINI", f"{mdl} tentativa {attempt}/{retries} falhou: {redact_secrets(str(e))}", "WARN")
                 time.sleep(min(20, (2 ** attempt) + 1))
+
+    # Rede de segurança final: se Gemini der 429 em tudo, usa Groq automaticamente!
+    groq_res = _fallback_groq_json(prompt, system_instruction=system_instruction, temperature=temperature)
+    if groq_res is not None:
+        return groq_res
 
     raise RuntimeError(f"Falha ao chamar Gemini em todos os modelos: {last_err}")
