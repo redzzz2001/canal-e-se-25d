@@ -2,51 +2,51 @@
   "date": "2026-12-23",
   "project_day": 5,
   "top_brazil_trends": [
-    "temperatura rio de janeiro",
+    "premio da mega sena da virada 2026",
     "o que acontece com o corpo sem açúcar",
     "como sobreviver sem energia eletrica",
-    "diy quintal",
-    "alpine f1 team"
+    "aeronave",
+    "diy quintal"
   ],
   "channels": {
     "pt-BR": {
-      "trend_used": "temperatura rio de janeiro (Onda de calor extremo no Brasil)",
-      "concept": "E se a TEMPERATURA do planeta SUBISSE 1°C a cada HORA?",
-      "hook": "E se o termômetro da sua cidade nunca mais parasse de subir e o asfalto derretesse em 12 horas?",
-      "why_it_fits": "Preserva a essência de hipótese maluca do 'E se...' com escalada extrema de tempo e temperatura sem virar noticiário sensacionalista."
+      "trend_used": "Premio da mega sena da virada 2026",
+      "concept": "E se cada passo que você desse valesse um bilhete da Mega da Virada?",
+      "hook": "Você andaria 100 quilômetros por dia se cada passo fosse uma chance de ficar bilionário?",
+      "why_it_fits": "Preserva a escalada de dinheiro e hipótese maluca típica do canal."
     },
     "pt-BR-corpo": {
-      "trend_used": "o que acontece com o corpo sem açúcar",
-      "concept": "O que acontece no seu corpo se você PARAR de comer AÇÚCAR por 30 dias?",
-      "hook": "Hora 12 sem açúcar: seu cérebro entra em abstinência. Mas o que acontece no Dia 30 por dentro das suas artérias?",
-      "why_it_fits": "Segue rigorosamente o formato de curiosidade biológica em linha do tempo (Horas/Dias) com Raio-X e efeitos internos."
+      "trend_used": "O que acontece com o corpo sem açúcar",
+      "concept": "O que acontece no seu corpo se você parar de comer açúcar por 30 dias?",
+      "hook": "Hora 12: seu cérebro implora por glicose. Dia 30: sua pele e seus órgãos mudam completamente.",
+      "why_it_fits": "Usa a linha do tempo e visualização biológica interna exigida pelo formato."
     },
     "pt-BR-sobreviver": {
-      "trend_used": "como sobreviver sem energia eletrica",
-      "concept": "Como sobreviver a uma ONDA DE CALOR EXTREMA durante um APAGÃO TOTAL!",
-      "hook": "Se o ar-condicionado pifar no dia mais quente do ano e faltar luz, JAMAIS abra as janelas à tarde! Faça isso para sobreviver.",
-      "why_it_fits": "Manual prático de sobrevivência passo a passo focado em perigos do cotidiano e emergências climáticas."
+      "trend_used": "Como sobreviver sem energia eletrica",
+      "concept": "Como sobreviver a um apagão total na cidade por 7 dias?",
+      "hook": "Sem internet, sem luz e sem água nas torneiras. Você sabe o que fazer primeiro para não morrer de sede?",
+      "why_it_fits": "Foca em sobrevivência prática passo a passo em um cenário de perigo cotidiano."
     },
     "pt-BR-negocios": {
-      "trend_used": "diy quintal / como sobreviver sem geladeira",
-      "concept": "Como construir uma GELADEIRA SUBTERRÂNEA NATURAL no seu quintal sem gastar luz!",
-      "hook": "Veja como cavar 2 metros no quintal e criar um sistema de refrigeração natural que dura para sempre!",
-      "why_it_fits": "Diorama 3D em corte transversal com o Feijãozinho 3D construindo uma solução de engenharia ecológica no quintal."
+      "trend_used": "DIY quintal / Como sobreviver sem geladeira",
+      "concept": "Como construir uma geladeira de argila subterrânea no seu quintal",
+      "hook": "Eu construí um sistema de resfriamento egípcio no meu quintal que gela sem usar um pingo de energia!",
+      "why_it_fits": "Mantém o foco em DIY, diorama 3D e soluções de engenharia no quintal."
     },
     "pt-BR-reddit": {
-      "trend_used": "ipca 15 / temperatura rio de janeiro (contas altas de luz no verão)",
-      "concept": "Eu fui babaca por desligar o ar-condicionado da casa de praia e fazer minha família pagar a conta de luz do verão?",
-      "hook": "A conta de luz veio R$ 3.500 na viagem em família. Quando eu tranquei o disjuntor do ar-condicionado, fui chamado de monstro.",
-      "why_it_fits": "Relato viciante em 1ª pessoa sobre conflito financeiro e familiar típico do verão brasileiro, mantendo o karma instantâneo."
+      "trend_used": "Tribunal / Taxista",
+      "concept": "Um taxista tentou me dar um golpe de 500 reais, eu o levei ao tribunal e descobri que ele era o novo marido da minha ex.",
+      "hook": "Eu não aceitei o golpe do taxista, mas o que eu descobri na frente do juiz destruiu minha sanidade.",
+      "why_it_fits": "Relato em 1ª pessoa com conflito real brasileiro e reviravolta (karma)."
     },
     "pt-BR-feito": {
-      "trend_used": "alpine f1 team",
-      "concept": "Como é feito um MOTOR DE FÓRMULA 1 por dentro (e como ele aguenta 1.000 cavalos sem explodir)!",
-      "hook": "Veja em corte 3D por dentro o que acontece a 15.000 RPM no motor de um carro de Fórmula 1!",
-      "why_it_fits": "Engenharia visual 3D em corte transversal focada em resolver o problema do calor e pressão extrema em máquinas de alta performance."
+      "trend_used": "Aeronave / Engenharia",
+      "concept": "Como funciona por dentro o sistema de ejeção de um caça supersônico",
+      "hook": "Como o piloto sobrevive a uma explosão controlada debaixo do seu assento a 2 mil km/h?",
+      "why_it_fits": "Utiliza corte transversal 3D para explicar uma solução de engenharia complexa com recompensa visual."
     }
   },
-  "updated_at": "23/12/2026 12:31:49 (Brasília)",
+  "updated_at": "23/12/2026 13:15:19 (Brasília)",
   "sources_counts": {
     "google_trends_br": 10,
     "youtube_suggest_br": 9,
