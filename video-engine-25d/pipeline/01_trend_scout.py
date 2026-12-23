@@ -446,7 +446,7 @@ def select_idea(lang: str = "pt-BR", custom_topic: str | None = None, style: str
     best_overall_score = -1
     winner: dict = {}
 
-    for round_num in range(1, 4):
+    for round_num in range(1, 6):
         boss_feedback_block = ""
         if rejected_notes:
             boss_feedback_block = (
@@ -510,7 +510,8 @@ Responda EXCLUSIVAMENTE em JSON com este formato:
                 insights_block=insights_block,
                 past_titles=past_titles,
                 round_num=round_num,
-                min_score=82,
+                max_rounds=5,
+                min_score=90,
             )
             chosen = cands[verdict["chosen_index"]]
             chosen["boss_score"] = verdict["score"]
@@ -535,7 +536,7 @@ Responda EXCLUSIVAMENTE em JSON com este formato:
 
     if not winner:
         winner = best_overall or {}
-        log_line("TREND_SCOUT", f"[{ch_label_eff}] Após 3 rodadas, seguindo com a melhor nota do Chefe ({best_overall_score}/100): '{winner.get('concept', '')}'")
+        log_line("TREND_SCOUT", f"[{ch_label_eff}] Após 5 rodadas rigorosas, seguindo com a melhor nota do Chefe ({best_overall_score}/100): '{winner.get('concept', '')}'")
 
     base_slug = slugify(winner.get("concept", "episodio_viral"))
     slug = base_slug

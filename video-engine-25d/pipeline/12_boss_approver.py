@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """
-Agente O CHEFE (pipeline/12_boss_approver.py) — Powered by Groq API (Llama 3.3 70B).
-Revisa TODAS as ideias geradas pelo Gemini ANTES de produzir qualquer vídeo:
-  - Verifica aderência à identidade inviolável do canal
-  - Cobra uso real das tendências do Agente Pesquisador + ordens do Juiz IA
-  - Avalia potencial de retenção (meta oficial: IVV >= 1.000 views/vídeo)
-  - Aprova a ideia favorita (score >= 82) OU recusa com feedback pro Gemini gerar novas ideias!
+Agente O CHEFE (pipeline/12_boss_approver.py) — Powered by Groq API (openai/gpt-oss-20b).
+Diretor Criativo ULTRA-RIGOROSO do Projeto Mega Brain:
+  - Lê o IVV real da rede e do canal específico (meta oficial: IVV >= 1.000)
+  - Compara com os MELHORES vídeos reais (1.000+ views) e PIORES vídeos (flops < 300 views)
+  - Verifica tendências do Agente Pesquisador + ordens do Juiz IA + buscas reais do YouTube BR
+  - 100% RECUSA qualquer ideia fraca, morna, genérica ou fora da identidade do canal
+  - SÓ APROVA (nota >= 90/100) ideias com potencial real de vídeo VIRAL!
 """
 
 from __future__ import annotations
@@ -13,7 +14,7 @@ from __future__ import annotations
 import datetime
 import json
 import os
-import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 from typing import Any
@@ -21,6 +22,7 @@ from typing import Any
 from common import DATA_DIR, ROOT_DIR, log_line
 
 BOSS_LOG_PATH = DATA_DIR / "boss_decisions.json"
+DASH_JSON_PATH = ROOT_DIR.parent / "dashboard" / "dashboard_data.json"
 GROQ_MODELS = [
     "openai/gpt-oss-20b",
     "llama-3.3-70b-versatile",
@@ -41,7 +43,54 @@ def _get_groq_key() -> str:
     return ""
 
 
-def _call_groq_json(system_prompt: str, user_prompt: str, temperature: float = 0.45) -> dict[str, Any]:
+def _load_live_ivv_and_benchmarks(channel_key: str) -> str:
+    """Lê o IVV real da rede + do canal + top vídeos virais vs piores flops do dashboard_data.json."""
+    if not DASH_JSON_PATH.exists():
+        return "Dados de IVV ainda sendo coletados."
+    try:
+        d = json.loads(DASH_JSON_PATH.read_text(encoding="utf-8"))
+        all_pub = [v for v in (d.get("all_videos") or []) if str(v.get("privacy", "public")).lower() == "public"]
+        net_views = sum(int(v.get("views", 0) or 0) for v in all_pub)
+        net_ivv = round(net_views / len(all_pub)) if all_pub else 0
+
+        ch = next((c for c in (d.get("channels") or []) if c.get("key") == channel_key), None)
+        ch_pub = [v for v in ((ch or {}).get("videos") or []) if str(v.get("privacy", "public")).lower() == "public"]
+        ch_views = sum(int(v.get("views", 0) or 0) for v in ch_pub)
+        ch_ivv = round(ch_views / len(ch_pub)) if ch_pub else 0
+
+        sorted_pub = sorted(all_pub, key=lambda v: int(v.get("views", 0) or 0), reverse=True)
+        top_hits = [f"'{v.get('title')}' ({v.get('channel_name')}: {v.get('views')} views)" for v in sorted_pub[:5]]
+        flops = [f"'{v.get('title')}' ({v.get('channel_name')}: {v.get('views')} views)" for v in sorted_pub[-5:] if int(v.get("views", 0) or 0) < 400]
+
+        lines = [
+            f"- IVV atual da REDE: {net_ivv} views/vídeo (META OFICIAL: 1.000+ em CADA canal!)",
+            f"- IVV atual DESTE CANAL: {ch_ivv} views/vídeo ({len(ch_pub)} vídeos públicos)",
+        ]
+        if top_hits:
+            lines.append("- IDEIAS BOAS QUE VIRALIZARAM NA REDE (COPIAR ESSE NÍVEL DE GANCHO): " + " | ".join(top_hits))
+        if flops:
+            lines.append("- IDEIAS RUINS QUE FLOPARAM (<400 views — RECUSAR TUDO PARECIDO): " + " | ".join(flops))
+        return "\n".join(lines)
+    except Exception:
+        return "Dados de IVV temporariamente indisponíveis."
+
+
+def _boss_live_youtube_check(query_seed: str) -> list[str]:
+    """Pesquisa rápida ao vivo do próprio Chefe no YouTube Suggest Brasil."""
+    try:
+        url = (
+            "https://suggestqueries.google.com/complete/search?"
+            f"client=firefox&ds=yt&hl=pt&gl=BR&q={urllib.parse.quote(query_seed)}"
+        )
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=6) as resp:
+            data = json.loads(resp.read().decode("utf-8", errors="replace"))
+        return [str(x) for x in (data[1] if len(data) > 1 else [])][:8]
+    except Exception:
+        return []
+
+
+def _call_groq_json(system_prompt: str, user_prompt: str, temperature: float = 0.35) -> dict[str, Any]:
     api_key = _get_groq_key()
     if not api_key:
         raise RuntimeError("GROQ_API_KEY não configurada.")
@@ -63,7 +112,7 @@ def _call_groq_json(system_prompt: str, user_prompt: str, temperature: float = 0
             headers={
                 "Authorization": f"Bearer {api_key}",
                 "Content-Type": "application/json",
-                "User-Agent": "ProjetoMegaBrain-Boss/1.0",
+                "User-Agent": "ProjetoMegaBrain-Boss/2.0",
             },
             method="POST",
         )
@@ -118,19 +167,12 @@ def review_ideas_with_boss(
     insights_block: str = "",
     past_titles: list[str] | None = None,
     round_num: int = 1,
-    min_score: int = 82,
+    max_rounds: int = 5,
+    min_score: int = 90,
 ) -> dict[str, Any]:
     """
-    Avalia a leva de ideias geradas pelo Gemini usando a API do Groq.
-    Retorna:
-      {
-        "approved": bool,
-        "chosen_index": int,
-        "score": int,
-        "reason": str,
-        "feedback_for_gemini": str,
-        "model_used": "groq" | "passthrough"
-      }
+    Auditoria ULTRA-RIGOROSA do Chefe via Groq (openai/gpt-oss-20b).
+    100% das ideias fracas/mornas são recusadas — só passa vídeo com potencial viral real (nota >= 90).
     """
     if not candidates:
         return {
@@ -138,7 +180,7 @@ def review_ideas_with_boss(
             "chosen_index": 0,
             "score": 0,
             "reason": "Nenhuma ideia candidata recebida.",
-            "feedback_for_gemini": "Gere 5 ideias fortes e originais para este canal.",
+            "feedback_for_gemini": "Gere 5 ideias virais extremas com gancho irresistível nos primeiros 2 segundos.",
             "model_used": "passthrough",
         }
 
@@ -153,19 +195,26 @@ def review_ideas_with_boss(
             "approved": True,
             "chosen_index": 0,
             "score": int(candidates[0].get("viral_score", 85) or 85),
-            "reason": "Aguardando GROQ_API_KEY para ativar auditoria do Chefe.",
+            "reason": "Aguardando GROQ_API_KEY para ativar auditoria rigorosa do Chefe.",
             "feedback_for_gemini": "",
             "model_used": "passthrough",
         }
 
+    ivv_benchmarks = _load_live_ivv_and_benchmarks(channel_key)
+    live_yt_trends = _boss_live_youtube_check(channel_label)
+
     system_prompt = (
-        "Você é O CHEFE (Diretor Criativo Supremo) do Projeto Mega Brain — uma rede de 15 canais "
-        "brasileiros de YouTube Shorts animados cuja META OFICIAL é bater IVV >= 1.000 views por vídeo em CADA canal.\n"
-        "Seu trabalho é ser RIGOROSO, DIRETO e EXIGENTE: você analisa as ideias que o Gemini propôs e escolhe "
-        "APENAS se existir uma ideia REALMENTE viral, fiel ao canal, com gancho impossível de pular nos primeiros 2 segundos.\n"
-        "SE NENHUMA ideia for digna de 1.000+ views (ou se fugir da identidade do canal, repetir vídeo antigo, "
-        "ou ignorar as ordens do Juiz/Pesquisador), RECUSA (approved: false) e dá uma bronca curta e prática dizendo "
-        "EXATAMENTE o que o Gemini precisa melhorar na próxima rodada.\n"
+        "Você é O CHEFE — o Diretor Criativo MAIS RIGOROSO E EXIGENTE do YouTube Shorts Brasil.\n"
+        "Sua única missão é fazer CADA UM dos 15 canais do Projeto Mega Brain bater IVV >= 1.000 views por vídeo.\n"
+        "REGRA DE OURO (TOLERÂNCIA ZERO):\n"
+        "- 100% DAS VEZES que uma ideia for fraca, morna, genérica, educativa demais, sem gancho chocante nos primeiros 2 segundos, "
+        "parecida com os flops (<400 views), repetida ou fora da identidade exata do canal, VOCÊ DEVE RECUSAR (`approved: false`, nota < 90)!\n"
+        "- NÃO seja bonzinho. NÃO aprove ideia 'ok' ou 'interessante'. SÓ APROVE (`approved: true` E `score >= 90`) se for uma ideia "
+        "INCONTESTAVELMENTE VIRAL que faz qualquer pessoa parar o scroll na hora, assistir até o final e comentar!\n"
+        "- Sempre cruze: (1) IVV e hits/flops reais da rede, (2) tendências do Pesquisador + buscas reais do YouTube BR, "
+        "(3) ordens do Juiz IA, e (4) fidelidade 100% ao canal.\n"
+        "- Se recusar, dê uma instrução cirúrgica e direta em `feedback_for_gemini` dizendo exatamente que tipo de gancho absurdo/visual "
+        "o Gemini precisa criar na próxima rodada.\n"
         "Responda EXCLUSIVAMENTE em JSON válido."
     )
 
@@ -182,25 +231,31 @@ def review_ideas_with_boss(
 
     user_prompt = f"""
 CANAL: {channel_label} (key={channel_key} | style={style})
-IDENTIDADE DO CANAL: {style_desc}
-RODADA DE APROVAÇÃO: {round_num}/3 (Nota mínima para aprovar: {min_score}/100)
+IDENTIDADE INVIOLÁVEL DO CANAL: {style_desc}
+RODADA DE APROVAÇÃO: {round_num}/{max_rounds} (NOTA MÍNIMA RIGOROSA PARA APROVAR: {min_score}/100)
+
+MÉTRICAS REAIS DE IVV, HITS E FLOPS DA REDE:
+{ivv_benchmarks}
+
+BUSCAS AO VIVO NO YOUTUBE BRASIL AGORA (PESQUISA DO CHEFE):
+{json.dumps(live_yt_trends, ensure_ascii=False)}
 
 {insights_block or "Sem ordens extras do Juiz."}
 {research_block or "Sem tendência específica do Pesquisador para este canal."}
 
 VÍDEOS JÁ POSTADOS (PROIBIDO REPETIR):
-{json.dumps((past_titles or [])[-20:], ensure_ascii=False)}
+{json.dumps((past_titles or [])[-25:], ensure_ascii=False)}
 
 IDEIAS CANDIDATAS GERADAS PELO GEMINI:
 {json.dumps(indexed_cands, ensure_ascii=False, indent=2)}
 
-Avalie TODAS as ideias acima e responda em JSON:
+Audite TODAS as ideias acima com rigor máximo e responda em JSON:
 {{
-  "approved": true ou false,
+  "approved": true ou false (SÓ true se a melhor ideia merecer nota >= {min_score} e tiver potencial REAL de 1.000+ views!),
   "chosen_index": índice (0 a {len(indexed_cands) - 1}) da melhor ideia da lista,
-  "score": nota inteira de 0 a 100 para a melhor ideia,
-  "reason": "1 frase curta explicando por que você aprovou ou recusou",
-  "feedback_for_gemini": "Se approved=false, instrução objetiva do que o Gemini deve criar na próxima rodada"
+  "score": nota inteira rigorosa de 0 a 100 para a melhor ideia,
+  "reason": "1 frase curta e direta explicando por que aprovou ou por que recusou",
+  "feedback_for_gemini": "Se approved=false, bronca objetiva + direção exata do que o Gemini deve criar na próxima rodada"
 }}
 """
 
@@ -209,9 +264,9 @@ Avalie TODAS as ideias acima e responda em JSON:
         idx = int(res.get("chosen_index", 0))
         if idx < 0 or idx >= len(candidates):
             idx = 0
-        score = max(0, min(100, int(res.get("score", 75))))
+        score = max(0, min(100, int(res.get("score", 65))))
         approved = bool(res.get("approved", False)) and score >= min_score
-        reason = str(res.get("reason", "")).strip() or ("Ideia aprovada pelo Chefe!" if approved else "Ideia fraca para bater 1.000 views.")
+        reason = str(res.get("reason", "")).strip() or ("Aprovada pelo Chefe (potencial viral real)!" if approved else "Recusada: abaixo do padrão viral para bater 1.000+ views.")
         feedback = str(res.get("feedback_for_gemini", "")).strip()
 
         chosen = candidates[idx]
@@ -232,7 +287,7 @@ Avalie TODAS as ideias acima e responda em JSON:
         status_txt = "APROVADA" if approved else "RECUSADA"
         log_line(
             "CHEFE_GROQ",
-            f"[{channel_label}] Rodada {round_num} -> {status_txt} ({score}/100): '{chosen.get('concept', '')}' | Motivo: {reason}",
+            f"[{channel_label}] Rodada {round_num}/{max_rounds} -> {status_txt} ({score}/100): '{chosen.get('concept', '')}' | Motivo: {reason}",
         )
         return {
             "approved": approved,
