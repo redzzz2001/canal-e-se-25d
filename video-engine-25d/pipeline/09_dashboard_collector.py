@@ -401,13 +401,20 @@ def main() -> int:
                 if ckey in ch_cfg.get("channels", {}) and isinstance(rec, dict):
                     h = int(rec.get("hour", 12))
                     m = int(rec.get("minute", 0))
-                    if 9 <= h <= 21 and 0 <= m <= 59:
+                    if 11 <= h <= 18 and 0 <= m <= 59:
                         ch_cfg["channels"][ckey]["schedule_hour_local"] = h
                         ch_cfg["channels"][ckey]["schedule_minute_local"] = m
+                        # Atualiza também o horário no payload do site imediatamente!
+                        for ch_item in payload.get("channels", []):
+                            if ch_item.get("key") == ckey:
+                                ch_item["schedule"] = f"{h:02d}:{m:02d}"
                         changed += 1
             if changed:
                 ch_cfg_path.write_text(json.dumps(ch_cfg, indent=2, ensure_ascii=False), encoding="utf-8")
-                log_line("DASHBOARD", f"Juiz otimizou horários de {changed} canais em channels.json (backup salvo).")
+                (DASHBOARD_DIR / "dashboard_data.json").write_text(
+                    json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8"
+                )
+                log_line("DASHBOARD", f"Juiz otimizou horários de {changed} canais em channels.json + dashboard_data.json.")
 
         log_line("DASHBOARD", "Juiz em MODO ATIVO: backup salvo e analyst_insights.json atualizado.")
     else:
@@ -415,6 +422,29 @@ def main() -> int:
             "DASHBOARD",
             f"Juiz em MODO OBSERVAÇÃO ({judge['min_data_rule']}): dashboard atualizado, prompts preservados contra ruído.",
         )
+
+    # Sincroniza automaticamente dashboard_data.json na branch 'data' do site (Vercel ao vivo!)
+    try:
+        import base64
+        import subprocess
+        dash_bytes = (DASHBOARD_DIR / "dashboard_data.json").read_bytes()
+        sha = subprocess.check_output(
+            ["gh", "api", "repos/redzzz2001/megabrain-analytics/contents/dashboard_data.json?ref=data", "--jq", ".sha"],
+            text=True, stderr=subprocess.DEVNULL, timeout=15
+        ).strip()
+        put_body = json.dumps({
+            "message": "chore(juiz): sincroniza veredito e horarios atualizados no site ao vivo",
+            "content": base64.b64encode(dash_bytes).decode("ascii"),
+            "sha": sha,
+            "branch": "data",
+        })
+        subprocess.run(
+            ["gh", "api", "-X", "PUT", "repos/redzzz2001/megabrain-analytics/contents/dashboard_data.json", "--input", "-"],
+            input=put_body, text=True, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=20
+        )
+        log_line("DASHBOARD", "Site ao vivo (megabrain-analytics) sincronizado automaticamente com novos horários e Juiz!")
+    except Exception as e:
+        log_line("DASHBOARD", f"Aviso ao sincronizar site via gh: {e}", "WARN")
 
     log_line("DASHBOARD", f"Dashboard atualizado: {totals['views']} views totais | {totals['videos']} vídeos | Juiz OK!")
     return 0
