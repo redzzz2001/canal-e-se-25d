@@ -110,20 +110,89 @@ SEEDS_BY_STYLE = {
             "como um telhado funciona sem dar goteira",
             "como o elevador nao despenca se o cabo arrebentar",
             "como a maquina de raio x ve seu osso por dentro",
-            "como fazer um abrigo na floresta que nao gela a noite",
+            "como constroem pontes gigantes dentro da agua",
+            "como funciona o freio abs para o carro nao derrapar",
+        ],
+        "en-US": ["how a roof works without leaking"],
+    },
+    "backyard_diy": {
+        "pt-BR": [
             "cave um buraco encha de agua e tenha uma fazenda de patos",
             "como criar peixes e verduras juntos no quintal aquaponia",
             "como fazer uma cisterna subterranea de agua da chuva no quintal",
-            "como fazer um biodigestor caseiro para gerar gas de cozinha de graca",
             "como fazer uma piscina natural limpa sem cloro com plantas e peixes",
-            "como constroem pontes gigantes dentro da agua",
+            "como fazer um abrigo na floresta que nao gela a noite",
+            "como construir um bunker subterraneo no quintal",
             "como funciona um poco artesiano por dentro da terra",
-            "como funciona o freio abs para o carro nao derrapar",
         ],
-        "en-US": [
-            "how a roof works without leaking",
-            "why elevators dont fall when cables snap",
-            "dig a hole fill it with water and build a backyard duck farm",
+    },
+    "animal_science": {
+        "pt-BR": [
+            "por que o ronronar do gato cura os proprios ossos",
+            "como e um formigueiro gigante por dentro da terra",
+            "por que cachorros giram em circulo antes de dormir",
+            "como o camaleao muda de cor por dentro da pele",
+            "por que o peixe eletrico nao toma o proprio choque",
+        ],
+    },
+    "weird_history": {
+        "pt-BR": [
+            "por que castelos medievais tinham escadas em espiral pra direita",
+            "como funcionava uma armadura medieval por dentro",
+            "como os medicos antigos tratavam dor de cabeca",
+            "como os egipcios moviam blocos gigantes nas piramides",
+            "como funcionavam as armadilhas dentro das tumbas antigas",
+        ],
+    },
+    "space_science": {
+        "pt-BR": [
+            "o que tem por dentro de jupiter se voce cair la",
+            "como um foguete espacial funciona por dentro na decolagem",
+            "o que acontece se voce cair dentro de um buraco negro",
+            "como os astronautas dormem e tomam banho na estacao espacial",
+            "por que chove diamantes em netuno e urano",
+        ],
+    },
+    "mind_science": {
+        "pt-BR": [
+            "por que voce acorda caindo no meio do sono",
+            "o que acontece no seu cerebro durante a paralisia do sono",
+            "por que o tempo parece passar mais devagar no perigo",
+            "como o cerebro cria deja vu em segundos",
+            "o que acontece com sua mente se ficar 72 horas no escuro total",
+        ],
+    },
+    "battle": {
+        "pt-BR": [
+            "100 humanos contra 1 gorila quem vence",
+            "tubarao branco contra crocodilo gigante quem vence",
+            "leao contra tigre siberiano quem vence na fisica",
+            "urso polar contra gorila gigante quem vence",
+            "orcamento infinito 1000 abelhas contra 1 vespa gigante",
+        ],
+    },
+    "extreme_exp": {
+        "pt-BR": [
+            "o que acontece se jogar 1 tonelada de gelo num vulcao",
+            "o que acontece se prensar um diamante na prensa hidraulica",
+            "o que acontece se cair uma moeda do topo do everest",
+            "o que acontece se abrir a porta de um aviao a 10 mil metros",
+        ],
+    },
+    "real_mysteries": {
+        "pt-BR": [
+            "a ilha proibida onde ninguem pode pisar",
+            "o misterio do navio fantasma encontrado sem ninguem",
+            "o lugar mais fundo do oceano que quase ninguem chegou",
+            "a cidade subterranea descoberta por acidente numa reforma",
+        ],
+    },
+    "future_2100": {
+        "pt-BR": [
+            "como serao as cidades debaixo dagua no ano 2100",
+            "como vai ser um dia normal com robos domesticos em 2100",
+            "como funcionarao os carros voadores em 2100",
+            "como sera a primeira cidade humana em marte",
         ],
     },
     "magic_city": {

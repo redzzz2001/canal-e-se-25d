@@ -209,7 +209,9 @@ def main() -> int:
         choices=[
             "pt-BR", "pt-BR-real", "pt-BR-sobreviver", "pt-BR-batalha",
             "pt-BR-corpo", "pt-BR-negocios", "pt-BR-reddit", "pt-BR-terror",
-            "pt-BR-feito", "en-US",
+            "pt-BR-feito", "pt-BR-animal", "pt-BR-historia", "pt-BR-espaco",
+            "pt-BR-mente", "pt-BR-experimento", "pt-BR-misterios", "pt-BR-futuro",
+            "en-US",
         ],
     )
     parser.add_argument("--project", default=None, help="Slug do projeto")

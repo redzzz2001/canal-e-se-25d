@@ -32,7 +32,7 @@ CHANNELS_REGISTRY = [
     {"key": "pt-BR-corpo", "label": "CORPO EXPLICADO", "schedule": "12:30", "color": "#22d3ee"},
     {"key": "pt-BR-sobreviver", "label": "Manual Do Perigo", "schedule": "14:00", "color": "#eab308"},
     {"key": "pt-BR-reddit", "label": "Rei Do Reddit", "schedule": "15:15", "color": "#a855f7"},
-    {"key": "pt-BR-negocios", "label": "JOGADA BILIONÁRIA", "schedule": "16:15", "color": "#22c55e"},
+    {"key": "pt-BR-negocios", "label": "MUNDO NO QUINTAL", "schedule": "12:45 · 17:45", "color": "#22c55e"},
     {"key": "pt-BR-feito", "label": "COMO É FEITO", "schedule": "17:15", "color": "#38bdf8"},
 ]
 

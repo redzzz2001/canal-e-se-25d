@@ -809,9 +809,19 @@ Responda EXCLUSIVAMENTE em JSON válido neste formato:
     return video_path, meta_path
 
 
+CUTAWAY_V4_STYLES = {
+    "how_its_made",
+    "backyard_diy",
+    "animal_science",
+    "weird_history",
+    "space_science",
+    "mind_science",
+}
+
+
 def generate_episode(idea: dict[str, Any], aspect: str = "9:16") -> tuple[Path, Path]:
     schema = load_schema()
-    if idea.get("style") == "how_its_made":
+    if idea.get("style") in CUTAWAY_V4_STYLES:
         return _generate_viral_cutaway_episode(idea, aspect, schema)
     lang = idea.get("lang", "pt-BR")
     lang_label = "Português do Brasil natural e dinâmico" if lang.startswith("pt") else "punchy American English"
