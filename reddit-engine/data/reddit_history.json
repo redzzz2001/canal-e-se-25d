@@ -113,6 +113,16 @@
       "scheduled_publish_at": "2026-12-28T20:17:00Z",
       "youtube_url": "https://youtu.be/aaEZ-h4cL8A",
       "status": "scheduled"
+    },
+    {
+      "slug": "reddit_o_taxista_tentou_me_dar_um_golpe_de_qu",
+      "title": "O taxista tentou me dar um golpe de quinhentos reais e acabou sendo desmascarado na frente do juiz",
+      "gender": "male",
+      "mode": "reddit",
+      "created_at": "2026-12-24T20:27:22",
+      "scheduled_publish_at": "2026-12-29T20:26:00Z",
+      "youtube_url": "https://youtu.be/7aRIss_v5p0",
+      "status": "scheduled"
     }
   ]
 }

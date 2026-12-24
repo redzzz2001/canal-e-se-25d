@@ -1,9 +1,57 @@
 {
   "stats": {
     "approved": 3,
-    "rejected": 10
+    "rejected": 14
   },
   "decisions": [
+    {
+      "timestamp": "24/12 17:23",
+      "channel_key": "pt-BR-reddit",
+      "channel_name": "Rei Do Reddit",
+      "round": 4,
+      "approved": false,
+      "score": 0,
+      "concept": "O taxista tentou me roubar quinhentos reais e o juiz gritou que ele era o novo marido da m",
+      "hook": "Eu estava voltando do aeroporto às três da manhã quando um taxista malandro trancou meu carro, exigiu quinhentos reais e",
+      "reason": "Repetição de conteúdo já postado",
+      "feedback": "Crie um relato totalmente novo, com gancho chocante nos primeiros 3 segundos, sem repetir a história do taxista e do juiz. Use outro tema de tribunal/taxista, m"
+    },
+    {
+      "timestamp": "24/12 17:21",
+      "channel_key": "pt-BR-reddit",
+      "channel_name": "Rei Do Reddit",
+      "round": 3,
+      "approved": false,
+      "score": 0,
+      "concept": "O taxista tentou me dar um golpe de quinhentos reais e o juiz revelou que ele é o marido d",
+      "hook": "Eu peguei um táxi na saída do aeroporto em São Paulo para uma corrida que deveria custar no máximo sessenta reais. No me",
+      "reason": "Duplicated content and hook not punchy enough",
+      "feedback": "Crie um relato totalmente novo, não repetindo nenhum vídeo já postado. Comece com um gancho visual chocante nos primeiros 3 segundos (ex.: “Ele me pegou no meio"
+    },
+    {
+      "timestamp": "24/12 17:19",
+      "channel_key": "pt-BR-reddit",
+      "channel_name": "Rei Do Reddit",
+      "round": 2,
+      "approved": false,
+      "score": 45,
+      "concept": "O taxista tentou me dar um golpe de quinhentos reais e acabou sendo desmascarado na frente",
+      "hook": "Eu peguei um táxi na saída do aeroporto em São Paulo e a corrida daria uns sessenta reais. No fim, o motorista malandro ",
+      "reason": "Hook não é chocante nem apresenta escalada de valores, não cumpre requisitos de viralidade.",
+      "feedback": "Crie um gancho que, nos primeiros 3 segundos, mostre imediatamente o taxista tentando cobrar 500 R$ de golpe. Adicione a revelação de que ele é o novo marido da"
+    },
+    {
+      "timestamp": "24/12 17:17",
+      "channel_key": "pt-BR-reddit",
+      "channel_name": "Rei Do Reddit",
+      "round": 1,
+      "approved": false,
+      "score": 20,
+      "concept": "Meus tios interesseiros riram do meu avô no leito até o testamento ser aberto",
+      "hook": "Eu passei os últimos cinco anos limpando as fraldas, pagando os remédios caros e levando meu avô debilitado para todas a",
+      "reason": "Hook não é chocante nem segue o formato de ‘E se…’ ou ‘O que acontece se…’, além de não usar o tema de tribunal/taxista em alta.",
+      "feedback": "Crie um gancho visual chocante nos primeiros 3 segundos, por exemplo: ‘Meu avô morreu e meus tios riram, mas o que descobri no tribunal mudou tudo!’ Use o tema "
+    },
     {
       "timestamp": "24/12 13:58",
       "channel_key": "pt-BR-reddit",
@@ -161,5 +209,5 @@
       "feedback": ""
     }
   ],
-  "updated_at": "24/12/2026 13:58 (Brasília)"
+  "updated_at": "24/12/2026 17:23 (Brasília)"
 }
