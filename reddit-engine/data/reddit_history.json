@@ -103,6 +103,16 @@
       "scheduled_publish_at": "2026-12-27T20:20:00Z",
       "youtube_url": "https://youtu.be/GC_AD_Xu7Fc",
       "status": "scheduled"
+    },
+    {
+      "slug": "reddit_meu_vizinho_rico_invadiu_meu_terreno_c",
+      "title": "Meu vizinho rico invadiu meu terreno com uma obra de luxo e eu chamei a retroescavadeira no meio do churrasco dele",
+      "gender": "female",
+      "mode": "reddit",
+      "created_at": "2026-12-24T17:00:04",
+      "scheduled_publish_at": "2026-12-28T20:17:00Z",
+      "youtube_url": "https://youtu.be/aaEZ-h4cL8A",
+      "status": "scheduled"
     }
   ]
 }

@@ -1,9 +1,57 @@
 {
   "stats": {
     "approved": 3,
-    "rejected": 6
+    "rejected": 10
   },
   "decisions": [
+    {
+      "timestamp": "24/12 13:58",
+      "channel_key": "pt-BR-reddit",
+      "channel_name": "Rei Do Reddit",
+      "round": 4,
+      "approved": false,
+      "score": 0,
+      "concept": "Meu vizinho rico invadiu meu terreno e o taxista tentou me roubar 500 reais",
+      "hook": "O que fazer se um taxista tenta te roubar 500 reais e o seu vizinho rico ainda decide invadir o seu terreno de 2 milhões",
+      "reason": "Não tem gancho chocante nem estrutura de 'E se' com escalada de valores",
+      "feedback": "Crie um gancho de 3 segundos com pergunta direta: 'E se um taxista te cobrasse 500 reais e o juiz descobrisse que ele é o marido da sua ex?' Use a estrutura 'E "
+    },
+    {
+      "timestamp": "24/12 13:58",
+      "channel_key": "pt-BR-reddit",
+      "channel_name": "Rei Do Reddit",
+      "round": 3,
+      "approved": false,
+      "score": 0,
+      "concept": "Meu vizinho rico invadiu meu terreno com uma garagem e eu mandei demolir tudo",
+      "hook": "O que fazer se o seu vizinho constrói uma garagem de luxo de cem mil reais dois metros dentro do seu terreno? Eu sou arq",
+      "reason": "Não atende ao padrão de gancho chocante e escalada de valores",
+      "feedback": "Crie um gancho que mostre algo visualmente chocante nos primeiros 3 segundos, como a garagem surgindo do nada no seu terreno, e inclua uma reviravolta surpreend"
+    },
+    {
+      "timestamp": "24/12 13:57",
+      "channel_key": "pt-BR-reddit",
+      "channel_name": "Rei Do Reddit",
+      "round": 2,
+      "approved": false,
+      "score": 30,
+      "concept": "Meu vizinho rico derrubou meu muro e me humilhou, mas o tribunal destruiu a vida dele",
+      "hook": "O que você faria se o seu vizinho rico derrubasse o seu muro e jogasse duzentos reais na sua cara mandando você calar a ",
+      "reason": "Não apresenta gancho chocante imediato nem segue a tendência de tribunal/taxista, faltando escalada financeira e virada antes dos 40 segundos.",
+      "feedback": "Crie um gancho que comece com algo visualmente chocante em até 3 segundos, como “Um taxista tentou me dar um golpe de 500 reais!” e inclua a virada do conflito "
+    },
+    {
+      "timestamp": "24/12 13:57",
+      "channel_key": "pt-BR-reddit",
+      "channel_name": "Rei Do Reddit",
+      "round": 1,
+      "approved": false,
+      "score": 30,
+      "concept": "Meu vizinho rico invadiu meu terreno com uma obra de luxo e eu chamei a retroescavadeira n",
+      "hook": "O que fazer se o seu vizinho rico constrói um muro de luxo no meio do seu jardim e ri da sua cara? Eu tenho 28 anos e ju",
+      "reason": "Idea incompleta, sem gancho chocante, não segue tendência nem estrutura vencedora, não tem potencial para 1.000+ views.",
+      "feedback": "Crie um gancho chocante nos primeiros 3 segundos usando \"E se...\" ou \"O que fazer se...\" com escalada de valores financeiros, inclua um elemento de tribunal ou "
+    },
     {
       "timestamp": "24/12 13:36",
       "channel_key": "pt-BR-reddit",
@@ -113,5 +161,5 @@
       "feedback": ""
     }
   ],
-  "updated_at": "24/12/2026 13:36 (Brasília)"
+  "updated_at": "24/12/2026 13:58 (Brasília)"
 }
