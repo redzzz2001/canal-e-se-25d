@@ -1,9 +1,45 @@
 {
   "stats": {
-    "approved": 2,
-    "rejected": 4
+    "approved": 3,
+    "rejected": 6
   },
   "decisions": [
+    {
+      "timestamp": "24/12 13:36",
+      "channel_key": "pt-BR-reddit",
+      "channel_name": "Rei Do Reddit",
+      "round": 3,
+      "approved": true,
+      "score": 85,
+      "concept": "Meu chefe roubou minha comissão de 50 mil e riu da minha cara até eu ligar o telão.",
+      "hook": "E se seu chefe roubasse sua comissão de cinquenta mil reais e te humilhasse na frente dos donos? O que você faria? Eu er",
+      "reason": "Hook forte, segue padrão 'E se', choque nos primeiros 3 segundos, potencial de 1k+ views",
+      "feedback": ""
+    },
+    {
+      "timestamp": "24/12 13:35",
+      "channel_key": "pt-BR-reddit",
+      "channel_name": "Rei Do Reddit",
+      "round": 2,
+      "approved": false,
+      "score": 45,
+      "concept": "O que fazer se seu chefe rouba 50 mil e o marido da sua ex tenta te dar um golpe?",
+      "hook": "O que fazer se seu chefe roubasse sua comissão de cinquenta mil reais e o taxista que tentou te dar um golpe fosse o nov",
+      "reason": "Hook não é chocante nem curto o suficiente para os primeiros 3 segundos e a ideia não segue o padrão de dilema hipotético com escalada de valores.",
+      "feedback": "Crie um gancho que comece com uma frase de 3 segundos: \"Eu não aceitei o golpe de 500 reais do taxista, mas o que descobri no tribunal me deixou sem fôlego!\" Us"
+    },
+    {
+      "timestamp": "24/12 13:35",
+      "channel_key": "pt-BR-reddit",
+      "channel_name": "Rei Do Reddit",
+      "round": 1,
+      "approved": false,
+      "score": 45,
+      "concept": "Meu chefe roubou minha comissão de 15 mil reais e me chamou de garoto do café na frente do",
+      "hook": "O que você faria se seu chefe roubasse sua comissão de quinze mil reais e ainda risse da sua cara na frente dos donos da",
+      "reason": "Não possui o gancho 'E se' comprovado nem escalada visual forte, risco de não atingir 1.000 views",
+      "feedback": "Crie um gancho chocante nos primeiros 3 segundos usando a estrutura 'E se...'. Exemplo: 'E se seu chefe roubasse sua comissão de 15 mil reais e te humilhasse na"
+    },
     {
       "timestamp": "23/12 17:25",
       "channel_key": "pt-BR-reddit",
@@ -77,5 +113,5 @@
       "feedback": ""
     }
   ],
-  "updated_at": "23/12/2026 17:25 (Brasília)"
+  "updated_at": "24/12/2026 13:36 (Brasília)"
 }

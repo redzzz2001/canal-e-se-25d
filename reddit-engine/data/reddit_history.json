@@ -93,6 +93,16 @@
       "scheduled_publish_at": "2026-12-26T20:15:00Z",
       "youtube_url": "https://youtu.be/AIhFHWI3oko",
       "status": "scheduled"
+    },
+    {
+      "slug": "reddit_meu_chefe_roubou_minha_comissao_de_50",
+      "title": "Meu chefe roubou minha comissão de 50 mil e riu da minha cara até eu ligar o telão.",
+      "gender": "male",
+      "mode": "reddit",
+      "created_at": "2026-12-24T16:38:09",
+      "scheduled_publish_at": "2026-12-27T20:20:00Z",
+      "youtube_url": "https://youtu.be/GC_AD_Xu7Fc",
+      "status": "scheduled"
     }
   ]
 }
