@@ -1,9 +1,21 @@
 {
   "stats": {
     "approved": 3,
-    "rejected": 14
+    "rejected": 15
   },
   "decisions": [
+    {
+      "timestamp": "25/12 13:58",
+      "channel_key": "pt-BR-reddit",
+      "channel_name": "Rei Do Reddit",
+      "round": 1,
+      "approved": false,
+      "score": 0,
+      "concept": "Um passageiro tentou me expulsar da primeira classe por 50 reais e quase saiu preso",
+      "hook": "Eu gastei sete mil reais em uma passagem de classe executiva pra Fortaleza pra assistir ao jogo do Ceará e estava exaust",
+      "reason": "Ideia não atende ao padrão de choque imediato nem à identidade do canal.",
+      "feedback": "Crie um relato de conflito direto com um parente ou amigo próximo (ex.: sogro, cunhada, chefe) que culmina em uma vingança chocante. O gancho deve aparecer nos "
+    },
     {
       "timestamp": "24/12 17:23",
       "channel_key": "pt-BR-reddit",
@@ -209,5 +221,5 @@
       "feedback": ""
     }
   ],
-  "updated_at": "24/12/2026 17:23 (Brasília)"
+  "updated_at": "25/12/2026 13:58 (Brasília)"
 }
