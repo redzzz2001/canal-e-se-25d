@@ -1,52 +1,52 @@
 {
-  "date": "2026-12-23",
-  "project_day": 5,
+  "date": "2026-12-25",
+  "project_day": 7,
   "top_brazil_trends": [
-    "premio da mega sena da virada 2026",
-    "o que acontece com o corpo sem açúcar",
-    "como sobreviver sem energia eletrica",
-    "aeronave",
-    "diy quintal"
+    "Altas temperaturas (40 graus em Fortaleza/Brasília)",
+    "O que acontece com o corpo sem açúcar",
+    "Como sobreviver sem energia elétrica",
+    "Veículos elétricos e baterias",
+    "Ceará Sporting Club e rivalidades de futebol"
   ],
   "channels": {
     "pt-BR": {
-      "trend_used": "Premio da mega sena da virada 2026",
-      "concept": "E se cada passo que você desse valesse um bilhete da Mega da Virada?",
-      "hook": "Você andaria 100 quilômetros por dia se cada passo fosse uma chance de ficar bilionário?",
-      "why_it_fits": "Preserva a escalada de dinheiro e hipótese maluca típica do canal."
+      "trend_used": "Voos e viagens de fim de ano",
+      "concept": "E se cada quilômetro de voo valesse 1.000 reais?",
+      "hook": "Você ficaria milionário apenas atravessando o Brasil, mas se o voo atrasar um minuto, você perde tudo!",
+      "why_it_fits": "Segue a lógica de hipótese maluca com escalada de dinheiro e risco, marca registrada do canal."
     },
     "pt-BR-corpo": {
-      "trend_used": "O que acontece com o corpo sem açúcar",
-      "concept": "O que acontece no seu corpo se você parar de comer açúcar por 30 dias?",
-      "hook": "Hora 12: seu cérebro implora por glicose. Dia 30: sua pele e seus órgãos mudam completamente.",
-      "why_it_fits": "Usa a linha do tempo e visualização biológica interna exigida pelo formato."
+      "trend_used": "O que acontece com o corpo sem açúcar (YouTube Suggest)",
+      "concept": "O que acontece no seu corpo se você parar de comer açúcar?",
+      "hook": "Hora 12: seu cérebro começa a implorar por glicose. Dia 30: seus órgãos parecem 5 anos mais jovens no Raio-X!",
+      "why_it_fits": "Utiliza a linha do tempo obrigatória e a visualização interna de órgãos sob efeito da mudança biológica."
     },
     "pt-BR-sobreviver": {
-      "trend_used": "Como sobreviver sem energia eletrica",
-      "concept": "Como sobreviver a um apagão total na cidade por 7 dias?",
-      "hook": "Sem internet, sem luz e sem água nas torneiras. Você sabe o que fazer primeiro para não morrer de sede?",
-      "why_it_fits": "Foca em sobrevivência prática passo a passo em um cenário de perigo cotidiano."
+      "trend_used": "Temperaturas extremas de 40 graus (Google Trends)",
+      "concept": "O que fazer se você ficar preso em um engarrafamento sob o sol de 40 graus?",
+      "hook": "Não abra todas as janelas! Se você fizer isso, o ar quente vai cozinhar seus órgãos em minutos.",
+      "why_it_fits": "Foca em sobrevivência prática em uma situação real e perigosa do cotidiano brasileiro atual."
     },
     "pt-BR-negocios": {
-      "trend_used": "DIY quintal / Como sobreviver sem geladeira",
-      "concept": "Como construir uma geladeira de argila subterrânea no seu quintal",
-      "hook": "Eu construí um sistema de resfriamento egípcio no meu quintal que gela sem usar um pingo de energia!",
-      "why_it_fits": "Mantém o foco em DIY, diorama 3D e soluções de engenharia no quintal."
+      "trend_used": "DIY quintal / Como sobreviver sem energia (YouTube Suggest)",
+      "concept": "Ele construiu uma geladeira natural subterrânea no quintal que gela sem eletricidade!",
+      "hook": "A energia acabou, mas a comida dele continua gelada. Veja como esse sistema de isolamento térmico funciona por dentro da terra!",
+      "why_it_fits": "Usa o diorama 3D em corte transversal com o Feijãozinho para explicar um ecossistema funcional de quintal."
     },
     "pt-BR-reddit": {
-      "trend_used": "Tribunal / Taxista",
-      "concept": "Um taxista tentou me dar um golpe de 500 reais, eu o levei ao tribunal e descobri que ele era o novo marido da minha ex.",
-      "hook": "Eu não aceitei o golpe do taxista, mas o que eu descobri na frente do juiz destruiu minha sanidade.",
-      "why_it_fits": "Relato em 1ª pessoa com conflito real brasileiro e reviravolta (karma)."
+      "trend_used": "Ceará Sporting Club / Rivalidades de futebol (Google Trends)",
+      "concept": "Eu fui babaca por expulsar meu sogro do churrasco de Natal porque ele veio com a camisa do time rival?",
+      "hook": "Eu avisei que na minha casa a regra era clara, mas ele resolveu testar minha paciência na frente de toda a família.",
+      "why_it_fits": "Relato em 1ª pessoa sobre um conflito social brasileiro autêntico, sem repetir temas proibidos."
     },
     "pt-BR-feito": {
-      "trend_used": "Aeronave / Engenharia",
-      "concept": "Como funciona por dentro o sistema de ejeção de um caça supersônico",
-      "hook": "Como o piloto sobrevive a uma explosão controlada debaixo do seu assento a 2 mil km/h?",
-      "why_it_fits": "Utiliza corte transversal 3D para explicar uma solução de engenharia complexa com recompensa visual."
+      "trend_used": "Veículo elétrico / Baterias (Google Trends)",
+      "concept": "Como é feita a bateria de um carro elétrico por dentro para não explodir no calor?",
+      "hook": "Milhares de células trabalhando juntas. Veja o sistema de resfriamento líquido que impede esse carro de virar uma bomba!",
+      "why_it_fits": "Apresenta um problema de engenharia real com uma solução visual em corte transversal 3D."
     }
   },
-  "updated_at": "23/12/2026 13:15:19 (Brasília)",
+  "updated_at": "25/12/2026 13:12:31 (Brasília)",
   "sources_counts": {
     "google_trends_br": 10,
     "youtube_suggest_br": 9,
