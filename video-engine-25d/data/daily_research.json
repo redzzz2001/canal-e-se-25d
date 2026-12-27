@@ -1,52 +1,53 @@
 {
-  "date": "2026-12-25",
-  "project_day": 7,
+  "date": "2026-12-27",
+  "project_day": 9,
   "top_brazil_trends": [
-    "Altas temperaturas (40 graus em Fortaleza/Brasília)",
-    "O que acontece com o corpo sem açúcar",
-    "Como sobreviver sem energia elétrica",
-    "Veículos elétricos e baterias",
-    "Ceará Sporting Club e rivalidades de futebol"
+    "xbox game pass",
+    "o que acontece com o corpo se pedalar todos os dias",
+    "como sobreviver sem energia eletrica",
+    "diy quintal",
+    "especialização",
+    "como sobreviver sem geladeira"
   ],
   "channels": {
     "pt-BR": {
-      "trend_used": "Voos e viagens de fim de ano",
-      "concept": "E se cada quilômetro de voo valesse 1.000 reais?",
-      "hook": "Você ficaria milionário apenas atravessando o Brasil, mas se o voo atrasar um minuto, você perde tudo!",
-      "why_it_fits": "Segue a lógica de hipótese maluca com escalada de dinheiro e risco, marca registrada do canal."
+      "trend_used": "Xbox Game Pass / Gaming",
+      "concept": "E se cada conquista no videogame valesse 1.000 reais?",
+      "hook": "E se cada troféu que você ganha no videogame depositasse mil reais na sua conta?",
+      "why_it_fits": "Segue a lógica de hipótese maluca com escalada financeira e dilema de estilo de vida, mantendo a essência do canal 'E se...'."
     },
     "pt-BR-corpo": {
-      "trend_used": "O que acontece com o corpo sem açúcar (YouTube Suggest)",
-      "concept": "O que acontece no seu corpo se você parar de comer açúcar?",
-      "hook": "Hora 12: seu cérebro começa a implorar por glicose. Dia 30: seus órgãos parecem 5 anos mais jovens no Raio-X!",
-      "why_it_fits": "Utiliza a linha do tempo obrigatória e a visualização interna de órgãos sob efeito da mudança biológica."
+      "trend_used": "O que acontece com o corpo se pedalar todos os dias",
+      "concept": "O que acontece no seu corpo se você pedalar 100km todos os dias?",
+      "hook": "Pedalar 100km por dia transforma você em um super-humano ou destrói suas articulações?",
+      "why_it_fits": "Utiliza a linha do tempo biológica e visualização de órgãos e músculos em esforço extremo, preservando o estilo 'Corpo Explicado'."
     },
     "pt-BR-sobreviver": {
-      "trend_used": "Temperaturas extremas de 40 graus (Google Trends)",
-      "concept": "O que fazer se você ficar preso em um engarrafamento sob o sol de 40 graus?",
-      "hook": "Não abra todas as janelas! Se você fizer isso, o ar quente vai cozinhar seus órgãos em minutos.",
-      "why_it_fits": "Foca em sobrevivência prática em uma situação real e perigosa do cotidiano brasileiro atual."
+      "trend_used": "Como sobreviver sem energia eletrica",
+      "concept": "Como sobreviver se a energia elétrica do mundo acabar agora?",
+      "hook": "Se toda a eletricidade do planeta sumisse agora, você teria apenas 24 horas para garantir sua água.",
+      "why_it_fits": "Foca no guia prático de sobrevivência passo a passo e perigos imediatos, característica central do 'Manual do Perigo'."
     },
     "pt-BR-negocios": {
-      "trend_used": "DIY quintal / Como sobreviver sem energia (YouTube Suggest)",
-      "concept": "Ele construiu uma geladeira natural subterrânea no quintal que gela sem eletricidade!",
-      "hook": "A energia acabou, mas a comida dele continua gelada. Veja como esse sistema de isolamento térmico funciona por dentro da terra!",
-      "why_it_fits": "Usa o diorama 3D em corte transversal com o Feijãozinho para explicar um ecossistema funcional de quintal."
+      "trend_used": "DIY quintal / Temperatura Belo Horizonte",
+      "concept": "Construí um sistema de ar condicionado natural gigante no meu quintal",
+      "hook": "Como eu baixei a temperatura da minha casa em 10 graus usando apenas barro e canos no quintal.",
+      "why_it_fits": "Usa o formato de diorama 3D e Feijãozinho para mostrar uma construção prática e ecossistêmica no quintal."
     },
     "pt-BR-reddit": {
-      "trend_used": "Ceará Sporting Club / Rivalidades de futebol (Google Trends)",
-      "concept": "Eu fui babaca por expulsar meu sogro do churrasco de Natal porque ele veio com a camisa do time rival?",
-      "hook": "Eu avisei que na minha casa a regra era clara, mas ele resolveu testar minha paciência na frente de toda a família.",
-      "why_it_fits": "Relato em 1ª pessoa sobre um conflito social brasileiro autêntico, sem repetir temas proibidos."
+      "trend_used": "Especialização / Conflitos de Carreira",
+      "concept": "Fui demitido por ser 'especializado demais' e agora a empresa implora para eu voltar",
+      "hook": "Minha empresa me demitiu para economizar salário, mas esqueceram que só eu sabia rodar o sistema principal.",
+      "why_it_fits": "Relato em primeira pessoa focado em karma corporativo e conflito profissional, sem repetir temas proibidos."
     },
     "pt-BR-feito": {
-      "trend_used": "Veículo elétrico / Baterias (Google Trends)",
-      "concept": "Como é feita a bateria de um carro elétrico por dentro para não explodir no calor?",
-      "hook": "Milhares de células trabalhando juntas. Veja o sistema de resfriamento líquido que impede esse carro de virar uma bomba!",
-      "why_it_fits": "Apresenta um problema de engenharia real com uma solução visual em corte transversal 3D."
+      "trend_used": "Como sobreviver sem geladeira",
+      "concept": "A engenharia por trás de uma geladeira subterrânea que não usa eletricidade",
+      "hook": "Como manter alimentos gelados no deserto sem usar um único watt de energia.",
+      "why_it_fits": "Apresenta um problema real de engenharia resolvido através de um corte transversal 3D detalhado com foco na mecânica do objeto."
     }
   },
-  "updated_at": "25/12/2026 13:12:31 (Brasília)",
+  "updated_at": "27/12/2026 12:49:53 (Brasília)",
   "sources_counts": {
     "google_trends_br": 10,
     "youtube_suggest_br": 9,
