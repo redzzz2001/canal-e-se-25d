@@ -16,9 +16,12 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import random
+import re
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -44,7 +47,97 @@ def probe_duration_seconds(audio_path: Path) -> float:
         return 0.0
 
 
-async def _synth_edge_line(text: str, voice: str, out_mp3: Path, rate: str = "+0%") -> tuple[list[dict], float]:
+_PT_BR_MALE_VOICES = [
+    "pt-BR-AntonioNeural",
+    "pt-BR-FabioNeural",
+    "pt-BR-JulioNeural",
+    "pt-BR-NicolauNeural",
+    "pt-BR-ValerioNeural",
+]
+_PT_BR_FEMALE_VOICES = [
+    "pt-BR-FranciscaNeural",
+    "pt-BR-ThalitaMultilingualNeural",
+    "pt-BR-BrendaNeural",
+    "pt-BR-GiovannaNeural",
+    "pt-BR-LeticiaNeural",
+]
+_EN_US_VOICES = [
+    "en-US-AndrewNeural",
+    "en-US-GuyNeural",
+    "en-US-AriaNeural",
+]
+
+
+def _fallback_voices_for(voice: str) -> list[str]:
+    v_low = (voice or "").lower()
+    if v_low.startswith("en-"):
+        pool = list(_EN_US_VOICES)
+    elif any(fem in v_low for fem in ("francisca", "thalita", "brenda", "elza", "giovanna", "leila", "leticia", "manuela", "yara")):
+        pool = list(_PT_BR_FEMALE_VOICES)
+    else:
+        pool = list(_PT_BR_MALE_VOICES)
+    ordered = [voice] + [v for v in pool if v != voice]
+    return ordered
+
+
+def _estimate_word_timings(text: str, duration: float) -> list[dict]:
+    tokens = [w for w in re.findall(r"\S+", text.strip()) if w]
+    if not tokens or duration <= 0:
+        return []
+    weights = [max(1, len(re.sub(r"[^\wÀ-ÿ]", "", t))) for t in tokens]
+    total_w = float(sum(weights))
+    cursor = 0.0
+    words: list[dict] = []
+    for tok, w in zip(tokens, weights):
+        seg = duration * (w / total_w)
+        start = round(cursor, 4)
+        end = round(min(duration, cursor + seg), 4)
+        words.append({"word": tok, "start": start, "end": end})
+        cursor += seg
+    return words
+
+
+def _synth_gtts_fallback(text: str, voice: str, out_mp3: Path, rate: str = "+0%") -> tuple[list[dict], float]:
+    """Fallback HTTP 100% gratuito via gTTS caso o Edge-TTS bloqueie o IP/conexão."""
+    try:
+        from gtts import gTTS
+    except ImportError:
+        log_line("AUDIO_SYNC", "Instalando gTTS (fallback emergencial HTTP)...", "WARN")
+        subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "gTTS"])
+        from gtts import gTTS
+
+    lang = "en" if (voice or "").lower().startswith("en-") else "pt"
+    tld = "com" if lang == "en" else "com.br"
+    raw_mp3 = out_mp3.with_suffix(".gtts_raw.mp3")
+    gTTS(text=text, lang=lang, tld=tld, slow=False).save(str(raw_mp3))
+
+    # Ajusta velocidade se rate="+18%" usando ffmpeg atempo
+    speed = 1.0
+    m = re.match(r"([+-]?\d+)%", (rate or "+0%").strip())
+    if m:
+        speed = max(0.75, min(1.5, 1.0 + int(m.group(1)) / 100.0))
+
+    if abs(speed - 1.0) >= 0.02 and shutil.which("ffmpeg"):
+        res = subprocess.run(
+            ["ffmpeg", "-y", "-i", str(raw_mp3), "-filter:a", f"atempo={speed:.2f}", "-vn", str(out_mp3)],
+            capture_output=True, text=True,
+        )
+        if res.returncode == 0 and out_mp3.exists() and out_mp3.stat().st_size > 1024:
+            raw_mp3.unlink(missing_ok=True)
+        else:
+            raw_mp3.replace(out_mp3)
+    else:
+        raw_mp3.replace(out_mp3)
+
+    duration = probe_duration_seconds(out_mp3)
+    if duration <= 0:
+        duration = max(1.2, len(text.split()) * 0.36)
+    words = _estimate_word_timings(text, duration)
+    log_line("AUDIO_SYNC", f"[gTTS-Fallback] Áudio gerado com sucesso ({duration:.2f}s, {len(words)} palavras).", "WARN")
+    return words, round(duration, 4)
+
+
+async def _synth_edge_once(text: str, voice: str, out_mp3: Path, rate: str = "+0%") -> tuple[list[dict], float]:
     import edge_tts
 
     communicate = edge_tts.Communicate(text, voice, rate=rate, boundary="WordBoundary")
@@ -58,10 +151,40 @@ async def _synth_edge_line(text: str, voice: str, out_mp3: Path, rate: str = "+0
                 dur = round(chunk["duration"] / 10_000_000, 4)
                 words.append({"word": chunk["text"], "start": start, "end": round(start + dur, 4)})
 
+    if not out_mp3.exists() or out_mp3.stat().st_size < 512:
+        raise RuntimeError("Edge-TTS retornou arquivo vazio")
+
     duration = probe_duration_seconds(out_mp3)
     if duration <= 0 and words:
         duration = words[-1]["end"]
+    if duration <= 0:
+        raise RuntimeError("Edge-TTS retornou duração 0s")
+    if not words:
+        words = _estimate_word_timings(text, duration)
     return words, round(duration, 4)
+
+
+async def _synth_edge_line(text: str, voice: str, out_mp3: Path, rate: str = "+0%") -> tuple[list[dict], float]:
+    candidates = _fallback_voices_for(voice)
+    delays = [2.0, 4.5, 8.0, 12.0, 16.0]
+    last_err: Exception | None = None
+
+    for attempt in range(5):
+        use_voice = candidates[0] if attempt < 2 else candidates[min(attempt - 1, len(candidates) - 1)]
+        try:
+            return await asyncio.wait_for(_synth_edge_once(text, use_voice, out_mp3, rate=rate), timeout=35.0)
+        except Exception as e:
+            last_err = e
+            wait_s = delays[attempt] + random.uniform(0.3, 1.5)
+            log_line(
+                "AUDIO_SYNC",
+                f"[Edge-TTS] Tentativa {attempt + 1}/5 ({use_voice}) falhou: {type(e).__name__}. Aguardando {wait_s:.1f}s...",
+                "WARN",
+            )
+            await asyncio.sleep(wait_s)
+
+    log_line("AUDIO_SYNC", f"[Edge-TTS] Todas as 5 tentativas falharam ({last_err}). Usando fallback HTTP gTTS...", "WARN")
+    return _synth_gtts_fallback(text, voice, out_mp3, rate=rate)
 
 
 def generate_audio_edge(project: str, force: bool = False) -> None:
@@ -99,6 +222,7 @@ def generate_audio_edge(project: str, force: bool = False) -> None:
             tts_rate = "+18%" if config.get("meta", {}).get("subtitleStyle") == "patos_viral" else "+0%"
             log_line("AUDIO_SYNC", f"[Edge-TTS] {dlg_id} ({char_id}, {voice}, rate={tts_rate})...")
             words, dur = asyncio.run(_synth_edge_line(text, voice, mp3_path, rate=tts_rate))
+            time.sleep(0.35)
             pitch = float(dlg.get("pitch") or member.get("pitch") or 1.0)
             if abs(pitch - 1.0) >= 0.01:
                 apply_pitch_shift_ffmpeg(mp3_path, pitch)
