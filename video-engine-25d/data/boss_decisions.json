@@ -1,9 +1,57 @@
 {
   "stats": {
     "approved": 3,
-    "rejected": 15
+    "rejected": 19
   },
   "decisions": [
+    {
+      "timestamp": "28/12 17:38",
+      "channel_key": "pt-BR-reddit",
+      "channel_name": "Rei Do Reddit",
+      "round": 4,
+      "approved": false,
+      "score": 0,
+      "concept": "Meu amigo pediu um jantar de 1.500 reais achando que ia rachar igual e chorou no caixa",
+      "hook": "Eu gastei exatamente 1.500 reais naquele jantar de aniversário porque o meu amigo Marcelo insistiu em pedir o corte wagy",
+      "reason": "Idea lacks extreme hook, escalation, and final question; fails to meet viral criteria.",
+      "feedback": "Crie um Short de 48-60s com gancho numérico imediato (ex.: 1 milhão, 10 anos, 1000 reais), escalada exponencial (ex.: Dia 1 -> Dia 7 -> Dia 30), e termine com u"
+    },
+    {
+      "timestamp": "28/12 17:37",
+      "channel_key": "pt-BR-reddit",
+      "channel_name": "Rei Do Reddit",
+      "round": 3,
+      "approved": false,
+      "score": 0,
+      "concept": "Meu amigo pediu um jantar de 1.500 reais achando que todos iam rachar a conta e chorou no ",
+      "hook": "Eu gastei exatos 1.500 reais em uma única noite porque meu amigo de infância achou que a conta seria dividida igualmente",
+      "reason": "Não atende identidade do canal nem critérios de gancho numérico imediato e plot twist.",
+      "feedback": "Crie um relato que seja explicitamente um post do Reddit, com gancho numérico nos primeiros 2 segundos (ex.: \"Fui demitido por ser 'especializado demais' e agor"
+    },
+    {
+      "timestamp": "28/12 17:34",
+      "channel_key": "pt-BR-reddit",
+      "channel_name": "Rei Do Reddit",
+      "round": 2,
+      "approved": false,
+      "score": 0,
+      "concept": "Meu amigo pediu um prato de 1.200 reais achando que ia rachar igual e chorou no caixa",
+      "hook": "Eu gastei exatos 1.200 reais em uma única noite de churrasco com meu grupo de infância na churrascaria mais cara de São ",
+      "reason": "Não segue a identidade do canal nem apresenta gancho numérico imediato ou plot twist; não é uma história do Reddit.",
+      "feedback": "Crie uma história real de Reddit com gancho numérico nos primeiros 2 segundos (ex.: \"Meu chefe me demitiu por ser especializado demais e agora implora para eu v"
+    },
+    {
+      "timestamp": "28/12 17:32",
+      "channel_key": "pt-BR-reddit",
+      "channel_name": "Rei Do Reddit",
+      "round": 1,
+      "approved": false,
+      "score": 0,
+      "concept": "Meu colega pediu o prato de 400 reais achando que ia rachar igual e chorou no caixa",
+      "hook": "Eu gastei exatamente 45 reais em um prato simples de massa e uma água no rodízio de aniversário do meu amigo Rodrigo, ma",
+      "reason": "Não atende ao gancho numérico extremo nem à escalada exponencial, além de carecer de pergunta provocativa final.",
+      "feedback": "Crie um Short de 48-60s com um gancho numérico imediato nos primeiros 2 segundos (ex.: \"Eu perdi 500 reais em um prato de carne\"), uma escalada rápida (ex.: \"Di"
+    },
     {
       "timestamp": "25/12 13:58",
       "channel_key": "pt-BR-reddit",
@@ -221,5 +269,5 @@
       "feedback": ""
     }
   ],
-  "updated_at": "25/12/2026 13:58 (Brasília)"
+  "updated_at": "28/12/2026 17:38 (Brasília)"
 }

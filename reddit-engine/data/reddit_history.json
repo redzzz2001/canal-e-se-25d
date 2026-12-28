@@ -133,6 +133,16 @@
       "scheduled_publish_at": "2026-12-30T20:20:00Z",
       "youtube_url": "https://youtu.be/2CjFsiRJ054",
       "status": "scheduled"
+    },
+    {
+      "slug": "reddit_meu_colega_pediu_o_prato_de_400_reais",
+      "title": "Meu colega pediu o prato de 400 reais achando que ia rachar igual e chorou no caixa",
+      "gender": "male",
+      "mode": "reddit",
+      "created_at": "2026-12-28T20:41:04",
+      "scheduled_publish_at": "2026-12-31T20:22:00Z",
+      "youtube_url": "https://youtu.be/BNQu2OTe8OE",
+      "status": "scheduled"
     }
   ]
 }
