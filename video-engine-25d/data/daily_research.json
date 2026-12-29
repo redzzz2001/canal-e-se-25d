@@ -1,53 +1,52 @@
 {
-  "date": "2026-12-27",
-  "project_day": 9,
+  "date": "2026-12-29",
+  "project_day": 11,
   "top_brazil_trends": [
-    "xbox game pass",
-    "o que acontece com o corpo se pedalar todos os dias",
-    "como sobreviver sem energia eletrica",
-    "diy quintal",
-    "especialização",
-    "como sobreviver sem geladeira"
+    "temperaturas brasil",
+    "resultado da lotomania",
+    "investidor10",
+    "o que acontece com o corpo sem açúcar",
+    "como sobreviver sem energia eletrica"
   ],
   "channels": {
     "pt-BR": {
-      "trend_used": "Xbox Game Pass / Gaming",
-      "concept": "E se cada conquista no videogame valesse 1.000 reais?",
-      "hook": "E se cada troféu que você ganha no videogame depositasse mil reais na sua conta?",
-      "why_it_fits": "Segue a lógica de hipótese maluca com escalada financeira e dilema de estilo de vida, mantendo a essência do canal 'E se...'."
+      "trend_used": "Resultado da lotomania / Ganhar dinheiro",
+      "concept": "E se cada SEGUNDO que você passasse sem piscar valesse 1 MILHÃO de reais?",
+      "hook": "E se cada segundo que você ficasse sem piscar, a sua conta bancária aumentasse em 1 milhão de reais?",
+      "why_it_fits": "Segue a lógica de hipótese maluca com escalada de dinheiro e tempo, característica central do canal."
     },
     "pt-BR-corpo": {
-      "trend_used": "O que acontece com o corpo se pedalar todos os dias",
-      "concept": "O que acontece no seu corpo se você pedalar 100km todos os dias?",
-      "hook": "Pedalar 100km por dia transforma você em um super-humano ou destrói suas articulações?",
-      "why_it_fits": "Utiliza a linha do tempo biológica e visualização de órgãos e músculos em esforço extremo, preservando o estilo 'Corpo Explicado'."
+      "trend_used": "O que acontece com o corpo sem açúcar (YouTube Suggest)",
+      "concept": "O que acontece no seu corpo se você parar de comer AÇÚCAR por 30 dias?",
+      "hook": "Hora 1: Seu pâncreas para de gritar. Dia 30: Seu cérebro foi literalmente reprogramado.",
+      "why_it_fits": "Utiliza a linha do tempo biológica e visualização interna para explicar uma mudança drástica de hábito em alta."
     },
     "pt-BR-sobreviver": {
-      "trend_used": "Como sobreviver sem energia eletrica",
-      "concept": "Como sobreviver se a energia elétrica do mundo acabar agora?",
-      "hook": "Se toda a eletricidade do planeta sumisse agora, você teria apenas 24 horas para garantir sua água.",
-      "why_it_fits": "Foca no guia prático de sobrevivência passo a passo e perigos imediatos, característica central do 'Manual do Perigo'."
+      "trend_used": "Como sobreviver sem energia eletrica (YouTube Suggest)",
+      "concept": "Como sobreviver se a ENERGIA ELÉTRICA do mundo inteiro acabar hoje?",
+      "hook": "A luz acabou e não vai voltar. Se você abrir sua geladeira agora, você estará morto em menos de uma semana.",
+      "why_it_fits": "Foca em sobrevivência prática passo a passo diante de um cenário de perigo iminente e real."
     },
     "pt-BR-negocios": {
-      "trend_used": "DIY quintal / Temperatura Belo Horizonte",
-      "concept": "Construí um sistema de ar condicionado natural gigante no meu quintal",
-      "hook": "Como eu baixei a temperatura da minha casa em 10 graus usando apenas barro e canos no quintal.",
-      "why_it_fits": "Usa o formato de diorama 3D e Feijãozinho para mostrar uma construção prática e ecossistêmica no quintal."
+      "trend_used": "Temperaturas brasil / DIY Quintal",
+      "concept": "Como construir um AR CONDICIONADO GEOTÉRMICO no seu quintal sem gastar energia.",
+      "hook": "O Brasil está derretendo, mas este sistema enterrado no quintal mantém sua casa gelada sem usar eletricidade.",
+      "why_it_fits": "Usa o formato de diorama 3D e DIY no quintal para resolver um problema real de temperatura extrema."
     },
     "pt-BR-reddit": {
-      "trend_used": "Especialização / Conflitos de Carreira",
-      "concept": "Fui demitido por ser 'especializado demais' e agora a empresa implora para eu voltar",
-      "hook": "Minha empresa me demitiu para economizar salário, mas esqueceram que só eu sabia rodar o sistema principal.",
-      "why_it_fits": "Relato em primeira pessoa focado em karma corporativo e conflito profissional, sem repetir temas proibidos."
+      "trend_used": "Investidor10 / Conflitos de finanças pessoais",
+      "concept": "Eu usei o Investidor10 para ficar rico escondido, mas minha esposa descobriu e agora quer metade de tudo para a família dela.",
+      "hook": "Eu transformei 5 mil reais em 1 milhão em segredo, mas o histórico do meu navegador me entregou e agora minha vida virou um inferno.",
+      "why_it_fits": "Relato em 1ª pessoa sobre conflito familiar e financeiro, gerando engajamento por indignação e karma."
     },
     "pt-BR-feito": {
-      "trend_used": "Como sobreviver sem geladeira",
-      "concept": "A engenharia por trás de uma geladeira subterrânea que não usa eletricidade",
-      "hook": "Como manter alimentos gelados no deserto sem usar um único watt de energia.",
-      "why_it_fits": "Apresenta um problema real de engenharia resolvido através de um corte transversal 3D detalhado com foco na mecânica do objeto."
+      "trend_used": "Temperaturas brasil / Engenharia de construção",
+      "concept": "Como é construída uma CASA SUBTERRÂNEA com isolamento térmico natural contra o calor extremo.",
+      "hook": "Enquanto lá fora faz 45 graus, aqui dentro o isolamento de terra mantém o clima perfeito sem um único ventilador.",
+      "why_it_fits": "Apresenta uma solução de engenharia em corte transversal 3D para o problema atual das altas temperaturas no Brasil."
     }
   },
-  "updated_at": "27/12/2026 12:49:53 (Brasília)",
+  "updated_at": "29/12/2026 07:02:36 (Brasília)",
   "sources_counts": {
     "google_trends_br": 10,
     "youtube_suggest_br": 9,
