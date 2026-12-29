@@ -153,6 +153,16 @@
       "scheduled_publish_at": "2027-01-01T20:21:00Z",
       "youtube_url": "https://youtu.be/mQcYAsyDRsQ",
       "status": "scheduled"
+    },
+    {
+      "slug": "reddit_eu_transformei_5_mil_em_1_milhao_e_o_s",
+      "title": "Eu transformei 5 mil em 1 milhão e o síndico tentou me roubar com multas falsas",
+      "gender": "male",
+      "mode": "reddit",
+      "created_at": "2026-12-29T14:51:35",
+      "scheduled_publish_at": "2027-01-02T20:17:00Z",
+      "youtube_url": "https://youtu.be/AZAKtgpR-WU",
+      "status": "scheduled"
     }
   ]
 }

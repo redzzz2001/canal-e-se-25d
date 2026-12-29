@@ -1,9 +1,33 @@
 {
   "stats": {
     "approved": 3,
-    "rejected": 19
+    "rejected": 21
   },
   "decisions": [
+    {
+      "timestamp": "29/12 11:47",
+      "channel_key": "pt-BR-reddit",
+      "channel_name": "Rei Do Reddit",
+      "round": 2,
+      "approved": false,
+      "score": 55,
+      "concept": "Transformei cinco mil reais em um milhão na bolsa, mas minha esposa descobriu o histórico",
+      "hook": "Em um segundo eu estava abrindo o meu notebook na cozinha e em trinta dias minha conta no Investidor10 mostrava um milhã",
+      "reason": "Não atende ao padrão de gancho numérico imediato, escalada exponencial e pergunta provocativa final.",
+      "feedback": "Comece em 2 segundos com algo como: \"Em 30 dias, transformei R$5.000 em R$1.200.000 – e meu histórico de navegação me entregou!\" Mostre a evolução do dia 1, 7 e"
+    },
+    {
+      "timestamp": "29/12 11:44",
+      "channel_key": "pt-BR-reddit",
+      "channel_name": "Rei Do Reddit",
+      "round": 1,
+      "approved": false,
+      "score": 0,
+      "concept": "Eu usei o Investidor10 para ficar rico escondido, mas minha esposa descobriu e agora quer ",
+      "hook": "Eu passei exatamente quatro anos juntando cada centavo do meu salário de analista de suporte, investindo em segredo na p",
+      "reason": "Não atende ao gancho numérico imediato nem à escalada exponencial, além de faltar pergunta provocativa no final.",
+      "feedback": "Crie um gancho que comece em 2 segundos com um número extremo (ex.: \"Transformei R$5.000 em R$1.000.000 em 30 dias!\"), inclua uma escalada clara (ex.: 5k → 50k "
+    },
     {
       "timestamp": "28/12 17:38",
       "channel_key": "pt-BR-reddit",
@@ -269,5 +293,5 @@
       "feedback": ""
     }
   ],
-  "updated_at": "28/12/2026 17:38 (Brasília)"
+  "updated_at": "29/12/2026 11:47 (Brasília)"
 }
