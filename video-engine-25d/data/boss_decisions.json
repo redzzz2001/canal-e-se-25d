@@ -1,9 +1,57 @@
 {
   "stats": {
     "approved": 3,
-    "rejected": 24
+    "rejected": 28
   },
   "decisions": [
+    {
+      "timestamp": "30/12 14:31",
+      "channel_key": "pt-BR-reddit",
+      "channel_name": "Rei Do Reddit",
+      "round": 4,
+      "approved": false,
+      "score": 65,
+      "concept": "Meu vizinho rico invadiu meu terreno e me humilhou até ver meu extrato de um milhão",
+      "hook": "Eu transformei 5 mil reais em 1 milhão e 200 mil em segredo, mas meu vizinho arrogante achou que eu era pobre e tentou r",
+      "reason": "Ideia não possui pergunta provocativa nem escalada exponencial, faltando elementos essenciais para viralidade.",
+      "feedback": "Crie um gancho numérico imediato (ex.: \"Transformei 5k em 1M em 30 dias\"), desenvolva uma escalada exponencial (Dia 1: 5k, Dia 7: 50k, Dia 30: 1M), e termine co"
+    },
+    {
+      "timestamp": "30/12 14:30",
+      "channel_key": "pt-BR-reddit",
+      "channel_name": "Rei Do Reddit",
+      "round": 3,
+      "approved": false,
+      "score": 0,
+      "concept": "Meu vizinho rico quebrou meu muro para ampliar a garagem dele e acabou sem a casa",
+      "hook": "Em 1 segundo, meu vizinho milionário decidiu derrubar o muro da minha casa para estacionar a porsche dele no meu terreno",
+      "reason": "Ideia não cumpre os padrões de gancho numérico, escalada e provocação exigidos.",
+      "feedback": "Crie um Short de 48-60s com um gancho numérico imediato (ex.: \"Transformei 5k em 1 milhão em 30 dias\"), escalada exponencial rápida (Dia 1 -> Dia 7 -> Dia 30), "
+    },
+    {
+      "timestamp": "30/12 14:28",
+      "channel_key": "pt-BR-reddit",
+      "channel_name": "Rei Do Reddit",
+      "round": 2,
+      "approved": false,
+      "score": 45,
+      "concept": "Eu transformei 2 mil em 1 milhão em segredo e meu vizinho rico se ferrou",
+      "hook": "Tenho vinte e nove anos e vivo de forma simples, mas minha conta no Investidor10 bateu um milhão de reais esse mês. Meu ",
+      "reason": "Ideia genérica, sem gancho numérico imediato, sem escalada e sem pergunta provocativa final.",
+      "feedback": "Crie um gancho numérico chocante nos primeiros 2 segundos (ex.: 'Transformei 2 mil em 1 milhão em 48 segundos!'), inclua uma escalada exponencial clara (ex.: 'D"
+    },
+    {
+      "timestamp": "30/12 14:28",
+      "channel_key": "pt-BR-reddit",
+      "channel_name": "Rei Do Reddit",
+      "round": 1,
+      "approved": false,
+      "score": 0,
+      "concept": "Meu vizinho rico invadiu minha vaga de garagem e eu fiz o carro dele sumir",
+      "hook": "Em exatos 3 segundos, meu novo vizinho Maurício, dono de uma caminhonete de trezentas mil reais, estacionou na minha vag",
+      "reason": "Falta gancho numérico extremo, escalada e plot twist final.",
+      "feedback": "Crie um Short de 48-60s com: 1) Gancho numérico imediato (ex.: \"Transformei 5k em 1 milhão em 30 dias\"), 2) Escalada exponencial (Dia 1 -> Dia 7 -> Dia 30), 3) "
+    },
     {
       "timestamp": "30/12 11:41",
       "channel_key": "pt-BR-reddit",
@@ -329,5 +377,5 @@
       "feedback": ""
     }
   ],
-  "updated_at": "30/12/2026 11:41 (Brasília)"
+  "updated_at": "30/12/2026 14:31 (Brasília)"
 }
