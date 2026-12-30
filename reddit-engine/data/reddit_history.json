@@ -183,6 +183,16 @@
       "scheduled_publish_at": "2027-01-04T20:23:00Z",
       "youtube_url": "https://youtu.be/eOHeoVrgtyE",
       "status": "scheduled"
+    },
+    {
+      "slug": "reddit_eu_escondi_um_milhao_no_investidor10_e",
+      "title": "Eu escondi um milhão no Investidor10 e fui humilhada na minha própria loja por uma cliente falida",
+      "gender": "female",
+      "mode": "reddit",
+      "created_at": "2026-12-30T10:00:17",
+      "scheduled_publish_at": "2026-12-30T15:24:00Z",
+      "youtube_url": "https://youtu.be/bG0CUH4eNZI",
+      "status": "scheduled"
     }
   ]
 }
