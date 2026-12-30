@@ -193,6 +193,16 @@
       "scheduled_publish_at": "2026-12-30T15:24:00Z",
       "youtube_url": "https://youtu.be/bG0CUH4eNZI",
       "status": "scheduled"
+    },
+    {
+      "slug": "reddit_eu_transformei_5_mil_em_1_milhao_em_se",
+      "title": "Eu transformei 5 mil em 1 milhão em segredo e meu chefe me humilhou por ser pobre até eu abrir o extrato no telão",
+      "gender": "male",
+      "mode": "reddit",
+      "created_at": "2026-12-30T14:43:14",
+      "scheduled_publish_at": "2027-01-05T20:15:00Z",
+      "youtube_url": "https://youtu.be/Xt3fH3lf-HQ",
+      "status": "scheduled"
     }
   ]
 }
