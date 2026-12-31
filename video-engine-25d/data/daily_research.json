@@ -2,51 +2,51 @@
   "date": "2026-12-31",
   "project_day": 13,
   "top_brazil_trends": [
-    "apagão",
-    "inteligência artificial",
+    "carro voador",
     "o que acontece com o corpo sem açúcar",
-    "tornado",
-    "como sobreviver sem energia eletrica"
+    "fogo",
+    "epicgames",
+    "diy quintal"
   ],
   "channels": {
     "pt-BR": {
-      "trend_used": "Apagão / Ganhar dinheiro",
-      "concept": "E se cada hora de APAGÃO valesse 50 MIL REAIS?",
-      "hook": "Você aguentaria viver no escuro total se cada hora sem luz colocasse 50 mil reais na sua conta?",
-      "why_it_fits": "Preserva a essência de hipóteses malucas com escalada financeira e dilemas de tempo vs dinheiro."
+      "trend_used": "carro voador",
+      "concept": "E se cada carro no Brasil pudesse voar por 1 hora?",
+      "hook": "E se de repente o trânsito de São Paulo subisse para o céu?",
+      "why_it_fits": "Transforma uma tecnologia real em uma hipótese maluca com limitações de tempo e consequências caóticas."
     },
     "pt-BR-corpo": {
-      "trend_used": "O que acontece com o corpo sem açúcar (YouTube Suggest)",
-      "concept": "O que acontece no seu corpo se você PARAR de comer AÇÚCAR?",
-      "hook": "Isso é o que acontece com o seu sangue apenas 24 horas depois de você cortar o açúcar completamente.",
-      "why_it_fits": "Segue o formato de linha do tempo biológica com visualização interna e impacto direto na saúde."
+      "trend_used": "o que acontece com o corpo sem açúcar",
+      "concept": "O que acontece no seu corpo se você parar de comer açúcar?",
+      "hook": "Minuto 1 sem açúcar: seu cérebro entra em pânico.",
+      "why_it_fits": "Utiliza a linha do tempo biológica e visualização interna para explicar um processo de desintoxicação em alta."
     },
     "pt-BR-sobreviver": {
-      "trend_used": "Apagão / Como sobreviver sem energia (YouTube Suggest)",
-      "concept": "Como sobreviver a um APAGÃO TOTAL de longa duração",
-      "hook": "Se a energia acabasse agora e não voltasse em uma semana, você morreria de fome ou sede?",
-      "why_it_fits": "Foca em sobrevivência prática passo a passo para um perigo cotidiano que está em alta nas buscas."
+      "trend_used": "fogo",
+      "concept": "O que fazer se você ficar preso em um prédio em chamas?",
+      "hook": "Se você ver fumaça vindo por baixo da porta, NÃO toque na maçaneta!",
+      "why_it_fits": "Foca em sobrevivência prática e imediata diante de um perigo doméstico real."
     },
     "pt-BR-negocios": {
-      "trend_used": "DIY Quintal / Como sobreviver sem energia",
-      "concept": "Construí um sistema de ENERGIA SOLAR caseiro no meu quintal",
-      "hook": "Eu cansei dos apagões e decidi criar minha própria usina de energia usando apenas o sol e o meu quintal.",
-      "why_it_fits": "Usa o estilo de diorama 3D e DIY focado em autonomia e ecossistemas funcionais no quintal."
+      "trend_used": "diy quintal",
+      "concept": "Construí um cinema subterrâneo de luxo no meu quintal!",
+      "hook": "Como transformar um buraco no barro em um cinema de 1 milhão de reais?",
+      "why_it_fits": "Mantém o estilo de diorama 3D focado em construções épicas feitas no quintal com o Feijãozinho."
     },
     "pt-BR-reddit": {
-      "trend_used": "Apagão / Conflitos de vizinhança",
-      "concept": "Eu sou o babaca por denunciar meu vizinho que estava roubando minha energia elétrica?",
-      "hook": "Minha conta de luz triplicou durante o apagão e eu descobri que meu vizinho fez um 'gato' direto no meu poste.",
-      "why_it_fits": "Relato em primeira pessoa sobre um conflito real e atual de convivência brasileira, gerando debate de moralidade."
+      "trend_used": "Rafaella Justus (conflitos de expectativas familiares)",
+      "concept": "Eu sou babaca por não querer ir na festa de 15 anos ostentação da minha irmã?",
+      "hook": "Minha família quer gastar uma fortuna numa festa, mas eu só queria que eles pagassem minha faculdade.",
+      "why_it_fits": "Relato em primeira pessoa sobre conflito familiar e financeiro, típico do comportamento social brasileiro."
     },
     "pt-BR-feito": {
-      "trend_used": "Tornado / Engenharia de proteção",
-      "concept": "Como é construído um BUNKER subterrâneo à prova de tornados",
-      "hook": "Como uma simples caixa de aço debaixo da terra pode resistir a ventos que destroem cidades inteiras?",
-      "why_it_fits": "Apresenta um problema real (tornados) e a solução de engenharia detalhada em corte transversal 3D com o Feijãozinho."
+      "trend_used": "carro voador (engenharia eVTOL)",
+      "concept": "Como funciona por dentro o primeiro carro voador brasileiro?",
+      "hook": "Como essa máquina consegue decolar igual a um drone levando 4 pessoas?",
+      "why_it_fits": "Explica a engenharia complexa através de um corte transversal 3D focado na solução tecnológica."
     }
   },
-  "updated_at": "31/12/2026 06:57:12 (Brasília)",
+  "updated_at": "31/12/2026 13:57:04 (Brasília)",
   "sources_counts": {
     "google_trends_br": 10,
     "youtube_suggest_br": 9,
