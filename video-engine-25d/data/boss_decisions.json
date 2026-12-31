@@ -1,9 +1,57 @@
 {
   "stats": {
     "approved": 3,
-    "rejected": 28
+    "rejected": 32
   },
   "decisions": [
+    {
+      "timestamp": "31/12 06:58",
+      "channel_key": "pt-BR-reddit",
+      "channel_name": "Rei Do Reddit",
+      "round": 4,
+      "approved": false,
+      "score": 30,
+      "concept": "Transformei 5 mil em 1 milhão em 30 dias e meus tios querem me processar pela herança",
+      "hook": "Transformei 5 mil reais em 1,2 milhão em apenas 30 dias usando o Investidor10 em segredo total. No dia 1, investi 5 mil ",
+      "reason": "Idea lacks full escalation arc and provocative question, so it won't hit 1,000+ views.",
+      "feedback": "Precisa de um gancho numérico imediato nos primeiros 2 segundos, escalada exponencial clara (ex.: 5k → 50k → 500k → 1M) e uma pergunta provocativa no final para"
+    },
+    {
+      "timestamp": "31/12 06:58",
+      "channel_key": "pt-BR-reddit",
+      "channel_name": "Rei Do Reddit",
+      "round": 3,
+      "approved": false,
+      "score": 0,
+      "concept": "Eu transformei 5 mil em 1 milhão em segredo e meus tios gananciosos foram deserdados na mi",
+      "hook": "Eu transformei 5 mil em 1 milhão em segredo enquanto meus tios me chamavam de fracassado por cuidar do meu avô doente. N",
+      "reason": "Idea lacks a strong 2‑second numeric hook, fails to follow the Investidor10 trend, and the hook is incomplete and not compelling enough for 1,000+ views.",
+      "feedback": "Crie um gancho numérico imediato (ex.: ‘Transformei 5K em 1M em 30 dias!’), use o Investidor10 como pano de fundo, conte a história em 48‑60s com escalada expon"
+    },
+    {
+      "timestamp": "31/12 06:57",
+      "channel_key": "pt-BR-reddit",
+      "channel_name": "Rei Do Reddit",
+      "round": 2,
+      "approved": false,
+      "score": 0,
+      "concept": "Eu escondi 1 milhão no Investidor10 e deixei meus tios me humilharem na herança só pelo pr",
+      "hook": "Eu transformei 5 mil reais em 1 milhão e 200 mil em segredo total usando o Investidor10, mas deixei minha família acredi",
+      "reason": "Ideia incompleta, sem gancho numérico imediato e sem plot twist final; não atende aos padrões de viralidade exigidos.",
+      "feedback": "Crie um Short de 48‑60s com: 1) Gancho numérico nos primeiros 2s (ex.: \"Eu transformei 5k em 1 milhão em 30 dias!\"), 2) Escalada exponencial clara (de 5k → 1 mi"
+    },
+    {
+      "timestamp": "31/12 06:57",
+      "channel_key": "pt-BR-reddit",
+      "channel_name": "Rei Do Reddit",
+      "round": 1,
+      "approved": false,
+      "score": 70,
+      "concept": "Eu escondi 1 milhão no Investidor10 e humilhei minha família gananciosa na leitura do test",
+      "hook": "Eu transformei 5 mil reais em 1 milhão e 200 mil em segredo usando o Investidor10 e minha família descobriu da pior form",
+      "reason": "Ideia muito semelhante ao conteúdo já postado e não apresenta gancho numérico imediato de 2 segundos nem escalada exponencial clara.",
+      "feedback": "Crie um gancho que comece em 2 segundos com um número extremo (ex.: \"Eu transformei 5 mil em 1 milhão em 30 dias\"), use escalada exponencial (Dia 1 → Dia 7 → Di"
+    },
     {
       "timestamp": "30/12 14:31",
       "channel_key": "pt-BR-reddit",
@@ -377,5 +425,5 @@
       "feedback": ""
     }
   ],
-  "updated_at": "30/12/2026 14:31 (Brasília)"
+  "updated_at": "31/12/2026 06:58 (Brasília)"
 }

@@ -213,6 +213,16 @@
       "scheduled_publish_at": "2027-01-06T20:28:00Z",
       "youtube_url": "https://youtu.be/sL0v5Z6pjeQ",
       "status": "scheduled"
+    },
+    {
+      "slug": "reddit_eu_escondi_1_milhao_no_investidor10_e",
+      "title": "Eu escondi 1 milhão no Investidor10 e humilhei minha família gananciosa na leitura do testamento",
+      "gender": "male",
+      "mode": "reddit",
+      "created_at": "2026-12-31T10:00:04",
+      "scheduled_publish_at": "2026-12-31T15:09:00Z",
+      "youtube_url": "https://youtu.be/yvhiVee_0Rk",
+      "status": "scheduled"
     }
   ]
 }
