@@ -1,52 +1,52 @@
 {
-  "date": "2026-12-29",
-  "project_day": 11,
+  "date": "2026-12-31",
+  "project_day": 13,
   "top_brazil_trends": [
-    "temperaturas brasil",
-    "resultado da lotomania",
-    "investidor10",
+    "apagão",
+    "inteligência artificial",
     "o que acontece com o corpo sem açúcar",
+    "tornado",
     "como sobreviver sem energia eletrica"
   ],
   "channels": {
     "pt-BR": {
-      "trend_used": "Resultado da lotomania / Ganhar dinheiro",
-      "concept": "E se cada SEGUNDO que você passasse sem piscar valesse 1 MILHÃO de reais?",
-      "hook": "E se cada segundo que você ficasse sem piscar, a sua conta bancária aumentasse em 1 milhão de reais?",
-      "why_it_fits": "Segue a lógica de hipótese maluca com escalada de dinheiro e tempo, característica central do canal."
+      "trend_used": "Apagão / Ganhar dinheiro",
+      "concept": "E se cada hora de APAGÃO valesse 50 MIL REAIS?",
+      "hook": "Você aguentaria viver no escuro total se cada hora sem luz colocasse 50 mil reais na sua conta?",
+      "why_it_fits": "Preserva a essência de hipóteses malucas com escalada financeira e dilemas de tempo vs dinheiro."
     },
     "pt-BR-corpo": {
       "trend_used": "O que acontece com o corpo sem açúcar (YouTube Suggest)",
-      "concept": "O que acontece no seu corpo se você parar de comer AÇÚCAR por 30 dias?",
-      "hook": "Hora 1: Seu pâncreas para de gritar. Dia 30: Seu cérebro foi literalmente reprogramado.",
-      "why_it_fits": "Utiliza a linha do tempo biológica e visualização interna para explicar uma mudança drástica de hábito em alta."
+      "concept": "O que acontece no seu corpo se você PARAR de comer AÇÚCAR?",
+      "hook": "Isso é o que acontece com o seu sangue apenas 24 horas depois de você cortar o açúcar completamente.",
+      "why_it_fits": "Segue o formato de linha do tempo biológica com visualização interna e impacto direto na saúde."
     },
     "pt-BR-sobreviver": {
-      "trend_used": "Como sobreviver sem energia eletrica (YouTube Suggest)",
-      "concept": "Como sobreviver se a ENERGIA ELÉTRICA do mundo inteiro acabar hoje?",
-      "hook": "A luz acabou e não vai voltar. Se você abrir sua geladeira agora, você estará morto em menos de uma semana.",
-      "why_it_fits": "Foca em sobrevivência prática passo a passo diante de um cenário de perigo iminente e real."
+      "trend_used": "Apagão / Como sobreviver sem energia (YouTube Suggest)",
+      "concept": "Como sobreviver a um APAGÃO TOTAL de longa duração",
+      "hook": "Se a energia acabasse agora e não voltasse em uma semana, você morreria de fome ou sede?",
+      "why_it_fits": "Foca em sobrevivência prática passo a passo para um perigo cotidiano que está em alta nas buscas."
     },
     "pt-BR-negocios": {
-      "trend_used": "Temperaturas brasil / DIY Quintal",
-      "concept": "Como construir um AR CONDICIONADO GEOTÉRMICO no seu quintal sem gastar energia.",
-      "hook": "O Brasil está derretendo, mas este sistema enterrado no quintal mantém sua casa gelada sem usar eletricidade.",
-      "why_it_fits": "Usa o formato de diorama 3D e DIY no quintal para resolver um problema real de temperatura extrema."
+      "trend_used": "DIY Quintal / Como sobreviver sem energia",
+      "concept": "Construí um sistema de ENERGIA SOLAR caseiro no meu quintal",
+      "hook": "Eu cansei dos apagões e decidi criar minha própria usina de energia usando apenas o sol e o meu quintal.",
+      "why_it_fits": "Usa o estilo de diorama 3D e DIY focado em autonomia e ecossistemas funcionais no quintal."
     },
     "pt-BR-reddit": {
-      "trend_used": "Investidor10 / Conflitos de finanças pessoais",
-      "concept": "Eu usei o Investidor10 para ficar rico escondido, mas minha esposa descobriu e agora quer metade de tudo para a família dela.",
-      "hook": "Eu transformei 5 mil reais em 1 milhão em segredo, mas o histórico do meu navegador me entregou e agora minha vida virou um inferno.",
-      "why_it_fits": "Relato em 1ª pessoa sobre conflito familiar e financeiro, gerando engajamento por indignação e karma."
+      "trend_used": "Apagão / Conflitos de vizinhança",
+      "concept": "Eu sou o babaca por denunciar meu vizinho que estava roubando minha energia elétrica?",
+      "hook": "Minha conta de luz triplicou durante o apagão e eu descobri que meu vizinho fez um 'gato' direto no meu poste.",
+      "why_it_fits": "Relato em primeira pessoa sobre um conflito real e atual de convivência brasileira, gerando debate de moralidade."
     },
     "pt-BR-feito": {
-      "trend_used": "Temperaturas brasil / Engenharia de construção",
-      "concept": "Como é construída uma CASA SUBTERRÂNEA com isolamento térmico natural contra o calor extremo.",
-      "hook": "Enquanto lá fora faz 45 graus, aqui dentro o isolamento de terra mantém o clima perfeito sem um único ventilador.",
-      "why_it_fits": "Apresenta uma solução de engenharia em corte transversal 3D para o problema atual das altas temperaturas no Brasil."
+      "trend_used": "Tornado / Engenharia de proteção",
+      "concept": "Como é construído um BUNKER subterrâneo à prova de tornados",
+      "hook": "Como uma simples caixa de aço debaixo da terra pode resistir a ventos que destroem cidades inteiras?",
+      "why_it_fits": "Apresenta um problema real (tornados) e a solução de engenharia detalhada em corte transversal 3D com o Feijãozinho."
     }
   },
-  "updated_at": "29/12/2026 07:02:36 (Brasília)",
+  "updated_at": "31/12/2026 06:57:12 (Brasília)",
   "sources_counts": {
     "google_trends_br": 10,
     "youtube_suggest_br": 9,
