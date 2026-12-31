@@ -1,9 +1,57 @@
 {
   "stats": {
     "approved": 3,
-    "rejected": 32
+    "rejected": 36
   },
   "decisions": [
+    {
+      "timestamp": "31/12 14:48",
+      "channel_key": "pt-BR-reddit",
+      "channel_name": "Rei Do Reddit",
+      "round": 4,
+      "approved": false,
+      "score": 0,
+      "concept": "Gastei 15 mil reais na primeira classe e o folgado quis meu assento à força",
+      "hook": "Em 1 segundo, eu passei de passageira comum a ódio mortal do indivíduo que tentou roubar meu lugar no voo internacional ",
+      "reason": "Ideia genérica sem escalada nem pergunta provocativa, não segue tendência atual nem identidade do canal.",
+      "feedback": "Crie um gancho numérico imediato e, em seguida, mostre uma escalada dramática (ex.: de 15 mil reais para 1 milhão em poucos segundos). Termine com uma pergunta "
+    },
+    {
+      "timestamp": "31/12 14:46",
+      "channel_key": "pt-BR-reddit",
+      "channel_name": "Rei Do Reddit",
+      "round": 3,
+      "approved": false,
+      "score": 60,
+      "concept": "Gastei 15 mil reais na passagem e o homem exigiu meu lugar na janela",
+      "hook": "Gastei exatos quinze mil reais na minha passagem de primeira classe para finally conseguir dormir doze horas em paz. Ass",
+      "reason": "Ideia não possui escalada exponencial, plot twist nem pergunta provocativa, faltando elementos essenciais para viralidade no estilo do canal.",
+      "feedback": "Crie um Short com gancho numérico imediato, escalada rápida (ex.: de 15k a 1 milhão em segundos), um plot twist chocante no final e pergunte algo provocativo pa"
+    },
+    {
+      "timestamp": "31/12 14:44",
+      "channel_key": "pt-BR-reddit",
+      "channel_name": "Rei Do Reddit",
+      "round": 2,
+      "approved": false,
+      "score": 0,
+      "concept": "Paguei 18 mil na executiva e mandei o folgado pro banheiro do avião",
+      "hook": "Eu gastei 18 mil reais numa poltrona executiva na janela e levei exatamente 3 segundos pra calar um herdeiro folgado. Te",
+      "reason": "Idea não atende ao padrão de gancho numérico extremo, falta de plot twist e question provocativa; não tem potencial de 1.000+ views.",
+      "feedback": "Crie um gancho numérico extremo (ex.: 1 milhão, 100k, 1 segundo) nos primeiros 2 segundos, inclua uma escalada exponencial rápida, termine com uma pergunta prov"
+    },
+    {
+      "timestamp": "31/12 14:41",
+      "channel_key": "pt-BR-reddit",
+      "channel_name": "Rei Do Reddit",
+      "round": 1,
+      "approved": false,
+      "score": 30,
+      "concept": "Exigi meu assento na janela e o folgado da primeira classe passou vergonha ao vivo",
+      "hook": "Eu paguei exatos 3 mil reais para garantir minha poltrona na janela num voo de dez horas para Lisboa, cansada de trabalh",
+      "reason": "Hook não possui número extremo nem gancho chocante, falta escalada e pergunta provocativa; ideia incompleta e fraca para 1.000+ views.",
+      "feedback": "Crie um gancho numérico imediato (ex.: 1 milhão de reais, 3 segundos de reação), mostre a escalada rápida (ex.: de 3 mil a 1 milhão em 48-60s) e termine com uma"
+    },
     {
       "timestamp": "31/12 06:58",
       "channel_key": "pt-BR-reddit",
@@ -425,5 +473,5 @@
       "feedback": ""
     }
   ],
-  "updated_at": "31/12/2026 06:58 (Brasília)"
+  "updated_at": "31/12/2026 14:48 (Brasília)"
 }

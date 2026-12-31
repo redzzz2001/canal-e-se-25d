@@ -223,6 +223,16 @@
       "scheduled_publish_at": "2026-12-31T15:09:00Z",
       "youtube_url": "https://youtu.be/yvhiVee_0Rk",
       "status": "scheduled"
+    },
+    {
+      "slug": "reddit_gastei_15_mil_reais_na_passagem_e_o_ho",
+      "title": "Gastei 15 mil reais na passagem e o homem exigiu meu lugar na janela",
+      "gender": "female",
+      "mode": "reddit",
+      "created_at": "2026-12-31T17:50:02",
+      "scheduled_publish_at": "2027-01-07T20:17:00Z",
+      "youtube_url": "https://youtu.be/kDAbY5u-z9c",
+      "status": "scheduled"
     }
   ]
 }
