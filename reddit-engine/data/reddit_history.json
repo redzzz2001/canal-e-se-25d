@@ -233,6 +233,16 @@
       "scheduled_publish_at": "2027-01-07T20:17:00Z",
       "youtube_url": "https://youtu.be/kDAbY5u-z9c",
       "status": "scheduled"
+    },
+    {
+      "slug": "reddit_meu_tio_gastou_12_mil_no_jantar_achand",
+      "title": "Meu tio gastou 12 mil no jantar achando que eu pagaria metade e se ferrou",
+      "gender": "male",
+      "mode": "reddit",
+      "created_at": "2026-12-31T21:10:49",
+      "scheduled_publish_at": "2027-01-08T20:11:00Z",
+      "youtube_url": "https://youtu.be/FQRHwjA47oU",
+      "status": "scheduled"
     }
   ]
 }

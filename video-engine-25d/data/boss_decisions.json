@@ -1,9 +1,57 @@
 {
   "stats": {
     "approved": 3,
-    "rejected": 36
+    "rejected": 40
   },
   "decisions": [
+    {
+      "timestamp": "31/12 18:08",
+      "channel_key": "pt-BR-reddit",
+      "channel_name": "Rei Do Reddit",
+      "round": 4,
+      "approved": false,
+      "score": 0,
+      "concept": "Minha família gastou 120 mil numa festa de 15 anos ostentação enquanto eu implorava por aj",
+      "hook": "Em exatos 1 segundo, descobri que minha família torrou 120 mil reais na festa de 15 anos da minha irmã mais nova, enquan",
+      "reason": "Não atende todos os padrões de gancho, escalada e pergunta provocativa.",
+      "feedback": "Crie um gancho numérico imediato (ex.: \"120k\"), inclua uma escalada exponencial curta (ex.: 120k vs 800), termine com uma pergunta provocativa que gera debate ("
+    },
+    {
+      "timestamp": "31/12 18:06",
+      "channel_key": "pt-BR-reddit",
+      "channel_name": "Rei Do Reddit",
+      "round": 3,
+      "approved": false,
+      "score": 50,
+      "concept": "Meu tio gastou 12 mil no jantar achando que eu pagaria metade e se ferrou",
+      "hook": "Eu vi a conta de 12 mil reais chegar na mesa e o sorriso do meu tio sumiu em exatamente 1 segundo. No dia 1, ele me humi",
+      "reason": "A ideia não apresenta gancho numérico imediato, não tem escalada exponencial nem plot twist final, e não se alinha à tendência de conflitos familiares em festas de 15 anos.",
+      "feedback": "Crie um Short de 48-60s com um gancho numérico em 2 segundos (ex.: \"12 mil reais em uma conta de jantar!\"), escalada rápida (dia 1, dia 7, dia 30), e um plot tw"
+    },
+    {
+      "timestamp": "31/12 18:06",
+      "channel_key": "pt-BR-reddit",
+      "channel_name": "Rei Do Reddit",
+      "round": 2,
+      "approved": false,
+      "score": 30,
+      "concept": "Meu primo achou que eu tinha 1 milhão na conta e tentou me dar um golpe",
+      "hook": "Meu primo achou que eu tinha 1 milhão na conta após vender um terreno e tentou me dar um golpe de quatro mil reais no ja",
+      "reason": "Ideia não possui gancho numérico imediato, escalada exponencial, nem pergunta provocativa final; falta de impacto viral e de identidade forte.",
+      "feedback": "Crie um Short com gancho numérico chocante nos primeiros 2 segundos (ex.: \"1 milhão de reais em 24h\"), escalada rápida (ex.: 1 milhão -> 10 milhões -> 100 milhõ"
+    },
+    {
+      "timestamp": "31/12 18:05",
+      "channel_key": "pt-BR-reddit",
+      "channel_name": "Rei Do Reddit",
+      "round": 1,
+      "approved": false,
+      "score": 0,
+      "concept": "Meu primo gastou dois mil reais no restaurante achando que eu pagaria a metade",
+      "hook": "Em menos de dez segundos, meu primo transformou um jantar simples numa conta de dois mil e quatrocentos reais. Tenho 26 ",
+      "reason": "Idea não atende ao padrão de gancho numérico extremo nos primeiros 2 segundos, falta escalada e pergunta provocativa.",
+      "feedback": "Crie um Short com gancho numérico extremo (ex.: 1 milhão de reais) nos primeiros 2 segundos, escalada exponencial rápida, e termine com uma pergunta provocativa"
+    },
     {
       "timestamp": "31/12 14:48",
       "channel_key": "pt-BR-reddit",
@@ -435,43 +483,7 @@
       "hook": "Tenho 29 anos e sou dona de uma ótica no centro de Curitiba. Ontem uma mulher desceu de um táxi batendo a porta, deu cal",
       "reason": "Não corresponde ao formato de relato do Reddit nem ao gancho chocante exigido.",
       "feedback": "Crie um relato 100% do Reddit: um taxista tentou te enganar com 500 R$, você o levou ao tribunal e descobriu que ele era o novo marido da sua ex. Comece os prim"
-    },
-    {
-      "timestamp": "23/12 17:20",
-      "channel_key": "pt-BR-reddit",
-      "channel_name": "Rei Do Reddit",
-      "round": 1,
-      "approved": false,
-      "score": 0,
-      "concept": "Uma cliente tentou me demitir da minha loja até eu mostrar o contrato social",
-      "hook": "Tenho trinta e dois anos e investi duzentos mil reais para abrir meu próprio empório no centro de Curitiba. Na última te",
-      "reason": "Hook não é chocante nem segue padrão de viral; não há dilema financeiro nem elemento de tribunal/taxista.",
-      "feedback": "Crie um gancho que chame atenção nos primeiros 3 segundos, por exemplo: \"Um taxista tentou me cobrar 500 reais e eu descobri que ele era o marido da minha ex\". "
-    },
-    {
-      "timestamp": "23/12 14:26",
-      "channel_key": "pt-BR-corpo",
-      "channel_name": "CORPO EXPLICADO",
-      "round": 1,
-      "approved": false,
-      "score": 0,
-      "concept": "Benefícios de beber água todo dia",
-      "hook": "Beber água faz bem para a saúde.",
-      "reason": "Ideias são genéricas, sem gancho chocante nem cenário extremo, não atendem à identidade do canal.",
-      "feedback": "Crie um vídeo com um cenário absurdo e extremo dentro do corpo humano, como: ‘Se seu coração batisse 1 milhão de vezes por segundo, o que aconteceria?’ Use um g"
-    },
-    {
-      "timestamp": "23/12 14:11",
-      "channel_key": "pt-BR-feito",
-      "channel_name": "COMO É FEITO",
-      "round": 1,
-      "approved": true,
-      "score": 88,
-      "concept": "Como construir uma geladeira natural debaixo da terra sem energia elétrica",
-      "hook": "Você cava um buraco no quintal e guarda comida gelada o ano inteiro pagando R$ 0 de luz!",
-      "reason": "Hook forte e conceito de engenharia sustentável que se encaixa na identidade do canal.",
-      "feedback": ""
     }
   ],
-  "updated_at": "31/12/2026 14:48 (Brasília)"
+  "updated_at": "31/12/2026 18:08 (Brasília)"
 }
