@@ -1,9 +1,57 @@
 {
   "stats": {
     "approved": 3,
-    "rejected": 44
+    "rejected": 48
   },
   "decisions": [
+    {
+      "timestamp": "01/01 14:59",
+      "channel_key": "pt-BR-reddit",
+      "channel_name": "Rei Do Reddit",
+      "round": 4,
+      "approved": false,
+      "score": 0,
+      "concept": "Paguei 22 mil na praia e expus a traição do namorado na TV",
+      "hook": "Paguei 22 mil reais numa casa em Porto Seguro e descobri em dez segundos que meu namorado me traía com a minha melhor am",
+      "reason": "Ideia fraca, sem gancho chocante imediato, falta de escalada exponencial e pergunta provocativa final.",
+      "feedback": "Crie um Short de 48-60s com: 1) Gancho numérico extremo nos primeiros 2 segundos (ex.: \"1 milhão de reais em 3 segundos\"), 2) Escalada exponencial clara (Dia 1 "
+    },
+    {
+      "timestamp": "01/01 14:57",
+      "channel_key": "pt-BR-reddit",
+      "channel_name": "Rei Do Reddit",
+      "round": 3,
+      "approved": false,
+      "score": 70,
+      "concept": "Gastei 18 mil na casa de praia e expulsei 12 parentes após descobrir a traição no Bluetoot",
+      "hook": "Eu gastei 18 mil reais em uma casa de luxo em Guaratuba para passar o Ano Novo com meu namorado e 12 parentes encostados",
+      "reason": "Hook incompleto, falta de escalada exponencial e pergunta provocativa final, não atinge 80/100.",
+      "feedback": "Comece com um gancho numérico imediato (ex.: \"18 mil reais\"), corte rápido, mostre a escalada (ex.: \"Dia 1: casa de praia, Dia 3: 12 parentes expulsos\"), e term"
+    },
+    {
+      "timestamp": "01/01 14:57",
+      "channel_key": "pt-BR-reddit",
+      "channel_name": "Rei Do Reddit",
+      "round": 2,
+      "approved": false,
+      "score": 0,
+      "concept": "Gastei 25 mil na praia e expus a traição do meu namorado na TV",
+      "hook": "Eu gastei 25 mil reais alugando uma casa de praia em Porto Seguro para passar o Réveillon com meu namorado de quatro ano",
+      "reason": "Idea incompleta, hook não é chocante nem tem plot twist final, não atende requisitos de viralidade e identidade do canal.",
+      "feedback": "Crie um gancho numérico imediato e chocante, por exemplo: \"Eu gastei 25 mil reais em uma casa de praia e descobri que meu namorado estava traindo em 5 minutos!\""
+    },
+    {
+      "timestamp": "01/01 14:55",
+      "channel_key": "pt-BR-reddit",
+      "channel_name": "Rei Do Reddit",
+      "round": 1,
+      "approved": false,
+      "score": 0,
+      "concept": "Descobri a traição do meu namorado olhando a localização exata do celular dele",
+      "hook": "Eu passei dois anos namorando o Lucas achando que ele era o homem mais fiel do mundo até o dia em que o aplicativo de GP",
+      "reason": "Ideia fraca, sem gancho numérico extremo, sem escalada, fora da identidade do canal e sem plot twist final.",
+      "feedback": "Crie um gancho numérico imediato (ex.: \"Eu vi 5 fotos de ele em um motel em 2 segundos!\"), inclua uma escalada exponencial (Dia 1 -> Dia 7 -> Dia 30), termine c"
+    },
     {
       "timestamp": "01/01 11:42",
       "channel_key": "pt-BR-reddit",
@@ -435,55 +483,7 @@
       "hook": "O que fazer se o seu vizinho constrói uma garagem de luxo de cem mil reais dois metros dentro do seu terreno? Eu sou arq",
       "reason": "Não atende ao padrão de gancho chocante e escalada de valores",
       "feedback": "Crie um gancho que mostre algo visualmente chocante nos primeiros 3 segundos, como a garagem surgindo do nada no seu terreno, e inclua uma reviravolta surpreend"
-    },
-    {
-      "timestamp": "24/12 13:57",
-      "channel_key": "pt-BR-reddit",
-      "channel_name": "Rei Do Reddit",
-      "round": 2,
-      "approved": false,
-      "score": 30,
-      "concept": "Meu vizinho rico derrubou meu muro e me humilhou, mas o tribunal destruiu a vida dele",
-      "hook": "O que você faria se o seu vizinho rico derrubasse o seu muro e jogasse duzentos reais na sua cara mandando você calar a ",
-      "reason": "Não apresenta gancho chocante imediato nem segue a tendência de tribunal/taxista, faltando escalada financeira e virada antes dos 40 segundos.",
-      "feedback": "Crie um gancho que comece com algo visualmente chocante em até 3 segundos, como “Um taxista tentou me dar um golpe de 500 reais!” e inclua a virada do conflito "
-    },
-    {
-      "timestamp": "24/12 13:57",
-      "channel_key": "pt-BR-reddit",
-      "channel_name": "Rei Do Reddit",
-      "round": 1,
-      "approved": false,
-      "score": 30,
-      "concept": "Meu vizinho rico invadiu meu terreno com uma obra de luxo e eu chamei a retroescavadeira n",
-      "hook": "O que fazer se o seu vizinho rico constrói um muro de luxo no meio do seu jardim e ri da sua cara? Eu tenho 28 anos e ju",
-      "reason": "Idea incompleta, sem gancho chocante, não segue tendência nem estrutura vencedora, não tem potencial para 1.000+ views.",
-      "feedback": "Crie um gancho chocante nos primeiros 3 segundos usando \"E se...\" ou \"O que fazer se...\" com escalada de valores financeiros, inclua um elemento de tribunal ou "
-    },
-    {
-      "timestamp": "24/12 13:36",
-      "channel_key": "pt-BR-reddit",
-      "channel_name": "Rei Do Reddit",
-      "round": 3,
-      "approved": true,
-      "score": 85,
-      "concept": "Meu chefe roubou minha comissão de 50 mil e riu da minha cara até eu ligar o telão.",
-      "hook": "E se seu chefe roubasse sua comissão de cinquenta mil reais e te humilhasse na frente dos donos? O que você faria? Eu er",
-      "reason": "Hook forte, segue padrão 'E se', choque nos primeiros 3 segundos, potencial de 1k+ views",
-      "feedback": ""
-    },
-    {
-      "timestamp": "24/12 13:35",
-      "channel_key": "pt-BR-reddit",
-      "channel_name": "Rei Do Reddit",
-      "round": 2,
-      "approved": false,
-      "score": 45,
-      "concept": "O que fazer se seu chefe rouba 50 mil e o marido da sua ex tenta te dar um golpe?",
-      "hook": "O que fazer se seu chefe roubasse sua comissão de cinquenta mil reais e o taxista que tentou te dar um golpe fosse o nov",
-      "reason": "Hook não é chocante nem curto o suficiente para os primeiros 3 segundos e a ideia não segue o padrão de dilema hipotético com escalada de valores.",
-      "feedback": "Crie um gancho que comece com uma frase de 3 segundos: \"Eu não aceitei o golpe de 500 reais do taxista, mas o que descobri no tribunal me deixou sem fôlego!\" Us"
     }
   ],
-  "updated_at": "01/01/2027 11:42 (Brasília)"
+  "updated_at": "01/01/2027 14:59 (Brasília)"
 }

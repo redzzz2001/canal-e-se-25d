@@ -263,6 +263,16 @@
       "scheduled_publish_at": "2027-01-09T20:12:00Z",
       "youtube_url": "https://youtu.be/tf-ur1BXhJo",
       "status": "scheduled"
+    },
+    {
+      "slug": "reddit_gastei_18_mil_na_casa_de_praia_e_expul",
+      "title": "Gastei 18 mil na casa de praia e expulsei 12 parentes após descobrir a traição no Bluetooth",
+      "gender": "female",
+      "mode": "reddit",
+      "created_at": "2027-01-01T18:01:19",
+      "scheduled_publish_at": "2027-01-10T20:26:00Z",
+      "youtube_url": "https://youtu.be/UHHFDXSemiA",
+      "status": "scheduled"
     }
   ]
 }
