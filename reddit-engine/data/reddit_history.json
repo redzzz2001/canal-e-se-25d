@@ -253,6 +253,16 @@
       "scheduled_publish_at": "2027-01-01T15:19:00Z",
       "youtube_url": "https://youtu.be/zRxgQPNIzqE",
       "status": "scheduled"
+    },
+    {
+      "slug": "reddit_expulsei_15_parentes_de_casa_as_duas_d",
+      "title": "Expulsei 15 parentes de casa às duas da manhã do Ano Novo e recebi 200 mil em multas",
+      "gender": "male",
+      "mode": "reddit",
+      "created_at": "2027-01-01T14:45:28",
+      "scheduled_publish_at": "2027-01-09T20:12:00Z",
+      "youtube_url": "https://youtu.be/tf-ur1BXhJo",
+      "status": "scheduled"
     }
   ]
 }
