@@ -1,52 +1,53 @@
 {
-  "date": "2026-12-31",
-  "project_day": 13,
+  "date": "2027-01-01",
+  "project_day": 14,
   "top_brazil_trends": [
-    "carro voador",
+    "salário mínimo",
     "o que acontece com o corpo sem açúcar",
-    "fogo",
-    "epicgames",
-    "diy quintal"
+    "como sobreviver sem energia elétrica",
+    "diy quintal",
+    "metro",
+    "dia 1 de janeiro feriado"
   ],
   "channels": {
     "pt-BR": {
-      "trend_used": "carro voador",
-      "concept": "E se cada carro no Brasil pudesse voar por 1 hora?",
-      "hook": "E se de repente o trânsito de São Paulo subisse para o céu?",
-      "why_it_fits": "Transforma uma tecnologia real em uma hipótese maluca com limitações de tempo e consequências caóticas."
+      "trend_used": "Salário mínimo",
+      "concept": "E se cada vez que você piscasse, você ganhasse um salário mínimo?",
+      "hook": "Você ficaria bilionário apenas olhando para o nada?",
+      "why_it_fits": "Usa a escalada de dinheiro e poder típica do canal, transformando um tema econômico em um dilema hipotético viciante."
     },
     "pt-BR-corpo": {
-      "trend_used": "o que acontece com o corpo sem açúcar",
-      "concept": "O que acontece no seu corpo se você parar de comer açúcar?",
-      "hook": "Minuto 1 sem açúcar: seu cérebro entra em pânico.",
-      "why_it_fits": "Utiliza a linha do tempo biológica e visualização interna para explicar um processo de desintoxicação em alta."
+      "trend_used": "O que acontece com o corpo sem açúcar",
+      "concept": "O que acontece no seu corpo se você parar de comer açúcar por 30 dias?",
+      "hook": "Hora 12: Seu cérebro começa a entrar em pânico por glicose.",
+      "why_it_fits": "Mantém a linha do tempo biológica e a visualização interna (Raio-X) sobre um tema de saúde que explode no dia 1 de janeiro."
     },
     "pt-BR-sobreviver": {
-      "trend_used": "fogo",
-      "concept": "O que fazer se você ficar preso em um prédio em chamas?",
-      "hook": "Se você ver fumaça vindo por baixo da porta, NÃO toque na maçaneta!",
-      "why_it_fits": "Foca em sobrevivência prática e imediata diante de um perigo doméstico real."
+      "trend_used": "Como sobreviver sem energia elétrica",
+      "concept": "O que fazer se a energia elétrica acabar em todo o país?",
+      "hook": "Não abra a sua geladeira ou você perderá tudo em 4 horas!",
+      "why_it_fits": "Foca na sobrevivência prática e no passo a passo de perigo imediato, preservando o estilo 'Manual do Perigo'."
     },
     "pt-BR-negocios": {
-      "trend_used": "diy quintal",
-      "concept": "Construí um cinema subterrâneo de luxo no meu quintal!",
-      "hook": "Como transformar um buraco no barro em um cinema de 1 milhão de reais?",
-      "why_it_fits": "Mantém o estilo de diorama 3D focado em construções épicas feitas no quintal com o Feijãozinho."
+      "trend_used": "DIY quintal",
+      "concept": "Como construir um sistema de energia solar subterrâneo no seu quintal",
+      "hook": "Este buraco no seu jardim pode manter sua casa ligada para sempre.",
+      "why_it_fits": "Utiliza o diorama 3D e o Feijãozinho para mostrar uma solução de engenharia DIY no quintal, alinhado ao interesse de independência energética."
     },
     "pt-BR-reddit": {
-      "trend_used": "Rafaella Justus (conflitos de expectativas familiares)",
-      "concept": "Eu sou babaca por não querer ir na festa de 15 anos ostentação da minha irmã?",
-      "hook": "Minha família quer gastar uma fortuna numa festa, mas eu só queria que eles pagassem minha faculdade.",
-      "why_it_fits": "Relato em primeira pessoa sobre conflito familiar e financeiro, típico do comportamento social brasileiro."
+      "trend_used": "Dia 1 de Janeiro / After",
+      "concept": "Eu fui babaca por expulsar todos os meus parentes de casa às 2 da manhã do Ano Novo?",
+      "hook": "A festa de Réveillon acabou, mas minha família decidiu que morava aqui agora.",
+      "why_it_fits": "Relato em primeira pessoa sobre conflito familiar real e atual, fugindo dos temas proibidos e focando no comportamento social do feriado."
     },
     "pt-BR-feito": {
-      "trend_used": "carro voador (engenharia eVTOL)",
-      "concept": "Como funciona por dentro o primeiro carro voador brasileiro?",
-      "hook": "Como essa máquina consegue decolar igual a um drone levando 4 pessoas?",
-      "why_it_fits": "Explica a engenharia complexa através de um corte transversal 3D focado na solução tecnológica."
+      "trend_used": "Metrô",
+      "concept": "Como é construído um túnel de metrô sem derrubar os prédios de cima?",
+      "hook": "Como toneladas de terra não esmagam o trem todos os dias?",
+      "why_it_fits": "Usa o diorama 3D em corte transversal para explicar um problema de engenharia complexo com uma recompensa visual clara."
     }
   },
-  "updated_at": "31/12/2026 13:57:04 (Brasília)",
+  "updated_at": "01/01/2027 06:57:08 (Brasília)",
   "sources_counts": {
     "google_trends_br": 10,
     "youtube_suggest_br": 9,
