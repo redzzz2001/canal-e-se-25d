@@ -1,9 +1,57 @@
 {
   "stats": {
     "approved": 3,
-    "rejected": 48
+    "rejected": 52
   },
   "decisions": [
+    {
+      "timestamp": "01/01 18:34",
+      "channel_key": "pt-BR-reddit",
+      "channel_name": "Rei Do Reddit",
+      "round": 4,
+      "approved": false,
+      "score": 0,
+      "concept": "Eu cancelei a reserva de 10 mil reais da casa de praia porque meus primos queriam que eu p",
+      "hook": "Eu gastei dez mil reais adiantados para alugar uma mansão em Guaratuba para toda a família passar o feriado de fim de an",
+      "reason": "Ideia não possui gancho numérico extremo, escalada e pergunta provocativa; não atende ao padrão de viralidade exigido.",
+      "feedback": "Crie um gancho numérico extremo nos primeiros 2 segundos (ex.: \"1 milhão de reais\" ou \"50 mil reais\"), apresente uma escalada exponencial (ex.: de 1 dia a 7 dia"
+    },
+    {
+      "timestamp": "01/01 18:32",
+      "channel_key": "pt-BR-reddit",
+      "channel_name": "Rei Do Reddit",
+      "round": 3,
+      "approved": false,
+      "score": 0,
+      "concept": "Deixei 25 parentes na rua após meu primo gastar meu empréstimo de 10 mil em champanhe",
+      "hook": "Gastei 50 mil reais pra alugar um casarão em Porto Seguro pro Réveillon da família toda. Na quinta-feira, meu primo Brun",
+      "reason": "Ideia não possui gancho numérico extremo, escalada exponencial nem pergunta provocativa final; além de estar incompleta.",
+      "feedback": "Crie um gancho numérico imediato (ex.: 1 milhão de reais), inclua uma escalada exponencial clara (ex.: 1 dia -> 1 semana -> 1 mês), e termine com uma pergunta p"
+    },
+    {
+      "timestamp": "01/01 18:32",
+      "channel_key": "pt-BR-reddit",
+      "channel_name": "Rei Do Reddit",
+      "round": 2,
+      "approved": false,
+      "score": 0,
+      "concept": "Emprestei 3 mil reais para o meu melhor amigo comprar remédio e ele postou foto em Búzios ",
+      "hook": "Em exatos dois segundos, eu transferi três mil reais chorados da minha conta reserva para o meu melhor amigo de infância",
+      "reason": "Ideia fraca, sem gancho numérico extremo, falta de escalada e plot twist, não atende ao padrão de viralidade exigido.",
+      "feedback": "Crie um Short de 48-60s com um gancho numérico extremo nos primeiros 2 segundos (ex.: \"1 milhão de reais\" ou \"10 mil reais\"), mostre rapidamente a situação de c"
+    },
+    {
+      "timestamp": "01/01 18:30",
+      "channel_key": "pt-BR-reddit",
+      "channel_name": "Rei Do Reddit",
+      "round": 1,
+      "approved": false,
+      "score": 0,
+      "concept": "Meu primo chorou por mil reais para comida e postou foto em Búzios",
+      "hook": "Eu estava em casa num sábado à tarde quando meu primo Lucas ligou desesperado dizendo que não tinha dinheiro nem para co",
+      "reason": "Repetição e falta de gancho numérico imediato, escalada e pergunta provocativa.",
+      "feedback": "Crie um Short com um gancho numérico chocante nos primeiros 2 segundos (ex.: \"Eu perdi 1 milhão em 48h\"), inclua uma escalada exponencial clara (ex.: \"Dia 1: 1k"
+    },
     {
       "timestamp": "01/01 14:59",
       "channel_key": "pt-BR-reddit",
@@ -435,55 +483,7 @@
       "hook": "Eu peguei um táxi na saída do aeroporto em São Paulo para uma corrida que deveria custar no máximo sessenta reais. No me",
       "reason": "Duplicated content and hook not punchy enough",
       "feedback": "Crie um relato totalmente novo, não repetindo nenhum vídeo já postado. Comece com um gancho visual chocante nos primeiros 3 segundos (ex.: “Ele me pegou no meio"
-    },
-    {
-      "timestamp": "24/12 17:19",
-      "channel_key": "pt-BR-reddit",
-      "channel_name": "Rei Do Reddit",
-      "round": 2,
-      "approved": false,
-      "score": 45,
-      "concept": "O taxista tentou me dar um golpe de quinhentos reais e acabou sendo desmascarado na frente",
-      "hook": "Eu peguei um táxi na saída do aeroporto em São Paulo e a corrida daria uns sessenta reais. No fim, o motorista malandro ",
-      "reason": "Hook não é chocante nem apresenta escalada de valores, não cumpre requisitos de viralidade.",
-      "feedback": "Crie um gancho que, nos primeiros 3 segundos, mostre imediatamente o taxista tentando cobrar 500 R$ de golpe. Adicione a revelação de que ele é o novo marido da"
-    },
-    {
-      "timestamp": "24/12 17:17",
-      "channel_key": "pt-BR-reddit",
-      "channel_name": "Rei Do Reddit",
-      "round": 1,
-      "approved": false,
-      "score": 20,
-      "concept": "Meus tios interesseiros riram do meu avô no leito até o testamento ser aberto",
-      "hook": "Eu passei os últimos cinco anos limpando as fraldas, pagando os remédios caros e levando meu avô debilitado para todas a",
-      "reason": "Hook não é chocante nem segue o formato de ‘E se…’ ou ‘O que acontece se…’, além de não usar o tema de tribunal/taxista em alta.",
-      "feedback": "Crie um gancho visual chocante nos primeiros 3 segundos, por exemplo: ‘Meu avô morreu e meus tios riram, mas o que descobri no tribunal mudou tudo!’ Use o tema "
-    },
-    {
-      "timestamp": "24/12 13:58",
-      "channel_key": "pt-BR-reddit",
-      "channel_name": "Rei Do Reddit",
-      "round": 4,
-      "approved": false,
-      "score": 0,
-      "concept": "Meu vizinho rico invadiu meu terreno e o taxista tentou me roubar 500 reais",
-      "hook": "O que fazer se um taxista tenta te roubar 500 reais e o seu vizinho rico ainda decide invadir o seu terreno de 2 milhões",
-      "reason": "Não tem gancho chocante nem estrutura de 'E se' com escalada de valores",
-      "feedback": "Crie um gancho de 3 segundos com pergunta direta: 'E se um taxista te cobrasse 500 reais e o juiz descobrisse que ele é o marido da sua ex?' Use a estrutura 'E "
-    },
-    {
-      "timestamp": "24/12 13:58",
-      "channel_key": "pt-BR-reddit",
-      "channel_name": "Rei Do Reddit",
-      "round": 3,
-      "approved": false,
-      "score": 0,
-      "concept": "Meu vizinho rico invadiu meu terreno com uma garagem e eu mandei demolir tudo",
-      "hook": "O que fazer se o seu vizinho constrói uma garagem de luxo de cem mil reais dois metros dentro do seu terreno? Eu sou arq",
-      "reason": "Não atende ao padrão de gancho chocante e escalada de valores",
-      "feedback": "Crie um gancho que mostre algo visualmente chocante nos primeiros 3 segundos, como a garagem surgindo do nada no seu terreno, e inclua uma reviravolta surpreend"
     }
   ],
-  "updated_at": "01/01/2027 14:59 (Brasília)"
+  "updated_at": "01/01/2027 18:34 (Brasília)"
 }

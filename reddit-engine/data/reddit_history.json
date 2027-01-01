@@ -273,6 +273,16 @@
       "scheduled_publish_at": "2027-01-10T20:26:00Z",
       "youtube_url": "https://youtu.be/UHHFDXSemiA",
       "status": "scheduled"
+    },
+    {
+      "slug": "reddit_meu_primo_chorou_por_mil_reais_para_co",
+      "title": "Meu primo chorou por mil reais para comida e postou foto em Búzios",
+      "gender": "male",
+      "mode": "reddit",
+      "created_at": "2027-01-01T21:36:41",
+      "scheduled_publish_at": "2027-01-11T20:18:00Z",
+      "youtube_url": "https://youtu.be/JeHFt89cD0Q",
+      "status": "scheduled"
     }
   ]
 }
