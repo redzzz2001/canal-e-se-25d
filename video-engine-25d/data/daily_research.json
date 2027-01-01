@@ -2,52 +2,51 @@
   "date": "2027-01-01",
   "project_day": 14,
   "top_brazil_trends": [
-    "salário mínimo",
     "o que acontece com o corpo sem açúcar",
     "como sobreviver sem energia elétrica",
-    "diy quintal",
-    "metro",
-    "dia 1 de janeiro feriado"
+    "previsão do tempo porto seguro",
+    "saudi pro league",
+    "diy quintal"
   ],
   "channels": {
     "pt-BR": {
-      "trend_used": "Salário mínimo",
-      "concept": "E se cada vez que você piscasse, você ganhasse um salário mínimo?",
-      "hook": "Você ficaria bilionário apenas olhando para o nada?",
-      "why_it_fits": "Usa a escalada de dinheiro e poder típica do canal, transformando um tema econômico em um dilema hipotético viciante."
+      "trend_used": "Saude e ganhos financeiros (inspirado em Saudi Pro League e tendências de fitness)",
+      "concept": "E se cada quilômetro que você pedala valesse 10 mil reais?",
+      "hook": "E se cada quilômetro que você pedala valesse 10 mil reais, mas você nunca pudesse parar?",
+      "why_it_fits": "Mantém o estilo de hipótese maluca com escalada de dinheiro e esforço físico extremo."
     },
     "pt-BR-corpo": {
-      "trend_used": "O que acontece com o corpo sem açúcar",
-      "concept": "O que acontece no seu corpo se você parar de comer açúcar por 30 dias?",
-      "hook": "Hora 12: Seu cérebro começa a entrar em pânico por glicose.",
-      "why_it_fits": "Mantém a linha do tempo biológica e a visualização interna (Raio-X) sobre um tema de saúde que explode no dia 1 de janeiro."
+      "trend_used": "O que acontece com o corpo sem açúcar (YouTube Suggest)",
+      "concept": "O que acontece no seu corpo se você parar de comer açúcar por 30 dias",
+      "hook": "Dia 1: Seu cérebro entra em pânico. Dia 30: O que aconteceu com seus órgãos?",
+      "why_it_fits": "Segue a linha do tempo biológica com visualização interna e curiosidade sobre saúde."
     },
     "pt-BR-sobreviver": {
-      "trend_used": "Como sobreviver sem energia elétrica",
-      "concept": "O que fazer se a energia elétrica acabar em todo o país?",
-      "hook": "Não abra a sua geladeira ou você perderá tudo em 4 horas!",
-      "why_it_fits": "Foca na sobrevivência prática e no passo a passo de perigo imediato, preservando o estilo 'Manual do Perigo'."
+      "trend_used": "Como sobreviver sem energia elétrica (YouTube Suggest)",
+      "concept": "Como sobreviver a um apagão total de 7 dias na cidade",
+      "hook": "A cidade ficou no escuro e a comida está estragando. Você sabe o que fazer?",
+      "why_it_fits": "Foca em sobrevivência prática em situações de perigo cotidiano e infraestrutura."
     },
     "pt-BR-negocios": {
-      "trend_used": "DIY quintal",
-      "concept": "Como construir um sistema de energia solar subterrâneo no seu quintal",
-      "hook": "Este buraco no seu jardim pode manter sua casa ligada para sempre.",
-      "why_it_fits": "Utiliza o diorama 3D e o Feijãozinho para mostrar uma solução de engenharia DIY no quintal, alinhado ao interesse de independência energética."
+      "trend_used": "DIY quintal e sistemas de água (YouTube Suggest)",
+      "concept": "Transforme seu quintal em um sistema de coleta e purificação de água da chuva",
+      "hook": "Nunca mais pague conta de água criando este ecossistema no seu quintal.",
+      "why_it_fits": "Usa o diorama 3D transversal para mostrar um sistema autossustentável no quintal."
     },
     "pt-BR-reddit": {
-      "trend_used": "Dia 1 de Janeiro / After",
-      "concept": "Eu fui babaca por expulsar todos os meus parentes de casa às 2 da manhã do Ano Novo?",
-      "hook": "A festa de Réveillon acabou, mas minha família decidiu que morava aqui agora.",
-      "why_it_fits": "Relato em primeira pessoa sobre conflito familiar real e atual, fugindo dos temas proibidos e focando no comportamento social do feriado."
+      "trend_used": "Conflitos de viagens de fim de ano e veraneio (Google Trends: Porto Seguro/Guaratuba)",
+      "concept": "Eu cancelei a reserva da casa de praia porque minha família se recusou a dividir os custos",
+      "hook": "Eu sou o babaca por deixar minha família inteira sem ter onde passar o feriado?",
+      "why_it_fits": "Relato em primeira pessoa sobre conflitos familiares reais e dilemas éticos brasileiros."
     },
     "pt-BR-feito": {
-      "trend_used": "Metrô",
-      "concept": "Como é construído um túnel de metrô sem derrubar os prédios de cima?",
-      "hook": "Como toneladas de terra não esmagam o trem todos os dias?",
-      "why_it_fits": "Usa o diorama 3D em corte transversal para explicar um problema de engenharia complexo com uma recompensa visual clara."
+      "trend_used": "Como sobreviver sem geladeira (YouTube Suggest)",
+      "concept": "Como construir uma geladeira de argila que resfria sem eletricidade",
+      "hook": "Este sistema milenar de engenharia mantém tudo gelado usando apenas areia e água.",
+      "why_it_fits": "Apresenta um problema (falta de luz) e uma solução de engenharia visual em 3D."
     }
   },
-  "updated_at": "01/01/2027 06:57:08 (Brasília)",
+  "updated_at": "01/01/2027 14:04:11 (Brasília)",
   "sources_counts": {
     "google_trends_br": 10,
     "youtube_suggest_br": 9,
