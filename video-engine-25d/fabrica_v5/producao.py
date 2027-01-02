@@ -12,11 +12,16 @@ def ficha(canal):
 def status(canal,estado,episodio=None,**k):
     """um arquivo por canal (estado de hoje + historico): o site le ao vivo e os jobs paralelos nunca conflitam"""
     STATUS.mkdir(parents=True,exist_ok=True); br=dt.timezone(dt.timedelta(hours=-3)); ep=ficha(canal).get('episodios',[])+([episodio] if episodio else []); (STATUS/f'{canal}.json').write_text(json.dumps(dict(canal=canal,estado=estado,quando=dt.datetime.now(br).isoformat(timespec='seconds'),**k,episodios=ep[-120:]),ensure_ascii=False,indent=1),'utf8')
+POR_DIA=int(os.environ.get('VIDEOS_POR_DIA','1'))  # igual ao VIDEOS_POR_DIA do api/trigger.js do site
+def feitos_hoje(hist):
+    """quantos videos do canal foram criados hoje (horario de Brasilia): disparo repetido nao duplica"""
+    br=dt.timezone(dt.timedelta(hours=-3)); return sum(dt.datetime.fromisoformat(e['created_at']).astimezone(br).date()==dt.datetime.now(br).date() for e in hist.get('episodes',[]) if e.get('created_at'))
 def estreia(canal,hist):
     """o episodio aprovado do canal abre a fabrica nova; depois quem cria e o agente"""
     import ouro; o=ouro.OURO.get(canal); return o if o and not any(e.get('channel')==canal and e.get('motor')=='v5' for e in hist.get('episodes',[])) else None
 def main():
     canal=sys.argv[1]; sobe='--sem-upload' not in sys.argv; yt=mod('yt','05_youtube_upload.py'); hist=dict(episodes=ficha(canal).get('episodios',[]))
+    if sobe and '--agente' not in sys.argv and feitos_hoje(hist)>=POR_DIA: print(f'{canal}: ja tem video de hoje, nada a fazer'); return 0
     if sobe:
         ok,msg=yt.preflight_check_auth(canal)
         if not ok: print(f'::error title={canal} sem login::{msg}. Refaca o login do canal.'); status(canal,'sem_login',motivo='Login do YouTube expirado. Rode o religar_canais.ps1.'); return 2
