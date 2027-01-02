@@ -1,0 +1,26 @@
+{
+ "canal": "pt-BR-sobreviver",
+ "estado": "agendado",
+ "quando": "2027-01-02T07:14:31-03:00",
+ "titulo": "Panela pegando FOGO: o erro que queima a casa 🔥",
+ "tema": "Panela pegando FOGO: o erro que queima a casa 🔥",
+ "nota": null,
+ "origem": "estreia",
+ "gancho": "VOCÊ TEM 3 SEGUNDOS",
+ "publica_em": "2027-01-02T15:07:00Z",
+ "url": "https://youtu.be/H_2K0xVYb-4",
+ "episodios": [
+  {
+   "slug": "20270102_1008_br_sobreviver",
+   "channel": "pt-BR-sobreviver",
+   "title": "Panela pegando FOGO: o erro que queima a casa 🔥",
+   "tema": "Panela pegando FOGO: o erro que queima a casa 🔥",
+   "nota_juiz": null,
+   "created_at": "2027-01-02T10:14:31+00:00",
+   "scheduled_publish_at": "2027-01-02T15:07:00Z",
+   "youtube_url": "https://youtu.be/H_2K0xVYb-4",
+   "status": "scheduled",
+   "motor": "v5"
+  }
+ ]
+}
