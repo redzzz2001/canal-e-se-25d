@@ -1,0 +1,26 @@
+{
+ "canal": "pt-BR-espaco",
+ "estado": "agendado",
+ "quando": "2027-01-02T04:09:16-03:00",
+ "titulo": "A Terra PAROU de girar. E agora? 🌍🛑",
+ "tema": "A Terra PAROU de girar. E agora? 🌍🛑",
+ "nota": null,
+ "origem": "estreia",
+ "gancho": "VOCÊ TEM 1 SEGUNDO",
+ "publica_em": "2027-01-02T15:33:00Z",
+ "url": "https://youtu.be/C2_0OHoF7MI",
+ "episodios": [
+  {
+   "slug": "20270102_0656_br_espaco",
+   "channel": "pt-BR-espaco",
+   "title": "A Terra PAROU de girar. E agora? 🌍🛑",
+   "tema": "A Terra PAROU de girar. E agora? 🌍🛑",
+   "nota_juiz": null,
+   "created_at": "2027-01-02T07:09:16+00:00",
+   "scheduled_publish_at": "2027-01-02T15:33:00Z",
+   "youtube_url": "https://youtu.be/C2_0OHoF7MI",
+   "status": "scheduled",
+   "motor": "v5"
+  }
+ ]
+}
