@@ -1,10 +1,7 @@
 name: Mega Brain - Fabrica Diaria RELATOS DA NET (Reddit + Minecraft)
 
 on:
-  schedule:
-    # 2x por dia: 07:00 BRT (Turno 1 -> 12:15) e 11:45 BRT (Turno 2 -> 17:15)
-    - cron: "0 10 * * *"
-    - cron: "45 14 * * *"
+  # Agendamento desligado em 02/01/2027: substituido pela fabrica_v5.yml (disparo unico pela Vercel).
   workflow_dispatch:
 
 permissions:

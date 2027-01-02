@@ -1,10 +1,7 @@
 name: Mega Brain - Agente Pesquisador (A cada 2 dias as 06h)
 
 on:
-  schedule:
-    # Roda 1 dia sim, 1 dia nao (dias impares: comeca amanha 23/12!) as 06:00 BRT (09:00 UTC),
-    # 1 hora ANTES da fabrica diaria das 07:00 BRT!
-    - cron: "0 9 */2 * *"
+  # Agendamento desligado em 02/01/2027: substituido pela fabrica_v5.yml (disparo unico pela Vercel).
   workflow_dispatch:
 
 permissions:

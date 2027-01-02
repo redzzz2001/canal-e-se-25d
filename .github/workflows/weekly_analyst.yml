@@ -1,9 +1,7 @@
 name: Mega Brain - Agente Analista Semanal
 
 on:
-  schedule:
-    # Roda todo domingo as 20:00 (Horario de Brasilia, UTC-3 = 23:00 UTC)
-    - cron: "0 23 * * 0"
+  # Agendamento desligado em 02/01/2027: substituido pela fabrica_v5.yml (disparo unico pela Vercel).
   workflow_dispatch:
 
 permissions:
