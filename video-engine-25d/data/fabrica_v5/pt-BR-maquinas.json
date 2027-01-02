@@ -1,0 +1,26 @@
+{
+ "canal": "pt-BR-maquinas",
+ "estado": "agendado",
+ "quando": "2027-01-02T04:00:07-03:00",
+ "titulo": "Como um SUBMARINO não é esmagado? 🌊",
+ "tema": "Como um SUBMARINO não é esmagado? 🌊",
+ "nota": null,
+ "origem": "estreia",
+ "gancho": "POR QUE ELE NÃO É ESMAGADO?",
+ "publica_em": "2027-01-02T17:13:00Z",
+ "url": "https://youtu.be/HPWHrKkahzU",
+ "episodios": [
+  {
+   "slug": "20270102_0647_br_maquinas",
+   "channel": "pt-BR-maquinas",
+   "title": "Como um SUBMARINO não é esmagado? 🌊",
+   "tema": "Como um SUBMARINO não é esmagado? 🌊",
+   "nota_juiz": null,
+   "created_at": "2027-01-02T07:00:07+00:00",
+   "scheduled_publish_at": "2027-01-02T17:13:00Z",
+   "youtube_url": "https://youtu.be/HPWHrKkahzU",
+   "status": "scheduled",
+   "motor": "v5"
+  }
+ ]
+}
