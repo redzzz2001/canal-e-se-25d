@@ -1,0 +1,26 @@
+{
+ "canal": "pt-BR-abrigo",
+ "estado": "agendado",
+ "quando": "2027-01-02T03:56:23-03:00",
+ "titulo": "Sozinho na neve, cercado por LOBOS 🐺❄️",
+ "tema": "Sozinho na neve, cercado por LOBOS 🐺❄️",
+ "nota": null,
+ "origem": "estreia",
+ "gancho": "FALTAM 10 HORAS PRO SOL NASCER",
+ "publica_em": "2027-01-02T17:29:00Z",
+ "url": "https://youtu.be/9RLgRcdsD5M",
+ "episodios": [
+  {
+   "slug": "20270102_0642_br_abrigo",
+   "channel": "pt-BR-abrigo",
+   "title": "Sozinho na neve, cercado por LOBOS 🐺❄️",
+   "tema": "Sozinho na neve, cercado por LOBOS 🐺❄️",
+   "nota_juiz": null,
+   "created_at": "2027-01-02T06:56:23+00:00",
+   "scheduled_publish_at": "2027-01-02T17:29:00Z",
+   "youtube_url": "https://youtu.be/9RLgRcdsD5M",
+   "status": "scheduled",
+   "motor": "v5"
+  }
+ ]
+}
