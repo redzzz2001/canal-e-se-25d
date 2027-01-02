@@ -1,0 +1,3475 @@
+{
+ "sons": [
+  {
+   "em": 0.2,
+   "som": "pa",
+   "vol": 0.5,
+   "dur": null,
+   "tom": 1
+  },
+  {
+   "em": 0.68,
+   "som": "pa",
+   "vol": 0.5,
+   "dur": null,
+   "tom": 1
+  },
+  {
+   "em": 1.15,
+   "som": "pa",
+   "vol": 0.5,
+   "dur": null,
+   "tom": 1
+  },
+  {
+   "em": 1.6,
+   "som": "pa",
+   "vol": 0.5,
+   "dur": null,
+   "tom": 1
+  },
+  {
+   "em": "gancho/8+.1",
+   "som": "queda",
+   "vol": 0.5,
+   "dur": 1.2,
+   "tom": 1
+  },
+  {
+   "em": "gancho/12",
+   "som": "lava",
+   "vol": 0.8,
+   "dur": 0.8,
+   "tom": 1
+  },
+  {
+   "em": "gancho/13",
+   "som": "impacto",
+   "vol": 0.7,
+   "dur": null,
+   "tom": 1
+  },
+  {
+   "em": "agua/4",
+   "som": "agua",
+   "vol": 0.5,
+   "dur": 2.2,
+   "tom": 1
+  },
+  {
+   "em": "agua/6",
+   "som": "pop",
+   "vol": 0.45,
+   "dur": null,
+   "tom": 1
+  },
+  {
+   "em": "agua/8",
+   "som": "bolha",
+   "vol": 0.5,
+   "dur": 0.9,
+   "tom": 1
+  },
+  {
+   "em": "tubo/2",
+   "som": "assobio",
+   "vol": 0.35,
+   "dur": 0.5,
+   "tom": 1
+  },
+  {
+   "em": "tubo/4",
+   "som": "metal",
+   "vol": 0.8,
+   "dur": null,
+   "tom": 1
+  },
+  {
+   "em": "tubo/7",
+   "som": "jato",
+   "vol": 0.55,
+   "dur": 1.5,
+   "tom": 1
+  },
+  {
+   "em": "calor+0.10",
+   "som": "pa",
+   "vol": 0.35,
+   "dur": null,
+   "tom": 1
+  },
+  {
+   "em": "calor+0.58",
+   "som": "pa",
+   "vol": 0.35,
+   "dur": null,
+   "tom": 1
+  },
+  {
+   "em": "calor+1.06",
+   "som": "pa",
+   "vol": 0.35,
+   "dur": null,
+   "tom": 1
+  },
+  {
+   "em": "calor+1.54",
+   "som": "pa",
+   "vol": 0.35,
+   "dur": null,
+   "tom": 1
+  },
+  {
+   "em": "calor+2.02",
+   "som": "pa",
+   "vol": 0.35,
+   "dur": null,
+   "tom": 1
+  },
+  {
+   "em": "calor+2.50",
+   "som": "pa",
+   "vol": 0.35,
+   "dur": null,
+   "tom": 1
+  },
+  {
+   "em": "calor/7",
+   "som": "tique",
+   "vol": 0.4,
+   "dur": null,
+   "tom": 1
+  },
+  {
+   "em": "calor/13",
+   "som": "chiado",
+   "vol": 0.45,
+   "dur": 0.9,
+   "tom": 1
+  },
+  {
+   "em": "calor/16",
+   "som": "triste",
+   "vol": 0.45,
+   "dur": null,
+   "tom": 1
+  },
+  {
+   "em": "broca/1",
+   "som": "assobio",
+   "vol": 0.35,
+   "dur": 0.5,
+   "tom": 1
+  },
+  {
+   "em": "broca/1+.4",
+   "som": "impacto",
+   "vol": 0.6,
+   "dur": null,
+   "tom": 1
+  },
+  {
+   "em": "broca/6",
+   "som": "broca",
+   "vol": 0.42,
+   "dur": 4.0,
+   "tom": 1
+  },
+  {
+   "em": "magma/7",
+   "som": "queda",
+   "vol": 0.45,
+   "dur": 0.7,
+   "tom": 1
+  },
+  {
+   "em": "magma/7+.5",
+   "som": "lava",
+   "vol": 0.8,
+   "dur": 1.4,
+   "tom": 1
+  },
+  {
+   "em": "magma/11",
+   "som": "impacto",
+   "vol": 0.8,
+   "dur": null,
+   "tom": 1
+  },
+  {
+   "em": "magma/12",
+   "som": "alerta",
+   "vol": 0.3,
+   "dur": null,
+   "tom": 1
+  },
+  {
+   "em": "ideia",
+   "som": "suspense",
+   "vol": 0.45,
+   "dur": 2.6,
+   "tom": 1
+  },
+  {
+   "em": "ideia/7+.25",
+   "som": "agua",
+   "vol": 0.5,
+   "dur": 1.0,
+   "tom": 1
+  },
+  {
+   "em": "ideia/9",
+   "som": "queda",
+   "vol": 0.35,
+   "dur": 0.7,
+   "tom": 1
+  },
+  {
+   "em": "erupcao",
+   "som": "chiado",
+   "vol": 0.7,
+   "dur": 1.2,
+   "tom": 1
+  },
+  {
+   "em": "erupcao/1",
+   "som": "grave",
+   "vol": 0.7,
+   "dur": 2.4,
+   "tom": 1
+  },
+  {
+   "em": "erupcao/6",
+   "som": "sobe",
+   "vol": 0.5,
+   "dur": 0.7,
+   "tom": 1
+  },
+  {
+   "em": "erupcao/9",
+   "som": "impacto",
+   "vol": 0.9,
+   "dur": null,
+   "tom": 1
+  },
+  {
+   "em": "erupcao/9",
+   "som": "vapor",
+   "vol": 0.7,
+   "dur": 1.6,
+   "tom": 1
+  },
+  {
+   "em": "turbina/2",
+   "som": "assobio",
+   "vol": 0.35,
+   "dur": 0.6,
+   "tom": 1
+  },
+  {
+   "em": "turbina/2+.6",
+   "som": "metal",
+   "vol": 0.8,
+   "dur": null,
+   "tom": 1
+  },
+  {
+   "em": "turbina/9",
+   "som": "motor",
+   "vol": 0.4,
+   "dur": 3.2,
+   "tom": 1
+  },
+  {
+   "em": "turbina/16",
+   "som": "ding",
+   "vol": 0.55,
+   "dur": null,
+   "tom": 1
+  },
+  {
+   "em": "cidade/6",
+   "som": "ding",
+   "vol": 0.4,
+   "dur": null,
+   "tom": 1.12
+  },
+  {
+   "em": "cidade/9",
+   "som": "ding",
+   "vol": 0.45,
+   "dur": null,
+   "tom": 1.26
+  },
+  {
+   "em": "cidade/13",
+   "som": "ding",
+   "vol": 0.55,
+   "dur": null,
+   "tom": 1.5
+  },
+  {
+   "em": "cidade/4",
+   "som": "sopro",
+   "vol": 0.4,
+   "dur": 0.6,
+   "tom": 1
+  },
+  {
+   "em": "cidade/11",
+   "som": "sopro",
+   "vol": 0.4,
+   "dur": 0.8,
+   "tom": 1
+  },
+  {
+   "em": "ciclo/3",
+   "som": "bolha",
+   "vol": 0.4,
+   "dur": 1.4,
+   "tom": 1
+  },
+  {
+   "em": "ciclo/7",
+   "som": "agua",
+   "vol": 0.25,
+   "dur": 1,
+   "tom": 1
+  },
+  {
+   "em": "ciclo/10",
+   "som": "caixa",
+   "vol": 0.55,
+   "dur": null,
+   "tom": 1
+  },
+  {
+   "em": "real",
+   "som": "vento",
+   "vol": 0.35,
+   "dur": 2.6,
+   "tom": 1
+  },
+  {
+   "em": "real/5",
+   "som": "sopro",
+   "vol": 0.4,
+   "dur": 0.5,
+   "tom": 1
+  },
+  {
+   "em": "real/5",
+   "som": "broca",
+   "vol": 0.3,
+   "dur": 1.4,
+   "tom": 1
+  },
+  {
+   "em": "real/8+.5",
+   "som": "lava",
+   "vol": 0.7,
+   "dur": 0.9,
+   "tom": 1
+  },
+  {
+   "em": "real/11",
+   "som": "impacto",
+   "vol": 0.7,
+   "dur": null,
+   "tom": 1
+  },
+  {
+   "em": "loop/2+.3",
+   "som": "pa",
+   "vol": 0.5,
+   "dur": null,
+   "tom": 1
+  }
+ ],
+ "titulo": "E se você cavasse até o MAGMA no quintal?",
+ "objetos": [
+  {
+   "id": "ambiente",
+   "tipo": "dados",
+   "opc": {},
+   "ini": {
+    "noite": 0,
+    "entardecer": 0
+   }
+  },
+  {
+   "id": "medidor",
+   "tipo": "dados",
+   "opc": {},
+   "ini": {
+    "ver": 0,
+    "metros": 0,
+    "temp": 25
+   }
+  },
+  {
+   "id": "solo",
+   "tipo": "solo",
+   "opc": {
+    "camadas": [
+     [
+      0,
+      "#8a5230"
+     ],
+     [
+      -0.9,
+      "#b8683a"
+     ],
+     [
+      -7,
+      "#a0522f"
+     ],
+     [
+      -14,
+      "#8b7a72"
+     ],
+     [
+      -26,
+      "#6b5f68"
+     ],
+     [
+      -37,
+      "#57404a"
+     ]
+    ]
+   },
+   "ini": {
+    "prof": 0.7,
+    "agua": -99
+   }
+  },
+  {
+   "id": "quintal",
+   "tipo": "quintal",
+   "opc": {},
+   "ini": {}
+  },
+  {
+   "id": "casa",
+   "tipo": "casa",
+   "opc": {},
+   "ini": {
+    "x": -1.1,
+    "z": -5,
+    "luz": 0
+   }
+  },
+  {
+   "id": "vo",
+   "tipo": "pessoa",
+   "opc": {},
+   "ini": {
+    "y": -0.7,
+    "z": -0.75,
+    "pose": "cavar",
+    "cara": "esforco",
+    "suor": 0,
+    "fala": 0,
+    "olhar": 0
+   }
+  },
+  {
+   "id": "tatu",
+   "tipo": "tatu",
+   "opc": {},
+   "ini": {
+    "x": -2.1,
+    "y": -3.1,
+    "z": 0.35,
+    "esc": 0.8
+   }
+  },
+  {
+   "id": "tubo",
+   "tipo": "tubo",
+   "opc": {
+    "comp": 47
+   },
+   "ini": {
+    "y": 60,
+    "z": -0.75,
+    "ver": 0
+   }
+  },
+  {
+   "id": "broca",
+   "tipo": "broca",
+   "opc": {},
+   "ini": {
+    "y": 8,
+    "z": -0.7,
+    "ver": 0,
+    "giro": 0,
+    "esc": 0.98
+   }
+  },
+  {
+   "id": "turbina",
+   "tipo": "turbina",
+   "opc": {},
+   "ini": {
+    "y": 14,
+    "z": -0.1,
+    "ver": 0,
+    "giro": 0,
+    "luz": 0
+   }
+  },
+  {
+   "id": "cond",
+   "tipo": "condensador",
+   "opc": {},
+   "ini": {
+    "x": -1.95,
+    "y": 1.1,
+    "z": 0.1,
+    "ver": 0,
+    "nivel": 0.1,
+    "pinga": 1
+   }
+  },
+  {
+   "id": "volta",
+   "tipo": "cano",
+   "opc": {
+    "pts": [
+     [
+      -1.95,
+      0.1,
+      0.1
+     ],
+     [
+      -1.95,
+      -1.3,
+      0.1
+     ],
+     [
+      -1.8,
+      -1.9,
+      0.1
+     ],
+     [
+      -1.1,
+      -2.3,
+      0.1
+     ],
+     [
+      -0.5,
+      -2.9,
+      0
+     ],
+     [
+      -0.35,
+      -3.8,
+      -0.1
+     ],
+     [
+      -0.35,
+      -6,
+      -0.1
+     ],
+     [
+      -0.35,
+      -12,
+      -0.1
+     ],
+     [
+      -0.35,
+      -30,
+      -0.1
+     ],
+     [
+      -0.35,
+      -46,
+      -0.1
+     ]
+    ]
+   },
+   "ini": {
+    "ver": 0,
+    "fluxo": 0
+   }
+  },
+  {
+   "id": "ida",
+   "tipo": "cano",
+   "opc": {
+    "pts": [
+     [
+      -0.9,
+      2.2,
+      0
+     ],
+     [
+      -1.4,
+      2.7,
+      0
+     ],
+     [
+      -1.95,
+      2.6,
+      0.1
+     ],
+     [
+      -1.95,
+      2.0,
+      0.1
+     ]
+    ],
+    "cor": "#e88848",
+    "fluido": "#ffffff",
+    "r": 0.17
+   },
+   "ini": {
+    "ver": 0,
+    "fluxo": 0
+   }
+  },
+  {
+   "id": "cidade",
+   "tipo": "cidade",
+   "opc": {},
+   "ini": {
+    "ver": 0,
+    "luz": 0
+   }
+  },
+  {
+   "id": "poste0",
+   "tipo": "poste",
+   "opc": {},
+   "ini": {
+    "x": -4.6,
+    "z": -8.5,
+    "ver": 0,
+    "luz": 0
+   }
+  },
+  {
+   "id": "poste1",
+   "tipo": "poste",
+   "opc": {},
+   "ini": {
+    "x": 3.6,
+    "z": -8.5,
+    "ver": 0,
+    "luz": 0
+   }
+  },
+  {
+   "id": "poste2",
+   "tipo": "poste",
+   "opc": {},
+   "ini": {
+    "x": -4.6,
+    "z": -20,
+    "ver": 0,
+    "luz": 0
+   }
+  },
+  {
+   "id": "poste3",
+   "tipo": "poste",
+   "opc": {},
+   "ini": {
+    "x": 3.6,
+    "z": -20,
+    "ver": 0,
+    "luz": 0
+   }
+  },
+  {
+   "id": "pterra",
+   "tipo": "emissor",
+   "opc": {
+    "cor": [
+     "#8a5230",
+     "#b8683a",
+     "#6f4026"
+    ],
+    "forma": "pedra",
+    "n": 46,
+    "vida": 0.8,
+    "vel": 5.4,
+    "esp": 1.0,
+    "dir": [
+     0.55,
+     1,
+     0.05
+    ],
+    "tam": [
+     0.05,
+     0.13
+    ]
+   },
+   "ini": {
+    "x": 0.45,
+    "y": -0.6,
+    "z": -0.95,
+    "fluxo": 0.9
+   }
+  },
+  {
+   "id": "pagua",
+   "tipo": "emissor",
+   "opc": {
+    "cor": [
+     "#4cc4ff",
+     "#8fe0ff",
+     "#2f9fee"
+    ],
+    "n": 150,
+    "vida": 1.1,
+    "vel": 9.5,
+    "g": 13,
+    "esp": 0.34,
+    "tam": [
+     0.06,
+     0.17
+    ]
+   },
+   "ini": {
+    "z": -0.6,
+    "fluxo": 0
+   }
+  },
+  {
+   "id": "jato-1",
+   "tipo": "emissor",
+   "opc": {
+    "cor": [
+     "#4cc4ff",
+     "#8fe0ff"
+    ],
+    "n": 70,
+    "vida": 0.42,
+    "vel": 3.6,
+    "g": 8,
+    "esp": 0.16,
+    "dir": [
+     1,
+     0.35,
+     -0.25
+    ],
+    "tam": [
+     0.05,
+     0.13
+    ]
+   },
+   "ini": {
+    "x": -1.0,
+    "y": -2.3,
+    "z": -0.45,
+    "fluxo": 0
+   }
+  },
+  {
+   "id": "jato1",
+   "tipo": "emissor",
+   "opc": {
+    "cor": [
+     "#4cc4ff",
+     "#8fe0ff"
+    ],
+    "n": 70,
+    "vida": 0.42,
+    "vel": 3.6,
+    "g": 8,
+    "esp": 0.16,
+    "dir": [
+     -1,
+     0.35,
+     -0.25
+    ],
+    "tam": [
+     0.05,
+     0.13
+    ]
+   },
+   "ini": {
+    "x": 1.0,
+    "y": -2.3,
+    "z": -0.45,
+    "fluxo": 0
+   }
+  },
+  {
+   "id": "pvapor",
+   "tipo": "emissor",
+   "opc": {
+    "cor": [
+     "#ffffff",
+     "#eef6fb",
+     "#dfeaf2"
+    ],
+    "n": 230,
+    "vida": 1.15,
+    "vel": 15,
+    "g": 2,
+    "esp": 0.26,
+    "tam": [
+     0.24,
+     0.55
+    ],
+    "cresce": 1.5,
+    "tinta": 0.035
+   },
+   "ini": {
+    "z": -0.6,
+    "fluxo": 0
+   }
+  },
+  {
+   "id": "pfaisca",
+   "tipo": "emissor",
+   "opc": {
+    "cor": [
+     "#ffd23f",
+     "#fff3b0",
+     "#ff8a20"
+    ],
+    "n": 90,
+    "vida": 0.5,
+    "vel": 8,
+    "g": 10,
+    "esp": 1.3,
+    "tam": [
+     0.03,
+     0.08
+    ],
+    "brilha": 1.2,
+    "tinta": 0
+   },
+   "ini": {
+    "z": -0.2,
+    "fluxo": 0
+   }
+  },
+  {
+   "id": "plava",
+   "tipo": "emissor",
+   "opc": {
+    "cor": [
+     "#ff6a1f",
+     "#ffb02e",
+     "#ff3d0a"
+    ],
+    "n": 90,
+    "vida": 1.1,
+    "vel": 10,
+    "g": 12,
+    "esp": 0.6,
+    "tam": [
+     0.08,
+     0.26
+    ],
+    "brilha": 0.9
+   },
+   "ini": {
+    "y": -46.3,
+    "z": -0.4,
+    "fluxo": 0,
+    "area": 0
+   }
+  },
+  {
+   "id": "desce",
+   "tipo": "emissor",
+   "opc": {
+    "cor": [
+     "#4cc4ff",
+     "#8fe0ff"
+    ],
+    "n": 160,
+    "vida": 0.5,
+    "vel": 17,
+    "g": 10,
+    "esp": 0.05,
+    "dir": [
+     0,
+     -1,
+     0
+    ],
+    "tam": [
+     0.08,
+     0.19
+    ],
+    "area": [
+     0.5,
+     0.4,
+     0.3
+    ]
+   },
+   "ini": {
+    "z": -0.45,
+    "fluxo": 0
+   }
+  },
+  {
+   "id": "fogo",
+   "tipo": "luz",
+   "opc": {},
+   "ini": {
+    "y": -45,
+    "z": 1.5,
+    "forca": 0
+   }
+  },
+  {
+   "id": "solo2",
+   "tipo": "solo",
+   "opc": {
+    "camadas": [
+     [
+      0,
+      "#e9f1f8"
+     ],
+     [
+      -1,
+      "#8b94a6"
+     ],
+     [
+      -7,
+      "#6f7787"
+     ],
+     [
+      -13,
+      "#5c6070"
+     ],
+     [
+      -19,
+      "#4d4a5c"
+     ],
+     [
+      -25,
+      "#4a3844"
+     ]
+    ],
+    "topo": "#f4f9ff",
+    "lavaY": -16,
+    "larg": 0.62,
+    "neve": true
+   },
+   "ini": {
+    "x": 200,
+    "prof": 2
+   }
+  },
+  {
+   "id": "torre",
+   "tipo": "torrePerf",
+   "opc": {},
+   "ini": {
+    "x": 200
+   }
+  },
+  {
+   "id": "broca2",
+   "tipo": "broca",
+   "opc": {
+    "haste": 24
+   },
+   "ini": {
+    "x": 200,
+    "y": -2,
+    "z": -0.6,
+    "esc": 0.9,
+    "giro": 0
+   }
+  },
+  {
+   "id": "neve",
+   "tipo": "emissor",
+   "opc": {
+    "cor": [
+     "#ffffff"
+    ],
+    "n": 150,
+    "vida": 3,
+    "vel": 1.6,
+    "g": 0.4,
+    "esp": 0.6,
+    "dir": [
+     -0.4,
+     -1,
+     0
+    ],
+    "tam": [
+     0.03,
+     0.07
+    ],
+    "area": [
+     9,
+     1,
+     6
+    ],
+    "tinta": 0
+   },
+   "ini": {
+    "x": 200,
+    "y": 6.5,
+    "z": 1,
+    "fluxo": 1
+   }
+  },
+  {
+   "id": "lava2",
+   "tipo": "emissor",
+   "opc": {
+    "cor": [
+     "#ff6a1f",
+     "#ffb02e",
+     "#ff3d0a"
+    ],
+    "n": 90,
+    "vida": 1,
+    "vel": 9,
+    "g": 12,
+    "esp": 0.6,
+    "tam": [
+     0.08,
+     0.24
+    ],
+    "brilha": 0.9
+   },
+   "ini": {
+    "x": 200,
+    "y": -16,
+    "z": -0.3,
+    "fluxo": 0
+   }
+  },
+  {
+   "id": "vap2",
+   "tipo": "emissor",
+   "opc": {
+    "cor": [
+     "#ffffff",
+     "#eaf2fa"
+    ],
+    "n": 100,
+    "vida": 1.5,
+    "vel": 9,
+    "g": 1,
+    "esp": 0.22,
+    "tam": [
+     0.2,
+     0.45
+    ],
+    "cresce": 1.4,
+    "tinta": 0.035
+   },
+   "ini": {
+    "x": 200,
+    "y": 0.5,
+    "z": -0.6,
+    "fluxo": 0
+   }
+  }
+ ],
+ "acoes": [
+  {
+   "em": 0,
+   "alvo": "solo",
+   "dur": 1.7,
+   "curva": "linear",
+   "faz": {
+    "prof": 2.1
+   }
+  },
+  {
+   "em": 0,
+   "alvo": "vo",
+   "dur": 1.7,
+   "curva": "linear",
+   "faz": {
+    "y": -2.1
+   }
+  },
+  {
+   "em": 0,
+   "alvo": "pterra",
+   "dur": 1.7,
+   "curva": "linear",
+   "faz": {
+    "y": -2.0
+   }
+  },
+  {
+   "em": "gancho/8",
+   "alvo": "solo",
+   "dur": 1.3,
+   "curva": "entra",
+   "faz": {
+    "prof": 45.6
+   }
+  },
+  {
+   "em": "gancho/8",
+   "alvo": "vo",
+   "dur": 1.3,
+   "curva": "entra",
+   "faz": {
+    "y": -44.1
+   }
+  },
+  {
+   "em": "gancho/8",
+   "alvo": "pterra",
+   "dur": 1.3,
+   "curva": "entra",
+   "faz": {
+    "y": -43
+   }
+  },
+  {
+   "em": "gancho/8",
+   "alvo": "vo",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "pose": "voar",
+    "cara": "susto"
+   }
+  },
+  {
+   "em": "gancho/8",
+   "alvo": "pterra",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "fluxo": 1
+   }
+  },
+  {
+   "em": "gancho/11",
+   "alvo": "vo",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "pose": "panico",
+    "cara": "medo",
+    "suor": 1
+   }
+  },
+  {
+   "em": "gancho/11",
+   "alvo": "fogo",
+   "dur": 0.3,
+   "curva": "suave",
+   "faz": {
+    "forca": 55
+   }
+  },
+  {
+   "em": "gancho/12",
+   "alvo": "plava",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "fluxo": 1
+   }
+  },
+  {
+   "em": "gancho/11",
+   "alvo": "pterra",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "fluxo": 0
+   }
+  },
+  {
+   "em": "agua",
+   "alvo": "solo",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "prof": 3.3,
+    "agua": -3.4
+   }
+  },
+  {
+   "em": "agua",
+   "alvo": "vo",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "y": -3.25,
+    "pose": "cavar",
+    "cara": "esforco",
+    "suor": 0
+   }
+  },
+  {
+   "em": "agua",
+   "alvo": "pterra",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "y": -3.1,
+    "fluxo": 0.9
+   }
+  },
+  {
+   "em": "agua",
+   "alvo": "plava",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "fluxo": 0
+   }
+  },
+  {
+   "em": "agua",
+   "alvo": "fogo",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "forca": 0
+   }
+  },
+  {
+   "em": "agua",
+   "alvo": "tatu",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "x": -2.2,
+    "y": -2.2
+   }
+  },
+  {
+   "em": "agua/4",
+   "alvo": "jato-1",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "fluxo": 1
+   }
+  },
+  {
+   "em": "agua/10+.25",
+   "alvo": "jato-1",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "fluxo": 0
+   }
+  },
+  {
+   "em": "agua/4",
+   "alvo": "jato1",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "fluxo": 1
+   }
+  },
+  {
+   "em": "agua/10+.25",
+   "alvo": "jato1",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "fluxo": 0
+   }
+  },
+  {
+   "em": "agua/4",
+   "alvo": "vo",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "cara": "susto",
+    "pose": "parada",
+    "olhar": -1
+   }
+  },
+  {
+   "em": "agua/4",
+   "alvo": "pterra",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "fluxo": 0
+   }
+  },
+  {
+   "em": "agua/6",
+   "alvo": "vo",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "pose": "panico",
+    "olhar": 0
+   }
+  },
+  {
+   "em": "agua/5",
+   "alvo": "solo",
+   "dur": 2.0,
+   "curva": "suave",
+   "faz": {
+    "agua": -0.35
+   }
+  },
+  {
+   "em": "agua/7",
+   "alvo": "vo",
+   "dur": 1.5,
+   "curva": "suave",
+   "faz": {
+    "y": -1.15
+   }
+  },
+  {
+   "em": "agua/8",
+   "alvo": "vo",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "pose": "boiar",
+    "cara": "triste"
+   }
+  },
+  {
+   "em": "tubo",
+   "alvo": "vo",
+   "dur": 0.35,
+   "curva": "sai",
+   "faz": {
+    "x": -1.95,
+    "y": 0,
+    "z": -0.5
+   }
+  },
+  {
+   "em": "tubo",
+   "alvo": "vo",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "pose": "apontar",
+    "cara": "malandra",
+    "olhar": 0.8
+   }
+  },
+  {
+   "em": "tubo/2",
+   "alvo": "tubo",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "ver": 1
+   }
+  },
+  {
+   "em": "tubo/2",
+   "alvo": "tubo",
+   "dur": 0.55,
+   "curva": "entra",
+   "faz": {
+    "y": 1.0
+   }
+  },
+  {
+   "em": "tubo/2+.55",
+   "alvo": "vo",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "pose": "festa",
+    "cara": "alegre",
+    "olhar": 0
+   }
+  },
+  {
+   "em": "tubo/2+.55",
+   "alvo": "pagua",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "fluxo": 0.5,
+    "y": -0.4
+   }
+  },
+  {
+   "em": "tubo/2+.9",
+   "alvo": "pagua",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "fluxo": 0
+   }
+  },
+  {
+   "em": "tubo/7",
+   "alvo": "pagua",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "y": 1.1,
+    "fluxo": 1
+   }
+  },
+  {
+   "em": "tubo/7",
+   "alvo": "quintal",
+   "dur": 0.3,
+   "curva": "suave",
+   "faz": {
+    "vento": 0.6
+   }
+  },
+  {
+   "em": "tubo/7",
+   "alvo": "solo",
+   "dur": 1.5,
+   "curva": "suave",
+   "faz": {
+    "agua": -3.3
+   }
+  },
+  {
+   "em": "tubo/12+.2",
+   "alvo": "pagua",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "fluxo": 0
+   }
+  },
+  {
+   "em": "tubo/12",
+   "alvo": "quintal",
+   "dur": 0.3,
+   "curva": "suave",
+   "faz": {
+    "vento": 0
+   }
+  },
+  {
+   "em": "calor",
+   "alvo": "tubo",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "ver": 0
+   }
+  },
+  {
+   "em": "calor",
+   "alvo": "solo",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "prof": 8,
+    "agua": -99
+   }
+  },
+  {
+   "em": "calor",
+   "alvo": "solo",
+   "dur": 1.5,
+   "curva": "suave",
+   "faz": {
+    "prof": 23
+   }
+  },
+  {
+   "em": "calor",
+   "alvo": "vo",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "x": 0,
+    "y": -8,
+    "z": -0.75,
+    "pose": "cavar",
+    "cara": "esforco"
+   }
+  },
+  {
+   "em": "calor",
+   "alvo": "vo",
+   "dur": 1.5,
+   "curva": "suave",
+   "faz": {
+    "y": -23
+   }
+  },
+  {
+   "em": "calor",
+   "alvo": "vo",
+   "dur": 2.5,
+   "curva": "suave",
+   "faz": {
+    "suor": 1
+   }
+  },
+  {
+   "em": "calor",
+   "alvo": "pterra",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "y": -8,
+    "fluxo": 1
+   }
+  },
+  {
+   "em": "calor",
+   "alvo": "pterra",
+   "dur": 1.5,
+   "curva": "suave",
+   "faz": {
+    "y": -22.8
+   }
+  },
+  {
+   "em": "calor",
+   "alvo": "medidor",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "ver": 1,
+    "metros": -300,
+    "temp": 27
+   }
+  },
+  {
+   "em": "calor",
+   "alvo": "medidor",
+   "dur": 1.6,
+   "curva": "suave",
+   "faz": {
+    "metros": -1000
+   }
+  },
+  {
+   "em": "calor/7",
+   "alvo": "medidor",
+   "dur": 1.1,
+   "curva": "suave",
+   "faz": {
+    "temp": 42
+   }
+  },
+  {
+   "em": "calor/7",
+   "alvo": "fogo",
+   "dur": 1,
+   "curva": "suave",
+   "faz": {
+    "y": -24.5,
+    "forca": 14
+   }
+  },
+  {
+   "em": "calor",
+   "alvo": "tatu",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "x": 1.95,
+    "y": -24,
+    "ry": 3.14
+   }
+  },
+  {
+   "em": "calor/13",
+   "alvo": "vo",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "pose": "segurar",
+    "cara": "susto"
+   }
+  },
+  {
+   "em": "calor/13",
+   "alvo": "pterra",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "fluxo": 0
+   }
+  },
+  {
+   "em": "calor/13",
+   "alvo": "vo",
+   "dur": 0.75,
+   "curva": "suave",
+   "faz": {
+    "derrete": 1
+   }
+  },
+  {
+   "em": "calor/16",
+   "alvo": "vo",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "cara": "triste"
+   }
+  },
+  {
+   "em": "broca",
+   "alvo": "vo",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "x": -1.95,
+    "y": 0,
+    "z": -0.5,
+    "pose": "apontar",
+    "cara": "malandra",
+    "suor": 0,
+    "derrete": 0,
+    "olhar": 0.8
+   }
+  },
+  {
+   "em": "broca",
+   "alvo": "fogo",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "forca": 0
+   }
+  },
+  {
+   "em": "broca",
+   "alvo": "tubo",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "ver": 1,
+    "y": 0.6
+   }
+  },
+  {
+   "em": "broca",
+   "alvo": "solo",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "prof": 24
+   }
+  },
+  {
+   "em": "broca",
+   "alvo": "broca",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "ver": 1,
+    "y": 8
+   }
+  },
+  {
+   "em": "broca",
+   "alvo": "broca",
+   "dur": 5.4,
+   "curva": "linear",
+   "faz": {
+    "giro": 95
+   }
+  },
+  {
+   "em": "broca/1",
+   "alvo": "broca",
+   "dur": 0.45,
+   "curva": "entra",
+   "faz": {
+    "y": 0.4
+   }
+  },
+  {
+   "em": "broca/1+.45",
+   "alvo": "broca",
+   "dur": 0.75,
+   "curva": "entra",
+   "faz": {
+    "y": -23.4
+   }
+  },
+  {
+   "em": "broca",
+   "alvo": "pfaisca",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "y": -23.8,
+    "fluxo": 0
+   }
+  },
+  {
+   "em": "broca/6",
+   "alvo": "pfaisca",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "fluxo": 1
+   }
+  },
+  {
+   "em": "broca/6",
+   "alvo": "broca",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "treme": 1
+   }
+  },
+  {
+   "em": "broca/6",
+   "alvo": "solo",
+   "dur": 4.0,
+   "curva": "linear",
+   "faz": {
+    "prof": 39.5
+   }
+  },
+  {
+   "em": "broca/6",
+   "alvo": "broca",
+   "dur": 4.0,
+   "curva": "linear",
+   "faz": {
+    "y": -39
+   }
+  },
+  {
+   "em": "broca/6",
+   "alvo": "pfaisca",
+   "dur": 4.0,
+   "curva": "linear",
+   "faz": {
+    "y": -39.4
+   }
+  },
+  {
+   "em": "broca/6",
+   "alvo": "pterra",
+   "dur": 4.0,
+   "curva": "linear",
+   "faz": {
+    "y": -39
+   }
+  },
+  {
+   "em": "broca/6",
+   "alvo": "pterra",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "fluxo": 1
+   }
+  },
+  {
+   "em": "broca",
+   "alvo": "medidor",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "ver": 0
+   }
+  },
+  {
+   "em": "broca/3",
+   "alvo": "medidor",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "ver": 1,
+    "metros": -1000,
+    "temp": 42
+   }
+  },
+  {
+   "em": "broca/6",
+   "alvo": "medidor",
+   "dur": 4.0,
+   "curva": "linear",
+   "faz": {
+    "metros": -1900,
+    "temp": 380
+   }
+  },
+  {
+   "em": "broca/3",
+   "alvo": "tubo",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "ver": 0
+   }
+  },
+  {
+   "em": "magma/7",
+   "alvo": "solo",
+   "dur": 0.5,
+   "curva": "entra",
+   "faz": {
+    "prof": 46.2
+   }
+  },
+  {
+   "em": "magma/7",
+   "alvo": "broca",
+   "dur": 0.75,
+   "curva": "entra",
+   "faz": {
+    "y": -46.6
+   }
+  },
+  {
+   "em": "magma/7",
+   "alvo": "pfaisca",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "fluxo": 0
+   }
+  },
+  {
+   "em": "magma/7",
+   "alvo": "pterra",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "fluxo": 0
+   }
+  },
+  {
+   "em": "magma/7",
+   "alvo": "broca",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "treme": 0
+   }
+  },
+  {
+   "em": "magma/7+.5",
+   "alvo": "plava",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "fluxo": 1
+   }
+  },
+  {
+   "em": "magma/11+.5",
+   "alvo": "plava",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "fluxo": 0.3
+   }
+  },
+  {
+   "em": "magma/3",
+   "alvo": "fogo",
+   "dur": 2,
+   "curva": "suave",
+   "faz": {
+    "y": -45,
+    "forca": 50
+   }
+  },
+  {
+   "em": "magma/10",
+   "alvo": "broca",
+   "dur": 0.6,
+   "curva": "suave",
+   "faz": {
+    "quente": 1
+   }
+  },
+  {
+   "em": "magma/7",
+   "alvo": "medidor",
+   "dur": 1.9,
+   "curva": "suave",
+   "faz": {
+    "metros": -2100,
+    "temp": 900
+   }
+  },
+  {
+   "em": "ideia",
+   "alvo": "medidor",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "ver": 0
+   }
+  },
+  {
+   "em": "ideia",
+   "alvo": "broca",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "ver": 0
+   }
+  },
+  {
+   "em": "ideia",
+   "alvo": "tubo",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "ver": 1,
+    "y": 0.55
+   }
+  },
+  {
+   "em": "ideia",
+   "alvo": "plava",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "fluxo": 0.35
+   }
+  },
+  {
+   "em": "ideia",
+   "alvo": "vo",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "x": -1.15,
+    "y": 0,
+    "z": 0.35,
+    "pose": "cintura",
+    "cara": "malandra",
+    "olhar": 0.5
+   }
+  },
+  {
+   "em": "ideia/3",
+   "alvo": "vo",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "pose": "despejar",
+    "olhar": 0.8
+   }
+  },
+  {
+   "em": "ideia/7",
+   "alvo": "vo",
+   "dur": 0.5,
+   "curva": "suave",
+   "faz": {
+    "vira": 1
+   }
+  },
+  {
+   "em": "ideia/7+.25",
+   "alvo": "desce",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "y": 0.75,
+    "x": -0.1,
+    "fluxo": 1
+   }
+  },
+  {
+   "em": "ideia/10",
+   "alvo": "desce",
+   "dur": 0.5,
+   "curva": "entra",
+   "faz": {
+    "y": -42
+   }
+  },
+  {
+   "em": "ideia/10",
+   "alvo": "tatu",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "x": -2.2,
+    "y": -42.6,
+    "ry": 0
+   }
+  },
+  {
+   "em": "erupcao",
+   "alvo": "desce",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "fluxo": 0
+   }
+  },
+  {
+   "em": "erupcao",
+   "alvo": "pvapor",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "y": -45.6,
+    "fluxo": 1
+   }
+  },
+  {
+   "em": "erupcao/2",
+   "alvo": "plava",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "fluxo": 1
+   }
+  },
+  {
+   "em": "erupcao/6",
+   "alvo": "pvapor",
+   "dur": 0.62,
+   "curva": "entra",
+   "faz": {
+    "y": 1.0
+   }
+  },
+  {
+   "em": "erupcao/6",
+   "alvo": "plava",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "fluxo": 0.3
+   }
+  },
+  {
+   "em": "erupcao",
+   "alvo": "vo",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "pose": "cintura",
+    "cara": "susto",
+    "vira": 0,
+    "x": -1.5,
+    "z": -0.2
+   }
+  },
+  {
+   "em": "erupcao/6+.5",
+   "alvo": "vo",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "pose": "voar",
+    "cara": "medo"
+   }
+  },
+  {
+   "em": "erupcao/6+.55",
+   "alvo": "vo",
+   "dur": 0.5,
+   "curva": "sai",
+   "faz": {
+    "y": 1.9,
+    "x": -1.85
+   }
+  },
+  {
+   "em": "erupcao/6+.5",
+   "alvo": "casa",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "pulo": 1
+   }
+  },
+  {
+   "em": "erupcao/6+.5",
+   "alvo": "quintal",
+   "dur": 0.2,
+   "curva": "suave",
+   "faz": {
+    "vento": 1.2
+   }
+  },
+  {
+   "em": "turbina",
+   "alvo": "vo",
+   "dur": 0.55,
+   "curva": "entra",
+   "faz": {
+    "y": 0,
+    "x": -1.95,
+    "z": 0.1
+   }
+  },
+  {
+   "em": "turbina/1+.3",
+   "alvo": "vo",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "pose": "apontar",
+    "cara": "malandra",
+    "olhar": 0.7
+   }
+  },
+  {
+   "em": "turbina",
+   "alvo": "pvapor",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "fluxo": 0.6
+   }
+  },
+  {
+   "em": "turbina",
+   "alvo": "casa",
+   "dur": 0.5,
+   "curva": "suave",
+   "faz": {
+    "pulo": 0
+   }
+  },
+  {
+   "em": "turbina",
+   "alvo": "plava",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "fluxo": 0
+   }
+  },
+  {
+   "em": "turbina/2",
+   "alvo": "turbina",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "ver": 1,
+    "esc": 0.95
+   }
+  },
+  {
+   "em": "turbina/2",
+   "alvo": "turbina",
+   "dur": 0.62,
+   "curva": "entra",
+   "faz": {
+    "y": 1.85
+   }
+  },
+  {
+   "em": "turbina/2+.6",
+   "alvo": "pvapor",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "fluxo": 0
+   }
+  },
+  {
+   "em": "turbina/9",
+   "alvo": "turbina",
+   "dur": 5,
+   "curva": "entra",
+   "faz": {
+    "giro": 46
+   }
+  },
+  {
+   "em": "turbina/10",
+   "alvo": "turbina",
+   "dur": 0.4,
+   "curva": "suave",
+   "faz": {
+    "luz": 1
+   }
+  },
+  {
+   "em": "turbina/9",
+   "alvo": "pvapor",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "y": 2.7,
+    "fluxo": 0.16
+   }
+  },
+  {
+   "em": "turbina",
+   "alvo": "ambiente",
+   "dur": 2.4,
+   "curva": "suave",
+   "faz": {
+    "entardecer": 1
+   }
+  },
+  {
+   "em": "turbina/10",
+   "alvo": "ambiente",
+   "dur": 1.4,
+   "curva": "suave",
+   "faz": {
+    "noite": 1
+   }
+  },
+  {
+   "em": "turbina/10",
+   "alvo": "quintal",
+   "dur": 0.5,
+   "curva": "suave",
+   "faz": {
+    "vento": 0.25
+   }
+  },
+  {
+   "em": "turbina/16",
+   "alvo": "casa",
+   "dur": 0.12,
+   "curva": "suave",
+   "faz": {
+    "luz": 1
+   }
+  },
+  {
+   "em": "turbina/16",
+   "alvo": "vo",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "pose": "festa",
+    "cara": "alegre",
+    "olhar": 0
+   }
+  },
+  {
+   "em": "cidade",
+   "alvo": "turbina",
+   "dur": 4.2,
+   "curva": "linear",
+   "faz": {
+    "giro": 115
+   }
+  },
+  {
+   "em": "cidade",
+   "alvo": "turbina",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "luz": 1
+   }
+  },
+  {
+   "em": "cidade",
+   "alvo": "cidade",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "ver": 1
+   }
+  },
+  {
+   "em": "cidade",
+   "alvo": "ambiente",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "entardecer": 0.35
+   }
+  },
+  {
+   "em": "cidade",
+   "alvo": "vo",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "pose": "cintura",
+    "cara": "orgulho"
+   }
+  },
+  {
+   "em": "cidade",
+   "alvo": "poste0",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "ver": 1
+   }
+  },
+  {
+   "em": "cidade/6+0.00",
+   "alvo": "poste0",
+   "dur": 0.06,
+   "curva": "suave",
+   "faz": {
+    "luz": 1
+   }
+  },
+  {
+   "em": "cidade",
+   "alvo": "poste1",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "ver": 1
+   }
+  },
+  {
+   "em": "cidade/6+0.06",
+   "alvo": "poste1",
+   "dur": 0.06,
+   "curva": "suave",
+   "faz": {
+    "luz": 1
+   }
+  },
+  {
+   "em": "cidade",
+   "alvo": "poste2",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "ver": 1
+   }
+  },
+  {
+   "em": "cidade/6+0.12",
+   "alvo": "poste2",
+   "dur": 0.06,
+   "curva": "suave",
+   "faz": {
+    "luz": 1
+   }
+  },
+  {
+   "em": "cidade",
+   "alvo": "poste3",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "ver": 1
+   }
+  },
+  {
+   "em": "cidade/6+0.18",
+   "alvo": "poste3",
+   "dur": 0.06,
+   "curva": "suave",
+   "faz": {
+    "luz": 1
+   }
+  },
+  {
+   "em": "cidade/8",
+   "alvo": "cidade",
+   "dur": 0.6,
+   "curva": "suave",
+   "faz": {
+    "luz": 0.4
+   }
+  },
+  {
+   "em": "cidade/11",
+   "alvo": "cidade",
+   "dur": 0.9,
+   "curva": "suave",
+   "faz": {
+    "luz": 1
+   }
+  },
+  {
+   "em": "cidade/13",
+   "alvo": "vo",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "pose": "festa",
+    "cara": "alegre"
+   }
+  },
+  {
+   "em": "ciclo",
+   "alvo": "cidade",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "ver": 0
+   }
+  },
+  {
+   "em": "ciclo",
+   "alvo": "poste0",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "ver": 0
+   }
+  },
+  {
+   "em": "ciclo",
+   "alvo": "poste1",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "ver": 0
+   }
+  },
+  {
+   "em": "ciclo",
+   "alvo": "poste2",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "ver": 0
+   }
+  },
+  {
+   "em": "ciclo",
+   "alvo": "poste3",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "ver": 0
+   }
+  },
+  {
+   "em": "ciclo",
+   "alvo": "turbina",
+   "dur": 3.8,
+   "curva": "linear",
+   "faz": {
+    "giro": 175
+   }
+  },
+  {
+   "em": "ciclo",
+   "alvo": "cond",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "ver": 1
+   }
+  },
+  {
+   "em": "ciclo",
+   "alvo": "ida",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "ver": 1
+   }
+  },
+  {
+   "em": "ciclo",
+   "alvo": "volta",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "ver": 1
+   }
+  },
+  {
+   "em": "ciclo",
+   "alvo": "ida",
+   "dur": 0.4,
+   "curva": "suave",
+   "faz": {
+    "fluxo": 1
+   }
+  },
+  {
+   "em": "ciclo/3",
+   "alvo": "cond",
+   "dur": 1.2,
+   "curva": "suave",
+   "faz": {
+    "nivel": 0.72
+   }
+  },
+  {
+   "em": "ciclo/6",
+   "alvo": "volta",
+   "dur": 1.1,
+   "curva": "linear",
+   "faz": {
+    "fluxo": 1
+   }
+  },
+  {
+   "em": "ciclo",
+   "alvo": "vo",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "x": 2.1,
+    "y": 0,
+    "z": 0.9,
+    "pose": "cintura",
+    "cara": "orgulho",
+    "olhar": -1
+   }
+  },
+  {
+   "em": "ciclo",
+   "alvo": "pvapor",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "fluxo": 0
+   }
+  },
+  {
+   "em": "ciclo",
+   "alvo": "plava",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "fluxo": 0.3
+   }
+  },
+  {
+   "em": "ciclo",
+   "alvo": "tatu",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "x": 1.9,
+    "y": -1.9,
+    "ry": 3.14
+   }
+  },
+  {
+   "em": "ciclo",
+   "alvo": "ambiente",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "entardecer": 0
+   }
+  },
+  {
+   "em": "ciclo",
+   "alvo": "ambiente",
+   "dur": 1.2,
+   "curva": "suave",
+   "faz": {
+    "noite": 0
+   }
+  },
+  {
+   "em": "ciclo/10",
+   "alvo": "vo",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "pose": "festa",
+    "cara": "alegre",
+    "olhar": 0
+   }
+  },
+  {
+   "em": "real",
+   "alvo": "solo2",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "prof": 2
+   }
+  },
+  {
+   "em": "real",
+   "alvo": "solo2",
+   "dur": 3.2,
+   "curva": "linear",
+   "faz": {
+    "prof": 13.6
+   }
+  },
+  {
+   "em": "real",
+   "alvo": "broca2",
+   "dur": 3.2,
+   "curva": "linear",
+   "faz": {
+    "y": -13.2
+   }
+  },
+  {
+   "em": "real",
+   "alvo": "broca2",
+   "dur": 5,
+   "curva": "linear",
+   "faz": {
+    "giro": 70
+   }
+  },
+  {
+   "em": "real/8+.1",
+   "alvo": "broca2",
+   "dur": 0.5,
+   "curva": "entra",
+   "faz": {
+    "y": -16.6
+   }
+  },
+  {
+   "em": "real/8+.1",
+   "alvo": "solo2",
+   "dur": 0.45,
+   "curva": "entra",
+   "faz": {
+    "prof": 16.6
+   }
+  },
+  {
+   "em": "real/8+.5",
+   "alvo": "lava2",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "fluxo": 1
+   }
+  },
+  {
+   "em": "real/11",
+   "alvo": "vap2",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "fluxo": 1
+   }
+  },
+  {
+   "em": "loop",
+   "alvo": "turbina",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "ver": 0
+   }
+  },
+  {
+   "em": "loop",
+   "alvo": "cond",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "ver": 0
+   }
+  },
+  {
+   "em": "loop",
+   "alvo": "ida",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "ver": 0
+   }
+  },
+  {
+   "em": "loop",
+   "alvo": "volta",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "ver": 0
+   }
+  },
+  {
+   "em": "loop",
+   "alvo": "tubo",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "ver": 0
+   }
+  },
+  {
+   "em": "loop",
+   "alvo": "ambiente",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "noite": 0,
+    "entardecer": 0
+   }
+  },
+  {
+   "em": "loop",
+   "alvo": "casa",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "luz": 0
+   }
+  },
+  {
+   "em": "loop",
+   "alvo": "quintal",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "vento": 0
+   }
+  },
+  {
+   "em": "loop",
+   "alvo": "solo",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "prof": 0.0,
+    "agua": -99
+   }
+  },
+  {
+   "em": "loop/3",
+   "alvo": "solo",
+   "dur": 0.5,
+   "curva": "linear",
+   "faz": {
+    "prof": 0.7
+   }
+  },
+  {
+   "em": "loop",
+   "alvo": "tatu",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "x": -2.1,
+    "y": -3.1,
+    "ry": 0
+   }
+  },
+  {
+   "em": "loop",
+   "alvo": "vo",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "x": 0,
+    "y": 0,
+    "z": -0.75,
+    "pose": "segurar",
+    "cara": "malandra",
+    "olhar": 0,
+    "suor": 0
+   }
+  },
+  {
+   "em": "loop/2",
+   "alvo": "vo",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "pose": "cavar",
+    "cara": "esforco"
+   }
+  },
+  {
+   "em": "loop/3",
+   "alvo": "vo",
+   "dur": 0.5,
+   "curva": "linear",
+   "faz": {
+    "y": -0.7
+   }
+  },
+  {
+   "em": "loop/2+.3",
+   "alvo": "pterra",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "y": -0.6,
+    "fluxo": 0.9
+   }
+  },
+  {
+   "em": "loop",
+   "alvo": "pterra",
+   "dur": 0,
+   "curva": "suave",
+   "faz": {
+    "y": -0.6
+   }
+  }
+ ],
+ "camera": [
+  {
+   "em": 0,
+   "pos": [
+    0.3,
+    1.5,
+    10.4
+   ],
+   "olhar": [
+    0,
+    0.0,
+    0
+   ],
+   "deriva": [
+    0,
+    -0.5,
+    -0.35
+   ]
+  },
+  {
+   "em": "gancho/8",
+   "pos": [
+    0,
+    1.1,
+    9.2
+   ],
+   "olhar": [
+    0,
+    0.5,
+    0
+   ],
+   "segue": "vo",
+   "dur": 0.45
+  },
+  {
+   "em": "gancho/12",
+   "pos": [
+    0,
+    1.0,
+    7.2
+   ],
+   "olhar": [
+    0,
+    0.5,
+    0
+   ],
+   "segue": "vo",
+   "dur": 0.35,
+   "curva": "sai"
+  },
+  {
+   "em": "agua",
+   "pos": [
+    -0.4,
+    -0.1,
+    10.0
+   ],
+   "olhar": [
+    0,
+    -1.3,
+    0
+   ],
+   "deriva": [
+    0.15,
+    0.25,
+    -0.25
+   ]
+  },
+  {
+   "em": "tubo",
+   "pos": [
+    0.2,
+    1.5,
+    11.6
+   ],
+   "olhar": [
+    0,
+    0.6,
+    0
+   ],
+   "deriva": [
+    0,
+    0.05,
+    -0.2
+   ]
+  },
+  {
+   "em": "tubo/7",
+   "pos": [
+    0,
+    2.0,
+    13.2
+   ],
+   "olhar": [
+    0,
+    1.5,
+    0
+   ],
+   "dur": 0.3,
+   "curva": "sai"
+  },
+  {
+   "em": "calor",
+   "pos": [
+    0.3,
+    1.2,
+    9.5
+   ],
+   "olhar": [
+    0,
+    0.5,
+    0
+   ],
+   "segue": "vo"
+  },
+  {
+   "em": "calor/7",
+   "pos": [
+    -0.3,
+    1.1,
+    7.4
+   ],
+   "olhar": [
+    0,
+    0.7,
+    0
+   ],
+   "segue": "vo",
+   "dur": 1.1
+  },
+  {
+   "em": "calor/13",
+   "pos": [
+    0.25,
+    1.0,
+    5.2
+   ],
+   "olhar": [
+    0.05,
+    0.8,
+    0
+   ],
+   "segue": "vo",
+   "dur": 0.3,
+   "curva": "sai"
+  },
+  {
+   "em": "broca",
+   "pos": [
+    0.2,
+    1.3,
+    11
+   ],
+   "olhar": [
+    0,
+    0.6,
+    0
+   ]
+  },
+  {
+   "em": "broca/1+.45",
+   "pos": [
+    0,
+    1.6,
+    8
+   ],
+   "olhar": [
+    0,
+    0.2,
+    0
+   ],
+   "segue": "broca",
+   "dur": 0.35
+  },
+  {
+   "em": "broca/6",
+   "pos": [
+    0.7,
+    0.5,
+    6.4
+   ],
+   "olhar": [
+    0,
+    -0.1,
+    0
+   ],
+   "segue": "broca",
+   "dur": 0.3
+  },
+  {
+   "em": "magma/3",
+   "pos": [
+    -0.5,
+    1.5,
+    9
+   ],
+   "olhar": [
+    0,
+    -0.6,
+    0
+   ],
+   "segue": "broca",
+   "dur": 1
+  },
+  {
+   "em": "magma/10",
+   "pos": [
+    0,
+    -42.3,
+    13.5
+   ],
+   "olhar": [
+    0,
+    -45,
+    0
+   ],
+   "dur": 0.5,
+   "curva": "sai"
+  },
+  {
+   "em": "ideia",
+   "pos": [
+    -0.9,
+    1.5,
+    5.4
+   ],
+   "olhar": [
+    -0.75,
+    1.35,
+    0
+   ],
+   "deriva": [
+    0.03,
+    0.0,
+    -0.2
+   ]
+  },
+  {
+   "em": "ideia/7",
+   "pos": [
+    -0.1,
+    1.9,
+    7.6
+   ],
+   "olhar": [
+    -0.3,
+    0.9,
+    0
+   ],
+   "dur": 0.4
+  },
+  {
+   "em": "ideia/9",
+   "pos": [
+    0,
+    -42.5,
+    11.5
+   ],
+   "olhar": [
+    0,
+    -44.6,
+    0
+   ],
+   "dur": 0.75,
+   "curva": "entra"
+  },
+  {
+   "em": "erupcao",
+   "pos": [
+    0,
+    -43,
+    10
+   ],
+   "olhar": [
+    0,
+    -44.5,
+    0
+   ],
+   "deriva": [
+    0,
+    0,
+    -0.5
+   ]
+  },
+  {
+   "em": "erupcao/6",
+   "pos": [
+    0,
+    2.4,
+    14
+   ],
+   "olhar": [
+    0,
+    2.0,
+    0
+   ],
+   "dur": 0.62,
+   "curva": "entra"
+  },
+  {
+   "em": "turbina",
+   "pos": [
+    0,
+    2.2,
+    12.6
+   ],
+   "olhar": [
+    0,
+    1.6,
+    0
+   ],
+   "deriva": [
+    0,
+    0,
+    -0.3
+   ]
+  },
+  {
+   "em": "turbina/9",
+   "pos": [
+    0.5,
+    2.0,
+    7.4
+   ],
+   "olhar": [
+    0.25,
+    1.5,
+    0
+   ],
+   "dur": 0.45
+  },
+  {
+   "em": "turbina/13",
+   "pos": [
+    -0.3,
+    2.2,
+    12.2
+   ],
+   "olhar": [
+    -0.2,
+    1.9,
+    0
+   ],
+   "dur": 0.55
+  },
+  {
+   "em": "cidade",
+   "pos": [
+    -0.9,
+    1.5,
+    5.6
+   ],
+   "olhar": [
+    -1.3,
+    1.3,
+    0
+   ]
+  },
+  {
+   "em": "cidade/4",
+   "pos": [
+    0,
+    5,
+    16
+   ],
+   "olhar": [
+    0,
+    2.6,
+    -6
+   ],
+   "dur": 0.5
+  },
+  {
+   "em": "cidade/7",
+   "pos": [
+    0,
+    11,
+    22
+   ],
+   "olhar": [
+    0,
+    3,
+    -16
+   ],
+   "dur": 0.9
+  },
+  {
+   "em": "cidade/11",
+   "pos": [
+    0,
+    27,
+    31
+   ],
+   "olhar": [
+    0,
+    3,
+    -34
+   ],
+   "dur": 1.1
+  },
+  {
+   "em": "ciclo",
+   "pos": [
+    -1.0,
+    2.0,
+    7.6
+   ],
+   "olhar": [
+    -0.9,
+    1.5,
+    0
+   ]
+  },
+  {
+   "em": "ciclo/3",
+   "pos": [
+    -1.6,
+    1.3,
+    5.4
+   ],
+   "olhar": [
+    -1.5,
+    1.05,
+    0
+   ],
+   "dur": 0.5
+  },
+  {
+   "em": "ciclo/7",
+   "pos": [
+    -0.2,
+    -0.4,
+    10.5
+   ],
+   "olhar": [
+    -0.2,
+    -0.9,
+    0
+   ],
+   "dur": 0.7
+  },
+  {
+   "em": "ciclo/10",
+   "pos": [
+    0,
+    1.2,
+    10
+   ],
+   "olhar": [
+    0,
+    0.9,
+    0
+   ],
+   "dur": 0.45
+  },
+  {
+   "em": "real",
+   "pos": [
+    200.8,
+    3.2,
+    15
+   ],
+   "olhar": [
+    200,
+    2.6,
+    0
+   ],
+   "deriva": [
+    -0.2,
+    0,
+    -0.5
+   ]
+  },
+  {
+   "em": "real/5",
+   "pos": [
+    200,
+    0.5,
+    8.6
+   ],
+   "olhar": [
+    200,
+    0.1,
+    0
+   ],
+   "segue": "broca2",
+   "sx": 0,
+   "dur": 0.5
+  },
+  {
+   "em": "real/8+.1",
+   "pos": [
+    200,
+    -13.5,
+    11
+   ],
+   "olhar": [
+    200,
+    -15,
+    0
+   ],
+   "dur": 0.45
+  },
+  {
+   "em": "real/10+.15",
+   "pos": [
+    200,
+    4.5,
+    18
+   ],
+   "olhar": [
+    200,
+    3.6,
+    0
+   ],
+   "dur": 0.55
+  },
+  {
+   "em": "loop",
+   "pos": [
+    0.3,
+    1.7,
+    9.0
+   ],
+   "olhar": [
+    0,
+    0.5,
+    0
+   ]
+  },
+  {
+   "em": "loop/1",
+   "pos": [
+    0.3,
+    1.5,
+    10.4
+   ],
+   "olhar": [
+    0,
+    0,
+    0
+   ],
+   "dur": 0.9
+  }
+ ],
+ "textos": [
+  {
+   "em": "gancho/13",
+   "dur": 0.52,
+   "texto": "MAGMA!",
+   "cor": "#ff7a1a",
+   "tam": 190,
+   "y": 13
+  },
+  {
+   "em": "tubo/4",
+   "dur": 1.0,
+   "texto": "TCHUM!",
+   "cor": "#8fe0ff",
+   "y": 14,
+   "rot": 5
+  },
+  {
+   "em": "magma/11",
+   "dur": 1.45,
+   "texto": "MAGMA!",
+   "sub": "900 °C",
+   "cor": "#ff7a1a",
+   "tam": 185,
+   "y": 19
+  },
+  {
+   "em": "erupcao/9",
+   "dur": 0.75,
+   "texto": "FUUUSH!",
+   "cor": "#ffffff",
+   "y": 10,
+   "tam": 165,
+   "rot": -5
+  },
+  {
+   "em": "cidade/12",
+   "dur": 1.05,
+   "texto": "CIDADE INTEIRA",
+   "cor": "#ffd23f",
+   "tam": 116,
+   "y": 11,
+   "rot": -2
+  },
+  {
+   "em": "ciclo/10",
+   "dur": 0.85,
+   "texto": "R$ 0",
+   "sub": "POR MÊS",
+   "cor": "#6dff7a",
+   "tam": 190,
+   "y": 11
+  },
+  {
+   "em": "real/4",
+   "dur": 1.5,
+   "texto": "ISLÂNDIA",
+   "sub": "2009 • POÇO IDDP-1",
+   "cor": "#8fe0ff",
+   "tam": 135,
+   "y": 11
+  },
+  {
+   "em": "real/11",
+   "dur": 0.62,
+   "texto": "REAL!",
+   "cor": "#6dff7a",
+   "tam": 190,
+   "y": 12
+  }
+ ],
+ "tremores": [
+  {
+   "em": "gancho/12",
+   "dur": 0.5,
+   "forca": 0.16
+  },
+  {
+   "em": "agua/4",
+   "dur": 0.35,
+   "forca": 0.07
+  },
+  {
+   "em": "tubo/4",
+   "dur": 0.4,
+   "forca": 0.2
+  },
+  {
+   "em": "broca/1+.3",
+   "dur": 0.3,
+   "forca": 0.12
+  },
+  {
+   "em": "magma/7+.5",
+   "dur": 0.7,
+   "forca": 0.2
+  },
+  {
+   "em": "erupcao/1",
+   "dur": 2.6,
+   "forca": 0.12
+  },
+  {
+   "em": "erupcao/9",
+   "dur": 1.1,
+   "forca": 0.3
+  },
+  {
+   "em": "turbina/2+.6",
+   "dur": 0.4,
+   "forca": 0.2
+  },
+  {
+   "em": "real/8+.5",
+   "dur": 0.6,
+   "forca": 0.2
+  }
+ ]
+}

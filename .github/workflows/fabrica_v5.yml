@@ -1,0 +1,111 @@
+name: Mega Brain - Fabrica Diaria v5 (15 canais)
+# Disparo unico pela Vercel (api/trigger.js do site). Sem cron aqui: era isso que dobrava os videos.
+on:
+  workflow_dispatch:
+    inputs:
+      canal:
+        description: "Um canal so (ex: pt-BR-reddit). Vazio = todos"
+        default: ""
+      teste:
+        description: "Teste: cria e renderiza, mas NAO posta"
+        type: boolean
+        default: false
+      agente:
+        description: "Forca o agente a criar (pula o episodio de estreia)"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: fabrica-v5-${{ inputs.teste && 'teste' || 'real' }}
+  cancel-in-progress: false
+jobs:
+  produzir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        channel: ${{ fromJSON(inputs.canal == '' && '["pt-BR-batalha","pt-BR-feito","pt-BR-negocios","pt-BR-abrigo","pt-BR-maquinas","pt-BR-animal","pt-BR","pt-BR-espaco","pt-BR-corpo","pt-BR-real","pt-BR-experimento","pt-BR-misterios","pt-BR-historia","pt-BR-sobreviver","pt-BR-reddit"]' || format('["{0}"]', inputs.canal)) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar dependencias
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji
+          pip install -q playwright pillow numpy edge-tts google-api-python-client google-auth-oauthlib
+          playwright install --with-deps chromium
+      - name: Restaurar credenciais via GitHub Secrets
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          YT_CLIENT_SECRET_JSON: ${{ secrets.YT_CLIENT_SECRET_JSON }}
+          YT_TOKEN_PT_BR_JSON: ${{ secrets.YT_TOKEN_PT_BR_JSON }}
+          YT_TOKEN_PT_BR_REAL_JSON: ${{ secrets.YT_TOKEN_PT_BR_REAL_JSON }}
+          YT_TOKEN_PT_BR_SOBREVIVER_JSON: ${{ secrets.YT_TOKEN_PT_BR_SOBREVIVER_JSON }}
+          YT_TOKEN_PT_BR_CORPO_JSON: ${{ secrets.YT_TOKEN_PT_BR_CORPO_JSON }}
+          YT_TOKEN_PT_BR_NEGOCIOS_JSON: ${{ secrets.YT_TOKEN_PT_BR_NEGOCIOS_JSON }}
+          YT_TOKEN_PT_BR_FEITO_JSON: ${{ secrets.YT_TOKEN_PT_BR_FEITO_JSON }}
+          YT_TOKEN_PT_BR_ANIMAL_JSON: ${{ secrets.YT_TOKEN_PT_BR_ANIMAL_JSON }}
+          YT_TOKEN_PT_BR_HISTORIA_JSON: ${{ secrets.YT_TOKEN_PT_BR_HISTORIA_JSON }}
+          YT_TOKEN_PT_BR_ESPACO_JSON: ${{ secrets.YT_TOKEN_PT_BR_ESPACO_JSON }}
+          YT_TOKEN_PT_BR_BATALHA_JSON: ${{ secrets.YT_TOKEN_PT_BR_BATALHA_JSON }}
+          YT_TOKEN_PT_BR_EXPERIMENTO_JSON: ${{ secrets.YT_TOKEN_PT_BR_EXPERIMENTO_JSON }}
+          YT_TOKEN_PT_BR_MISTERIOS_JSON: ${{ secrets.YT_TOKEN_PT_BR_MISTERIOS_JSON }}
+          YT_TOKEN_PT_BR_MAQUINAS_JSON: ${{ secrets.YT_TOKEN_PT_BR_MAQUINAS_JSON }}
+          YT_TOKEN_PT_BR_ABRIGO_JSON: ${{ secrets.YT_TOKEN_PT_BR_ABRIGO_JSON }}
+          YT_TOKEN_PT_BR_REDDIT_JSON: ${{ secrets.YT_TOKEN_PT_BR_REDDIT_JSON }}
+        run: |
+          mkdir -p video-engine-25d/tokens
+          cat <<EOF > video-engine-25d/.env
+          GEMINI_API_KEY=${GEMINI_API_KEY}
+          GROQ_API_KEY=${GROQ_API_KEY}
+          ELEVENLABS_API_KEY=${ELEVENLABS_API_KEY}
+          ELEVENLABS_MODEL_ID=eleven_multilingual_v2
+          EOF
+          [ -n "$YT_CLIENT_SECRET_JSON" ] && printf '%s' "$YT_CLIENT_SECRET_JSON" > video-engine-25d/client_secret.json
+          [ -n "$YT_TOKEN_PT_BR_JSON" ] && printf '%s' "$YT_TOKEN_PT_BR_JSON" > video-engine-25d/tokens/token_pt-BR.json
+          [ -n "$YT_TOKEN_PT_BR_REAL_JSON" ] && printf '%s' "$YT_TOKEN_PT_BR_REAL_JSON" > video-engine-25d/tokens/token_pt-BR-real.json
+          [ -n "$YT_TOKEN_PT_BR_SOBREVIVER_JSON" ] && printf '%s' "$YT_TOKEN_PT_BR_SOBREVIVER_JSON" > video-engine-25d/tokens/token_pt-BR-sobreviver.json
+          [ -n "$YT_TOKEN_PT_BR_CORPO_JSON" ] && printf '%s' "$YT_TOKEN_PT_BR_CORPO_JSON" > video-engine-25d/tokens/token_pt-BR-corpo.json
+          [ -n "$YT_TOKEN_PT_BR_NEGOCIOS_JSON" ] && printf '%s' "$YT_TOKEN_PT_BR_NEGOCIOS_JSON" > video-engine-25d/tokens/token_pt-BR-negocios.json
+          [ -n "$YT_TOKEN_PT_BR_FEITO_JSON" ] && printf '%s' "$YT_TOKEN_PT_BR_FEITO_JSON" > video-engine-25d/tokens/token_pt-BR-feito.json
+          [ -n "$YT_TOKEN_PT_BR_ANIMAL_JSON" ] && printf '%s' "$YT_TOKEN_PT_BR_ANIMAL_JSON" > video-engine-25d/tokens/token_pt-BR-animal.json
+          [ -n "$YT_TOKEN_PT_BR_HISTORIA_JSON" ] && printf '%s' "$YT_TOKEN_PT_BR_HISTORIA_JSON" > video-engine-25d/tokens/token_pt-BR-historia.json
+          [ -n "$YT_TOKEN_PT_BR_ESPACO_JSON" ] && printf '%s' "$YT_TOKEN_PT_BR_ESPACO_JSON" > video-engine-25d/tokens/token_pt-BR-espaco.json
+          [ -n "$YT_TOKEN_PT_BR_BATALHA_JSON" ] && printf '%s' "$YT_TOKEN_PT_BR_BATALHA_JSON" > video-engine-25d/tokens/token_pt-BR-batalha.json
+          [ -n "$YT_TOKEN_PT_BR_EXPERIMENTO_JSON" ] && printf '%s' "$YT_TOKEN_PT_BR_EXPERIMENTO_JSON" > video-engine-25d/tokens/token_pt-BR-experimento.json
+          [ -n "$YT_TOKEN_PT_BR_MISTERIOS_JSON" ] && printf '%s' "$YT_TOKEN_PT_BR_MISTERIOS_JSON" > video-engine-25d/tokens/token_pt-BR-misterios.json
+          [ -n "$YT_TOKEN_PT_BR_MAQUINAS_JSON" ] && printf '%s' "$YT_TOKEN_PT_BR_MAQUINAS_JSON" > video-engine-25d/tokens/token_pt-BR-maquinas.json
+          [ -n "$YT_TOKEN_PT_BR_ABRIGO_JSON" ] && printf '%s' "$YT_TOKEN_PT_BR_ABRIGO_JSON" > video-engine-25d/tokens/token_pt-BR-abrigo.json
+          [ -n "$YT_TOKEN_PT_BR_REDDIT_JSON" ] && printf '%s' "$YT_TOKEN_PT_BR_REDDIT_JSON" > video-engine-25d/tokens/token_pt-BR-reddit.json || true
+
+      - name: Produzir ${{ matrix.channel }}
+        working-directory: video-engine-25d/fabrica_v5
+        env:
+          ANGLE: swiftshader
+          ABAS: "4"
+          IA_RPM: "3.5"
+          NOTA_MINIMA: "7"
+          PYTHONIOENCODING: utf-8
+        run: python producao.py ${{ matrix.channel }} ${{ inputs.teste && '--sem-upload' || '' }} ${{ inputs.agente && '--agente' || '' }}
+      - name: Salvar historico
+        if: ${{ always() && !inputs.teste }}
+        run: |
+          git config user.name "MegaBrain Bot" && git config user.email "bot@megabrain.local"
+          git add video-engine-25d/data/fabrica_v5 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "chore(${{ matrix.channel }}): fabrica v5"
+          for i in 1 2 3 4 5 6; do git pull --rebase --autostash origin main && git push && exit 0; git rebase --abort 2>/dev/null || true; sleep $((i*4)); done
+          exit 1
+      - name: Guardar video de teste
+        if: ${{ inputs.teste }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ matrix.channel }}
+          path: video-engine-25d/fabrica_v5/episodios/*/video.mp4
+          retention-days: 3

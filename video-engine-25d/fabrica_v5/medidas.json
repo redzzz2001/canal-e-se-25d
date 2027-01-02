@@ -1,0 +1,510 @@
+{
+"bicho:urso_polar": [
+1.54,
+2.03
+],
+"bicho:urso": [
+1.54,
+2.03
+],
+"bicho:leao": [
+1.49,
+2.05
+],
+"bicho:tigre": [
+1.59,
+1.91
+],
+"bicho:lobo": [
+1.74,
+1.91
+],
+"bicho:cachorro": [
+1.94,
+1.65
+],
+"bicho:gato": [
+1.54,
+1.87
+],
+"bicho:cavalo": [
+1.47,
+2.36
+],
+"bicho:vaca": [
+1.43,
+2.27
+],
+"bicho:touro": [
+1.35,
+2.39
+],
+"bicho:elefante": [
+1.31,
+2.49
+],
+"bicho:rinoceronte": [
+1.48,
+2.3
+],
+"bicho:rato": [
+1.87,
+1.75
+],
+"bicho:crocodilo": [
+4.42,
+1.35
+],
+"bicho:dinossauro": [
+1.47,
+2.77
+],
+"bicho:gorila": [
+0.57,
+2.23
+],
+"bicho:macaco": [
+0.52,
+2.23
+],
+"bicho:tubarao": [
+1.8,
+1.59
+],
+"bicho:baleia": [
+1.67,
+1.67
+],
+"bicho:peixe": [
+1.75,
+1.59
+],
+"bicho:aguia": [
+1.25,
+1.45
+],
+"bicho:galinha": [
+1.19,
+1.52
+],
+"bicho:morcego": [
+1.25,
+1.45
+],
+"bicho:abelha": [
+1.46,
+1.15
+],
+"bicho:formiga": [
+1.46,
+1.15
+],
+"bicho:aranha": [
+1.46,
+1.15
+],
+"bicho:cobra": [
+2.16,
+1.36
+],
+"pronto:sedan_car": [
+2.31,
+1.12
+],
+"pronto:car": [
+2.31,
+1.12
+],
+"pronto:suv_car": [
+2.1,
+1.33
+],
+"pronto:taxi_car": [
+1.71,
+1.51
+],
+"pronto:police_car": [
+1.76,
+1.47
+],
+"pronto:pickup_truck": [
+2.13,
+1.32
+],
+"pronto:water_truck": [
+1.91,
+1.88
+],
+"pronto:dump_truck": [
+2.03,
+1.68
+],
+"pronto:ambulance": [
+1.67,
+1.82
+],
+"pronto:fire_truck": [
+1.9,
+1.79
+],
+"pronto:school_bus": [
+2.11,
+1.81
+],
+"pronto:tractor": [
+1.04,
+1.91
+],
+"pronto:excavator": [
+1.8,
+1.96
+],
+"pronto:bulldozer": [
+1.24,
+1.91
+],
+"pronto:forklift": [
+1.26,
+1.82
+],
+"pronto:bicycle": [
+1.82,
+1.04
+],
+"pronto:helicopter": [
+2.17,
+1.72
+],
+"pronto:airplane": [
+2.65,
+1.22
+],
+"pronto:ufo": [
+1.22,
+2.45
+],
+"pronto:train": [
+1.59,
+2.14
+],
+"pronto:cargo_ship": [
+2.03,
+1.88
+],
+"pronto:brick_block": [
+1.97,
+0.38
+],
+"pronto:brick_wall": [
+2.25,
+1.1
+],
+"pronto:concrete_slab": [
+9.29,
+0.28
+],
+"pronto:steel_beam": [
+5.42,
+0.48
+],
+"pronto:wood_plank": [
+18.33,
+0.12
+],
+"pronto:roof_truss": [
+2.53,
+1.11
+],
+"pronto:roof_tiles_panel": [
+3.73,
+0.7
+],
+"pronto:rain_gutter": [
+1.92,
+1.28
+],
+"pronto:scaffolding": [
+0.92,
+2.4
+],
+"pronto:cement_mixer": [
+0.84,
+1.5
+],
+"pronto:crane": [
+0.75,
+3.71
+],
+"pronto:ladder": [
+0.29,
+2.2
+],
+"pronto:gear": [
+1,
+1.4
+],
+"pronto:elevator_cab": [
+0.37,
+3.62
+],
+"pronto:counterweight": [
+0.24,
+3.12
+],
+"pronto:hydraulic_piston": [
+0.44,
+1.92
+],
+"pronto:valve_pipe": [
+2.44,
+0.74
+],
+"pronto:wind_turbine": [
+0.54,
+4.2
+],
+"pronto:generator": [
+1.47,
+0.78
+],
+"pronto:bunker_hatch": [
+4.54,
+0.4
+],
+"pronto:xray_machine": [
+0.84,
+2.2
+],
+"pronto:hospital_bed": [
+1.52,
+1.35
+],
+"pronto:microscope": [
+0.68,
+1.09
+],
+"pronto:telescope": [
+0.74,
+1.85
+],
+"pronto:flask_lab": [
+0.89,
+1.01
+],
+"pronto:dna_helix": [
+0.5,
+1.89
+],
+"pronto:atom_model": [
+0.93,
+1.69
+],
+"pronto:heart_3d": [
+0.99,
+1.14
+],
+"pronto:computer_desk": [
+1.11,
+1.44
+],
+"pronto:server_rack": [
+0.46,
+2.05
+],
+"pronto:radar_dish": [
+0.59,
+2.27
+],
+"pronto:magnet": [
+0.96,
+1.26
+],
+"pronto:pine_tree": [
+0.53,
+3.75
+],
+"pronto:cactus": [
+0.56,
+1.99
+],
+"pronto:campfire": [
+0.66,
+0.92
+],
+"pronto:camping_tent": [
+2.63,
+1.45
+],
+"pronto:log_cabin": [
+1.94,
+2.69
+],
+"pronto:igloo": [
+2,
+1.25
+],
+"pronto:iceberg": [
+1.4,
+1.95
+],
+"pronto:tornado": [
+0.98,
+2.36
+],
+"pronto:dog": [
+1.36,
+0.82
+],
+"pronto:cow": [
+1.41,
+1.09
+],
+"pronto:shark": [
+2.08,
+1.09
+],
+"pronto:bear": [
+1.43,
+1.32
+],
+"pronto:bee_hive": [
+1.25,
+0.85
+],
+"pronto:safe_vault": [
+0.93,
+1.45
+],
+"pronto:gold_bars": [
+2.7,
+0.54
+],
+"pronto:diamond_giant": [
+1,
+1.3
+],
+"pronto:treasure_chest": [
+1.16,
+0.99
+],
+"pronto:crown_3d": [
+1.76,
+0.57
+],
+"pronto:pyramid": [
+2.59,
+2.4
+],
+"pronto:tnt_barrel": [
+0.88,
+0.95
+],
+"pronto:bomb_cartoon": [
+0.76,
+1.36
+],
+"pronto:magic_portal": [
+1,
+2.18
+],
+"pronto:cauldron": [
+1,
+1.16
+],
+"pronto:prison_bars": [
+0.92,
+2.01
+],
+"pronto:traffic_light": [
+0.13,
+2.79
+],
+"pronto:fire_hydrant": [
+0.47,
+0.84
+],
+"pronto:coffin": [
+1.77,
+0.48
+],
+"pronto:sofa": [
+2.16,
+0.87
+],
+"pronto:fridge": [
+0.48,
+1.85
+],
+"astro:terra": [
+1,
+2
+],
+"astro:lua": [
+1,
+2
+],
+"astro:marte": [
+1,
+2
+],
+"astro:sol": [
+1,
+2
+],
+"astro:jupiter": [
+1,
+2
+],
+"astro:saturno": [
+1.86,
+2
+],
+"astro:netuno": [
+1,
+2
+],
+"astro:venus": [
+1,
+2
+],
+"astro:meteoro": [
+1,
+2
+],
+"astro:buraco_negro": [
+1.85,
+2.26
+],
+"micro:virus": [
+0.99,
+1.31
+],
+"micro:bacteria": [
+1.18,
+0.98
+],
+"micro:globulo_branco": [
+1.08,
+0.96
+],
+"micro:globulo_vermelho": [
+1.01,
+0.93
+],
+"micro:neuronio": [
+1.05,
+1.8
+],
+"micro:glicose": [
+1.1,
+0.89
+],
+"pessoa": [
+0.4,
+3.38
+],
+"raiox": [
+0.47,
+4
+]
+}

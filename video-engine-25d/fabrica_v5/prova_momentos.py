@@ -1,0 +1,17 @@
+"""Mostruario: renderiza 2 quadros de cada momento para conferir a direcao. python prova_momentos.py <saida_prefixo>"""
+import json,os,sys,subprocess; from pathlib import Path; import momentos as M
+A=Path(__file__).parent; P=A/'episodios/_prova'; P.mkdir(parents=True,exist_ok=True); X=dict
+cast=[X(id='ze',tipo='pessoa',roupa='#e8553c',traje=''),X(id='chefe',tipo='pessoa',roupa='#2b3550',calca='#1d2436',traje='terno',penteado='careca',barba=True,detalhe='#d8383f'),X(id='urso',tipo='bicho',especie='urso_polar'),X(id='gorila',tipo='bicho',especie='gorila'),X(id='carro',tipo='pronto',nome='sedan_car'),X(id='diam',tipo='pronto',nome='diamond_giant'),X(id='pedra',tipo='montado',partes=[X(forma='bola',tam=[1,.8,.9],pos=[0,.4,0],cor='#8a8290'),X(forma='bola',tam=[.7,.6,.7],pos=[.35,.3,.2],cor='#77707e'),X(forma='bola',tam=[.6,.5,.6],pos=[-.35,.28,.1],cor='#968e9c')]),X(id='terra',tipo='astro',nome='terra'),X(id='lua',tipo='astro',nome='lua'),X(id='virus',tipo='micro',nome='virus'),X(id='globulo',tipo='micro',nome='globulo_branco')]
+S={'A':'urso','B':'gorila','O':'diam','P':'ze','O1':'pedra','O2':'carro','O3':'diam'}; esp={'orbita':X(A='terra',B='lua'),'planeta':X(A='terra',texto='4 BI KM'),'dentro':X(A='globulo',B='virus'),'fala':X(A='chefe',B='ze',balao='Esse projeto é MEU!'),'humilha':X(P='ze',A='chefe'),'prova':X(P='ze',O='diam',A='chefe'),'expulsa':X(A='ze',B='chefe'),'chat':X(nome='Chefe',mensagens=[X(texto='Vem trabalhar domingo'),X(texto='Não vou não',eu=True),X(texto='Então tá demitido')]),'conta':X(P='ze',de=1,ate=1000000,prefixo='R$'),'ficha':X(A='urso',numero='500 KG',rotulo='peso'),'enche':X(P='ze',liquido='areia'),'raiox':X(orgao='coracao',efeito='acelera'),'testa':X(O1='pedra',O2='carro'),'explode':X(O='carro'),'queima':X(A='carro'),'encolhe':X(A='ze',P='gorila'),'compara':X(A='ze',B='urso'),'pensa':X(P='ze',A='gorila'),'tempo':X(P='ze',texto='30 DIAS'),'congela':X(A='ze'),'funciona':X(O='carro',P='ze'),'quebra':X(O='carro',P='ze'),'enterra':X(O='carro',P='ze'),'alaga_buraco':X(O='carro',P='ze'),'cai_do_ceu':X(O='carro',P='ze'),'cresce':X(A='gorila',P='ze')}
+lg=['floresta','tumba','quarto','rua','neve']; bs=[];tb=[];D=2.8
+for n,(k,m) in enumerate(M.MOM.items()):
+    s=esp.get(k) or {q:S[q] for q in m['slots'] if q in S}; bs.append(X(momento=k,lugar='corpo' if k=='dentro' else 'escritorio' if k in('fala','humilha','prova','expulsa','chat') else lg[n%5],slots=s,palavra='')); t=n*D; tb.append(X(id='b'+chr(97+n//26)+chr(97+n%26),ini=t,fim=t+D,palavras=[[k,t,t+D]]))
+T=X(duracao=len(bs)*D,batidas=tb); ep=M.compila(X(elenco=cast,batidas=bs,lutadores=['urso','gorila']),T,X(nome='versus',barras=0,vinheta=.35)); (P/'episodio.json').write_text(json.dumps(ep,ensure_ascii=False),'utf8'); (P/'tempos.json').write_text(json.dumps(T,ensure_ascii=False),'utf8')
+if __name__=='__main__':
+    from PIL import Image,ImageDraw; ts=[t for b in tb for t in(b['ini']+.35*D,b['ini']+.75*D)]; subprocess.run([sys.executable,'render.py','quadros',','.join(f'{x:.2f}' for x in ts),str(P/'f.png')],env={**os.environ,'PASTA':'episodios/_prova'},check=True); d=Path(os.environ['PILOTO_TMP'])/'quadros_episodios__prova'; W,H=190,338
+    for f in(0,1):
+        nn=list(M.MOM)[f*24:(f+1)*24]; sh=Image.new('RGB',(W*12,(H+14)*4),'white'); dr=ImageDraw.Draw(sh)
+        for i,k in enumerate(nn):
+            for j in(0,1): sh.paste(Image.open(d/f'{(f*24+i)*2+j:05d}.jpg').resize((W,H)),(((i%6)*2+j)*W,(i//6)*(H+14)+14))
+            dr.text(((i%6)*2*W+4,(i//6)*(H+14)+1),k,fill='black')
+        sh.save(f'{sys.argv[1]}{f}.png')

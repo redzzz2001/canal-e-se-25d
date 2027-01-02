@@ -1,0 +1,8 @@
+episodios/
+videos_prontos/
+audio/
+cache_live.json
+__pycache__/
+quadros*/
+*.mp4
+*.wav

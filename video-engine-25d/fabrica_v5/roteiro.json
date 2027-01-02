@@ -1,0 +1,19 @@
+{
+ "titulo": "E se você cavasse até o MAGMA no quintal? 🌋",
+ "voz": "pt-BR-AntonioNeural", "ritmo": "+16%",
+ "batidas": [
+  {"id":"gancho",   "fala":"Se você cavar um buraco no quintal e não parar mais, você chega no MAGMA."},
+  {"id":"agua",     "fala":"Só que logo nos primeiros metros, o buraco enche de água."},
+  {"id":"tubo",     "fala":"Então você enfia um tubo de aço e joga a água toda pra fora."},
+  {"id":"calor",    "fala":"Aí vem o calor. Com mil metros, a pedra já passa dos quarenta graus, e a pá não aguenta."},
+  {"id":"broca",    "fala":"Então entra a broca de diamante, que mastiga até granito."},
+  {"id":"magma",    "fala":"Em terra de vulcão, com dois quilômetros, ela afunda sozinha. É MAGMA! Novecentos graus."},
+  {"id":"ideia",    "fala":"E agora vem a pior ideia possível: jogar água lá embaixo."},
+  {"id":"erupcao",  "fala":"Ela vira vapor na mesma hora, e sobe com TUDO!"},
+  {"id":"turbina",  "fala":"Então você põe uma turbina na boca do buraco. O vapor gira, e a sua casa acende."},
+  {"id":"cidade",   "fala":"Só que sobra energia. Acende a rua, acende o bairro, acende a cidade inteira."},
+  {"id":"ciclo",    "fala":"E o vapor? Esfria, vira água, e volta pro buraco. De graça."},
+  {"id":"real",     "fala":"Parece mentira, mas na Islândia, em 2009, uma broca bateu em magma de VERDADE."},
+  {"id":"loop",     "fala":"E tudo começa igualzinho:"}
+ ]
+}
