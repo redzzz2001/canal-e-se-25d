@@ -1,0 +1,26 @@
+{
+ "canal": "pt-BR-animal",
+ "estado": "agendado",
+ "quando": "2027-01-02T03:47:49-03:00",
+ "titulo": "Se você tivesse a força de uma FORMIGA 🐜💪",
+ "tema": "Se você tivesse a força de uma FORMIGA 🐜💪",
+ "nota": null,
+ "origem": "estreia",
+ "gancho": "VOCÊ COM A FORÇA DE UMA FORMIGA",
+ "publica_em": "2027-01-02T14:19:00Z",
+ "url": "https://youtu.be/L18EaQtREkw",
+ "episodios": [
+  {
+   "slug": "20270102_0636_br_animal",
+   "channel": "pt-BR-animal",
+   "title": "Se você tivesse a força de uma FORMIGA 🐜💪",
+   "tema": "Se você tivesse a força de uma FORMIGA 🐜💪",
+   "nota_juiz": null,
+   "created_at": "2027-01-02T06:47:49+00:00",
+   "scheduled_publish_at": "2027-01-02T14:19:00Z",
+   "youtube_url": "https://youtu.be/L18EaQtREkw",
+   "status": "scheduled",
+   "motor": "v5"
+  }
+ ]
+}
