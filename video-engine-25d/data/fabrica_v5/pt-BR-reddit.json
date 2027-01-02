@@ -1,0 +1,26 @@
+{
+ "canal": "pt-BR-reddit",
+ "estado": "agendado",
+ "quando": "2027-01-02T03:11:22-03:00",
+ "titulo": "Meu chefe roubou meu projeto. Olha no que deu 😳",
+ "tema": "Meu chefe roubou meu projeto. Olha no que deu 😳",
+ "nota": null,
+ "origem": "estreia",
+ "gancho": "ELE NÃO SABIA O QUE EU TINHA",
+ "publica_em": "2027-01-02T15:19:00Z",
+ "url": "https://youtu.be/oIbz9Uzh52s",
+ "episodios": [
+  {
+   "slug": "20270102_0604_br_reddit",
+   "channel": "pt-BR-reddit",
+   "title": "Meu chefe roubou meu projeto. Olha no que deu 😳",
+   "tema": "Meu chefe roubou meu projeto. Olha no que deu 😳",
+   "nota_juiz": null,
+   "created_at": "2027-01-02T06:11:22+00:00",
+   "scheduled_publish_at": "2027-01-02T15:19:00Z",
+   "youtube_url": "https://youtu.be/oIbz9Uzh52s",
+   "status": "scheduled",
+   "motor": "v5"
+  }
+ ]
+}
