@@ -1,0 +1,26 @@
+{
+ "canal": "pt-BR-misterios",
+ "estado": "agendado",
+ "quando": "2027-01-02T04:01:24-03:00",
+ "titulo": "O navio que navegava SOZINHO 🚢👻",
+ "tema": "O navio que navegava SOZINHO 🚢👻",
+ "nota": null,
+ "origem": "estreia",
+ "gancho": "CADÊ AS 10 PESSOAS?",
+ "publica_em": "2027-01-02T17:03:00Z",
+ "url": "https://youtu.be/QJeqCC2TEPk",
+ "episodios": [
+  {
+   "slug": "20270102_0651_br_misterios",
+   "channel": "pt-BR-misterios",
+   "title": "O navio que navegava SOZINHO 🚢👻",
+   "tema": "O navio que navegava SOZINHO 🚢👻",
+   "nota_juiz": null,
+   "created_at": "2027-01-02T07:01:24+00:00",
+   "scheduled_publish_at": "2027-01-02T17:03:00Z",
+   "youtube_url": "https://youtu.be/QJeqCC2TEPk",
+   "status": "scheduled",
+   "motor": "v5"
+  }
+ ]
+}
