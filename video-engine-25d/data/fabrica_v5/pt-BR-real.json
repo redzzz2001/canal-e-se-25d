@@ -1,0 +1,26 @@
+{
+ "canal": "pt-BR-real",
+ "estado": "agendado",
+ "quando": "2027-01-02T07:08:04-03:00",
+ "titulo": "Por que você CAI quando tá quase dormindo? 😴",
+ "tema": "Por que você CAI quando tá quase dormindo? 😴",
+ "nota": null,
+ "origem": "estreia",
+ "gancho": "QUEM TE EMPURRA QUANDO VOCÊ DORME?",
+ "publica_em": "2027-01-02T16:19:00Z",
+ "url": "https://youtu.be/WJwfR3UqEcg",
+ "episodios": [
+  {
+   "slug": "20270102_1000_br_real",
+   "channel": "pt-BR-real",
+   "title": "Por que você CAI quando tá quase dormindo? 😴",
+   "tema": "Por que você CAI quando tá quase dormindo? 😴",
+   "nota_juiz": null,
+   "created_at": "2027-01-02T10:08:04+00:00",
+   "scheduled_publish_at": "2027-01-02T16:19:00Z",
+   "youtube_url": "https://youtu.be/WJwfR3UqEcg",
+   "status": "scheduled",
+   "motor": "v5"
+  }
+ ]
+}
