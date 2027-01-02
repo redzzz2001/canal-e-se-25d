@@ -1,0 +1,26 @@
+{
+ "canal": "pt-BR-corpo",
+ "estado": "agendado",
+ "quando": "2027-01-02T07:14:11-03:00",
+ "titulo": "O que acontece quando você PARA de fumar 🚭",
+ "tema": "O que acontece quando você PARA de fumar 🚭",
+ "nota": null,
+ "origem": "estreia",
+ "gancho": "DÁ PRA SALVAR ESSE PULMÃO?",
+ "publica_em": "2027-01-02T13:59:00Z",
+ "url": "https://youtu.be/IKmX-GYYaBM",
+ "episodios": [
+  {
+   "slug": "20270102_0959_br_corpo",
+   "channel": "pt-BR-corpo",
+   "title": "O que acontece quando você PARA de fumar 🚭",
+   "tema": "O que acontece quando você PARA de fumar 🚭",
+   "nota_juiz": null,
+   "created_at": "2027-01-02T10:14:11+00:00",
+   "scheduled_publish_at": "2027-01-02T13:59:00Z",
+   "youtube_url": "https://youtu.be/IKmX-GYYaBM",
+   "status": "scheduled",
+   "motor": "v5"
+  }
+ ]
+}
