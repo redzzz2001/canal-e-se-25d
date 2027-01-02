@@ -1,0 +1,26 @@
+{
+ "canal": "pt-BR",
+ "estado": "agendado",
+ "quando": "2027-01-02T07:12:52-03:00",
+ "titulo": "E se cada ESPIRRO valesse 1.000 reais? 🤧💸",
+ "tema": "E se cada ESPIRRO valesse 1.000 reais? 🤧💸",
+ "nota": null,
+ "origem": "estreia",
+ "gancho": "E SE CADA ESPIRRO VALESSE R$ 1.000?",
+ "publica_em": "2027-01-02T14:27:00Z",
+ "url": "https://youtu.be/PhMAsdZ0h68",
+ "episodios": [
+  {
+   "slug": "20270102_0958_br",
+   "channel": "pt-BR",
+   "title": "E se cada ESPIRRO valesse 1.000 reais? 🤧💸",
+   "tema": "E se cada ESPIRRO valesse 1.000 reais? 🤧💸",
+   "nota_juiz": null,
+   "created_at": "2027-01-02T10:12:52+00:00",
+   "scheduled_publish_at": "2027-01-02T14:27:00Z",
+   "youtube_url": "https://youtu.be/PhMAsdZ0h68",
+   "status": "scheduled",
+   "motor": "v5"
+  }
+ ]
+}
