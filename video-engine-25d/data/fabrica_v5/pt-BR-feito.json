@@ -1,0 +1,26 @@
+{
+ "canal": "pt-BR-feito",
+ "estado": "agendado",
+ "quando": "2027-01-02T03:46:35-03:00",
+ "titulo": "Como fazem um TÚNEL no fundo do mar? 🌊",
+ "tema": "Como fazem um TÚNEL no fundo do mar? 🌊",
+ "nota": null,
+ "origem": "estreia",
+ "gancho": "O MAR TÁ ENTRANDO!",
+ "publica_em": "2027-01-02T16:01:00Z",
+ "url": "https://youtu.be/6hlEkItVrK8",
+ "episodios": [
+  {
+   "slug": "20270102_0636_br_feito",
+   "channel": "pt-BR-feito",
+   "title": "Como fazem um TÚNEL no fundo do mar? 🌊",
+   "tema": "Como fazem um TÚNEL no fundo do mar? 🌊",
+   "nota_juiz": null,
+   "created_at": "2027-01-02T06:46:35+00:00",
+   "scheduled_publish_at": "2027-01-02T16:01:00Z",
+   "youtube_url": "https://youtu.be/6hlEkItVrK8",
+   "status": "scheduled",
+   "motor": "v5"
+  }
+ ]
+}
