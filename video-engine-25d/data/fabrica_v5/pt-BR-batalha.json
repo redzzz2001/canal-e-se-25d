@@ -1,0 +1,26 @@
+{
+ "canal": "pt-BR-batalha",
+ "estado": "agendado",
+ "quando": "2027-01-02T03:50:17-03:00",
+ "titulo": "LEÃO x TIGRE: quem vence de verdade? 🦁🐯",
+ "tema": "LEÃO x TIGRE: quem vence de verdade? 🦁🐯",
+ "nota": null,
+ "origem": "estreia",
+ "gancho": "EM QUEM VOCÊ APOSTA?",
+ "publica_em": "2027-01-02T16:37:00Z",
+ "url": "https://youtu.be/L3HG9THhWzY",
+ "episodios": [
+  {
+   "slug": "20270102_0636_br_batalha",
+   "channel": "pt-BR-batalha",
+   "title": "LEÃO x TIGRE: quem vence de verdade? 🦁🐯",
+   "tema": "LEÃO x TIGRE: quem vence de verdade? 🦁🐯",
+   "nota_juiz": null,
+   "created_at": "2027-01-02T06:50:17+00:00",
+   "scheduled_publish_at": "2027-01-02T16:37:00Z",
+   "youtube_url": "https://youtu.be/L3HG9THhWzY",
+   "status": "scheduled",
+   "motor": "v5"
+  }
+ ]
+}
